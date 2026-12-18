@@ -1,5 +1,6 @@
 # Boolean functions and affine equivalence
 
+- **[Affine agreement in small dimensions](problem1/)** · Nagy's Problem 1. Six inputs are minimal for a counterexample when the output dimension is unrestricted. The note proves the conjecture for two outputs and equality for three-output vectorial bent maps. [Paper](problem1/nagy-problem-1.pdf) · [Lean certificate](problem1/Certificate.lean)
 - **[Distance to affine maps is not CCZ-invariant](nagy/)** · Nagy's Problem 2. Includes a minimal four-input counterexample, a sharp asymptotic bound, Lean proofs of both examples and exhaustive checks. [Paper](nagy/affine-distance.pdf)
 - **[Bent functions with isomorphic translation designs](bent-designs.pdf)** · Polujan–Pott Problems V.1 and V.2. The results and reproduction instructions follow below.
 

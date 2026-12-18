@@ -1,0 +1,4 @@
+Bernstein coefficients: 3375, minimum 0, zeros 64
+Distinct graph triple sums: 41664 of 41664
+Linear witness matches at [0, 1, 2, 4, 18, 26, 49, 62]. Distance = 56.
+Zero-sum subsets of the seven masks by size: {0: 1, 3: 7, 4: 7, 7: 1}

@@ -1,0 +1,345 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153953}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={Affine agreement in small dimensions and the Liu-Mesnager-Chen conjecture}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Affine agreement and the Liu--Mesnager--Chen conjecture}
+\fancyhead[R]{\small\sffamily\color{ink}Research note \quad / \quad \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.035}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ag}{\operatorname{agr}}
+\newcommand{\topic}[1]{\par{\Large\sffamily\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}}
+\newcommand{\sub}[1]{\par\medskip\textbf{\sffamily\color{ink}#1}\par}
+\newcommand{\sq}{\hfill\(\square\)}
+\begin{document}
+{\huge\sffamily\bfseries\color{ink}Affine agreement in small dimensions\par}
+{\large\sffamily\color{sea}On Nagy's Problem 1 and the Liu--Mesnager--Chen conjecture\par}
+\medskip
+Let $F:V=\F^n\to\F^m$, $N=2^n$ and $M=2^m$. Let $\ag(F)$ denote the
+largest number of inputs where $F$ agrees with one affine map. Then
+$d_H(F,\mathcal A)=N-\ag(F)$ counts disagreements of whole outputs.
+The conjecture of [2], as stated in [1, Problem 1, Eq.\ (3)], asks whether
+\begin{equation}
+             \ag(F)\ \ge\ T(n,m):=\sqrt N+\frac{N-\sqrt N}{M}.
+             \tag{LMC}
+\end{equation}
+Nagy already disproved the unrestricted assertion [1, Theorem 18]. The
+following results concern the boundary between validity and failure.
+
+\lead{Theorem A.} With no restriction on $m$, the least input dimension of a
+counterexample is six. A family for $(n,m)=(n,2n)$ works for every $n\ge6$.
+At $(6,12)$ the distance is exactly 56.
+
+\lead{Theorem B.} For $m=2$, (LMC) holds for every $n$, with equality
+exactly for vectorial bent functions. The proof uses a polynomial inequality
+with a finite integer certificate.
+
+\lead{Theorem C.} Every three-output vectorial bent function attains equality.
+The arbitrary three-output case and the general vectorial bent case are left open here.
+
+\sub{1 \quad A family starting at six inputs}
+For $n\ge6$ use any binary basis of $K=\mathbb F_{2^n}$ and set
+\[
+                         F:K\to K^2,\qquad F(x)=(x^3,x^5).
+\]
+No nonempty even set of at most six distinct graph points sums to zero.
+Indeed, for $r\in\{2,4,6\}$ such a set would have $\sum_i x_i^j=0$ for
+$j=0,1,3,5$ (with $x^0=1$). Squaring supplies exponents $2,4$. Thus the
+$r\times r$ Vandermonde matrix with exponents $0,\ldots,r-1$ kills the
+all-ones vector, impossible for distinct $x_i$.
+
+Suppose an affine map agrees with $F$ on $k$ inputs. Its graph is an affine
+$n$-flat containing those $k$ graph points, hence also every sum of three of
+them, since affine flats in characteristic two are closed under odd sums.
+All the singleton and three-element subsets have distinct sums. A collision
+would make their symmetric difference a forbidden even set. Thus
+\[
+      N\ \ge\ k+\binom{k}{3}
+       =k^2+\frac{k(k-1)(k-8)}6 .
+\]
+Since $\sqrt N\ge8$, any $k>\sqrt N$ is impossible. Hence
+$\ag(F)\le\sqrt N<T(n,2n)$, contradicting (LMC).
+
+At $n=6$ the bound is attained. Use $K=\F[T]/(T^6+T+1)$, encoding
+$\sum b_iT^i$ as $\sum b_i2^i$. The polynomial has no factor of degree at most
+three, as is checked by testing roots in $\mathbb F_2,\mathbb F_4,\mathbb F_8$.
+The six elements $1,2,4,18,26,49$ are a binary basis. Their XOR is $62$ and
+the XOR of their images is $F(62)=(25,18)$. The linear map interpolating on
+this basis matches there, at $62$ and at zero. Thus $\ag(F)=8$ and the
+distance is $64-8=56$, exceeding the proposed $56(1-2^{-12})$. \sq
+\newpage
+\topic{2 \quad Why five inputs never suffice}
+Here is $\lceil T(n,m)\rceil$ for the small dimensions. Past the last column
+the required agreement only decreases.
+\begin{center}
+\begin{tabular}{c|rrrrrrr}
+\toprule
+$n\backslash m$ &1&2&3&4&5&6&7\\
+\midrule
+1&2&2&2&2&2&2&2\\
+2&3&3&3&3&3&3&3\\
+3&6&5&4&4&4&4&4\\
+4&10&7&6&5&5&5&5\\
+5&19&13&9&8&7&7&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+Interpolation on an affine basis gives $n+1$ matches. For a Boolean function
+$h$, write $W_h(i)=\sum_x(-1)^{h(x)+i\cdot x}$. Parseval gives
+$\sum_i W_h(i)^2=N^2$, hence $\ag(h)=(N+\max_i|W_h(i)|)/2\ge T(n,1)$.
+Theorem B, proved independently below, handles $m=2$.
+
+\lead{One extra match.} For $(4,3),(5,5),(5,6)$ we have
+$\binom{N}{3}>2^{n+m}$. Two different triples of graph points have the same
+sum. Cancelling common terms leaves four or six distinct points summing to
+zero. Their inputs have just this one affine dependence. A four-term zero
+sum inside a six-term zero sum would leave two equal inputs. The outputs
+satisfy the dependence too. Interpolate on all but one of these inputs and
+extend to an affine basis using further graph points. This gives $n+2$ matches.
+
+\lead{The case $(5,3)$.} Choose $\lambda\ne0$ so that $h=\lambda\cdot F$ has even
+weight. This is possible since parity is linear in $\lambda$. Take $h$ as the
+first coordinate by an invertible output change. Its Walsh coefficients are
+multiples of four since all linear forms have even weight. Thus its maximum
+magnitude is at least eight and we obtain 20 matches. On any $s$ retained
+inputs the next bit can agree with an affine form on at least
+$\lceil(s+\sqrt{s})/2\rceil$ of them, by Parseval on the sign function
+extended by zero elsewhere. Two steps give $20\to13\to9$.
+
+\lead{The case $(5,4)$.} Let $P$ count affine input planes whose four
+outputs sum to zero. Put $C_\lambda(a)=\sum_x(-1)^{\lambda\cdot(F(x+a)+F(x))}$.
+Then
+\[
+ \sum_{a\ne0,\lambda\ne0} C_\lambda(a)^2=384P .
+\]
+Indeed, writing $D_b=\#\{x:F(x+a)+F(x)=b\}$ for fixed $a\ne0$, orthogonality
+gives $16\sum_b D_b(D_b-2)$ after removing the trivial mask. This counts,
+with factor 16, ordered pairs of disjoint edges $(x,x+a)$ with equal output
+differences. Each plane contributes $3\cdot2\cdot4$ choices including orientations.
+
+At least seven nonzero masks have even weight components. For each, every
+Walsh value $w$ satisfies $(w^2-16)(w^2-64)\ge0$. Hence
+$\sum_i W_{\lambda\cdot F}(i)^4\ge80N^2-1024N$. By Parseval for
+autocorrelations, $\sum_{a\ne0}C_\lambda(a)^2=N^{-1}\sum_i W_{\lambda\cdot F}(i)^4-N^2
+\ge512$. Thus $P\ge10$. Two planes must meet. If their intersection has
+dimension $k=0$ or $1$, their affine restrictions agree there and extend
+jointly to their $(4-k)$-dimensional hull. Adding $1+k$ further independent
+inputs gives $8-2^k+1+k=8$ matches. This proves Theorem A. \sq
+\newpage
+\topic{3 \quad Two outputs in every input dimension}
+\lead{Theorem B, in distance form.} Every $F=(f,g):V\to\F^2$ satisfies
+\[
+             \boxed{d_H(F,\mathcal A)\le \tfrac34(N-\sqrt N).}
+\]
+Equality holds exactly when $f,g,f+g$ are bent, meaning that each of their
+Walsh coefficients has magnitude $\sqrt N$.
+
+\sub{The three normalized Walsh values}
+For independent uniform $i,j\in V$ write
+\[
+ A=N^{-1/2}W_f(i),\quad B=N^{-1/2}W_g(j),\quad
+ C=N^{-1/2}W_{f+g}(i+j),\quad (x,y,z)=(|A|,|B|,|C|).
+\]
+The three frequencies are pairwise independent and uniform. Thus
+$\EE A^2=\EE B^2=\EE C^2=1$. Expanding the two coordinate agreement
+indicators, as in [1, Lemma 3], gives
+\[
+ \ag(F)=\frac{N+\sqrt N\,L}{4},\qquad
+ L=\max_{i,j,\ \epsilon,\eta\in\{\pm1\}}
+                (\epsilon A+\eta B+\epsilon\eta C).
+\]
+The two signs encode the constant terms. Our objective is $L\ge3$.
+
+Orthogonality in $j$ gives the useful identity
+\[
+ \EE[BC\mid i]=\frac1N\sum_{u\in V}(-1)^{f(u)+i\cdot u}
+                 =A/\sqrt N.                                      \tag{1}
+\]
+Indeed, on expanding the two transforms, averaging over $j$ requires their
+input variables to coincide. The cyclic analogues condition on $j$ or $i+j$.
+In particular $\EE ABC=1/\sqrt N$.
+
+\sub{Reduction to a bounded cube}
+Suppose $L\le3$. For fixed $i$, choose $\epsilon$ with $\epsilon A=x$.
+Maximizing over $\eta$ gives $x+|B+\epsilon C|\le3$ for all $j$. Squaring
+the second term and averaging conditionally gives
+\[
+                    (3-x)^2\ge2+2x/\sqrt N .
+\]
+Thus $x\le3-\sqrt2<8/5$. By symmetry the same holds for $y,z$, since the
+three signs in the objective are exactly the triples with product $+1$.
+
+\sub{When the signs can be chosen together}
+Put $S=x+y+z-3$. If $ABC>0$, choosing the signs of $A$ and $B$ makes all
+three terms nonnegative. Thus $S\le0$ on that event. On its complement
+$xyz+ABC=0$. It follows that
+\[
+                       \EE[(xyz+ABC)S]\le0.                         \tag{2}
+\]
+For the signed term, (1) gives
+\[
+        \EE[ABC\,S]=\frac{\EE[x^3+y^3+z^3]-3}{\sqrt N}\ge0.          \tag{3}
+\]
+For instance $\EE[ABC\,x]=\EE[x^3]/\sqrt N$. The inequality is Jensen's
+inequality for $t^{3/2}$ applied to $x^2,y^2,z^2$. Equality requires all
+three magnitudes to be identically one.
+\newpage
+\topic{4 \quad The unsigned term and the equality case}
+We show $\EE[xyz\,S]\ge0$. The challenge is that the three Walsh magnitudes
+are only pairwise independent. The following inequality separates the terms
+that require only pairwise independence from a term controlled by derivatives.
+
+\lead{Polynomial lemma.} Write $D(t)=t^2-1$, $R(t)=-t+4t^2-t^3$ and
+$(x_1,x_2,x_3)=(x,y,z)$. On $[0,8/5]^3$ the polynomial
+\begin{align*}
+ P(x,y,z)={}&24xyz(x+y+z-3)-3\sum_{i\ne j}D(x_i)R(x_j)\\
+             &-9D(x)D(y)D(z)-\sum_{i=1}^3D(x_i)^2
+\end{align*}
+is nonnegative. The first sum contains six ordered terms.
+Section 5 gives the finite proof.
+
+\sub{Autocorrelations}
+Since $\EE D(x_i)=0$, the six ordered terms have zero expectation. To handle
+the other terms, define for $t\in V$
+\[
+ u_t=\EE_a(-1)^{f(a)+f(a+t)},\qquad
+ v_t=\EE_a(-1)^{g(a)+g(a+t)},\qquad
+ w_t=\EE_a(-1)^{(f+g)(a)+(f+g)(a+t)} .
+\]
+Expanding $W_f(i)^2/N$ and separating $t=0$ gives
+$D(x)=\sum_{t\ne0}u_t(-1)^{i\cdot t}$, and similarly for $D(y),D(z)$
+with frequencies $j,i+j$. Orthogonality in $i,j$ now yields
+\[
+ \EE\left[9D(x)D(y)D(z)+\sum_{i=1}^3D(x_i)^2\right]
+      =\sum_{t\ne0}(9u_tv_tw_t+u_t^2+v_t^2+w_t^2).                 \tag{4}
+\]
+Each summand is nonnegative. Drop the subscript and let $U,V'$ be the two
+random signs in the definitions of $u,v$ for the same uniform $a$.
+Then $w=\EE[UV']$. For $\sigma,\tau\in\{\pm1\}$ we have
+\[
+          1+\sigma u+\tau v+\sigma\tau w
+               =4\Pr(U=\sigma,V'=\tau)\ge0.
+\]
+If $uvw<0$, choose $\sigma=-\operatorname{sgn}(u)$ and
+$\tau=-\operatorname{sgn}(v)$ to get $|u|+|v|+|w|\le1$.
+Consequently $|uvw|^{1/3}\le1/3$ and
+$9|uvw|\le3|uvw|^{2/3}\le u^2+v^2+w^2$. If $uvw\ge0$ the claim is immediate.
+
+\sub{Finishing the proof}
+Averaging the polynomial lemma and applying (4) gives $\EE[xyz\,S]\ge0$.
+Together with (2) and (3) this forces equality in (3), so $F$ is vectorial
+bent. Conversely, for a vectorial bent map all magnitudes equal one, and
+$\EE ABC=1/\sqrt N>0$ ensures a triple with positive product. Hence $L=3$.
+We have proved that $L\le3$ is possible only at equality and exactly in the
+bent case. This proves Theorem B. \sq
+\newpage
+\topic{5 \quad An exact certificate for the polynomial lemma}
+The polynomial has degree at most four in each variable. Split each coordinate
+interval at $1/2$ and $1$, giving 27 boxes. We describe the calculation in full
+so it can be checked using only integer arithmetic.
+
+\sub{Change of basis}
+On an interval $[a/10,b/10]$ with $(a,b)$ one of $(0,5),(5,10),(10,16)$,
+write $x=((1-t)a+tb)/10$ with $0\le t\le1$. The degree-four Bernstein
+basis functions $\binom4k t^k(1-t)^{4-k}$ are nonnegative and sum to one.
+The coefficient of the $k$th basis function in $x^j$, for $0\le j\le4$,
+is
+\[
+ r_j(a,b,k)=\frac{\sum_{\ell}\binom{j}{\ell}\binom{4-j}{k-\ell}
+                    a^{j-\ell} b^\ell}{10^j\binom4k}.
+\]
+This follows by multiplying $x^j$ by $((1-t)+t)^{4-j}$ before expansion.
+Equivalently, $r_j$ is the average product of $j$ members sampled without
+replacement from four entries consisting of $4-k$ copies of $a/10$ and $k$
+copies of $b/10$. Thus all entries of the row
+$120000\,(r_0,r_1,r_2,r_3,r_4)$ are integers.
+
+\sub{Checking all coefficients}
+For a scaled row $A=(A_0,\ldots,A_4)$ write
+\[
+ D_A=A_2-A_0,\qquad R_A=-A_1+4A_2-A_3,\qquad Q_A=A_4-2A_2+A_0 .
+\]
+There are 15 rows counting endpoints with multiplicity. For each ordered
+triple $A,B,C$, define
+\[
+ E(A,B,C)=24 A_2 B_1 C_1-3D_A(R_B C_0+R_C B_0)-Q_A B_0 C_0 .
+\]
+By linearity in each monomial, the scaled coefficient of $P$ is
+\[
+ E(A,B,C)+E(B,C,A)+E(C,A,B)-72A_1B_1C_1-9D_A D_B D_C .
+\]
+The scale is $120000^3>0$. Evaluating the displayed expression on all
+$15^3=3375$ triples gives minimum zero, with 64 zero entries. Every box
+therefore has nonnegative coefficients in the product Bernstein basis.
+This proves the polynomial lemma. \sq
+
+\sub{Verification scope}
+The accompanying \texttt{Certificate.lean} checks the 3375 integer inequalities
+by kernel reduction in Lean 4.19.0. Its theorem
+\texttt{TwoOutput.nonnegative} uses no axioms. The script \texttt{verify.py}
+independently expands $P$ in monomials and applies the binomial formula with
+rational arithmetic. It also checks the field example and the zero-sum counts
+on page 6. The reduction to this certificate and the remaining proofs are
+given mathematically in this note.
+\newpage
+\topic{6 \quad Three-output bent maps and the square case}
+\lead{Theorem C.} For every vectorial bent map $F:V\to\F^3$,
+\[
+                    d_H(F,\mathcal A)=\tfrac78(N-\sqrt N).
+\]
+
+\lead{Proof.} Let $U=\F^3\setminus\{0\}$. Choose a uniform linear map
+$L:\F^3\to V$ and independently a uniform $b\in\F^3$. Put
+$s_v=N^{-1/2}W_{v\cdot F}(Lv)$, which is a sign by bentness. The agreement
+with $x\mapsto L^\top x+b$ equals
+\[
+                 \tfrac18\left(N+\sqrt N\sum_{v\in U}(-1)^{v\cdot b}s_v\right)
+\]
+by character orthogonality. It suffices that all seven signed terms equal
+one simultaneously, since that realizes the largest possible value.
+
+Consider the nonnegative product $\prod_{v\in U}(1+(-1)^{v\cdot b}s_v)$.
+Expanding and averaging over $b$ leaves only subsets $S\subseteq U$ with
+$\sum_{v\in S}v=0$. Besides the empty and full sets, these are the seven
+triples $\{a,b',a+b'\}$ and their seven complements. Indeed, there are
+$\binom72/3=7$ triples, and subsets of size one or two cannot sum to zero.
+
+Each triple and each four-element complement has just one nontrivial
+linear relation. For a set of this kind of size $k$, expanding the Walsh
+transforms gives
+\[
+ \EE_L\prod_{v\in S}s_v
+ =N^{-k/2}\!\!\sum_{(x_v)\in V^S}
+ (-1)^{\sum_{v\in S}v\cdot F(x_v)}
+ \EE_L(-1)^{\sum_{v\in S} x_v\cdot L v}
+ =N^{1-k/2}.
+\]
+Indeed the last average vanishes unless for each coordinate $j$,
+$\sum_{v\in S}(x_v)_jv=0$. The unique relation forces all $x_v$ equal,
+and the remaining sign is one. The empty set contributes one, and the full
+set contributes at least $-1$. The mean of the product is thus at least
+$7N^{-1/2}+7N^{-1}>0$, proving the assertion. \sq
+
+\sub{Comparison with square maps}
+Nagy [1, Theorem 18] gives square counterexamples for $n=8,9$ and reports
+agreement 11 for $x^3$ on seven bits, also below $T(7,7)>12$.
+For every $n\ge10$, a simple union bound gives square counterexamples.
+Set $k=\lfloor\sqrt N\rfloor+1$. A uniform random map matches any fixed
+affine map in at least $k$ places with probability at most
+$\binom Nk N^{-k}\le1/k!$. There are $2^{n(n+1)}$ affine maps, whereas
+$\log_2(k!)\ge k\log_2(k/e)>2^{n/2}(n/2-1.5)>n(n+1)$.
+The last inequality holds at ten and the left side grows by a factor
+exceeding $\sqrt2$ per step. Thus agreement at most $\lfloor\sqrt N\rfloor$
+is possible. The minimality in Theorem A allows more outputs than inputs.
+
+{\small
+[1] G. P. Nagy, \href{https://doi.org/10.1007/s12095-025-00808-4}{\emph{On the minimum Hamming distance between vectorial Boolean and affine functions}}, Cryptography and Communications \textbf{17} (2025), 1703--1720.\par
+[2] J. Liu, S. Mesnager and L. Chen, \href{https://doi.org/10.1007/s12095-015-0176-z}{\emph{On the nonlinearity of S-boxes and linear codes}}, Cryptography and Communications \textbf{9} (2017), 345--361.\par}
+\end{document}
