@@ -1,4 +1,10 @@
-# Boolean functions and affine equivalence
+# [Counterexamples to Nagy’s Problems 1 and 2 (PDF)](Nagy-Counterexamples.pdf)
+
+**Freeman Slaughter** · University of South Florida · [fslaughter@usf.edu](mailto:fslaughter@usf.edu)
+
+The [one-page summary](Nagy-Counterexamples.pdf) states both questions and gives four counterexamples. The [Problem 1 paper](bent-case/bent-counterexample.pdf) shows that the proposed distance bound fails even for vectorial bent functions. The [Problem 2 paper](nagy/affine-distance.pdf) gives a four-input pair whose distances to affine maps are 8 and 9 despite CCZ-equivalence.
+
+---
 
 ## Counterexamples to Nagy’s Problem 1 for vectorial bent functions
 
