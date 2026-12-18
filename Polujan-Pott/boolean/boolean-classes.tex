@@ -1,0 +1,322 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{143D59}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Boolean counterexamples to Polujan--Pott V.2 in the first four dimensions},pdfauthor={Freeman Slaughter}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Boolean bent functions and 2-transitive designs}
+\fancyhead[R]{\small\sffamily\color{ink}Polujan--Pott V.2 \quad / \quad \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.035}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\M}{\mathfrak m}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\topic}[1]{\par{\Large\sffamily\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}}
+\newcommand{\sub}[1]{\par\medskip\textbf{\sffamily\color{ink}#1}\par}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sq}{\hfill\(\square\)}
+\begin{document}
+{\huge\sffamily\bfseries\color{ink}Boolean counterexamples to Polujan--Pott V.2\par}
+{\large\sffamily\color{sea}Classification in the first four possible dimensions\par}
+\medskip
+{\sffamily\bfseries Freeman Slaughter}\enspace{\color{sea}\textperiodcentered}\enspace
+{\sffamily University of South Florida}\enspace{\color{sea}\textperiodcentered}\enspace
+{\sffamily\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}\par
+\medskip
+Polujan and Pott [1] conjectured that a Boolean bent function $f$ on $\F^n$
+has a 2-transitive support development precisely when it is extended-affine
+(EA) equivalent to $x\cdot y+g(y)$ with $\deg g\le3$. The blocks of this
+design are all translates of the support of $f$. EA equivalence permits
+an invertible affine input change and addition of an affine Boolean function.
+
+Wu, Wang and Hyun [2] disproved necessity. The earlier note [3, Theorem 2]
+proves that a counterexample requires degree $d\ge4$ and $n\ge2^d-2$.
+Here we classify all possibilities through six variables above that bound.
+
+\lead{Theorem 1.} Fix $d\ge4$, $0\le k\le3$ and $n=2^d-2+2k$.
+The table gives one representative of each EA class of degree-$d$ Boolean
+bent functions with 2-transitive support development. Put $D=[d]$ and
+take one bit $z_S$ per nonempty proper $S\subset D$. Write $z_i=z_{\{i\}}$.
+The base function is the partition polynomial of [2,3],
+\[
+ P_d(z)=\sum_{\substack{\pi\ \text{a partition of } D\\|\pi|\ge2}}
+                \prod_{S\in\pi} z_S.
+\]
+Each representative has the form
+\[
+                P_d(z)+\sum_{j=1}^k u_jv_j + c(z,u) .
+\]
+For $k=3$ set $a=z_1u_1u_2$, $b=z_2u_1u_3$ and $c_0=z_3u_2u_3$.
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$k$ & $n$ for $d=4$ & EA classes & Possible correction $c$\\
+\midrule
+0 & 14 & 1 & $0$\\
+1 & 16 & 1 & $0$\\
+2 & 18 & 2 & $0,\ z_1u_1u_2$\\
+3 & 20 & 5 & $0,\ a,\ a+b,\ a+b+c_0,\ u_1u_2u_3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{Corollary.} There are exactly $1,1,2,5$ EA classes of counterexamples
+at $n=14,16,18,20$, respectively. Indeed degree five requires at least 30
+inputs, and on these dimensions every degree-four function in the table
+violates necessity. The sufficiency direction holds by [2, Theorem I.5].
+
+The proof uses the rank criterion of [3--5], then replaces the EA question
+by an algebra isomorphism problem. All dimensions below are over $\F$.
+\newpage
+\topic{2 \quad An algebra that determines the EA class}
+For a Boolean bent function on $V=\F^n$, $n\ge6$, the support development
+is 2-transitive if and only if the matrix $(f(x+y))_{x,y\in V}$ has binary
+rank $n+2$. This follows from Kantor's classification [4] and Obuchi's
+converse [5], as detailed in [3, Sections 5 and 7].
+
+\lead{Theorem 2.} The EA classes with this rank correspond bijectively to
+isomorphism classes of commutative unital local algebras $A$ of dimension
+$n+2$ with residue field $\F$, maximal ideal $\M$, $a^2=0$ for every
+$a\in\M$, and $\Ann_A(\M)=\langle s\rangle$ of dimension one. The degree
+of $f$ is the largest $d$ with $\M^d\ne0$.
+
+\sub{From a function to an algebra}
+Let $T_x$ act by translation. As in [5, Lemma 2], take
+\[
+ A_f=\F[V]/\Ann(f),\qquad \lambda(a)=(af)(0).
+\]
+The map $a\mapsto af$ identifies $A_f$ with the translate span of $f$.
+The pairing $\lambda(ab)$ is nondegenerate since testing against $T_x$
+gives every value of $af$. The images of the differences $1+T_x$ span
+a nilpotent ideal $\M$ of codimension one. They square to zero and so do
+their linear combinations. Products of $j$ differences detect degree
+at least $j$, as seen on square-free monomials. Thus $\M^{d+1}=0$,
+and $\M^d$ gives exactly the constants, which are also precisely the
+functions killed by all differences. This gives the stated socle with
+$\lambda(s)=1$. The translations embed as a complement $H$ to
+$\langle1+s\rangle$ in $1+\M$, since the latter group has order $2^{n+1}$
+and bentness excludes any constant nonzero-direction derivative.
+
+\sub{From an algebra to a function}
+Conversely, choose any $\lambda:A\to\F$ linear with $\lambda(s)=1$.
+Its product pairing is nondegenerate as every nonzero ideal contains $s$
+by multiplying by powers of the nilpotent ideal $\M$. The group $1+\M$
+is elementary abelian. Choose a complement $H$ as above, identify $V$
+with $H$ by $x\mapsto h_x$, and set $f(x)=\lambda(h_x)$.
+The elements $h_x+1$ represent all classes of $\M/\langle s\rangle$ once,
+since multiplication by $1+s$ adds $s$ to a unit. The pairing on this
+quotient is nondegenerate. Hence for $a\ne0$ the derivative
+$\lambda((h_a+1)h_x)$ is balanced, proving bentness.
+The linear span of $H$ is a subalgebra. It contains lifts of all classes
+in $\M/\langle s\rangle$. Since $d\ge2$ and $s\M=0$, a nonzero product
+of $d$ elements of $\M$ remains equal to $s$ when its factors are replaced
+by lifts. Thus $H$ spans $A$. Under the resulting surjection $\F[V]\to A$,
+an element mapping to $a$ kills $f$ precisely when $\lambda(ah_x)=0$
+for all $x$, equivalently $a=0$. Hence $A_f\cong A$.
+
+Changing $H$ multiplies the lifts by $(1+s)^{\ell(x)}$ for a linear form
+$\ell$, adding $\ell$ to $f$. By nondegeneracy, any new functional is
+$\lambda(w\,\cdot)$ with $w$ a unit since $\lambda(ws)=1$. Factoring
+$w$ in $H\langle1+s\rangle$ gives an input translation and a possible
+constant. A different identification of $V$ with $H$ is a linear input
+change. Conversely these choices realize all EA operations, so isomorphic
+algebras give exactly one EA class each. \sq
+\newpage
+\topic{3 \quad Multiplication near the dimension bound}
+Take $A$ from Theorem 2 of degree $d\ge4$. Choose $x_1,\ldots,x_d\in\M$
+with $x_1\cdots x_d=s$. For $S\subseteq D$ put $x_S=\prod_{i\in S} x_i$,
+including $x_\varnothing=1$. These monomials are independent by [2,
+Theorem IV.2]. Indeed, multiplying a putative relation by $x_{D\setminus S}$
+for an inclusion-minimal index $S$ leaves exactly $s$. They span a subalgebra
+\[
+ B=\F[x_1,\ldots,x_d]/(x_i^2:1\le i\le d),\qquad
+ P=(x_1,\ldots,x_d)\subset B .
+\]
+Choose $\lambda$ restricting to the coefficient of $s$ on $B$. Complementary
+monomials pair perfectly, so $A=B\oplus K$ with $K=B^\perp$ for the product
+pairing. We have $K\subseteq\M$ by orthogonality to $s$, and $BK\subseteq K$
+by associativity. Write $\beta(u,v)=\lambda(uv)$ on $K$. This is symplectic.
+Hereafter $\dim K=2k\le6$.
+
+\sub{A rank observation}
+Suppose a commuting family of operators $T$ on $K$ satisfies $T^2=0$ and
+$\beta(Tu,v)$ is alternating in $u,v$. Each operator is self-adjoint and has
+even rank at most $k$, hence at most two. For any two, the product has
+image in the intersection of their images. In the applications below the
+product also defines an alternating form, so if nonzero it has rank two.
+This forces both images equal, and then the product is zero since each
+operator kills its own image. Thus all products vanish. The images span
+a totally isotropic subspace by self-adjointness.
+
+Apply this observation to $X_i$, multiplication by $x_i$ on $K$.
+Alternation for each operator and for $X_iX_j$ follows from $u^2=0$
+in $\M$. Hence $P^2K=0$. Let $L_u v$ denote the $K$ part of $uv$
+for $u,v\in K$. Complementary monomial pairing now gives
+\[
+ uv=\beta(u,v)s+\sum_{i=1}^d\beta(X_i u,v)x_{D\setminus\{i\}}+L_u v .
+                                                            \tag{1}
+\]
+Indeed the $B$ part pairs trivially with $P^2$, so it lies in $P^{d-1}$.
+
+\sub{The remaining operators}
+Since $P^{d-1}K=0$, the $K$ part of $(uv)w$ is $L_{L_u v}w$ for $u,v,w\in K$.
+Thus the projected product is associative and commutative with elementwise
+square zero. The operators $L_u$ commute, satisfy $L_u^2=0$ and commute
+with $X_i$ since $X_iL_u=L_{X_i u}$ by projection. Both $L_uL_v=L_{L_u v}$
+and $X_iL_u$ are again multiplication operators of the projected algebra.
+Their forms are alternating since $\beta(L_u v,w)=\lambda(uvw)$.
+The rank observation applies to all $X_i,L_u$ together.
+\newpage
+\topic{4 \quad The possible extra products}
+Extend the span of the operator images to a Lagrangian $W\subseteq K$ (a totally isotropic subspace of dimension $k$).
+Every operator kills $W$ by self-adjointness. Put $U=K/W$. The forms
+\[
+ M_i(\bar u,\bar v)=\beta(X_i u,v),\qquad
+ \tau(\bar u,\bar v,\bar w)=\lambda(uvw)
+\]
+are alternating forms on $U$ of orders two and three. Given $\beta$,
+they determine $X_i,L_u$ completely. From (1) and the image conditions
+we have
+\[
+ PK\subseteq W,\quad K^2\subseteq P^{d-1}+W,\quad PW=0,\quad KW\subseteq\langle s\rangle .
+\]
+Consequently $\M^3=P^3$, $\M^j=P^j$ for $j\ge3$, and $K^2P^2=KP^3=0$.
+
+\sub{Case 1 \quad The three-form is zero}
+Here $L_u=0$ for every $u$. The list $(M_i)$ is a linear map
+$\F^d\to\bigwedge^2 U^*$, with image dimension $r$.
+Changing the generators of $B$ linearly gives all domain basis changes.
+Every basis change on $U$ lifts to a symplectic one on $K$ preserving $W$,
+by acting dually on a paired basis of $W$. For $k=3$ contraction with a
+volume form identifies $U$ with $\bigwedge^2 U^*$ equivariantly, since
+all invertible binary matrices have determinant one. For $k\le2$ the
+exterior square has dimension at most one. Thus rank alone determines
+the list up to these changes. In particular we can take the first $r$
+coordinate pairs from $12,13,23$ when $k=3$, or $12$ when $k=2$.
+
+The rank is intrinsic. In fact $J=\Ann_A(\M^3)=P^{d-2}\oplus K$ by
+complementary monomials. Since $2d-4\ge d$ and $P^2K=0$, equation (1) yields
+$\dim((J^2+\M^d)/\M^d)=r$. This is the rank of the transpose of the list
+map. In this case $J^2\subseteq\M^{d-1}$.
+
+\sub{Case 2 \quad The three-form is nonzero}
+Now $k=3$ and $\tau$ is a volume form. For each $i$ choose $k_i\in K$ with
+$\tau(\bar k_i,-,-)=M_i$. Replace $x_i$ by $x'_i=x_i+k_i$.
+Their full product is still $s$ since any product of at least four factors
+in $\M$ with one in $K$ vanishes. Form $B',P',K'$ as before, retaining
+the same $\lambda$. The restriction to $B'$ is still nondegenerate since
+$\lambda(s)=1$. Each $u\in K$ projects to $u'=u+b_u\in K'$ with
+$b_u\in(P')^{d-2}$ since $u$ kills $(P')^3$. Indeed $b_u$ pairs to zero
+with the ideal $(P')^3$ in $B'$, so annihilates it by nondegeneracy.
+The annihilator is $(P')^{d-2}$ by the monomial multiplication rule.
+\newpage
+\topic{5 \quad Normalization and explicit representatives}
+The projection $K\to K'$ on page 4 is an isomorphism of vector spaces.
+Indeed if $u\in B'\cap K$ then $u\in (P')^{d-2}$.
+Products of at least two $x'_i$ differ from the
+corresponding $x_S$ by elements of $W+P^{d-1}$, and products of three
+differ only by multiples of $s$. For $d=4$ the $B$ parts are therefore
+triangular in degrees two through four, and for $d>4$ the same holds
+starting at degree $d-2$. Hence $u=0$.
+
+Using $K\M^3=K^2\M^2=0$ and $\M^{d+1}=0$ gives
+\[
+ \lambda(x'_i u'v')=\lambda(x'_i uv)=M_i(\bar u,\bar v)+\tau(\bar k_i,\bar u,\bar v)=0,
+ \qquad \lambda(u'v'w')=\lambda(uvw).
+\]
+Thus $P'K'=0$ by nondegeneracy on $K'$, and the three-form persists.
+In (1) the $B'$ component now lies in $\langle s\rangle$. We may therefore
+reset $\lambda$ to the top coefficient on $B'$ and zero on $K'$ without
+changing the pairing on $K'$ or its three-form. The rank observation
+and Lagrangian choice apply again. This gives just one nonzero three-form
+case, distinguished from Case 1 by $J^2\not\subseteq\M^{d-1}$ since $K^2$ has nonzero $K$ component.
+
+\sub{Existence and the functions}
+For each listed case, take a symplectic basis $p_j,q_j$ of $K$, $q_j$
+spanning $W$. Prescribe multiplication on $B\oplus K$ by $1$ as unit,
+the usual product on $B$, $x_i u=X_i u$, $P^2 K=0$ and (1).
+The forms specify the operators uniquely by pairing. Their images
+lie in $W$, which they kill. Associativity with two factors in $B$ follows
+from $X_i X_j=0$. For a triple $x_i,u,v$ either order gives
+$M_i(\bar u,\bar v)s$ and replacing $x_i$ by a higher monomial gives zero.
+Three factors in $K$ give $\tau(\bar u,\bar v,\bar w)s$ in either order.
+Thus the algebra is associative. Its radical $P\oplus K$ is nilpotent with
+elementwise square zero. The top functional pairs $B$ and $K$ separately
+and nondegenerately, so the socle, orthogonal to the radical, is $\langle s\rangle$.
+
+A complement to $\langle1+s\rangle$ is parameterized by
+\[
+ h(z,u,v)=\prod_{\varnothing\ne S\subsetneq D}(1+z_Sx_S)
+                 \prod_{j=1}^k(1+u_jp_j)(1+v_jq_j).
+\]
+If the product lies in $\langle1+s\rangle$, projection onto $K/W$
+forces $u=0$. Its $K$ part then forces $v=0$, and the lowest nonzero
+$B$ degree forces all $z_S=0$. The number of factors gives the required
+dimension. Applying the top functional recovers $P_d$, the hyperbolic pairs,
+the $z_i u_j u_l$ terms of $M_i$, and the $u_1u_2u_3$ term exactly when
+$\tau\ne0$. This proves Theorem 1. \sq
+\newpage
+\topic{6 \quad Checks, context and references}
+\lead{Checking the nine quartic representatives.} Run \texttt{python3 verify.py}
+with Python 3.10 or later and NumPy. The program computes every Walsh
+coefficient, then calculates the algebra invariants directly from the Boolean
+polynomial. In particular, if $\Delta_I$ is the product of differences in
+coordinate directions indexed by $I$, the algebra $A_f$ is represented by
+the span of $\Delta_I f$, including $I=\varnothing$. Multiplying two such
+operators gives zero for intersecting sets and $\Delta_{I\cup J}$ otherwise.
+This lets one find $J=\Ann(\M^3)$ as the elements $a$ for which $af$ has
+degree at most two, then compute the two dimensions
+\[
+ r=\dim((J^2+\M^d)/\M^d),\quad
+ e=\dim((J^2+\M^{d-1})/\M^{d-1}).
+\]
+The results in \texttt{checks.txt} are as follows, in the order of page 1.
+\begin{center}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$n$ & Walsh magnitude & Translate rank & $(r,e)$\\
+\midrule
+14 & 128 & 16 & $(0,0)$\\
+16 & 256 & 18 & $(0,0)$\\
+18 & 512 & 20 & $(0,0), (1,0)$\\
+20 & 1024 & 22 & $(0,0), (1,0), (2,0), (3,0), (3,3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The checks verify the individual examples. Completeness in Theorem 1 rests
+on the algebra argument.
+
+\lead{Scope.} Theorem 1 concerns Boolean support developments. It gives
+the exact counts for each degree $d\ge4$ and the first four even input
+dimensions compatible with that degree. The counts at a fixed $d$ do not
+include counterexamples in other degrees. Theorem 2 instead applies at
+every dimension $n\ge6$ and every degree for which the rank criterion holds.
+
+The algebra associated with translations and the connection between minimal
+rank and the symplectic design are taken from [5]. The dimension bound and
+the construction at equality use [2]. The earlier note [3] shows uniqueness
+at equality even under affine input change and complementation. Here the
+equivalence is EA throughout, allowing general affine output shifts. The
+additional results are the two-way classification by algebra isomorphism and
+the normal forms for dimensions strictly above equality through excess six.
+
+This AI-assisted research note has not been peer reviewed. No assertion of
+publication priority is made.
+
+\sub{References}
+[1] A. A. Polujan and A. Pott, \emph{On design-theoretic aspects of Boolean
+and vectorial bent functions}, \arx{2003.12308}, Problem V.2.\par
+[2] Y. Wu, J. Wang and J. Y. Hyun, \emph{A Novel Approach to Counterexamples
+of the Polujan-Pott Conjecture via Set-Partition Permutations},
+\arx{2609.13968}, Theorems I.5, I.6 and IV.2.\par
+[3] F. Slaughter, \href{https://github.com/FreemanSlaughter/Bent_Func/blob/main/bent-designs.pdf}{\emph{Bent functions with isomorphic translation designs}}, research note, Sections 2 and 5--7.\par
+[4] W. M. Kantor, \emph{Classification of 2-transitive symmetric designs},
+Graphs and Combinatorics \textbf{1} (1985), 165--166, Theorem 1.\par
+[5] Y. Obuchi, \href{https://github.com/ObuchiYuki/bent-translation-designs/blob/main/PROOF.md}{\emph{Translation Designs of Bent Functions with Minimal 2-Rank Are Symplectic}}, public research note, Theorem 1 and Lemma 2.
+\end{document}

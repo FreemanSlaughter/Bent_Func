@@ -16,11 +16,23 @@ The conjectured equality requires a single affine map to approximate all nonzero
 
 The [small-dimension results](problem1/) establish equality for bent functions with one, two or three output bits. The cases $4\le m\le9$ remain unresolved in these notes.
 
+## Polujan–Pott Problems V.1 and V.2
+
+[One-page overview](Polujan-Pott/overview.pdf) · [Five research notes in one PDF](Polujan-Pott/Polujan-Pott.pdf) · [Proofs, source files and verification](Polujan-Pott/)
+
+**V.1 has a positive answer on ten inputs with two outputs.** The [two quartic bent functions](Polujan-Pott/ten-input/ten.pdf) have isomorphic graph developments but belong to different extended-affine (EA) classes. Examples exist for every even input dimension from ten onward. The minimum is either eight or ten.
+
+The [quadratic classification](Polujan-Pott/quadratic-dimensions.pdf) gives exact existence conditions whenever at least one map is quadratic. The smallest pair of two quadratics has twelve inputs and three outputs. The maps are affine on 25 and 9 six-dimensional linear subspaces respectively.
+
+**V.2 concerns Boolean support designs.** [Wu, Wang and Hyun](https://arxiv.org/abs/2609.13968) disproved the conjecture. The [classification through twenty inputs](Polujan-Pott/boolean/boolean-classes.pdf) gives **1, 1, 2 and 5** EA classes of counterexamples on 14, 16, 18 and 20 inputs, respectively.
+
+These AI-assisted research drafts have not been peer reviewed. They make no claim of publication priority.
+
 ## Other results
 
 - **[Affine agreement in small dimensions](problem1/)** · Nagy's Problem 1. Six inputs are minimal for a counterexample when the output dimension is unrestricted. The note proves the conjecture for two outputs and equality for three-output vectorial bent maps. [Paper](problem1/nagy-problem-1.pdf) · [Lean certificate](problem1/Certificate.lean)
 - **[Distance to affine maps is not CCZ-invariant](nagy/)** · Nagy's Problem 2. Includes a minimal four-input counterexample, a sharp asymptotic bound, Lean proofs of both examples and exhaustive checks. [Paper](nagy/affine-distance.pdf)
-- **[Bent functions with isomorphic translation designs](bent-designs.pdf)** · Polujan–Pott Problems V.1 and V.2. The results and reproduction instructions follow below.
+- **[Bent functions with isomorphic translation designs](bent-designs.pdf)** · The original Polujan–Pott note gives a twelve-input pair and the Boolean dimension bound. The results and reproduction instructions follow below.
 
 ---
 
@@ -52,7 +64,7 @@ $$
 n\ge m(2^d-2).
 $$
 
-Section 2 attains equality for every such degree and output dimension. The factor $m$ comes from proving independence of differences across all output coordinates inside one shared row space. The smallest quadratic versus nonquadratic vectorial example has $(n,m)=(12,2)$. This bound leaves open smaller pairs where both maps are quadratic or both are nonquadratic.
+Section 2 attains equality for every such degree and output dimension. The factor $m$ comes from proving independence of differences across all output coordinates inside one shared row space. The smallest quadratic versus nonquadratic vectorial example has $(n,m)=(12,2)$. The [follow-up notes](Polujan-Pott/) show that a smaller pair must have two nonquadratic maps and give such a pair on ten inputs.
 
 ### V.2 • The smallest Boolean counterexample
 
@@ -66,7 +78,7 @@ The Boolean partition family of [Wu, Wang and Hyun](https://arxiv.org/abs/2609.1
 - Wu, Wang and Hyun also give the Boolean family and its permutation, and prove the dimension and equality statement for the auxiliary algebra in Theorem IV.2.
 - [Hyun, Kwon, Wang and Wu, Section IV](https://arxiv.org/abs/2605.24355) discuss minimal rank and the special family $x\cdot y+g(y)$. [Obuchi, Theorem 1 and Proposition 5](https://github.com/ObuchiYuki/bent-translation-designs/blob/main/PROOF.md) give the symplectic characterization of minimal-rank Boolean translation designs and membership in the completed Maiorana–McFarland class.
 
-The strongest candidate contributions are the **sharp vectorial bound** and the **classification of the Boolean functions at equality**. The latter requires identifying the translation subgroup and evaluation functional after determining the algebra. Section 8 details the overlap. This AI-assisted research note has not been peer reviewed. No claim of priority is made.
+The original note focuses on the **sharp vectorial bound** and the **classification of the Boolean functions at equality**. The latter requires identifying the translation subgroup and evaluation functional after determining the algebra. Section 8 details the overlap. This AI-assisted research note has not been peer reviewed. No claim of priority is made.
 
 ### Reproduce the checks
 

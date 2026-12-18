@@ -1,0 +1,10 @@
+3 component permutations. All 32768 incidence identities hold.
+F: all three components have degree 4 and Walsh magnitude 32.
+G: all three components have degree 4 and Walsh magnitude 32.
+F directions with affine derivative: [0, 32, 64, 96]
+G directions with affine derivative: [0, 32, 64, 96]
+One repetition, three rank-one differences, three fixed kernels. Only C=0.
+Ranks for 144 pairs of permutations: {17: 1, 18: 143}
+Rank for p and quadratic b terms: 30 of 30
+Final system rank 18, augmented rank 19.
+Dual witness gives 0 on all columns and 1 on the target.

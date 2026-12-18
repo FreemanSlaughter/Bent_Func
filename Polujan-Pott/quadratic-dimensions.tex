@@ -1,0 +1,453 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{143D59}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Which dimensions admit a quadratic example?},pdfauthor={Freeman Slaughter}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Isomorphic graph developments of vectorial bent maps}
+\fancyhead[R]{\small\sffamily\color{ink}Polujan--Pott V.1 \quad / \quad \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.035}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+
+\newcommand{\bb}{\mathbb F_2}\newcommand{\F}{\mathbb F}\newcommand{\Tr}{\operatorname{Tr}}\newcommand{\im}{\operatorname{im}}\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\M}{\mathfrak m}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\topic}[1]{\par{\Large\sffamily\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}}
+\newcommand{\sub}[1]{\par\medskip\textbf{\sffamily\color{ink}#1}\par}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sq}{\hfill\(\square\)}
+\begin{document}
+{\huge\sffamily\bfseries\color{ink}Which dimensions admit a quadratic example?\par}
+{\large\sffamily\color{sea}Two exact existence criteria for Polujan--Pott Problem V.1\par}
+\medskip
+{\sffamily\bfseries Freeman Slaughter}\enspace{\color{sea}\textperiodcentered}\enspace
+{\sffamily University of South Florida}\enspace{\color{sea}\textperiodcentered}\enspace
+{\sffamily\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}\par
+\medskip
+Polujan and Pott [1] ask whether two vectorial bent maps can be extended-affine
+(EA) inequivalent yet have isomorphic graph developments. The answer is yes
+even when \emph{both maps are quadratic}. In the smallest quadratic example
+the two maps have different numbers of six-dimensional subspaces on which
+they are affine. The counts are 25 and 9, although the designs are isomorphic.
+
+Throughout, $m\ge2$ is the number of output bits, and $n$ is the even number
+of input bits. A \emph{pair} below means an EA-inequivalent pair of bent maps
+$\bb^n\to\bb^m$ with isomorphic graph developments.
+
+\lead{Theorem A.} A pair of two quadratic maps exists exactly when
+\[
+ \boxed{\quad m\ge3,\qquad n\ge4m,\qquad (4\mid n\ \text{or}\ n\ge6m).\quad}
+\]
+In particular, the smallest such pair has $(n,m)=(12,3)$. For two outputs,
+isomorphism of quadratic graph developments always implies EA equivalence.
+
+\lead{Theorem B.} Fix $d\ge3$ and put $s_d=2^d-2$. A pair of degrees two
+and $d$ exists exactly when
+\[
+ \boxed{\quad n=e\,s_d\ \text{for an integer }e\ge m
+       \quad\text{or}\quad n\ge 2^d m .\quad}
+\]
+This sharpens the lower bound $n\ge m s_d$ of [2]. For example, a quadratic
+and a cubic can form a pair with two outputs at 12 inputs, never at 14,
+and at every even dimension from 16 onward.
+
+\sub{Consequences for small output dimensions}
+The table lists all possibilities with at least one quadratic map.
+The last column allows any degree greater than two for the other map.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+$m$ & Two quadratics & One quadratic and one higher degree\\
+\midrule
+2 & none & $12$, then all even $n\ge16$\\
+3 & $12,16$, then all even $n\ge18$ & $18$, then all even $n\ge24$\\
+4 & $16,20$, then all even $n\ge24$ & $24,30$, then all even $n\ge32$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, any example on eight or ten inputs must use
+\emph{two nonquadratic maps}. The companion note \emph{Isomorphic graph
+developments} gives two quartics on ten inputs. Sections 2--5 prove
+Theorem A, and Sections 6--9 prove Theorem B.
+\newpage
+\topic{2 \quad What a graph isomorphism preserves}
+Let $V=\bb^n$ and $W=\bb^m$. A map $F:V\to W$ is bent if each nonzero
+mask $\lambda\in W^*$ gives a Boolean function $\lambda F$ whose Walsh
+coefficients have magnitude $2^{n/2}$. Equivalently each nonzero-direction
+derivative $\Delta_a F(x)=F(x+a)+F(x)$ is uniform on $W$. Indeed, for
+each mask the Fourier transform of the sign autocorrelation is the squared
+Walsh spectrum. Inverting on $V$ and then on $W$ gives the equivalence.
+
+The graph development has points $(x,z)$ and blocks with labels $(y,w)$
+in $V\times W$. Incidence means $z+w=F(x+y)$. Adding $F(x)$ and
+$F(y)+F(0)$ to the respective output labels gives the equivalent test
+\[
+ z+w=B_F(x,y),\qquad B_F(x,y)=F(x+y)+F(x)+F(y)+F(0).
+\]
+For quadratic maps this polar form is alternating and bilinear. The map
+is then bent exactly when each nonzero scalar component of the polar
+form is nonsingular. EA equivalence allows invertible affine input and
+output changes and adding an affine map. For quadratics it is precisely
+simultaneous congruence of the polar forms up to output basis change,
+since maps with the same polar form differ by an affine map.
+
+\sub{Normalizing an isomorphism with a quadratic target}
+As in [2, Section 3], distinct points share no block precisely when their
+input coordinates coincide. Otherwise the derivative count gives $2^{n-m}$
+common blocks. The dual assertion holds for blocks. Hence an isomorphism
+to a quadratic target $Q$ induces input permutations $p,r$ on the two
+sides. We can make both fix zero by shifting target input coordinates,
+translating the argument of $Q$ accordingly. Its polar form is unchanged.
+
+In the normalized tests, let $\sigma_x,\tau_y$ be the permutations of the
+output labels. Putting $x=0$ or $y=0$ shows all of them coincide, say with
+$\tau$. For every $t=B_F(x,y)$ the value $\tau(z+t)+\tau(z)$ is independent
+of $z$. All $t$ occur by uniformity, so $\tau+\tau(0)$ is an invertible
+linear map. Absorbing it in the output basis, we get
+\[
+                     B_F(x,y)=B_Q(p(x),r(y)).                    \tag{1}
+\]
+Conversely (1) gives an isomorphism by reversing these steps.
+
+\sub{Two quadratic maps}
+If $F$ too is quadratic, then $p,r$ are linear. For example, test the
+additivity of $p$ against every $r(y)$ in any one nonsingular scalar
+component. Identifying the two input spaces by $p$ gives forms
+\[
+                      B(x,y),\qquad B(x,Cy)                      \tag{2}
+\]
+with $B=B_Q$ and $C=rp^{-1}$ invertible. For every scalar component $b$
+of $B$, the operator $C$ is self-adjoint for $b$ and $b(x,Cx)=0$.
+The distinction between (1) and EA equivalence is that the former allows
+different input changes on the two sides.
+\newpage
+\topic{3 \quad Restrictions on two quadratic maps}
+For each $b$ in Section 2, every polynomial $P(C)$ is self-adjoint, with
+$b(x,P(C)x)=0$. Move half the powers of $C$ across the pairing. For an
+even power the result is $b(u,u)$, and for an odd power it is $b(u,Cu)$.
+
+\sub{A square-zero operator forces two dimension constraints}
+If the minimal polynomial of $C$ is square-free, $\bb[C]$ is a product
+of finite fields. Thus $C=D^2$ for some invertible polynomial $D$ in $C$.
+Then $B(Dx,Dy)=B(x,Cy)$, giving EA equivalence. Otherwise there is a
+nonzero $N=P(C)$ with $N^2=0$. Indeed, replace the multiplicity $a$ of
+each irreducible factor of the minimal polynomial by $\lceil a/2\rceil$.
+
+Put $r=\rk N$. The components $b(x,Ny)$ induce nonsingular alternating
+forms on $V/\ker N$ for each nonzero mask. Hence $r$ is even and $r\ge2m$.
+To see the dimension bound, the Pfaffian is a homogeneous polynomial of
+degree $r/2$ in the $m$ mask bits. It equals one precisely off zero. The
+unique multilinear representative of that function is $1+\prod_i(1+t_i)$
+of degree $m$, so $r/2\ge m$.
+
+Also $\im N\subseteq\ker N$, and $(\ker N)^\perp=\im N$ for every
+nonzero component by self-adjointness. On $\ker N/\im N$ the original forms
+therefore induce another nonsingular family. Its dimension $n-2r$ is zero
+or at least $2m$. In the first case $4\mid n$ and $n\ge4m$, and in the
+second $n\ge6m$.
+
+\sub{Two outputs always give congruence}
+Write a pair of nonsingular alternating forms as $b$ and $b(x,Ty)$.
+The corresponding two forms in (2) have the same relative operator $T$,
+since simultaneous self-adjointness of $C$ gives $TC=CT$. We show that
+the similarity type of $T$ determines simultaneous congruence.
+
+As above, $b(x,P(T)x)=0$ for every polynomial $P$. Let $h$ be the minimal
+polynomial of $T$ and $s=\deg h$. Choose $x$ with cyclic subspace of
+dimension $s$ by rational canonical form. For $R=\bb[t]/(h)$ let $\ell$
+select the coefficient of $t^{s-1}$ in the reduced representative. Choose
+$y$ with $b(a(T)x,y)=\ell(a)$ for all $a\in R$, by nondegeneracy.
+Both cyclic subspaces are totally isotropic and
+\[
+                  b(a(T)x,c(T)y)=\ell(ac).
+\]
+This pairing is perfect, as a nonzero $a$ pairs to one with
+$t^{s-1-\deg a}$. Thus the two subspaces form a nonsingular direct sum
+with a canonical pairing. Its orthogonal complement is $T$-stable and
+its similarity type is determined by removing two copies of the cyclic
+summand $R$. Induction gives an isometry intertwining $T$ for any two
+such models. This proves necessity in Theorem A. \sq
+\newpage
+\topic{4 \quad Constructing the quadratic pair}
+Fix $k\ge m\ge3$, put $q=2^k$, $K=\F_q$, and let $\Tr$ be the absolute
+trace on $K$. Choose independent $\lambda_1,\ldots,\lambda_m$ in $K$ with
+$\lambda_1=1$ and $\lambda_2=\alpha$ of degree $k$. On $U=K^2$ define
+\[
+ f_i(x,y)=\Tr(\lambda_i xy)+[i=3]\Tr(y)\Tr(\alpha y),\qquad
+ b=B_f.
+\]
+Brackets are binary indicators. Every nontrivial combination of the $b_i$
+is nonsingular. Indeed testing $(x,y)$ against $(u,0)$ for all $u$ forces
+$y=0$ by the trace pairing, and testing against $(0,v)$ then gives $x=0$.
+
+On $U\oplus U$ take the two maps indexed by $\epsilon=0,1$,
+\[
+                 \boxed{F_\epsilon(X,Y)=b(X,Y)+\epsilon f(X).}
+\]
+Their polar forms are
+\[
+ B_\epsilon((X,Y),(Z,W))=b(X,W)+b(Y,Z)+\epsilon b(X,Z).
+\]
+All nonzero scalar components are nonsingular, by testing first with $Z=0$
+and then with $W=0$. Both maps are quadratic bent, and
+\[
+ B_1((X,Y),(Z,W))=B_0((X,Y),(Z,W+Z)).
+\]
+Equation (1) gives an isomorphism. For the smallest example use
+$K=\bb[\alpha]/(\alpha^3+\alpha+1)$ and $\lambda_3=\alpha^2$.
+
+\sub{A subspace invariant for EA equivalence}
+Count the binary subspaces $D$ of dimension $2k$ on which $B_\epsilon$
+vanishes identically. These are precisely the subspaces of that dimension
+on which $F_\epsilon$ is affine, and simultaneous congruence preserves the
+count. Each $D$ is its own orthogonal complement for each nonzero mask.
+
+Define the relative operators $R_i$ on $U$ by $b_i(X,Z)=b_1(R_iX,Z)$.
+On $U\oplus U$ the corresponding relative operators are
+$\operatorname{diag}(R_i,R_i)$ for either $\epsilon$, by the polar formula.
+Every $D$ is stable under them, by orthogonality for the first component.
+Directly from the trace pairing,
+\[
+ R_i=\lambda_i I+[i=3]S,\qquad
+ S(x,y)=(L(y),0),\quad L(y)=\Tr(\alpha y)+\alpha\Tr(y).
+\]
+In particular $R_2=\alpha I$, so $D$ is a two-dimensional $K$-space and
+is stable under $\operatorname{diag}(S,S)$ as well. The image of $L$ is
+the binary plane $J=\langle1,\alpha\rangle_{\bb}$, since its two trace
+functionals are independent. Any $a\in K$ with $aJ\subseteq J$ lies in
+$\bb$. Indeed $a$ and $a\alpha$ belong to $J$, while $1,\alpha,\alpha^2$
+are independent.
+\newpage
+\topic{5 \quad Counting the subspaces}
+Write $H=K\times0$ inside $U$ and let $P$ be the projection of $D$ onto
+the first $U$. The space $P$ is $K$-linear and $S$-stable. If it contains
+$(x,y)$ with $y\ne0$, scalar multiples give every second coordinate.
+Applying $S$ then gives a nonzero horizontal vector, so $P=U$.
+
+\lead{Zero projection.} There is one space, $D=0\oplus U$.
+
+\lead{Projection $H$.} The vertical kernel must be $0\oplus H$, by
+orthogonality to $H$ for $b_1$. Thus
+$D=\{((x,0),(u,cx)):x,u\in K\}$ for some $c\in K$. Substitution in
+$B_\epsilon$ gives zero for every $c$, contributing $q$ spaces.
+
+\lead{Full projection.} Here $D$ is the graph of a $K$-linear operator
+$M(x,y)=(ax+\rho y,cx+dy)$, with $MS=SM$. Equating coordinates gives
+$c=0$ and $aL(y)=L(dy)$. Thus $aJ\subseteq J$ and $a\in\bb$. Since
+$L((d+a)y)=0$ for every $y$ and $L\ne0$, we have $d=a$.
+The first polar component on this graph vanishes only if
+$a+d=\epsilon$, as is seen by pairing $(x,0)$ with $(0,v)$.
+This excludes $\epsilon=1$. For $\epsilon=0$, every $a=d\in\bb$ and
+$\rho\in K$ works. Indeed the scalar part $aI$ contributes twice, and the
+remaining terms are $\Tr(\lambda_i \rho yv)$ twice. There are $2q$ choices.
+
+Consequently the two counts are
+\[
+             \boxed{\#D(F_0)=3q+1,\qquad \#D(F_1)=q+1.}
+\]
+The maps are EA inequivalent. This handles $4\mid n$ with $n\ge4m$.
+
+\sub{Completing the construction for $n\equiv2\bmod4$}
+For $n\ge6m$ take $k=m$ and $\ell=(n-4m)/2\ge m$. On a separate copy
+of $\F_{2^\ell}^2$ use $H_i(u,v)=\Tr_{\F_{2^\ell}/\bb}(\mu_iuv)$,
+where the $\mu_i$ are independent, $\mu_1=1$, and $\mu_2$ has degree
+$\ell$ with minimal polynomial different from that of $\alpha$. If $\ell=m$
+then $m$ is odd, so $\alpha+1$ works by its different absolute trace.
+Add this same map on the extra variables to both $F_\epsilon$. Bentness
+and (1) persist by direct sum.
+
+The second relative operator acts by $\alpha$ and $\mu_2$ on the two
+summands. Their projections are polynomials in that operator by the
+Chinese remainder theorem. Hence every common isotropic subspace of
+half dimension splits, with each part of half dimension by nonsingularity.
+In the added summand the possible parts are precisely the $2^\ell+1$
+field lines, by stability under $\mu_2$. Both counts are multiplied by this
+same factor. This proves Theorem A. \sq
+\newpage
+\topic{6 \quad The algebra of a nonquadratic partner}
+Let $F$ have degree $d\ge3$ and a graph development isomorphic to that
+of a quadratic map. Equation (1) implies a useful change of coordinates
+on an $n$-dimensional binary space $E$,
+\[
+ B_F(x,y)=B(h(x),h(y)),\qquad h:V\longrightarrow E
+                  \text{ a bijection fixing zero}.                \tag{3}
+\]
+Indeed take $h=p$. The expression is linear in $h(x)$ when $h(y)$ is
+fixed. Symmetry gives linearity in the other variable. The diagonal
+vanishes and every nonzero scalar component of $B$ is nonsingular by (1).
+
+\sub{Transporting addition}
+For $u=h(x)$, $v=h(y)$ define $uv=h(x+y)+u+v$. Expanding $F(x+y+z)$
+in two ways gives, for $w=h(z)$,
+\[
+                       B(uv,w)=B(u,vw).
+\]
+Thus the product is linear in $u$ by nonsingularity, and also in $v$
+by commutativity. It has $u^2=0$, and associativity of $u+v+uv$ implies
+associativity of the product. Write $E^j$ for the span of all $j$-fold
+products. For $j\ge2$ we have
+\[
+ \Delta_{x_1}\cdots\Delta_{x_j} F(0)
+    =B\big(h(x_1)\cdots h(x_{j-1}),h(x_j)\big).                  \tag{4}
+\]
+This follows from (3) by induction using
+$\Delta_x\Delta_y=\Delta_{x+y}+\Delta_x+\Delta_y$.
+The degree assumption gives $E^d=0$ by nonsingularity and $E^{d-1}\ne0$.
+
+\sub{The relative operators on products}
+Fix a nonzero mask $\lambda_0$, write $\beta=\lambda_0 B$, and let
+$\beta(C_\lambda u,v)=\lambda B(u,v)$. Each $C_\lambda$ is self-adjoint
+for $\beta$, invertible when $\lambda\ne0$, and
+\[
+                  C_\lambda(uv)=(C_\lambda u)v=u(C_\lambda v).
+\]
+This follows by pairing with a third vector and using invariance of both
+forms under moving factors. Sums and products of operators with this
+property still have it.
+
+Let $Z=\Ann E=\{u:uE=0\}$ and $P=E^2$. Invariance and nonsingularity
+give $Z=P^\perp$ for \emph{every} nonzero mask. All $C_\lambda$ preserve
+both spaces. Two such operators commute on $P$, since their actions
+can be placed on separate factors of $uv$. They also commute on $E/Z$,
+since $((C_\lambda C_\mu-C_\mu C_\lambda)u)v=0$ for every $u,v$.
+\newpage
+\topic{7 \quad Decomposing the dimension into field contributions}
+Write $R=E/Z$. Let $\mathcal C$ be the unital commutative algebra generated
+by the induced $C_\lambda$ on $R$. It also acts on $P$. Indeed any word
+combination that acts as zero on $R$ sends $E$ into $Z$, hence kills
+$P$ by moving its action to one factor. Multiplication $R\times R\to P$
+is therefore $\mathcal C$-bilinear, and the natural map $P\to R$ respects
+this action. The perfect pairing $\beta:P\times R\to\bb$ is balanced,
+meaning $\beta(cu,v)=\beta(u,cv)$. Reversing a word of self-adjoint
+operators has no effect on these spaces since the operators commute there.
+
+\sub{Extracting the fields}
+Take the stable image $A$ of the successive squaring maps on $\mathcal C$.
+Squaring is bijective on $A$, so $A$ is reduced. A finite reduced
+commutative algebra is a product of finite fields, by the Chinese remainder
+theorem for Artinian rings. Write $A=\prod_i K_i$, $|K_i|=2^{e_i}$.
+For a single sufficiently large $j$ the linear map
+$\lambda\mapsto C_\lambda^{2^j}$ on $R$ has image in $A$. Every nonzero
+mask gives a unit there, as it acts invertibly on $R$ and has finite
+multiplicative order. Thus projection to \emph{each} factor is injective
+on this space of masks. In particular $e_i\ge m$.
+
+\sub{Counting dimensions}
+Put $U=P\cap Z$, $D=P/U$ and $T=E/(P+Z)$. These are $A$-modules
+as kernel, image and cokernel of $P\to R$. Use subscripts $i$ for the
+summands cut out by the field idempotents. The pairing between $P$ and
+$R$ makes $U$ dual to $T$, with distinct summands orthogonal. In particular
+$\dim_{K_i}U_i=\dim_{K_i}T_i$. Consequently
+\[
+ n=\dim_{\bb}(Z/U)+\sum_i e_i b_i,\qquad
+ b_i=\dim_{K_i}T_i+\dim_{K_i}P_i
+     =2\dim_{K_i}T_i+\dim_{K_i}D_i.                              \tag{5}
+\]
+The first term is zero or at least $2m$, since the restriction to $Z$
+has radical $U$ for every nonzero mask. Each $b_i$ is positive since $R_i\ne0$.
+
+Each $b_i$ is even. Indeed $D_i$ inherits a nonsingular binary alternating
+form from $\beta$. Its $K_i$-valued refinement is defined by
+$\Tr_{K_i/\bb}(a\,\gamma(u,v))=\beta(au,v)$ for $a\in K_i$.
+Balance and trace duality give a nonsingular $K_i$-bilinear form.
+For $u=xy$ we have $\beta(au,u)=\beta((ax)y,xy)=0$ using $y^2=0$,
+with any lift of $ax$ from $R$. Cross terms cancel for sums by balance.
+Thus $\gamma$ is alternating and $\dim_{K_i}D_i$ is even.
+\newpage
+\topic{8 \quad A restriction above the minimum dimension}
+We show that some $b_i$ in (5) is at least $s_d=2^d-2$. Consider the form
+\[
+       \mathcal T(u_1,\ldots,u_d)=\beta(u_1\cdots u_{d-1},u_d).
+\]
+It is nonzero by $E^{d-1}\ne0$. It is symmetric by invariance and
+alternating by $u^2=0$, since $d\ge3$. It factors through $T$ in each
+argument. Indeed a factor in $Z$ kills a product with a second factor,
+and a factor in $P$ produces a product in $E^d=0$ after rearranging.
+Elements of $A$ can be transferred between slots by putting both inside
+the product. Thus terms from different field summands vanish by their
+orthogonal idempotents.
+
+Choose one summand $i$ and $t_1,\ldots,t_d\in E$ lifting elements of
+$R_i$ with $\mathcal T(t_1,\ldots,t_d)=1$. Write $K=K_i$ and
+$t_I=\prod_{j\in I}t_j$ for $I\subset[d]$ of size at least two.
+We count two lists over $K$.
+
+\sub{The singleton classes in $T_i$}
+A relation among the $d$ classes can be normalized to have coefficient
+one at some $j$. Evaluate $\mathcal T$ with that relation in slot $j$
+and the original vectors elsewhere. Every other term has a repeated
+vector after moving its scalar to a third slot. The resulting value
+one contradicts the relation.
+
+\sub{Products in $P_i$}
+The products $t_I$ for $2\le |I|<d$ lie in $P_i$ by the multiplication
+rule. Suppose they satisfy a nontrivial $K$-linear relation and take
+an index $I$ of minimum size with nonzero coefficient. Scale that coefficient
+to one. Choose $p\notin I$, multiply the relation by every $t_j$ with
+$j\notin I\cup\{p\}$, and pair the result with $t_p$ under $\beta$.
+
+The selected term gives one. Larger terms vanish by $E^d=0$. A different
+term of the same size contains an index outside $I$. It therefore repeats
+one of the added factors or repeats the final argument $t_p$. In the
+latter case the scalar can be transferred to another slot, so the alternating
+form again vanishes. This contradiction proves independence.
+
+\sub{Conclusion}
+The two lists together have $s_d$ members. Hence $b_i\ge s_d$ by (5).
+If $n<m(s_d+2)$, then $b_i=s_d$ because $b_i$ is even. No other factor
+can occur, and $Z/U=0$, since each extra contribution would cost at least
+$2m$ dimensions. Thus $n=e_i s_d$ with $e_i\ge m$. This proves the
+necessity assertion of Theorem B.
+\newpage
+\topic{9 \quad Realizing all the allowed dimensions}
+Let $K=\F_{2^e}$ for any $e\ge m$. Use one coordinate $z_I\in K$ for
+each nonempty proper subset $I$ of $D=[d]$. As in [2,3], put
+\[
+ P_S(z)=\sum_{\pi\in\operatorname{Part}(S)}\prod_{I\in\pi}z_I,\qquad
+ f=P_D,\qquad q(z)=\sum_{\{I,D\setminus I\}}z_Iz_{D\setminus I},
+\]
+where $z_D=0$, the partitions have nonempty blocks and the last sum counts
+each complementary pair of nonempty subsets once. The map
+$\Phi(z)=(P_S(z))_{\varnothing\ne S\subsetneq D}$ is triangular with diagonal
+one in increasing order of subset size. We have
+\[
+                   f(z+w)=q(\Phi(z)+\Phi(w)).
+\]
+Indeed a partition with $j\ge2$ blocks contributes $2^{j-1}-1$ times
+to the pure terms on the right, once per unordered split into two groups.
+Each mixed coloring occurs once, the color classes determining the split.
+
+Compose both functions with any binary linear surjection $K\to\bb^m$.
+The identity still holds and gives an isomorphism by permuting both sets
+of input labels by $\Phi$. Each nonzero component of the quadratic has
+nonsingular polar form by the trace pairing. For $f$, the variables whose
+sets contain $d$ occur linearly, with coefficient permutation given by
+the partition polynomials on nonempty subsets of $[d-1]$. Thus summing
+their characters in a Walsh sum leaves exactly one choice of the other
+variables. The component is bent. Its degree is $d$, since the all-singleton
+term has a nonzero $d$-fold difference for every nonzero mask.
+
+This realizes $n=e s_d$. For any even $n\ge 2^d m$, start with $e=m$
+and add on both sides a separate quadratic bent map on $n-m s_d\ge2m$
+bits, obtained by projecting field multiplication. Extend $\Phi$ by the
+identity. Bentness persists by the product rule for Walsh sums, and the
+degrees still differ. This completes Theorem B. \sq
+
+\sub{Checks and references}
+The accompanying \texttt{verify-quadratic.py} checks the $(12,3)$ and
+$(16,4)$ pairs of Section 4. Enumeration of field planes gives respectively
+$25$ versus $9$, and $49$ versus $17$. The general proofs are independent
+of these checks. This AI-assisted research note has not been peer reviewed.
+It makes no claim of publication priority.
+
+{\small
+[1] A. A. Polujan and A. Pott, \href{https://arxiv.org/abs/2003.12308}{\emph{On design-theoretic aspects of Boolean and vectorial bent functions}}, Definition III.5 and Open Problem V.1.\par
+[2] F. Slaughter, \href{https://github.com/FreemanSlaughter/Bent_Func/blob/main/bent-designs.pdf}{\emph{Bent functions with isomorphic translation designs}}, research note, Sections 1--4.\par
+[3] Y. Wu, J. Wang and J. Y. Hyun, \href{https://arxiv.org/abs/2609.13968}{\emph{A Novel Approach to Counterexamples of the Polujan-Pott Conjecture via Set-Partition Permutations}}, Boolean partition construction.\par}
+\end{document}

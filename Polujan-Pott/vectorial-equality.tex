@@ -1,0 +1,353 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{143D59}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Extremal vectorial bent functions with quadratic graph designs},pdfauthor={Freeman Slaughter}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Extremal vectorial bent functions}
+\fancyhead[R]{\small\sffamily\color{ink}Polujan--Pott V.1 \quad / \quad \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.04}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\bb}{\mathbb F_2}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\topic}[1]{\par{\Large\sffamily\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}}
+\newcommand{\sub}[1]{\par\medskip\textbf{\sffamily\color{ink}#1}\par}
+\newcommand{\sq}{\hfill\(\square\)}
+\newcommand{\Part}{\operatorname{Part}}
+\newcommand{\dd}{\mathcal D}
+\begin{document}
+{\huge\sffamily\bfseries\color{ink}Extremal vectorial bent functions\\[3pt] with quadratic graph designs\par}
+\medskip
+{\sffamily\color{sea}Freeman Slaughter \quad University of South Florida \quad
+\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+\medskip
+
+Polujan and Pott [1, Problem V.1] ask whether vectorial bent maps can be
+extended-affine (EA) inequivalent yet have isomorphic graph developments.
+A quadratic versus cubic pair exists on twelve input bits with two outputs
+[2]. We classify the possible nonquadratic maps at the dimension bound
+of [2, Theorem 1] by giving a normal form.
+
+\sub{The normal form}
+Let $F:\bb^n\to\bb^m$ be bent of binary degree $d\ge3$.
+Assume that its graph development is isomorphic to that of a quadratic
+bent map. Thus $n\ge m(2^d-2)$ by [2]. Write
+$K=\F_{2^m}$, $D=\{1,\ldots,d\}$ and index the coordinates $z_I\in K$
+by nonempty proper subsets of $D$. Put $z_D=0$ by convention. Define
+\[
+  P_S(z)=\sum_{\pi\in\Part(S)}\ \prod_{I\in\pi} z_I,
+  \qquad f_d=P_D ,
+\]
+where $\Part(S)$ denotes the unordered partitions of $S$ into nonempty
+blocks. Abbreviate $z_{\{i\}}$ to $z_i$.
+
+\lead{Theorem 1.} At $n=m(2^d-2)$, every such $F$ is EA equivalent to
+\[
+ \boxed{\displaystyle
+ f_d(z)+\sum_{3\le |S|<d} L_S(P_S(z))+H(z_1,\ldots,z_d) .}             \tag{1}
+\]
+Here $L_S:K\to K$ are arbitrary binary linear maps, and $H:K^d\to K$
+is any map of binary degree at most two. Conversely, every function
+in (1) has the required properties. These parameters need not give distinct
+EA classes.
+
+\lead{Theorem 2.} For every $m\ge2$ and $d\ge3$ the two choices $f_d$
+and $f_d+(z_1z_2)^2$ have nonisomorphic graph developments. Each is
+isomorphic to the development of its own quadratic partner.
+
+\lead{Theorem 3.} On twelve bits with two outputs there are exactly
+two EA classes of nonquadratic bent functions with a quadratic graph
+development. Representatives over $K=\F_4$ are
+\[
+    x\cdot y+y_1y_2y_3,\qquad
+    x\cdot y+y_1y_2y_3+(y_1y_2)^2,\qquad x,y\in K^3 .
+\]
+Each representative has the same graph development up to isomorphism
+as the quadratic obtained by deleting $y_1y_2y_3$. These two pairs
+answer V.1 affirmatively, since EA equivalence preserves degree above
+one.
+
+\lead{Corollary.} At $(n,m)=(12,2)$ exactly two graph designs up to
+isomorphism admit both a quadratic and a nonquadratic representative.
+Each contains exactly two EA classes. Indeed the two nonquadratic classes
+give distinct designs by Theorem 2. For two outputs, isomorphic quadratic
+representatives are EA equivalent by Theorem A of the companion note
+\emph{Which dimensions admit a quadratic example?}
+\newpage
+\topic{1 \quad From incidence to a multiplication}
+For $F:V\to W$ with $V=\bb^n$, $W=\bb^m$, EA changes consist of
+invertible affine input and output changes and addition of an affine
+map. Write
+\[
+ B_F(x,y)=F(x+y)+F(x)+F(y)+F(0).
+\]
+The graph development has points $(x,z)$ and blocks labeled by $(y,w)$,
+with incidence $z+w=F(x+y)$. A bent map has all nonzero Boolean
+components bent, so every nonzero derivative is uniform on $W$ by
+Walsh inversion. Consequently distinct points have no common block
+precisely when their first coordinates coincide. The same holds dually
+for blocks.
+
+\sub{Normalization of an isomorphism}
+An isomorphism to a quadratic development therefore permutes the first
+coordinates on each side by permutations $p,r$. Translate the two target
+coordinates independently to arrange $p(0)=r(0)=0$, shifting the argument
+of the target quadratic $Q$ accordingly. This preserves its polar form.
+Relabeling outputs by adding $F(x)$ on points and $F(y)+F(0)$ on blocks
+gives incidence $z+w=B_F(x,y)$. Doing the same for $Q$, an isomorphism
+has the form
+\[
+ z+w=B_F(x,y)\ \Longleftrightarrow\
+ \sigma_x(z)+\tau_y(w)=B_Q(p(x),r(y)).
+\]
+Setting either input to zero shows that all the output permutations are
+one permutation $\tau$. Since $B_F$ takes every value by uniformity, the
+difference $\tau(z+t)+\tau(z)$ is independent of $z$ for all $t$.
+Thus $\tau(t)+\tau(0)$ is an invertible linear map. Absorb its inverse
+into $B_Q$. All nonzero scalar components of the resulting bilinear form
+are nonsingular by bentness.
+
+Write $E=\bb^n$ for the new coordinate space. In coordinates $u=p(x)$,
+$v=p(y)$ the expression $B_F(x,y)$ is linear in $u$ for fixed $v$.
+Symmetry gives linearity in $v$ as well. As the diagonal is zero, we have
+\[
+          B_F(x,y)=B(h(x),h(y))                                  \tag{2}
+\]
+for $h=p$ and an alternating bilinear $B:E\times E\to W$ whose nonzero
+scalar components are nonsingular. Conversely (2) gives a quadratic
+development by taking any quadratic with polar form $B$.
+
+\sub{The algebra on $E$}
+Define $uv=h(x+y)+u+v$ for $u=h(x),v=h(y)$. Expanding $F(x+y+z)$ in
+two ways gives $B(uv,w)=B(u,vw)$ for $w=h(z)$. The right side is linear
+in $u$ for fixed $v,w$, so nondegeneracy makes $uv$ linear in $u$.
+The product is commutative and bilinear, $u^2=0$, and associativity of
+$u+v+uv$ implies associativity of the product.
+
+Write $\Delta_x F(y)=F(y+x)+F(y)$. For $k\ge2$ and $u_i=h(x_i)$,
+\[
+ \Delta_{x_1}\cdots\Delta_{x_k}F(0)=B(u_1\cdots u_{k-1},u_k).        \tag{3}
+\]
+Induct from (2) using $\Delta_x\Delta_y=\Delta_{x+y}+\Delta_x+\Delta_y$.
+Thus $E^d=0$ and $E^{d-1}\ne0$, where $E^k$ spans all $k$-fold products.
+\newpage
+\topic{2 \quad A field on the generator space}
+Fix $0\ne\lambda_0\in W^*$ and put $\beta=\lambda_0 B$. Define $C_\lambda$
+by $\beta(C_\lambda u,v)=\lambda B(u,v)$. These operators depend linearly
+on the mask, $C_{\lambda_0}=1$, and $C_\lambda$ is invertible for every
+nonzero mask. They are self-adjoint for $\beta$ and commute with each
+multiplication $u\mapsto au$, since both forms are invariant under moving
+a factor. Consequently in the nonzero alternating $d$-linear form
+\[
+             T(u_1,\dots,u_d)=\beta(u_1\cdots u_{d-1},u_d)
+\]
+each $C_\lambda$ may be moved between any two slots. So may its inverse
+when defined. Products of such operators can be transferred one factor
+at a time. In particular, if two arguments are operator images of the
+same $u$, the value vanishes by moving all their operators to a third
+slot, available since $d\ge3$.
+
+\sub{A basis at equality}
+Choose $t_i$ with $T(t_1,\dots,t_d)=1$, and put $t_I=\prod_{i\in I}t_i$.
+The vectors $C_\lambda t_I$ for nonempty proper $I$ and a basis of masks
+are independent. Indeed, in a relation $\sum_I C_{\mu_I}t_I=0$ choose
+$I$ of smallest size with $\mu_I\ne0$. Pair with the complementary product
+under $\beta$, replacing one complementary factor $t_j$ by
+$C_{\mu_I}^{-1}t_j$. Longer terms vanish by $E^d=0$ and invariance.
+Other terms of the same length give repeated arguments in $T$ after
+operator transfer. The chosen term gives one, a contradiction.
+At equality this is a basis. The same test on singleton terms shows
+\[
+ \operatorname{rad} T=E^2
+     =\operatorname{span}\{C_\lambda t_I:|I|\ge2\}.
+\]
+Indeed the latter span lies in $E^2$, and $E^2$ lies in the radical.
+
+\sub{Closure under composition modulo $E^2$}
+On $U=E/E^2$ the induced $T$ has zero radical. The induced $C_\lambda$
+commute there, since two operators in one slot can be moved separately
+to two other slots in either order. In the rest of this paragraph work on
+$U$, omitting bars. Write $A=C_\lambda C_\mu$ and
+$At_i=\sum_j C_{\nu_{ij}}t_j$. For $i\ne j$, replace slot $j$ of
+$T(t_1,\ldots,t_d)$ by $At_i$. Even if an additional invertible transferable
+operator acts on another slot, this is zero by repetition. Only the $j$ term
+of the expansion can survive. If $\nu_{ij}\ne0$, taking the additional
+operator $C_{\nu_{ij}}^{-1}$ gives one. Hence $At_i=C_{\nu_i}t_i$.
+Moving $A$ from slot $i$ to slot $j$ preserves the value, even with
+an extra operator in a third slot. If $\nu_i+\nu_j\ne0$, choose that
+operator to be $C_{\nu_i+\nu_j}^{-1}$ to obtain a contradiction by adding
+the two values. Hence $\nu_i=\nu$ for all $i$. Commutation now gives
+$A=C_\nu$ on all $C_\rho t_i$. The induced operators therefore form a
+commutative ring of order $2^m$ with every nonzero element invertible,
+a field $K$. In particular the $t_i$ give a $K$-basis modulo $E^2$.
+\newpage
+\topic{3 \quad Lifting the field and recovering the function}
+\sub{A field action on all of $E$}
+Put $q=2^m$ and choose $C=C_\lambda$ inducing a generator $\alpha$ of
+$K$ over $\bb$. Any polynomial in $C$ that vanishes modulo $E^2$ sends
+$E^k$ into $E^{k+1}$, since it commutes with all multiplications.
+In particular $C^q-C$ is nilpotent. For $q^s\ge d$ put $J=C^{q^s}$.
+Then $J^q=J$ and $J$ still induces $\alpha$. If $p$ is the minimal
+polynomial of $\alpha$, $p(J)$ is nilpotent by the same argument. But
+$p(J)^q=p(J)$, so $p(J)=0$. Hence $\bb[J]$ is a copy of $K$ acting
+on $E$ and lifting its action on $U$.
+
+Multiplication is now $K$-bilinear. The $t_i$ span modulo $E^2$, so by
+substitution their products of length $k$ span $E^k$ modulo $E^{k+1}$.
+The squarefree proper monomials $t_I$ therefore span $E$ over $K$, and
+are a basis by dimension. Their multiplication is union of disjoint
+indices, with zero for overlap or full union.
+
+\sub{The output pairing}
+For $k\ge3$ the expression $B(u_1\cdots u_{k-1},u_k)$ is symmetric and
+alternating. A scalar from $K$ can be moved to any other slot by placing
+both slots inside the product, using symmetry. Therefore, for $|I|+|J|\ge3$,
+\[
+ B(a t_I,b t_J)=
+ \begin{cases}
+ L_{I\cup J}(ab),& I\cap J=\varnothing,\\
+ 0,& I\cap J\ne\varnothing,
+ \end{cases}
+\]
+for binary linear maps $L_S:K\to W$. The only remaining part of $B$,
+its restriction to the span of the singleton coordinates, is an alternating
+binary bilinear map and hence the polar form of a quadratic $H$. The
+map $L_D$ is onto, since a nonzero mask annihilating its image would
+make $t_{D\setminus\{1\}}$ radical for that component. Thus $L_D$ is
+invertible.
+
+\sub{Returning to additive coordinates}
+In the algebra with an identity adjoined, expand
+\[
+       \prod_I(1+z_I t_I)=1+\sum_I P_I(z)t_I=1+\Phi(z),
+\]
+with indices nonempty and proper. This is triangular and bijective onto
+$1+E$. It is also a group map from the additive coordinate space since
+$t_I^2=0$. The map $x\mapsto1+h(x)$ has the same property. Thus setting
+$h(x)=\Phi(z)$ is a binary linear change from $x$ to $z$.
+
+In $B(\Phi(z),\Phi(w))$, each mixed term of
+$L_S(P_S(z+w)+P_S(z)+P_S(w))$ occurs once, indexed by the unions of the
+blocks colored $z$ and $w$. The singleton pairing supplies the polar of
+$H$. Hence (2) recovers (1), after normalizing $L_D$ by an output change.
+Functions with identical polars differ by an affine map.
+\newpage
+\topic{4 \quad The converse and distinct designs}
+\sub{All parameters in the normal form work}
+Given (1), take the pairing just described with $L_D$ the identity.
+Every nonzero mask gives a nonsingular form. Indeed, take $u\ne0$ and
+choose $I$ of minimum cardinality with $u_I\ne0$. Pair $u$ with
+$b\,t_{D\setminus I}$. The only nonzero coordinate of $u$ indexed by a
+subset of $I$ is $u_I$. If the complement is a singleton, then
+$|I|=d-1\ge2$, so $u$ has no singleton coordinates and the polar of
+$H$ contributes zero. In every case the pairing is $u_I b$.
+Varying $b$ gives every output, proving the assertion.
+
+The mixed-term identity on page 4 gives (2) with $h=\Phi$. Each nonzero
+derivative of each nonzero component is balanced, since the corresponding
+linear functional of $\Phi(y)$ is nonzero. This proves bentness, and (2)
+gives the quadratic partner by normalized incidence. The singleton
+product $z_1\cdots z_d$ has binary degree $d$ in every nonzero component,
+as witnessed by taking differences in the $d$ slots. All other terms have
+smaller degree. This completes Theorem 1. \sq
+
+\sub{A design invariant}
+For a bilinear model $B$ as in (2) consider the property
+\[
+ \boxed{\quad R_{\lambda,\mu}^{\,q}=R_{\lambda,\mu}
+ \quad\text{for all }\lambda,\mu\ne0,\qquad
+ \lambda B(R_{\lambda,\mu}u,v)=\mu B(u,v).\quad}                    \tag{4}
+\]
+If two quadratic developments are isomorphic, Section 1 gives an output
+change and separate permutations on the two input slots intertwining
+their polar forms. Those permutations are linear by nondegeneracy and
+bilinearity, testing each slot against all values of the other. Thus the
+operators in (4) are conjugated by the first input change, after reindexing
+the masks. This proves invariance for all maps with quadratic partners.
+
+For $f_d$ the model is $B_0(u,v)=\sum_I u_I v_{D\setminus I}$. Identify
+masks with $\lambda_a(z)=\tr_{K/\bb}(az)$. Then
+$R_{\lambda_a,\lambda_b}=(b/a)\,\mathrm{Id}$, so (4) holds.
+For $f_d+(z_1z_2)^2$ the model becomes
+\[
+         B_1(u,v)=B_0(u,v)+(u_1v_2+u_2v_1)^2 .
+\]
+Put $(Nu)_{D\setminus\{1\}}=u_2$, $(Nu)_{D\setminus\{2\}}=u_1$,
+and all other coordinates zero. This $K$-linear map has $N^2=0$ and is
+nonzero. As $\tr(az^2)=\tr(\sqrt a\,z)$, the mask $\lambda_a$ of $B_1$
+corresponds to $a\,\mathrm{Id}+\sqrt a\,N$ relative to $\tr B_0$.
+Thus $R_{\lambda_1,\lambda_a}=a\,\mathrm{Id}+(a+\sqrt a)N$.
+Its $q$th power is $a\,\mathrm{Id}$, different for $a\notin\bb$.
+This proves Theorem 2. \sq
+\newpage
+\topic{5 \quad Exactly two classes at twelve inputs}
+\lead{Proof of Theorem 3.}
+If $n=12$ and $m=2$, the bound $n\ge m(2^d-2)$ excludes $d>3$.
+For $d=3$, label the singleton variables by $y_i$ and the complementary
+pairs by $x_i$. Then Theorem 1 gives, over $K=\F_4$,
+\[
+                    x\cdot y+y_1y_2y_3+H(y).
+\]
+
+Every binary linear functional on $K$ has the form $u\mapsto au+a^2u^2$
+for some $a\in K$, by the trace pairing. Expanding the binary quadratic
+$H$ as sums of products of such functionals with coefficients in $K$
+gives, modulo affine maps, terms of the forms
+\[
+                  c\,y_i y_j,\qquad c\,y_i y_j^2,\qquad
+                  c\,(y_i y_j)^2 .
+\]
+The first two types can be absorbed into $x\cdot y$ by the invertible
+binary linear shear $x\mapsto x+L(y)$ with $L$ binary linear.
+For the last type with $i=j$, $y_i^4=y_i$. Thus it remains to consider
+\[
+                       H(y)=R(y)^2,\qquad
+               R(y)=\sum_{1\le i<j\le3}c_{ij}y_i y_j .
+\]
+
+If $R$ is nonzero, its $K$-bilinear polar form on $K^3$ has rank two.
+Choose a basis in which the polar is standard, so for some
+$M\in\operatorname{GL}_3(K)$,
+$R(My)=y_1y_2+\sum_i a_i y_i^2$. The squared diagonal terms are
+binary linear. Write $\delta=\det M$ and apply
+\[
+     y\longmapsto My,\qquad x\longmapsto\delta M^{-\mathsf T}x,
+     \qquad\text{then multiply the output by }\delta^{-1}.
+\]
+The dot product is unchanged. The coefficient of $y_1 y_2 y_3$ in
+$\prod_i(My)_i$ is $\delta$ in characteristic two. All remaining cubic
+monomials have a repeated factor and hence have type $y_i y_j^2$,
+already removable by a binary linear shear. We are left with
+$x\cdot y+y_1y_2y_3+c(y_1y_2)^2$ for $c=\delta^{-1}\ne0$.
+The same change with $M=\operatorname{diag}(1,1,c)$ makes the last
+coefficient one.
+
+For either representative $F$, write $Q$ for the corresponding
+quadratic on page 1. Explicitly,
+\[
+ \Phi(x,y)=(x+(y_2y_3,y_1y_3,y_1y_2),y),\qquad
+ F(u+v)=Q(\Phi(u)+\Phi(v)).
+\]
+The identity follows by expanding the cubic. Thus applying $\Phi$
+to the inputs of both points and block labels preserves incidence.
+The zero and nonzero cases give distinct designs by Theorem 2 and
+therefore distinct EA classes. Indeed an EA change of a function maps
+its graph by an affine permutation, which also takes translates to
+translates. This proves the assertion. \sq
+
+\sub{References and scope}
+{\small
+[1] A. A. Polujan and A. Pott,
+\href{https://arxiv.org/abs/2003.12308}{\emph{On design-theoretic aspects of Boolean and vectorial bent functions}},
+Section V, Open Problem V.1.\par
+[2] \href{https://github.com/FreemanSlaughter/Bent_Func/blob/main/bent-designs.pdf}{\emph{Bent functions with isomorphic translation designs}},
+research note, Sections 1--4. See also the Boolean partition construction of
+\href{https://arxiv.org/abs/2609.13968}{Y. Wu, J. Wang and J. Y. Hyun}.\par
+This AI-assisted research note has not been peer reviewed. It makes no
+claim of publication priority.\par}
+\end{document}

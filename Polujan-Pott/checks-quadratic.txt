@@ -1,0 +1,10 @@
+(12,3) over GF(8), modulus a^3 + a + 1
+  F: all 7 components have degree 2 and constant absolute Walsh value 64.
+  G: all 7 components have degree 2 and constant absolute Walsh value 64.
+  Polar identity verified on all input pairs (16,777,216).
+  Of 4,745 K-planes, common totally isotropic: F = 25, G = 9.
+(16,4) over GF(16), modulus a^4 + a + 1
+  F: all 15 components have degree 2 and constant absolute Walsh value 256.
+  G: all 15 components have degree 2 and constant absolute Walsh value 256.
+  Polar identity verified on all binary basis pairs (256).
+  Of 70,161 K-planes, common totally isotropic: F = 49, G = 17.

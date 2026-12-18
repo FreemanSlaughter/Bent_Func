@@ -1,0 +1,74 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{143D59}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={Bent functions and the two problems of Polujan and Pott},pdfauthor={Freeman Slaughter}}
+\pagestyle{empty}
+\linespread{1.06}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\topic}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1}\par}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}}
+\begin{document}
+{\sffamily\bfseries\small\color{sea} RESEARCH NOTES \hfill FINITE GEOMETRY \quad / \quad BENT FUNCTIONS\par}
+{\color{sea}\hrule height 1pt}
+\vspace{12pt}
+{\fontsize{24}{28}\selectfont\sffamily\bfseries\color{ink}The two problems of Polujan and Pott\par}
+\medskip
+{\sffamily\bfseries Freeman Slaughter}\enspace{\color{sea}\textperiodcentered}\enspace
+{\sffamily University of South Florida}\enspace{\color{sea}\textperiodcentered}\enspace
+{\sffamily\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}\par
+\medskip
+\href{https://arxiv.org/abs/2003.12308}{Polujan and Pott, Section V}, ask how much a translation
+design reveals about a bent function. Problem V.1 uses translates of a vectorial function's graph.
+Problem V.2 uses translates of a Boolean function's support. Throughout, $n$ counts input bits,
+$m$ counts output bits and EA means extended-affine.
+
+\topic{V.1 \quad Can isomorphic graph designs hide different EA classes?}
+\lead{Yes, already on ten inputs with two outputs.} Both maps have degree four in every nonzero
+component. Separate permutations of points and blocks preserve incidence. The mixed terms of
+the maps force any potential EA equivalence to fix specific coordinates, and a single binary
+linear functional then gives a contradiction.
+
+There are examples with two outputs in every even dimension $n\ge10$. Polujan and Pott
+exclude four and six inputs, leaving \textbf{eight inputs} as the only unresolved dimension
+for the minimum. Any such pair would require two nonquadratic maps and nonlinear actions
+on both sets of input fibers.
+
+\lead{Two quadratic maps can also work.} The smallest such pair has twelve inputs and three
+outputs. Its two maps are affine on 25 and 9 six-dimensional linear subspaces, respectively.
+The second note gives exact existence criteria whenever at least one map is quadratic.
+
+\topic{V.2 \quad Which Boolean bent functions have 2-transitive designs?}
+\href{https://arxiv.org/abs/2609.13968}{Wu, Wang and Hyun} disproved the conjectured necessity
+of the degree-at-most-three Maiorana--McFarland form. The last note classifies the
+counterexamples in the first four possible dimensions by the algebra of translations.
+\begin{center}
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Input bits & 14 & 16 & 18 & 20\\
+\midrule
+EA classes of counterexamples & 1 & 1 & 2 & 5\\
+\bottomrule
+\end{tabular}
+\end{center}
+\topic{Guide to the five notes}
+{\sffamily\small
+\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}lr@{}}
+\toprule
+ & Subject & PDF pages\\
+\midrule
+\textcolor{sea}{I}   & The ten-input construction and its extension & 2--6\\
+\textcolor{sea}{II}  & Exact dimensions for pairs with a quadratic map & 7--15\\
+\textcolor{sea}{III} & Normal forms at the minimum for a prescribed higher degree & 16--21\\
+\textcolor{sea}{IV}  & Restrictions on permutations of the input fibers & 22--26\\
+\textcolor{sea}{V}   & Boolean counterexamples and their EA classes & 27--32\\
+\bottomrule
+\end{tabular*}\par}
+\vfill
+{\footnotesize Individual notes use local page numbers. The accompanying archive includes
+\LaTeX{} sources, verification programs and expected results. This AI-assisted work has
+not been peer reviewed and makes no claim of priority.\par}
+\end{document}

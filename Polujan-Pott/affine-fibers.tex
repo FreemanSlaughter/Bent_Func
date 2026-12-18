@@ -1,0 +1,279 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{143D59}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Affine permutations of the input fibers},pdfauthor={Freeman Slaughter}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Affine permutations of the input fibers}
+\fancyhead[R]{\small\sffamily\color{ink}Polujan--Pott V.1 \quad / \quad \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.035}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\topic}[1]{\par{\Large\sffamily\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}}
+\newcommand{\sub}[1]{\par\medskip\textbf{\sffamily\color{ink}#1}\par}
+\newcommand{\sq}{\hfill\(\square\)}
+\begin{document}
+{\huge\sffamily\bfseries\color{ink}Affine permutations of the input fibers\par}
+{\large\sffamily\color{sea}A restriction on graph isomorphisms in Polujan--Pott V.1\par}
+\medskip
+{\sffamily\bfseries Freeman Slaughter}\enspace{\color{sea}\textperiodcentered}\enspace
+{\sffamily University of South Florida}\enspace{\color{sea}\textperiodcentered}\enspace
+{\sffamily\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}\par
+\medskip
+
+Let $V=\F_2^n$, $W=\F_2^m$, with $n>0$ and $m\ge2$. In the development of
+the graph of $F:V\to W$, the point $(x,z)$ lies in the block with translation
+label $(y,w)$ exactly when $z+w=F(x+y)$. Each fixed input indexes a fiber of
+$2^m$ points or block labels. An isomorphism between bent graph developments
+induces permutations of both sets of fibers. We ask when both permutations
+can be affine maps on $V$.
+
+\lead{Theorem.} Suppose $F,G$ are vectorial bent functions of arbitrary
+degree and their graph developments admit such an isomorphism.
+If $F,G$ are extended-affine (EA) inequivalent, then
+\[
+ \boxed{\quad m\ge3,\qquad n\ge4m,\qquad (4\mid n\ \ \text{or}\ \ n\ge6m) .\quad}
+\]
+When both permutations are affine, the maps have equal degree. If an isomorphism matches
+a quadratic component of $F$ with a quadratic component of $G$, both
+permutations of fibers are automatically affine. For $n<6m$ it even
+suffices to assume that just one of the two permutations is affine. Section 5
+proves the stronger statement that an action with only one affine permutation
+requires $n\ge 6m$.
+
+Thus with two outputs, any isomorphism witnessing EA inequivalence must
+act nonlinearly on at least one set of fibers, and on both sets for $n<12$.
+The ten-input pair in \emph{Isomorphic graph developments} has two nonlinear
+permutations. The eight-input case remains unsettled here. For even $n$ every parameter pair in the box is attained by quadratic examples
+in the companion note \emph{Which dimensions admit a quadratic example?}
+
+\sub{1 \quad Recovering the two permutations}
+Every derivative $\Delta_u F(x)=F(x+u)+F(x)$ with $u\ne0$ takes
+every value equally often. Indeed all nontrivial Boolean components are
+bent, so their derivatives are balanced by Walsh inversion of the squared
+spectrum. Consequently two distinct points lie together in no block
+exactly when they are in the same fiber. The dual test for blocks works
+identically. Write $a,b$ for the resulting input permutations and center
+them at zero, replacing $G(t)$ by $G(t+a(0)+b(0))$ first.
+
+For a map $H$ put $P_H(x,y)=H(x+y)+H(x)+H(y)+H(0)$. Adding $H(x)$ to
+point outputs and $H(y)+H(0)$ to block outputs normalizes incidence to
+$z+w=P_H(x,y)$. Thus for permutations $\sigma_x,\tau_y$ of $W$ we have
+\[
+ z+w=P_F(x,y)\quad\Longleftrightarrow\quad
+ \sigma_x(z)+\tau_y(w)=P_G(a(x),b(y)).
+\]
+Setting either input to zero makes all permutations equal to a single
+$\tau$. Since $P_F$ takes every value, $\tau(z+t)+\tau(z)$ is independent
+of $z$ for every $t$. Hence $L(t)=\tau(t)+\tau(0)$ is linear and invertible,
+and $L P_F(x,y)=P_G(a(x),b(y))$.
+\newpage
+\topic{2 \quad Derivative directions and a linear operator}
+Matching quadratic components means that for some nonzero functional
+$\lambda$ on $W$, both $\lambda LF$ and $\lambda G$ are quadratic. Their
+polar forms are nonsingular bilinear forms by bentness. As $b$ is surjective,
+bilinearity on the left of $\lambda L P_F(x,y)=\lambda P_G(a(x),b(y))$
+forces $a$ additive by nondegeneracy on the right. Likewise $b$ is additive.
+
+Now assume both centered permutations are linear, whether or not such a
+match exists. Replacing $F$ by $LF$ and $G$ by $G\circ a$ gives
+\[
+ P_F(x,y)=P_G(x,Cy),\qquad C=a^{-1}b,\qquad N=C+I.                \tag{1}
+\]
+These changes preserve EA classes. We will show that $F,G$ differ by a
+quadratic or lower-degree map, and in many cases are EA equivalent.
+
+\sub{The image of $N$}
+Let $T_H(x,y,z)=\Delta_x\Delta_y\Delta_z H(0)$. Expand (1) at $x,y,x+y$
+in the first slot with the second slot fixed at $z$. Expanding instead in
+the second slot at $y,z,y+z$ with the first slot fixed at $x$ yields
+\[
+             T_G(x,y,Cz)=T_F(x,y,z)=T_G(x,Cy,Cz).
+\]
+Since $C$ is invertible, the map $\Delta_y G+\Delta_{Cy}G$ has vanishing
+polar $P$ and hence is affine. It is $u\mapsto\Delta_{Ny}G(u+y)$.
+Thus $N V\subseteq R$, where
+\[
+           R=\{r\in V:\Delta_r G\text{ is affine}\}.
+\]
+This is a subspace by $\Delta_{r+s}G(x)=\Delta_rG(x)+\Delta_sG(x+r)$.
+The restriction $\ell(x,r)=P_G(x,r)$ on $V\times R$ is bilinear. Indeed,
+for $b\in R$, $P_G(x,y+b)+P_G(x,y)=\ell(x,b)$ by affinity of $\Delta_bG$.
+For $a,b\in R$ this also gives
+\[
+ P_G(x+a,y+b)=P_G(x,y)+\ell(x,b)+\ell(y,a)+\ell(a,b).             \tag{2}
+\]
+For every nonzero $\lambda$ the map $r\mapsto\lambda\ell(-,r)$ is injective,
+since a bent Boolean function has no constant derivative in a nonzero direction.
+
+\sub{A family of alternating forms}
+The difference $P_F+P_G=B$ is given by $B(x,y)=\ell(x,Ny)$. It is bilinear
+and alternating. This proves $\deg(F+G)\le2$ since a quadratic refinement of
+$B$ has the same polar as $F+G$. Bentness excludes affine components, so
+the degrees of $F$ and $G$ agree.
+
+We have $B(Nx,y)=\ell(Nx,Ny)=B(x,Ny)$ by symmetry of $\ell$ on $R^2$
+and of $B$ on $V^2$, and $B(Nx,x)=0$. It follows that $B(x,N^j x)=0$
+for every $j\ge0$, by moving half the powers to the first slot. Therefore
+for every polynomial $h$ with $h(0)=0$, the form
+\[
+                 (x,y)\longmapsto\ell(x,h(N)y)                   \tag{3}
+\]
+is alternating. For each nonzero component its radical is exactly $\ker h(N)$
+by the injectivity just proved.
+\newpage
+\topic{3 \quad The dimension restriction}
+If the minimal polynomial $\mu$ of $N$ is square-free, the ring $\F_2[N]$
+is a product of finite fields. There exists $H=h(N)$ with $H^2=N$ and
+$h(0)=0$. If $\mu(0)=0$ the constant term of $h$ is automatically zero. Otherwise adding $\mu$ toggles the constant term. Equation (3) gives
+$\ell(x,Hy)=\ell(y,Hx)$ and
+$\ell(Hx,Hy)=\ell(Hy,Hx)=\ell(x,H^2 y)$. By (2) we obtain
+\[
+ P_G((I+H)x,(I+H)y)=P_G(x,y)+\ell(x,Ny)=P_F(x,y).
+\]
+Since $(I+H)^2=C$ is invertible, $F$ differs from $G\circ(I+H)$ by an
+affine map. This is EA equivalence.
+
+\sub{A square-zero operator}
+Suppose instead that $\mu=\prod p_i^{k_i}$ has a repeated irreducible factor.
+Take $h=\prod p_i^{\lceil k_i/2\rceil}$, multiplied by $t$ if $\mu(0)\ne0$.
+We have $h(0)=0$, $\mu\nmid h$ and $\mu\mid h^2$. Thus $M=h(N)$ satisfies
+$M\ne0$ and $M^2=0$. Write
+\[
+              U=\im M,\qquad K=\ker M,\qquad r=\dim U .
+\]
+Then $U\subseteq K$, $U\subseteq R$ and (3) defines a pencil of $m$
+alternating forms on $V/K$ with all nonzero combinations nonsingular.
+Consequently $r$ is even and $r\ge 2m$. Indeed any such pencil gives
+a vectorial bent map by choosing quadratic refinements. On a positive
+number $2s$ of input bits, the preimage size of zero under any vectorial
+bent map with $m$ outputs equals
+\[
+    2^{-m}\left(2^{2s}+2^s\sum_{i=1}^{2^m-1}\epsilon_i\right),
+      \qquad\epsilon_i\in\{-1,1\},
+\]
+by character orthogonality. The sign sum is odd, so integrality forces $m\le s$.
+
+\sub{A bent quotient even in the nonquadratic case}
+On $K\times U$ the pairing $\ell$ vanishes by (3). In particular
+$u\mapsto G(u)+G(0)$ is linear on $U$. Subtract a linear extension to $V$
+from $G$, leaving all polar forms unchanged. Then
+$\Delta_u G(x)=\ell(x,u)$ for $u\in U$, so $G|_K$ descends to
+$\bar G:K/U\to W$.
+
+For each nonzero $\lambda$ and each frequency on $K/U$, extend the
+frequency to a linear form on $V$ vanishing on $U$. Sum the Walsh transform
+of $\lambda G$ over cosets of $U$. A coset $x+U$ contributes zero unless
+$\lambda\ell(x,U)=0$, which by (3) means $x\in K$. Hence this Walsh value is
+$2^r$ times that for $\lambda\bar G$. The quotient magnitude is
+$2^{(n-2r)/2}$. Thus either $n=2r$, giving $4\mid n$, or
+$n-2r\ge2m$, giving $n\ge6m$. In both cases $n\ge4m$.
+\newpage
+\topic{4 \quad Rigidity for two outputs under (1)}
+Take $m=2$. If $N=0$, (1) gives EA equivalence directly. Suppose $N\ne0$. Set $X=V/\ker N$ and write $\bar x$ for
+the class of $x$, $N_0:X\to V$ for $\bar x\mapsto Nx$, and
+$N',C'$ for the induced operators on $X$. The two components $b_1,b_2$
+of $B$ descend to $X$. So do the forms $b_i'(\bar x,\bar y)=b_i(\bar x,C'\bar y)$.
+Both pairs are alternating with all nonzero combinations nonsingular, by
+(3) and invertibility of $C'$. Write $b_2(u,v)=b_1(u,Tv)$. Self-adjointness
+of $C'$ for both forms implies that $C'$ commutes with $T$. Thus the same
+$T$ relates $b_1',b_2'$.
+
+\sub{Simultaneous congruence with no nonzero fixed vector}
+For either pair, split into orthogonal $T$-primary spaces by the self-adjoint
+Chinese remainder projections. Every cyclic module is totally isotropic
+for the first form, since both the first form and its twist by $T$ are
+alternating. On a primary space of exponent $p^k$, choose a vector
+$u$ of maximal order $p^k$. Put $A_k=\F_2[t]/(p^k)$ with $t$ acting as $T$,
+and let $\eta$ extract the coefficient of $t^{k\deg p-1}$.
+For the first form $b$ choose $v$ with $b(ru,v)=\eta(r)$ for all $r\in A_k$
+by nondegeneracy. Then $b(ru,sv)=\eta(rs)$ gives a perfect cross pairing,
+as one sees by multiplying any nonzero $r$ up to the top degree.
+The two cyclic modules form a free hyperbolic pair. Split off their
+$T$-stable orthogonal complement and repeat. The elementary divisors of $T$
+determine all multiplicities. Hence a $T$-linear $S$ exists with
+$b_i(Su,Sv)=b_i'(u,v)$ for both $i$.
+
+We can arrange that $I+S$ is invertible. On a $p$-primary space
+$Y=\bigoplus_k A_k^{2s_k}$ reduce modulo $pY$. The map $S$ becomes
+block upper triangular in increasing $k$, since maps $A_k\to A_j$ for
+$j>k$ have image divisible by $p$. Each nonempty diagonal block $S_k$ is
+invertible over $\F_q=\F_2[t]/(p)$, with $q\ge4$ since $T,T+I$ are invertible.
+For a uniform symplectic $P_k$ the expected number of nonzero fixed vectors
+of $P_k S_k$ is one by transitivity. A positive number is at least $q-1>1$,
+so some $P_k$ makes $P_k S_k$ fixed-point-free away from zero.
+Lift $P_k$ via the ring section $\F_q\to A_k$, $[u]\mapsto u^{q^k}$,
+well-defined since $p^{q^k}\in(p^k)$. This preserves the standard
+hyperbolic pairing over $A_k$, hence its image under $\eta$ and its
+twist by $T$.
+Postcompose $S$ by these lifts. Then $Y=(I+S)Y+pY$, and iteration gives
+$Y=(I+S)Y$ since a power of $p$ kills $Y$.
+
+\sub{Lifting back to the original maps}
+Put $J=(I+S)^{-1}$. Expanding the congruence at $Ju,Jv$, using $SJ=I+J$,
+gives for $i=1,2$
+\[
+ b_i(u,v)=b_i(Ju,v)+b_i(u,Jv)+b_i(N'Ju,Jv).
+\]
+Thus $D x=x+N_0J\bar x$ satisfies $P_G(Dx,Dy)=P_F(x,y)$ by (2).
+A nonzero kernel vector would give a constant derivative of $F$. Hence
+$D$ is invertible, proving EA equivalence under the two-sided hypothesis. \sq
+
+\newpage
+\topic{5 \quad When only one permutation is affine}
+By symmetry take the first permutation to be affine. Center and normalize
+as in Sections 1--2, so $P_F(x,y)=P_G(x,b(y))$ for some permutation $b$ fixing
+zero. Put $H=F+G$. If $\deg H\le2$, then
+$\Delta_{b(y)}G+\Delta_yG$ is affine for every $y$ since its normalized value
+is $P_H(-,y)$. Hence $b(y)+y\in R$ and $P_H(x,y)=\ell(x,b(y)+y)$.
+By bilinearity of $P_H$ and injectivity of $r\mapsto\ell(-,r)$, $b$ is linear.
+
+\sub{A subspace of derivatives}
+Assume $d=\deg H\ge3$. Work modulo constant maps, and put
+$\mathcal S_G=\{G(-+s):s\in V\}$ and similarly for $F$. Normalization gives
+$\mathcal S_F=\mathcal S_G+H$. Therefore the subspace
+$\mathcal L=\{h:\mathcal S_G+h=\mathcal S_G\}$ contains all $\Delta_y H$
+by translation invariance of both sets. It is itself translation invariant,
+so it contains all higher differences of $H$ as well. Every member of
+$\mathcal L$ is a derivative $\Delta_sG$ modulo constants. Consequently
+every nonzero output functional acts injectively on $\mathcal L$, by
+bentness of $G$. For $r\in R$, $\Delta_r\Delta_sG$ is constant for every $s$.
+Thus every first difference of $\Delta_r H$ is constant, so $\Delta_r H$
+is affine.
+
+\sub{Counting independent contractions}
+Let $T(v_1,\ldots,v_d)=\Delta_{v_1}\cdots\Delta_{v_d} H(0)$, a symmetric
+alternating multilinear map by expansion of degree-$d$ monomials.
+Write $E=V/\operatorname{rad} T$ and $k=\dim E$. We have
+$R\subseteq\operatorname{rad} T$ by the preceding paragraph.
+For each nonzero mask $\lambda$, $\operatorname{rad}(\lambda T)=\operatorname{rad} T$.
+Indeed, if $v$ is in the former radical, projecting any $(d-2)$-fold difference
+of $\Delta_v H$ by $\lambda$ gives a constant. By injectivity on $\mathcal L$
+the unprojected difference is already constant, as required.
+
+Let $A$ be the span of the linear maps $T(v_1,\ldots,v_{d-1},-)$, viewed as functions in
+$\mathcal L$ by normalizing these differences at zero. The image $\lambda A$
+is $E^*$ since its annihilator in $E$ vanishes. Thus $\dim A=k$. Furthermore
+$\dim R\ge k$, because the linear members of $\mathcal L$ all belong to the
+image of the injective map $r\mapsto\ell(-,r)$ on $R$. Hence $n\ge 2k$.
+
+Fix $\lambda_0\ne0$. The maps $A\to E^*$ given by $\lambda$ and $\lambda_0$
+are isomorphisms for $\lambda\ne0$. By duality there are operators $C_\lambda$
+linear in $\lambda$, invertible for $\lambda\ne0$, satisfying
+$\lambda U(x)=\lambda_0 U(C_\lambda x)$ for all $U\in A$.
+By symmetry $C_\lambda$ can move between any slots of $\lambda_0 T$, and
+so can its inverse by substitution. Choose $v_i$ with $\lambda_0 T(v_1,\ldots,v_d)=1$.
+In a relation $\sum_i C_{\lambda_i}v_i=0$ choose $\lambda_j\ne0$, apply
+$C_{\lambda_j}^{-1}$ and insert the result in slot $j$ of this tuple.
+The $j$ term contributes one. For $i\ne j$ move both operators from slot $j$
+to a third slot distinct from $i,j$, leaving two copies of $v_i$ and hence zero.
+This contradiction gives $k\ge dm$, proving $n\ge2dm\ge6m$. \sq
+
+{\footnotesize\color{ink!80!black}AI-assisted research note without peer review or claim of priority. See
+\href{https://arxiv.org/abs/2003.12308}{Polujan and Pott, Problem V.1}.}
+\end{document}

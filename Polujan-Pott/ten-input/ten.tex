@@ -1,0 +1,278 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{143D59}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={Isomorphic graph developments on ten input bits},pdfauthor={Freeman Slaughter}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Vectorial bent functions and graph developments}
+\fancyhead[R]{\small\sffamily\color{ink}Polujan--Pott V.1 \quad / \quad \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.035}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\topic}[1]{\par{\Large\sffamily\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}}
+\newcommand{\sub}[1]{\par\medskip\textbf{\sffamily\color{ink}#1}\par}
+\newcommand{\sq}{\hfill\(\square\)}
+\begin{document}
+{\huge\sffamily\bfseries\color{ink}Isomorphic graph developments\par}
+{\large\sffamily\color{sea}A pair of ten-input vectorial bent functions of degree four\par}
+\medskip
+{\sffamily\small \textbf{Freeman Slaughter} \quad University of South Florida \quad
+\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+\medskip
+\lead{Theorem.} There exist two bent maps $F,G:\F^{10}\to\F^2$ whose
+graph developments are isomorphic but which are extended-affine (EA)
+inequivalent. Every nonzero component of either map has algebraic degree four.
+With two outputs, examples exist for every even input dimension $n\ge10$.
+
+This gives an affirmative instance of Polujan and Pott's Problem V.1 [1].
+A construction comparing a quadratic and a nonquadratic map requires at
+least twelve inputs for two outputs [2, Theorem 1]. The quartic example here therefore improves the input bound by two bits.
+
+\sub{1 \quad Three tables specify the pair}
+Use $x=(u,p)$ and $y=(a,b)$ with $u,a\in\F^2$ and $p,b\in\F^3$.
+Encode a binary vector $v$ by $\sum_i2^iv_i$ starting at $i=0$.
+A tuple of integers in a matrix denotes its \emph{columns} in this
+encoding. All additions are binary, including additions of encoded vectors.
+
+For each $a$ define binary matrices $P_a,Q_a$ of size $3\times3$ and
+$T_a$ of size $2\times3$ by
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$a$ & $P_a$ & $Q_a$ & $T_a$ \\
+\midrule
+0 & $(6,4,3)$ & $(2,3,6)$ & $(0,0,0)$ \\
+1 & $(1,4,2)$ & $(4,7,6)$ & $(0,2,3)$ \\
+2 & $(1,4,2)$ & $(3,2,5)$ & $(0,1,2)$ \\
+3 & $(7,3,2)$ & $(1,2,6)$ & $(3,2,1)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $R=(2,1)$ and $S=(3,2)$ be two $2\times2$ matrices and write
+\[
+ L(u,a)=(u\cdot Ra,u\cdot Sa),\qquad H_a(p,b)=(p\cdot P_ab,p\cdot Q_ab).
+\]
+With $k(b)=(b_0b_1b_2,0)$, set
+\[
+ \boxed{\begin{aligned}
+   F(x,y)&=L(u,a)+H_a(p,b)+k(b),\\
+   G(x,y)&=F(x,y)+T_ab .
+ \end{aligned}}                                                     \tag{1}
+\]
+
+\lead{Bentness.} For $\lambda=(\lambda_0,\lambda_1)\ne0$, the matrices
+$\lambda_0 R+\lambda_1 S$ and $\lambda_0P_a+\lambda_1Q_a$ are invertible
+for each $a$, directly from the table. Thus the coefficient of $x$ in
+either component $\lambda\cdot F$ or $\lambda\cdot G$ is a permutation
+of $y$. Summing the Walsh transform first over $x$ leaves exactly one
+term of magnitude $2^5$. This is the Maiorana--McFarland construction.
+\newpage
+\topic{2 \quad An isomorphism with distinct point and block maps}
+In the graph development of $G$, point $(x,y,z)$ is incident with the
+block labelled $(x',y',z')$ precisely when
+\[
+                       z+z'=G(x+x',y+y').
+\]
+Write $y=(i,j,k,l,m)$ in coordinate order, so $(i,j)=a$ and $(k,l,m)=b$.
+Define shifts
+\begin{align*}
+ c(y)&=(jk,ik,ij,0,0),\qquad e(y)=(l,m,0,i,j),\\
+ h(y)&=(ik+jk+jl+im,\ ik+il+im+jm).
+\end{align*}
+The following maps take points and blocks to those of the development of $F$.
+\[
+ \begin{aligned}
+ \text{Points}\quad &(x,y,z)\longmapsto (x+c(y),y,z+h(y)),\\
+ \text{Blocks}\quad &(x',y',z')\longmapsto (x'+c(y')+e(y'),y',z'+h(y')) .
+ \end{aligned}
+\]
+Both are involutions. The required incidence identity is
+\[
+ G(X,y+y')=F(X+c(y)+c(y')+e(y'),y+y')+h(y)+h(y').                 \tag{2}
+\]
+Here is a short way to check (2). Put $Y=y+y'=(a,b)$ and $r=y'$.
+Write $A_Y(X)=F(X,Y)+F(0,Y)$ and $B_g(Y,r)=g(Y+r)+g(Y)+g(r)$.
+By substitution from the table,
+\[
+ A_Y(c(Y))+h(Y)=T_a b,\qquad A_Y(B_c(Y,r)+e(r))=B_h(Y,r).
+\]
+For each $a$ the first identity is linear in $b$. The second is linear in
+$r$ and affine in $b$, so it suffices to use basis vectors for $r$ and
+zero or basis vectors for $b$. Adding the two gives (2) by linearity of
+$A_Y$. Substituting $X=x+x'$ proves preservation of incidence.
+
+\sub{An intrinsic subspace of directions}
+For $f=F,G$ write $\Delta_v f(w)=f(w+v)+f(w)$. The homogeneous quartic
+part of either function is
+\[
+          a_0a_1 H_*(p,b),\qquad H_*=\sum_{a\in\F^2} H_a .
+\]
+The two matrices of $H_*$ are $(1,7,1)$ and $(4,4,3)$. Their three
+nonzero linear combinations are nonzero, proving the degree claim.
+
+The directions $v$ such that $\Delta_v f$ is affine form precisely the
+two-dimensional $u$-space $U$. Indeed an affine difference has zero cubic
+part. For $v=(u',p',a',b')$ the cubic part is
+\[
+ (a'_0a_1+a_0a'_1)H_*(p,b)+a_0a_1(H_*(p',b)+H_*(p,b')) .
+\]
+This vanishes only when $a'=p'=b'=0$, since the displayed matrices have
+zero common kernel and their transposes also have zero common kernel.
+Conversely every $u$-direction gives the linear form $L(u',a)$.
+The common kernel of these derivatives is exactly $a=0$ since $R$ is
+invertible. When an affine output term is added, take the linear parts
+of the derivatives to remove the resulting constants.
+\newpage
+\topic{3 \quad Restricting a possible EA equivalence}
+Assume
+\[
+                  G(w)=M F(\phi(w))+\ell(w),                       \tag{3}
+\]
+where $w=(u,p,a,b)$, $M\in\GL(2,2)$, $\phi$ is an affine permutation
+and $\ell$ is affine. An output translation has been included in $\ell$.
+
+The linear part of $\phi$ must preserve $U$ and the subspace $a=0$
+from Section 2. Thus on the four fibers indexed by $a$, $\phi$ induces a
+permutation $\pi$ of $\F^2$. Fix one fiber and take the third derivative
+of the restriction in directions tangent to it. This trilinear map is
+the determinant of the three $b$-directions in the first output coordinate
+and zero in the second, by the term $k(b)$. Its radical, the subspace of
+directions killing it in one slot, is exactly $b=0$ among the tangent
+directions. Consequently $\phi$ preserves that subspace of directions as
+well. Its coordinate form must be
+\[
+ \begin{aligned}
+   u'&=Ju+Kp+Nb+v(a), &p'&=Ap+Cb+t(a),\\
+   a'&=\pi(a), &b'&=Db+s(a),
+ \end{aligned}                                                       \tag{4}
+\]
+where $J,A,D$ are invertible, $K,N,C$ are linear, and $v,t,s$ are
+affine. Here $J$ acts on two bits and $A,D,C$ on three bits.
+
+\sub{The mixed terms on each fiber}
+Compare coefficients of $p_i b_j$ for fixed $a$ in (3). The terms
+$L(u',a')$, $k(b')$ and $\ell(w)$ contribute no such coefficients. Thus
+\[
+                 H_a(p,b)=M H_{\pi(a)}(Ap,Db).
+\]
+Put $W_a=P_a+Q_a$. For each $a$, the output change permutes the three
+labels $P,Q,W$ by the same permutation of the nonzero masks. Thus the
+twelve matrices are permuted by $\pi$ on indices and this permutation on
+labels, up to common multiplication by $A^{\mathsf T}$ on the left and
+$D$ on the right. In particular all ranks of differences are preserved.
+
+The only repeated matrix is $P_1=P_2$. The only pairs with difference of
+rank one, by the table, are
+\[
+              (W_0,Q_1),\qquad (Q_1,Q_3),\qquad (W_2,P_3).
+\]
+Thus the label $P$ is fixed, and $Q_1$ is fixed as the unique entry in
+two such pairs. This fixes the label $Q$, hence $M=I$. The index $1$ is
+fixed and so is $2$ by the repetition. The unique $Q$ neighbor of $Q_1$
+fixes $3$. Consequently $\pi=I$.
+
+Now $D$ preserves the kernels of $P_0+W_3$, $P_0+P_1$ and $Q_0+Q_1$.
+These are respectively the lines generated by $1,2,4$ in the column
+encoding. Thus $D=I$, and invertibility of $P_0$ forces $A=I$.
+\newpage
+\topic{4 \quad The remaining equations are inconsistent}
+Write $v_i=Ce_i$ for the columns of $C$. With $\pi=M=I$ and $A=D=I$,
+compare coefficients of $b_i b_j$, $i<j$, for each fixed $a$ in (3).
+The omitted index is $k$. The shifted cubic term contributes
+$(s_k(a),0)$, so
+\[
+       H_a(v_i,e_j)+H_a(v_j,e_i)+(s_k(a),0)=0 .                  \tag{5}
+\]
+In particular $v_i\cdot Q_a e_j=v_j\cdot Q_a e_i$. We use the integer
+encoding of the columns as on page 1.
+
+\sub{Eliminating $C$ and the shift $s$}
+For $a=0,1,3$ the last column of $Q_a$ is $6$. Comparing $a=0$ with
+$a=1$ for $j=2$ gives $v_2$ orthogonal to $2+4=6$ and $3+7=4$ in
+binary addition. Comparing $a=0$ with $a=3$ also gives orthogonality to
+$2+1=3$. These span, so $v_2=0$. The last columns across all four
+matrices now imply $v_0,v_1$ are orthogonal to $6$ and $5$, hence each
+is either $0$ or $7$. For $(i,j)=(0,1)$ the equations with $a=0,1$ are
+\[
+                  v_0\cdot3=v_1\cdot2,\qquad v_0\cdot7=v_1\cdot4 .
+\]
+The first gives $v_1=0$ and the second $v_0=0$. Thus $C=0$ and (5)
+gives $s=0$. Writing $R_b$ for the linear part of $\ell$ in $b$,
+comparison of the linear terms in $b$ yields
+\[
+              T_a b = H_a(t(a),b)+L(Nb,a)+R_b(b).                 \tag{6}
+\]
+
+\sub{An explicit contradiction}
+For any output-valued family $Z_a(b)$, let $[Z_a(b)]_i$ denote bit $i$.
+Apply to both sides of (6) the binary linear functional
+\[
+ \mathcal W(Z)=\sum_{a=0}^3\big([Z_a(r_a)]_0+[Z_a(s'_a)]_1\big),
+ \qquad r=(5,1,0,4),\quad s'=(0,1,4,5).
+\]
+The left side gives 1, with only $a=2$ contributing. On the right the
+$R_b$ terms sum to zero because each list sums to zero. The $H_a$ terms
+sum to zero since $P_a r_a+Q_a s'_a=5$ for every $a$ and the four
+values of the affine map $t$ sum to zero. The $L$ terms also vanish since
+\[
+              \sum_a\big((Ra)r_a^{\mathsf T}+(Sa)(s'_a)^{\mathsf T}\big)
+              =0_{2\times3}.
+\]
+Thus (6) is impossible, completing the proof. \sq
+
+\newpage
+\topic{5 \quad Extension to larger dimensions}
+
+\lead{Corollary.} For every even $n\ge10$ there are two EA-inequivalent
+bent maps $\F^n\to\F^2$ with isomorphic graph developments. Both can be
+taken quartic for $n=10$ and every even $n\ge14$.
+
+\lead{Proof.} For $n=12$, take $x,y\in\mathbb F_4^3$ and use the
+quadratic and cubic maps
+\[
+             x\cdot y,\qquad x\cdot y+y_1y_2y_3 .
+\]
+Here the dot product is over $\mathbb F_4$, identified additively with
+$\F^2$. The maps are bent by summing first over $x$. On each set of
+input labels add $(y_2y_3,y_1y_3,y_1y_2)$ to $x$ and leave the other
+coordinates unchanged. Expanding the dot product at a sum of two labels
+gives exactly the cubic correction at the sum. This is the case $d=3$
+of [2]. Degrees distinguish the maps.
+
+For $n=10+2r$, $r\ge2$, let $Z=\F^{2r}$ and take a quadratic bent
+$Q:Z\to\F^2$, for example multiplication on two elements of
+$\mathbb F_{2^r}$ followed by a linear surjection. Every nonzero mask
+gives a nonsingular polar form by trace duality. Add $Q(z)$ on separate
+variables to both maps (1). The Walsh sums multiply, and the isomorphism
+(2) extends by fixing the extra variables.
+
+\sub{Why inequivalence survives}
+The directions with affine derivative now form $U\oplus Z$ by Section 2.
+On this space the second derivative pairing is just the polar form of
+$Q$ on $Z$, so its radical is $U$. Thus a putative EA change still
+preserves $U$, and the derivatives in $U$ still recover the subspace
+$a=0$. The third derivatives on a fixed $a$-fiber still recover the
+kernel of the $b$-projection. Consequently (4) holds with a possible
+extra linear term in $z$ in $u'$, and
+\[
+                    z'=Ez+Bp+Vb+q(a),
+\]
+where $E$ is invertible on the quotient $(U\oplus Z)/U$ and $q$ is affine.
+Only $Q(z')$ can produce mixed terms between $z$ and $p$ or $b$. Their
+absence on the left and nonsingularity force $B=V=0$. At $z=0$ the
+extra term depends only on $a$. Every coefficient comparison in
+Sections 3--4 is unchanged, giving the same contradiction. \sq
+
+\sub{Verification and references}
+{\small Run \texttt{python3 ten.py} with Python 3.10 or later. The code
+checks all $32^3$ instances of (2) and independently verifies the
+obstruction by binary elimination. This AI-assisted research note has
+not been peer reviewed. No priority claim is made.\par
+[1] A. A. Polujan and A. Pott, \href{https://arxiv.org/abs/2003.12308}{\emph{On design-theoretic aspects of Boolean and vectorial bent functions}}, Definition III.5 and Problem V.1.\par
+[2] \href{https://github.com/FreemanSlaughter/Bent_Func/blob/main/bent-designs.pdf}{\emph{Bent functions with isomorphic translation designs}}, Theorem 1, research note in the Bent\_Func repository.\par}
+\end{document}
