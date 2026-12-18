@@ -1,0 +1,231 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153953}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={Distance to affine maps is not CCZ-invariant}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Distance to affine maps and CCZ equivalence}
+\fancyhead[R]{\small\sffamily\color{ink}Nagy's Problem 2 \quad / \quad \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.03}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\ag}{\operatorname{agr}}
+\newcommand{\topic}[1]{\par{\Large\sffamily\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}}
+\newcommand{\sub}[1]{\par\medskip\textbf{\sffamily\color{ink}#1}\par}
+\newcommand{\sq}{\hfill\(\square\)}
+\begin{document}
+{\huge\sffamily\bfseries\color{ink}Distance to affine maps is not\\[2pt] CCZ-invariant\par}
+{\large\sffamily\color{sea}A minimal counterexample and a sharp bound for each output dimension\par}
+\medskip
+For $f:V=\F^n\to W=\F^m$, let $\mathcal A$ consist of all $x\mapsto Lx+b$
+with $L$ linear and $b\in W$. Write
+\[
+ \ag(f)=\max_{A\in\mathcal A}|\{x:f(x)=A(x)\}|,\qquad
+ d(f)=d_H(f,\mathcal A)=2^n-\ag(f).
+\]
+A disagreement costs one regardless of how many output bits differ. Two maps
+are CCZ-equivalent if an affine automorphism of $V\times W$ carries one graph
+onto the other. Nagy [1, Problem 2] asks whether this preserves $d(f)$.
+
+\sub{1 \quad Four input bits are necessary and sufficient}
+\lead{Theorem 1.} Put $x=(x_1,x_2,x_3)$ and $h(x)=x_1x_2$. The maps
+\[
+ F_4(x,t)=(t+h(x),(t+h(x))x),\qquad G_4(x,s)=(s+h(x),sx)
+\]
+are CCZ-equivalent, yet $d(F_4)=8$ and $d(G_4)=9$. No smaller input
+dimension permits such a pair, regardless of the output dimension.
+
+\lead{Proof.} On graph space the coordinate swap $(x,t,s,v)\mapsto(x,s,t,v)$
+is a linear involution. On the first graph $s=t+h(x)$ and $v=sx$, so
+$t=s+h(x)$ and the image is exactly the second graph.
+
+Write the last input as $r$ for either map. Every affine competitor has form
+\[
+                 (\alpha r+\ell(x),\,\beta r+k(x)),
+ \qquad \alpha\in\F,\quad \beta\in\F^3,
+\]
+where $\ell,k$ are affine. If $\alpha=1$, the first coordinate requires
+$h(x)=\ell(x)$. There are at most six such $x$. On each slice of fixed $x_3$,
+the XOR of the four values of $h$ is one, whereas that of an affine function
+is zero. For each such $x$, the last three coordinates have slope $x$ in $r$,
+so at most one $r$ works unless $x=\beta$. This gives at most $6+1=7$ matches.
+
+If $\alpha=0$, the first coordinate fixes $r=h(x)+\ell(x)$, giving at most
+eight matches. For $G_4$, eight would force
+$k(x)=(x+\beta)(h(x)+\ell(x))$ identically. Its third coordinate has the
+uncancelled cubic monomial $x_1x_2x_3$ in its multilinear polynomial,
+contradicting affineness. The zero map matches $F_4$ eight times. The map
+$(s,0)$ matches $G_4$ at the six zeros of $h$ with $s=0$, and at $x=0$ with $s=1$.
+
+\lead{Minimality.} The graph of an optimal affine map is an affine $n$-flat.
+If it meets the function graph in more than $2^{n-1}$ points, its CCZ image
+projects onto all of $V$, since a proper affine subspace has at most $2^{n-1}$
+points. Projection is then bijective on that flat, making it the graph of an
+affine map. Thus an agreement above half transfers in both directions.
+For $n\le3$, interpolation at $0,e_1,\ldots,e_n$ gives agreement at least
+$n+1\ge2^{n-1}$. If two optima differed, the larger would transfer, a
+contradiction. \sq
+\newpage
+\topic{2 \quad A sharp bound on the change of distance}
+\lead{Theorem 2.} For every $m\ge1$ and every CCZ-equivalent pair of maps
+$f,g:\F^n\to\F^m$,
+\[
+ \boxed{\displaystyle \frac{|d(f)-d(g)|}{2^n}
+      \ \le\ \frac14-\frac{1}{2^{m+1}}.}
+\]
+For fixed $m$, the right side is the supremum over all input dimensions and
+all such pairs. For $m>1$ the bound is strict at each finite dimension.
+
+\lead{Proof of the bound.} Write $N=2^n$. Assume $\ag(f)>\ag(g)$ after
+possibly interchanging the maps, as equal optima present no difficulty.
+Let $A$ be optimal for $f$ and let $T$ carry the graph $\Gamma_f$ to
+$\Gamma_g$. Set
+\[
+ H=T(\Gamma_A),\qquad I=|H\cap\Gamma_g|=\ag(f),\qquad
+ P=\operatorname{pr}_V H .
+\]
+If $P=V$, the argument on page 1 contradicts the strict ordering.
+Write $\dim P=n-k$ and $p=2^{-k}$, where $1\le k\le m$ since the kernel
+of the projection on the direction space of $H$ lies in $\{0\}\times W$.
+Thus $I\le |P|=pN$. Each fiber of $H$ above $P$ is a coset of a fixed
+$k$-dimensional subspace $K\subset W$.
+
+\sub{Selecting one value in each fiber}
+Let $S=\{x\in P:(x,g(x))\in H\}$. Choose $x_0\in S$, possible since $I>0$.
+There is an affine section $a:P\to W$ with $(x,a(x))\in H$ and
+$a(x_0)=g(x_0)$. To construct it, start at $(x_0,g(x_0))$ and lift a basis
+of $P-x_0$ to directions of $H$.
+
+Choose a uniformly random linear map $B:P-x_0\to K$ and use the section
+\[
+                     a_B(x)=a(x)+B(x-x_0).
+\]
+It matches $g$ at $x_0$. At any other $x\in S$, the nonzero vector $x-x_0$
+maps uniformly into $K$, so the match probability is $p$.
+Extend $a_B$ to all of $V$ by choosing independent uniform values in $W$
+for the linear part on a complementary basis. For each $x\notin P$ at least
+one such basis vector has coefficient one, giving match probability $2^{-m}$.
+
+\sub{Averaging}
+At least one extension achieves the expected number of agreements or more.
+Consequently
+\[
+ \ag(g)\ge 1+p(I-1)+(1-p)N2^{-m}.
+\]
+Subtracting from $I$ and dividing by $N$ yields
+\[
+ \frac{\ag(f)-\ag(g)}N
+ \le (1-p)(p-2^{-m})-\frac{1-p}{N}
+ < (1-p)(p-2^{-m}).
+\]
+The last expression increases with $p$ on $[0,1/2]$, so its maximum there
+is $\tfrac14-2^{-m-1}$. For $m=1$ this excludes any positive gap.
+For $m\ge2$ sharpness follows from the family on page 3. \sq
+\newpage
+\topic{3 \quad A family attaining the limiting bound}
+Let $m\ge2$, $u\in\F^a$ and $y\in\F^{m-1}$. Let $h:\F^a\to\F$ be arbitrary.
+Put $A=2^a$, $q=2^{m-1}$, and $M=\ag(h)$. Since at least one of the
+constants agrees with $h$ on half the inputs or more, $2M\ge A$. Define
+\[
+ \begin{aligned}
+ F(u,y,t)&=(t+h(u),\,(t+h(u))y),\\
+ G(u,y,s)&=(s+h(u),\,sy).
+ \end{aligned}
+\]
+The same coordinate swap as on page 1 proves CCZ equivalence. There are $2qA$
+inputs. The variable $y$ here is independent of the argument of $h$.
+
+\lead{Proposition 3.} The exact agreement numbers are
+\[
+ \boxed{\ag(F)=\max\{qA,(q+1)M\},\qquad \ag(G)=(q+1)M.}
+\]
+
+\lead{Proof.} Write the last bit as $r$ and an affine competitor as
+$(\alpha r+\ell(u,y),\,\beta r+k(u,y))$, with $\beta\in\F^{m-1}$.
+
+\lead{Case $\alpha=1$.} For either map, on each fixed $y$ the first
+coordinate requires $h(u)=\ell(u,y)$, allowing at most $M$ choices of $u$.
+The lower coordinates have slope $y$ in $r$. Hence each of these $u$ permits
+at most one $r$ if $y\ne\beta$, and at most two otherwise. This gives
+$(q-1)M+2M=(q+1)M$.
+Take $\ell_*$ affine with $M$ matches to $h$. The competitor
+$(r+\ell_*(u),0)$ achieves this bound for both maps. For each matching $u$,
+both bits work at $y=0$, and exactly one bit works at each nonzero $y$.
+
+\lead{Case $\alpha=0$.} Now $r=h(u)+\ell(u,y)$ is forced. Thus $F$ has at
+most $qA$ agreements in this case, attained by zero. For $G$ we also require
+\[
+            k(u,y)=(y+\beta)(h(u)+\ell(u,y)).
+\]
+At $y=\beta$ this permits at most $A$ choices of $u$. At any other $y$, select
+a coordinate $j$ with $y_j+\beta_j=1$. Then $h(u)=\ell(u,y)+k_j(u,y)$,
+an agreement with an affine function of $u$. The total is at most
+$A+(q-1)M\le(q+1)M$. \sq
+
+\sub{Sharpness for every fixed output dimension}
+Choose $a=2b$ and $h(u)=\sum_{i=1}^b u_{2i-1}u_{2i}$. Each product has
+Walsh magnitudes two on its two bits, so factorization gives magnitude
+$2^b=\sqrt A$ for $h$. Thus $M=(A+\sqrt A)/2$ (see page 4). The normalized
+gap is exactly
+\[
+ \frac{d(G)-d(F)}{2qA}
+  =\max\left\{0,\ \frac14-\frac1{2^{m+1}}
+                         -\frac{q+1}{4q\,2^b}\right\}.
+\]
+As $b\to\infty$ this tends to the bound in Theorem 2.
+\newpage
+\topic{4 \quad The six-input example with two output bits}
+Take $h(x)=x_1x_2+x_3x_4$ and $z\in\F$. The maps of Section 3 become
+\[
+ F_6(x,z,t)=(t+h(x),z(t+h(x))),\qquad G_6(x,z,s)=(s+h(x),zs).
+\]
+For a Boolean function $v$ on $a$ bits the Walsh coefficient at $\xi$ is
+$W_v(\xi)=\sum_x(-1)^{v(x)+\xi\cdot x}$. The agreement with $\xi\cdot x+c$
+is $(2^a+(-1)^c W_v(\xi))/2$. Since
+\[
+ \sum_{i,j\in\F}(-1)^{ij+pi+qj}=2(-1)^{pq}
+\]
+by summing over $j$ first, all Walsh magnitudes of $h$ are four and
+$W_h(0)=4$. Thus $h$ has ten zeros and $M=10$. Proposition 3 with $A=16$
+and $q=2$ gives $\ag(F_6)=32$ and $\ag(G_6)=30$, hence
+\[
+                       \boxed{d(F_6)=32,\qquad d(G_6)=34.}
+\]
+
+\sub{Independent Walsh bound for $G_6$}
+Adding an affine map permutes the competitors. Set $H=G_6+(s,0)=(h,zs)$.
+For an affine pair $(a_1,a_2)$ define $C(v,a)=\sum_{x,z,s}(-1)^{v+a}$.
+Expanding the product of the two coordinate equality indicators gives the
+agreement count (cf.\ [1, Lemma 3])
+\[
+ \tfrac14\big(64+C(h,a_1)+C(zs,a_2)+C(h+zs,a_1+a_2)\big).
+\]
+The three absolute correlations are bounded by $16,32,8$ respectively.
+Unused input bits contribute factors $4$ and $16$ to the first two maxima.
+The last maximum is $4\cdot2$ by disjoint variables. All three upper bounds
+hold with equality and positive signs at zero. The maximum is therefore
+$30$, attained by $(s,0)$ for the original $G_6$.
+
+\sub{How many affine maps are nearest?}
+For $F_6$ an optimum must have $\alpha=0$ in Section 3 and match at every
+$(x,z)$ with $t=h(x)+\ell(x,z)$. Thus $k=\beta h+(z+\beta)\ell$.
+The slice $z=\beta$ forces $\beta=0$ by nonaffineness of $h$. Then $k=z\ell$
+is affine exactly when $\ell$ depends only on $z$. This gives four choices.
+
+For $G_6$ the case $\alpha=0$ gives at most $16+10=26$ agreements. At an
+optimum with $\alpha=1$, both $\ell(\cdot,z)$ must match $h$ ten times.
+They differ by a constant and hence coincide. Each of the 16 linear parts
+has one optimal constant. At $z=\beta$, $k(\cdot,\beta)$ vanishes on ten
+points, hence everywhere. Thus $k=\gamma(z+\beta)$. Both choices of $\gamma$
+and of $\beta$ attain the bound, giving $16\cdot2\cdot2=64$ nearest maps.
+
+\sub{Reference and scope}
+{\small [1] G. P. Nagy, \href{https://doi.org/10.1007/s12095-025-00808-4}{\emph{On the minimum Hamming distance between vectorial Boolean and affine functions}},
+Cryptography and Communications \textbf{17} (2025), 1703--1720, Problem 2 and Lemma 3.
+The distance here compares whole outputs. The usual nonlinearity defined via
+Boolean components is a separate CCZ-invariant parameter.\par}
+\end{document}

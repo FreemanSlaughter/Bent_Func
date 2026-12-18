@@ -1,10 +1,17 @@
-# Bent functions with isomorphic translation designs
+# Boolean functions and affine equivalence
+
+- **[Distance to affine maps is not CCZ-invariant](nagy/)** · Nagy's Problem 2. Includes a minimal four-input counterexample, a sharp asymptotic bound, Lean proofs of both examples and exhaustive checks. [Paper](nagy/affine-distance.pdf)
+- **[Bent functions with isomorphic translation designs](bent-designs.pdf)** · Polujan–Pott Problems V.1 and V.2. The results and reproduction instructions follow below.
+
+---
+
+## Bent functions with isomorphic translation designs
 
 [Research note (PDF)](bent-designs.pdf) · [LaTeX source](bent-designs.tex) · [Verifier](verify.py) · [Expected output](checks.txt)
 
 This note addresses [Polujan and Pott, Section V](https://arxiv.org/abs/2003.12308). The two questions concern different incidence structures. V.1 uses translates of the **graph** of a vectorial function. V.2 uses translates of the **support** of a Boolean function.
 
-## V.1 • A vectorial example and a sharp bound
+### V.1 • A vectorial example and a sharp bound
 
 For $x,y$ in $K^3$ with $K=\mathbb F_{2^m}$ and $m\ge 2$, take
 
@@ -28,13 +35,13 @@ $$
 
 Section 2 attains equality for every such degree and output dimension. The factor $m$ comes from proving independence of differences across all output coordinates inside one shared row space. The smallest quadratic versus nonquadratic vectorial example has $(n,m)=(12,2)$. This bound leaves open smaller pairs where both maps are quadratic or both are nonquadratic.
 
-## V.2 • The smallest Boolean counterexample
+### V.2 • The smallest Boolean counterexample
 
 The Boolean partition family of [Wu, Wang and Hyun](https://arxiv.org/abs/2609.13968) already disproves the necessity direction of V.2. Section 2 gives a direct proof by counting two-colorings of partition blocks.
 
 **Theorem 2.** For a Boolean bent function of degree $d$ on $n\ge 6$ bits with a 2-transitive support development, $n\ge 2^d-2$. In degree at most three the function has the proposed form up to EA equivalence. At equality the partition function is unique up to an affine input permutation and output complementation. Consequently the first possible counterexample has **14 variables and degree four**.
 
-## What was known?
+### What was known?
 
 - [Edel and Pott, Example 1](https://doi.org/10.1007/978-3-642-10868-6_23), as quoted in [Polujan and Pott, Example III.6](https://arxiv.org/abs/2003.12308), give the Boolean cubic pair. [Wu, Wang and Hyun, Lemma III.1(iii)](https://arxiv.org/abs/2609.13968) give the scalar shear. The application here uses the same identity over an extension field to relabel every component simultaneously.
 - Wu, Wang and Hyun also give the Boolean family and its permutation, and prove the dimension and equality statement for the auxiliary algebra in Theorem IV.2.
@@ -42,7 +49,7 @@ The Boolean partition family of [Wu, Wang and Hyun](https://arxiv.org/abs/2609.1
 
 The strongest candidate contributions are the **sharp vectorial bound** and the **classification of the Boolean functions at equality**. The latter requires identifying the translation subgroup and evaluation functional after determining the algebra. Section 8 details the overlap. This AI-assisted research note has not been peer reviewed. No claim of priority is made.
 
-## Reproduce the checks
+### Reproduce the checks
 
 Use Python 3.10 or later with NumPy. From the repository root run
 

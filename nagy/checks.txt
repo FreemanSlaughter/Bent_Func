@@ -1,0 +1,11 @@
+(4,4): swap checked on 256 points, graph image verified
+F4: 1048576 maps, distance 8, agreement 8, nearest maps 2
+  Distance -> number of maps: {8: 2, 9: 48, 10: 312, 11: 2000, 12: 13452, 13: 61520, 14: 200504, 15: 396976, 16: 373762}
+G4: 1048576 maps, distance 9, agreement 7, nearest maps 64
+  Distance -> number of maps: {9: 64, 10: 256, 11: 2112, 12: 13312, 13: 61632, 14: 200448, 15: 396992, 16: 373760}
+(6,2): swap checked on 256 points, graph image verified
+F6: 16384 maps, distance 32, agreement 32, nearest maps 4
+  Distance -> number of maps: {32: 4, 34: 64, 38: 64, 40: 240, 42: 1024, 44: 1024, 46: 2944, 48: 5656, 50: 2880, 52: 1024, 54: 1088, 56: 240, 58: 128, 64: 4}
+G6: 16384 maps, distance 34, agreement 30, nearest maps 64
+  Distance -> number of maps: {34: 64, 38: 192, 42: 1152, 46: 6784, 50: 6720, 54: 1216, 58: 256}
+Maximum absolute Walsh coefficients of h, zs, h+zs: [16, 32, 8]
