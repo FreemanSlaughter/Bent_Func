@@ -1,0 +1,419 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{153953}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={A vectorial bent counterexample to the Liu--Mesnager--Chen conjecture}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Vectorial bent functions and affine agreement}
+\fancyhead[R]{\small\sffamily\color{ink}Nagy's Problem 1 \quad / \quad \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.035}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\B}{\mathbb F_2}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ag}{\operatorname{agr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\topic}[1]{\par{\Large\sffamily\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}}
+\newcommand{\sub}[1]{\par\medskip\textbf{\sffamily\color{ink}#1}\par}
+\newcommand{\sq}{\hfill\(\square\)}
+\begin{document}
+{\huge\sffamily\bfseries\color{ink}A vectorial bent counterexample\par}
+{\large\sffamily\color{sea}The Liu--Mesnager--Chen conjecture and Nagy's Problem 1\par}
+\medskip
+For a map $F:\B^n\to\B^m$ let $\ag(F)$ be its maximum agreement with an
+affine map. Then $d_H(F,\mathcal A)=2^n-\ag(F)$ counts whole output vectors
+that disagree. Nagy [1, Theorem 18] already gave counterexamples to the
+unrestricted conjecture of Liu, Mesnager and Chen [2]. The question addressed
+here is whether the equality in [1, Eq.\ (5)] holds for every vectorial bent map.
+
+\lead{Theorem 1.} Let $q=1024$, $K=\F_q$, $E=\F_{q^2}$, and take any
+$\lambda\in E^*$ that is not a fifth power. The quadratic function
+\[
+           \boxed{F:E\longrightarrow K,\qquad
+           F(x)=\Tr_{E/K}(\lambda x^5)}
+\]
+is vectorial bent, yet
+\[
+ \ag(F)\le 2033,\qquad
+ d_H(F,\mathcal A)\ge 1\,046\,543 >
+ (1-2^{-10})(2^{20}-2^{10})=1\,046\,529 .
+\]
+For instance take $E=\B[X]/(X^{20}+X^3+1)$ and $\lambda=X$ modulo this
+polynomial. The Gold trace family's bentness is known [3--5]. The issue here
+is whether the individual components can attain their best affine agreements
+simultaneously. Pages 2--4 give a self-contained proof of Theorem 1.
+
+\lead{Theorem 2.} For each $m\ge11$ there is a vectorial bent counterexample
+with $4m-2$ inputs. For $m\ge12$ the construction can be made explicit and
+quadratic. Pages 5--8 give these two arguments independently of Theorem 1.
+
+\sub{1 \quad The equality criterion}
+Put $N=2^n$ and $M=2^m$. Write $W_F(a,u)=\sum_x(-1)^{a\cdot F(x)+u\cdot x}$,
+using any nondegenerate binary pairings. Bentness means that
+$|W_F(a,u)|=\sqrt N$ for all $a\ne0$ and all $u$. For an affine map
+$A(x)=D(x)+b$ let $L$ be the adjoint of its linear part. Character
+orthogonality [1, Lemma 3] gives
+\[
+ \#\{x:F(x)=A(x)\}
+ =\frac{N+\sum_{a\ne0}(-1)^{a\cdot b}W_F(a,L(a))}{M}.
+\]
+If exactly $r$ of these $M-1$ signed Walsh coefficients are negative, then
+\[
+ \boxed{d_H(F,A)=(1-M^{-1})(N-\sqrt N)+\frac{2\sqrt N}{M}\,r .} \tag{1}
+\]
+Thus the proposed upper bound for bent functions requires some $L,b$ with
+$r=0$. For Theorem 1 we will show that $r\ge7$ for every $L,b$.
+\newpage
+\topic{2 \quad The trace example and its Walsh signs}
+Use $q,K,E,\lambda$ from Theorem 1. Write $\tr_E,\tr_K$ for absolute traces
+to $\B$, so $\tr_K(aF(x))=\tr_E(a\lambda x^5)$. The pairings are absolute
+traces of products. As $5\mid q+1$, the cyclic group $K^*$ is contained
+in $(E^*)^5$. For $a\in K^*$ put
+\[
+  d=\lambda a,\qquad \beta=d^{(q^2-1)/5}=\lambda^{(q^2-1)/5}\ne1.
+\]
+The component $Q_a(x)=\tr_E(d x^5)$ is quadratic. Its polar form is
+\[
+ Q_a(x+z)+Q_a(x)+Q_a(z)=\tr_E(x B_a(z)),\qquad
+ B_a(z)=d z^4+(dz)^{4^9}.
+\]
+Here $4^{10}=q^2$ and the trace is invariant under fourth powers.
+
+\sub{Inverting the polar form}
+Raising $B_a(z)=u$ to the fourth power and dividing by $d$ gives
+$(I+T)z=d^{-1}u^4$ with $T(z)=d^3 z^{16}$. Now
+$T^5(z)=d^{3(1+16+16^2+16^3+16^4)}z=\beta z$.
+Multiplying by $I+T+\cdots+T^4$ gives a unique solution
+\[
+ z=B_a^{-1}(u)=\frac1{1+\beta}
+      \sum_{\ell\in J}d^{-e_\ell}u^{4^\ell},\quad
+ J=\{1,3,5,7,9\},\quad e_\ell=\frac{4^\ell+1}{5}.                 \tag{2}
+\]
+Indeed $T^i(d^{-1}u^4)$ has exponent $(16^i-1)/5-16^i=-e_{2i+1}$ on $d$.
+
+\sub{The sign at zero}
+Translating the Walsh sum by $z$ gives
+$W_F(a,u)=(-1)^{Q_a(z)}W_F(a,0)$. Parseval forces every magnitude to be
+$q$, proving bentness. Also $F(x)=0$ implies $\lambda x^5\in K$ since
+$\Tr_{E/K}(y)=y+y^q$. Thus $x=0$, by the fifth-power condition.
+Orthogonality gives $q^2+\sum_{a\ne0}W_F(a,0)=q\,|F^{-1}(0)|=q$.
+All $q-1$ summands must equal $-q$.
+
+\sub{The sign at a general frequency}
+Take $t\in\F_{16}\subset E$ with $t+t^4=1$, possible by surjectivity
+of the trace to $\F_4$. Then $t+t^q=1$ as well. Evaluate the polar form
+at $x=tz$ to obtain $Q_a(z)=\tr_E(tzu)$, since $t+t^4=1$. Substituting
+$u=L(a)$ in (2), the negative sign indicator for a given affine map is
+\begin{align*}
+ P(a)&=1+\tr_K(ba)+h(a)\quad\text{in }\B,\\
+ h(a)&=\tr_E\left(\frac{t}{1+\beta}
+       \sum_{\ell\in J}(\lambda a)^{-e_\ell}L(a)^{1+4^\ell}\right).
+                                                               \tag{3}
+\end{align*}
+In particular $r$ in (1) is the number of $a\in K^*$ with $P(a)=1$.
+\newpage
+\topic{3 \quad Why simultaneous agreement is impossible}
+Every binary linear map $L:K\to E$ has a unique expression
+\[
+                 L(a)=\sum_{i=0}^{9} b_i a^{2^i},\qquad b_i\in E .
+\]
+Indeed the polynomials are additive, their degrees are less than $q$, and
+their number $2^{200}$ is the number of linear maps. The output offset
+$b\in K$ in (3) is separate from the $b_i$.
+
+Regard the function $P$ on $K^*$ as a polynomial over $E$ with exponents
+reduced modulo $q-1=1023$. This representation of degree at most 1022 is
+unique by the root bound. Before applying the trace in (3), the term
+indexed by $(\ell,i,j)$ has exponent
+\[
+        R(\ell,i,j)=2^i+2^{j+2\ell}-e_\ell\pmod{1023}.            \tag{4}
+\]
+Taking the trace doubles exponents repeatedly. Let $C(s)$ denote the orbit
+of $s$ under doubling modulo 1023. The following table lists \emph{all}
+triples with $R(\ell,i,j)\in C(s)$. Section 4 verifies the arithmetic.
+\begin{center}
+\begin{tabular}{rcl}
+\toprule
+$s$ & $|C(s)|$ & $(\ell,i,j)$ \\
+\midrule
+183 & 10 & $(5,5,5)$ \\
+51  & 10 & $(3,5,9),\ (5,7,7),\ (7,9,5)$ \\
+0   & 1  & $(1,9,7),\ (9,7,9)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The offset term $\tr_K(ba)$ is supported on $C(1)$, disjoint from all
+three orbits. For example, $R(5,5,5)=882$ and $882\cdot2^6\equiv183$
+modulo 1023, whereas $R(5,7,7)=51$.
+
+\sub{Why a diagonal term survives the trace}
+For $\ell=5$ and $i=j$, the coefficient inside $\tr_E$ is
+$t c b_i^{q+1}$ with $c=\lambda^{-205}/(1+\beta)$. Since
+$\lambda^{205(q-1)}=\beta$ and $\beta^q=\beta^{-1}$, one has
+$c^q=c\ne0$. Thus $c b_i^{q+1}\in K$ and the term reduces to
+\[
+           \tr_K\big(c b_i^{q+1}a^{R(5,i,i)}\big)
+\]
+by $t+t^q=1$. On an orbit of length ten this has ten distinct monomials,
+each with nonzero coefficient if $b_i\ne0$.
+
+\sub{Three incompatible coefficients}
+Suppose $P$ vanished identically. The first row forces $b_5=0$ by the
+diagonal calculation. In the second row the two off-diagonal terms now
+vanish, so $b_7=0$. Both triples in the third row involve $b_7$. Thus
+$h$ has zero constant coefficient, leaving the constant $1$ in $P$.
+This contradiction already proves strict failure of the conjecture.
+\newpage
+\topic{4 \quad The distance gap and the finite certificate}
+\lead{Six missing exponents.} The same calculation as for the three
+orbits shows that the union of all possible exponents of $P$ misses
+\[
+                   592,\ 593,\ 594,\ 595,\ 596,\ 597 .
+\]
+Multiply $P(a)$ by $a^{425}$ and reduce the exponents again modulo 1023.
+The missing block moves to $1017,\ldots,1022$. Thus the resulting
+polynomial has degree at most 1016. It is nonzero by Section 3, and so
+it has at most 1016 roots on $K^*$. Consequently
+\[
+        r\ge1023-1016=7,\qquad
+        \ag(F)\le2047-2\cdot7=2033 .
+\]
+Equation (1) gives the claimed distance lower bound. This concludes the
+proof of Theorem 1. \sq
+
+\sub{Reproducing the arithmetic}
+Only $5\cdot10^2=500$ triples occur in (4). The five values of $e_\ell$
+modulo 1023, in increasing order of $\ell$, are $1,13,205,208,256$.
+The following complete calculation produces the table on page 3 and
+checks the missing block. All powers here are ordinary integer powers.
+\begin{verbatim}
+def orbit(s):
+    return {(s << k) % 1023 for k in range(10)}
+
+rows = {183: [], 51: [], 0: []}
+support = orbit(1) | {0}
+for ell in (1, 3, 5, 7, 9):
+    e = (4**ell + 1) // 5
+    for i in range(10):
+        for j in range(10):
+            r = (2**i + 2**(j + 2*ell) - e) % 1023
+            support.update(orbit(r))
+            for s in rows:
+                if r in orbit(s):
+                    rows[s].append((ell, i, j))
+print(rows)
+assert all(len(orbit(s)) == 10 and not orbit(s) & orbit(1)
+           for s in (183, 51))
+assert not support.intersection(range(592, 598))
+\end{verbatim}
+The accompanying \texttt{Certificate.lean} proves the table and missing
+block by kernel reduction with Lean 4.19.0. Both theorems report no axioms.
+The supporting \texttt{verify.py} checks the arithmetic independently
+and tests the field realization. In particular, the residue of $X$ in
+the displayed quotient on page 1 runs through all $2^{20}-1$ nonzero
+classes under multiplication. Hence the quotient is a field and this
+element is primitive. The proof for general $\lambda$ does not require
+a choice of field representation.
+\newpage
+\topic{5 \quad A construction with arbitrary functions}
+We now prove Theorem 2. Put $K=\F_q$, $q=2^m$, and use $\tr$ for the
+absolute trace. Choose $\kappa\in K$ with $\tr(\kappa)=1$ and write
+$T=\ker\tr$. For arbitrary maps $H,G:K\to K$, define
+\[
+ \boxed{F(x,z,y,w)=\kappa\sqrt{xz}+xy+zw+H(x)+G(z),}
+ \qquad (x,z,y,w)\in K^2\times T^2.                               \tag{5}
+\]
+The square root is the unique square root in $K$. The input dimension
+is $n=4m-2$.
+
+\sub{A Walsh sum with four surviving terms}
+Fix an affine approximation. For mask $v\in K^*$ its Boolean component
+can be written as
+\[
+        \tr\big(C(v)x+D(v)z+A(v)y+B(v)w+vb\big),
+\]
+with binary linear $A,B,C,D:K\to K$ and $b\in K$. Indeed, the dual
+of $T$ identifies with $K/\B$ under the trace pairing, and the two
+linear maps into that quotient admit linear lifts.
+
+Summing first over $y,w$ in the signed Walsh sum gives a factor
+$(q/2)^2$ and leaves just the four pairs
+\[
+    x_i=(A(v)+i)/v,\qquad z_j=(B(v)+j)/v,\qquad i,j\in\B .
+\]
+Write $p_{ij}$ for the binary phase
+\[
+ p_{ij}=\tr\big(\kappa^2(A(v)+i)(B(v)+j)
+                 +vH(x_i)+vG(z_j)+C(v)x_i+D(v)z_j+vb\big).
+\]
+Here we squared the square-root term inside the absolute trace. As
+$\sum_{i,j}p_{ij}=\tr(\kappa^2)=1$, the phase has the form
+\[
+      p_{ij}=R+iU+jV+ij,
+      \qquad R=p_{00},\quad U=p_{10}+p_{00},\quad V=p_{01}+p_{00}.
+\]
+Summing the four signs gives $2(-1)^{R+UV}$. The Walsh magnitude is
+$2(q/2)^2=2^{n/2}$. Every input frequency can occur at a fixed $v\ne0$,
+since $A,B,C,D$ can take arbitrary values there. Hence every member of (5)
+is bent and the indicator of a negative signed Walsh coefficient is
+\[
+                              P(v)=R+UV .                        \tag{6}
+\]
+
+\sub{A choice of one endpoint}
+The bit $U$ depends on $H$ through $\tr(v(H(x_0)+H(x_1)))$ and is
+independent of $G$. Once $H$ is fixed, the contribution of $G$ to (6)
+is exactly $\tr(vG(z_U))$. In the other direction, once $G$ is fixed,
+the contribution of $H$ is $\tr(vH(x_V))$. This observation will allow
+a uniform probability estimate for any fixed affine approximation.
+\newpage
+\topic{6 \quad Counterexamples for every $m\ge11$}
+Choose all values of $H$ and $G$ independently and uniformly from $K$.
+For a fixed affine map form two graphs $X,Z$ on separate copies of $K$.
+Each $v\ne0$ gives the edges $\{x_0,x_1\}$ and $\{z_0,z_1\}$ from
+Section 5. The endpoint difference $1/v$ identifies the edge in either
+graph. At a vertex $x$ in $X$, the incident masks together with zero
+are the subspace $\{v:A(v)+xv\in\B\}$. Its dimension $s_x$ is at least
+one since the target quotient has dimension $m-1$. The same holds in $Z$.
+
+For each vertex write $d_x=2^{s_x}-1$ for its degree, $w_x=1/d_x$ and
+$\alpha_x=s_x/d_x$. At a leaf both weights are 1. Elsewhere
+$w_x\le1/3$ and $2w_x\le\alpha_x\le1$. Any $k$ incident masks have binary
+rank at least $\log_2(k+1)\ge k\alpha_x$ by concavity.
+
+\sub{Bounding the probability for a fixed affine map}
+Condition on $H$. Requiring all $P(v)=0$ imposes trace equations on the
+independent $G(z)$ at the selected vertices $z_U$. The rank bound gives
+conditional probability at most $\prod_v 2^{-\alpha_{z_U}}$.
+Now freeze only the values of $H$ at nonleaves. Every $X$-edge with a
+leaf has an independent fair choice of $U$ because a fresh uniform value
+of $H$ occurs only on that edge. All other choices are fixed.
+
+Consequently the probability is at most $2^{-\sum_v c_v}$, where for
+$a=\alpha_{z_0}$ and $b'=\alpha_{z_1}$ one may take
+\[
+ c_v=\begin{cases}
+ -\log_2((2^{-a}+2^{-b'})/2),&\text{if the $X$-edge has a leaf},\\
+ \min(a,b'),&\text{otherwise}.
+ \end{cases}
+\]
+The first value is at least $(a+b')/3$ by concavity and the four corners
+of $[0,1]^2$, and equals 1 when $a=b'=1$. Interchanging $X,Z$ gives
+another exponent $c'_v$. The larger total exponent is at least the mean.
+
+\lead{Edge estimate.} If $W$ sums $w$ over the four endpoints, then
+$(c_v+c'_v)/2\ge(W-1)/3$. If one edge has two leaves, one cost is 1
+and the other is at least a third of the sum of the other two $\alpha$'s.
+If those two endpoints include a leaf this gives
+$\tfrac12+(1+2w)/6=(2+w)/3$ for a remaining nonleaf of weight $w$.
+If both are nonleaves the bound is even stronger. Two pairs of leaves
+give equality. If both edges have one leaf and the other weights are $u,v'$,
+the mean is at least $(1+u+v')/3$. With just one leaf and nonleaf weights
+$u$ on its edge and $v',w$ opposite, the mean is at least
+$u+(v'+w)/3$. With no leaves the two minima of the pairs of weights sum
+to at least $W-2/3$, and the mean is at least that sum and at least zero.
+
+Each vertex contributes $d_xw_x=1$, so $\sum W=2q$ and the total exponent is at least
+$(q+1)/3$. A union bound over $2^{m(4m-1)}$ affine maps gives probability
+at most $2^{m(4m-1)-(2^m+1)/3}<1$ for $m\ge11$, since $3m(4m-1)<2^m$
+at 11 and the left side grows by a factor below two. This proves existence. \sq
+\newpage
+\topic{7 \quad An explicit quadratic family for $m\ge12$}
+In (5) take $H(x)=x^{20}$ and $G(z)=z^{36}$. The resulting function
+is quadratic over $\B$ since $20=4+16$, $36=4+32$ and squaring and
+square roots are binary linear. We will exhibit a coefficient of (6)
+that always equals 1.
+
+\sub{Expanding the three terms}
+Suppress the argument $v$ of $A,B,C,D$. The phases on page 5 give
+\begin{align*}
+ U&=\tr\big(v^{-19}(1+A^4+A^{16})+\kappa^2 B+C/v\big),\\
+ V&=\tr\big(v^{-35}(1+B^4+B^{32})+\kappa^2 A+D/v\big),\\
+ R&=\tr\big(v^{-19}A^{20}+v^{-35}B^{36}+\kappa^2 AB
+                              +(CA+DB)/v+vb\big).
+\end{align*}
+As in Section 3, work modulo $h=2^m-1$ in the exponents. Let
+$L=\{2^i:0\le i<m\}$, and for sets of residues write $Y+Z$ for
+the set of all sums and $Y-Z$ for all differences. For $e=-19,-35$ put
+\begin{align*}
+ S_e&=\{e\,2^i:0\le i<m\},\\
+ O_e&=L\cup(L-L)\cup(S_e+L),\qquad T_e=S_e\cup O_e,\\
+ D_e&=L\cup(L+L)\cup(L+L-L)\cup(S_e+L+L).
+\end{align*}
+Each binary linear map has exponents in $L$. Absolute trace closes the
+exponents under doubling, and all the listed sets are already closed.
+Hence $U$ is supported in $T_{-19}$, $V$ in $T_{-35}$, and $R$ in
+$D_{-19}\cup D_{-35}$. In each of $U,V$ the set $S_e$ comes from the
+fixed term $\tr(v^e)$ and the other terms have support in $O_e$.
+
+\sub{An unavoidable coefficient}
+Set $d=-19-35\cdot32=-1139$ modulo $h$. We use the following facts,
+proved on page 8, for every $m\ge12$.
+\begin{align*}
+ |S_e|&=m,\qquad S_e\cap O_e=\varnothing
+                      &&(e=-19,-35),\\
+ d&\notin D_{-19}\cup D_{-35},\\
+ T_{-19}&\cap\{d-u:u\in T_{-35}\}=\{-19\}.                     \tag{7}
+\end{align*}
+It follows that $v^d$ receives exactly one contribution to $R+UV$, from
+$v^{-19}$ in $U$ times $v^{-35\cdot32}$ in $V$, each with coefficient 1.
+The resulting polynomial with exponents reduced modulo $h$ cannot vanish
+on all $h$ nonzero field elements. Thus every affine map has at least one
+negative sign. By (1) the distance exceeds the proposed bound by at least
+$2\sqrt N/M=2^m$ for this family.
+\newpage
+\topic{8 \quad Verifying the exponent sets in all dimensions}
+\lead{Finite part.} For $12\le m\le50$ the function
+\texttt{explicit\_family} in \texttt{verify.py} checks (7) by forming
+the indicated sets of integer residues. For instance at $m=12$ the two
+$T_e$ have size 265, the two $D_e$ have sizes 1159 and 1153, and $d=2956$.
+The intersection in the last line of (7) is $\{4076\}$.
+
+\sub{Reducing a putative failure to a smaller dimension}
+Suppose a failure occurs at $m\ge51$. Expand the offending representation
+using the set definitions on page 7. It gives a congruence
+\[
+       \sum_{i=1}^s c_i 2^{j_i}=0\pmod{2^m-1},
+       \qquad s\le5,\quad \sum_i |c_i|\le1195 .
+\]
+Indeed a collision within $S_e$ uses two terms, and one with $O_e$
+uses at most three. A representation of $d$ in $D_e$ uses the target
+$1139\cdot 2^0$ and at most three other terms. A pair summing to $d$ uses
+the same target and at most two terms from each $T_e$. The absolute
+coefficient sum is bounded by $1139+19+35+2$. In all cases keep the
+individual terms, even those that cancel. In particular the target
+position is retained.
+
+Place the occupied exponents on the circle of $m$ positions. Some
+consecutive occupied positions have forward distance at least
+$\lceil m/5\rceil\ge11$ (use $m$ for a single position).
+Cyclically rotate so the gap ends at zero. Rotation multiplies the sum
+by a power of two modulo $2^m-1$. All indices are now at most $m-11$,
+so the absolute sum is at most $1195\cdot2^{m-11}<2^m-1$. The rotated
+integer sum must therefore equal zero exactly.
+
+Delete one empty position in this last gap. The rotated sum is unchanged,
+hence also vanishes modulo $2^{m-1}-1$. Rotate back on the shorter
+circle, restoring the target to zero when present. The same types of terms
+are available and distinct indices remain distinct. If a term from $O_e$
+becomes a fixed term in $S_e$, their intersection already gives a failure.
+A spurious pair of fixed terms cannot
+become the permitted pair with indices $0,5$ in the two $S_e$. The
+forward distance from the target to the second index would have to shrink
+from 6 to 5, but an arc between occupied positions containing the deletion
+has length at least 11. Thus a failure persists at $m-1$, contradicting
+the finite checks by descent. This proves (7) and Theorem 2. \sq
+
+\sub{References}
+{\small
+[1] G. P. Nagy, \href{https://doi.org/10.1007/s12095-025-00808-4}{\emph{On the minimum Hamming distance between vectorial Boolean and affine functions}}, Cryptography and Communications \textbf{17} (2025), 1703--1720.\par
+[2] J. Liu, S. Mesnager and L. Chen, \href{https://doi.org/10.1007/s12095-015-0176-z}{\emph{On the nonlinearity of S-boxes and linear codes}}, Cryptography and Communications \textbf{9} (2017), 345--361.\par
+[3] D. Dong, X. Zhang, L. Qu and S. Fu, \emph{A note on vectorial bent functions}, Information Processing Letters \textbf{113} (2013), 866--870.\par
+[4] Y. Xu and C. Wu, \href{https://eprint.iacr.org/2015/077}{\emph{On the Existence and Constructions of Vectorial Boolean Bent Functions}}, Cryptology ePrint Archive, Report 2015/077.\par
+[5] L. Lapierre, \emph{Vectorial Bent Functions in Characteristic Two}, MSc thesis, Simon Fraser University (2016), Theorem 2.2.11 and preceding discussion.\par}
+\end{document}

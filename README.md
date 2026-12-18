@@ -1,5 +1,17 @@
 # Boolean functions and affine equivalence
 
+## Counterexamples to Nagy’s Problem 1 for vectorial bent functions
+
+**For every output dimension $m\ge 10$, there is a vectorial bent function farther from every affine map than the Liu–Mesnager–Chen conjecture allows.** [Nagy’s Theorem 18](https://doi.org/10.1007/s12095-025-00808-4) already disproved the unrestricted conjecture. The [follow-up paper](bent-case/bent-counterexample.pdf) disproves the equality in his Equation (5) for the bent case, including a quadratic example with 20 inputs and 10 outputs.
+
+The conjectured equality requires a single affine map to approximate all nonzero Boolean components optimally at once. In the 20-input example, every affine map falls short on at least seven components. It can agree on **at most 2,033 inputs**, while the conjecture requires **2,047**.
+
+[Read the proof](bent-case/bent-counterexample.pdf) · [Constructions and scope](bent-case/) · [Lean arithmetic certificate](bent-case/Certificate.lean) · [Python verification](bent-case/verify.py)
+
+The [small-dimension results](problem1/) establish equality for bent functions with one, two or three output bits. The cases $4\le m\le9$ remain unresolved in these notes.
+
+## Other results
+
 - **[Affine agreement in small dimensions](problem1/)** · Nagy's Problem 1. Six inputs are minimal for a counterexample when the output dimension is unrestricted. The note proves the conjecture for two outputs and equality for three-output vectorial bent maps. [Paper](problem1/nagy-problem-1.pdf) · [Lean certificate](problem1/Certificate.lean)
 - **[Distance to affine maps is not CCZ-invariant](nagy/)** · Nagy's Problem 2. Includes a minimal four-input counterexample, a sharp asymptotic bound, Lean proofs of both examples and exhaustive checks. [Paper](nagy/affine-distance.pdf)
 - **[Bent functions with isomorphic translation designs](bent-designs.pdf)** · Polujan–Pott Problems V.1 and V.2. The results and reproduction instructions follow below.

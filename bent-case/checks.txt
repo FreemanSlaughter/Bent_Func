@@ -1,0 +1,8 @@
+degree 183 receives [(5, 5, 5)]
+degree  51 receives [(3, 5, 9), (5, 7, 7), (7, 9, 5)]
+degree   0 receives [(1, 9, 7), (9, 7, 9)]
+Support bound 786 residues. Degree after shift 1016.
+At least 7 negative signs, at most 2033 agreements, distance at least 1046543.
+Field period 1048575. Fiber at 0 has size 1, all other fibers size 1025.
+Polar inverse and phase checks on basis vectors: 20460.
+Two-variable support checks passed for every m from 12 through 50.

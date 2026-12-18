@@ -16,7 +16,11 @@ Distance counts inputs on which the entire output differs from the best affine a
 | Two outputs | The inequality holds for every map. Equality characterizes vectorial bent maps. | 3–5 |
 | Three outputs | Every vectorial bent map attains equality. | 6 |
 
-The six-input example has twelve output bits. The minimum input dimension under a restriction such as $m=n$ is a separate question. The note leaves the general three-output inequality and the bent case with four or more outputs unresolved.
+The six-input example has twelve output bits. The minimum input dimension under a restriction such as $m=n$ is a separate question. This note leaves the general three-output inequality unresolved.
+
+## Follow-up on vectorial bent functions
+
+The [second paper](../bent-case/bent-counterexample.pdf) answers the general bent question left open in this note. **Counterexamples exist for every $m\ge10$.** Its 20-input, 10-output example is quadratic and exceeds the proposed distance by at least 14. Together, the two papers leave $4\le m\le9$ unresolved for bent functions. See the [proof outline and verification files](../bent-case/).
 
 ## Reproduce the checks
 
