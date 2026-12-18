@@ -1,0 +1,448 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{143D59}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea]{hyperref}
+\hypersetup{pdftitle={Bent functions with isomorphic translation designs}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Bent functions and translation designs}
+\fancyhead[R]{\small\sffamily\color{ink}Research note \quad / \quad \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.04}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\M}{\mathfrak m}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\topic}[1]{\par{\Large\sffamily\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\labeltext}[1]{\textbf{\color{sea}#1}}
+\newcommand{\sub}[1]{\par\medskip\textbf{\sffamily\color{ink}#1}\par}
+\newcommand{\partn}{\operatorname{Part}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\sq}{\hfill\(\square\)}
+\begin{document}
+{\huge\sffamily\bfseries\color{ink}Bent functions with isomorphic\\[3pt] translation designs\par}
+{\large\sffamily\color{sea}Two questions of Polujan and Pott \quad / \quad Section V of [1]\par}
+\medskip
+\labeltext{V.1 has a positive answer.} There are vectorial bent maps of binary degrees
+two and three with isomorphic graph developments. A pair on twelve bits with two
+output bits attains a sharp bound for comparison with a quadratic map.
+
+\labeltext{V.2 fails in the necessity direction.} The Boolean degree-four example on
+fourteen bits below is the first counterexample in the family of Wu, Wang and Hyun
+[2], written in symmetric coordinates. We show that fourteen is minimal and that the
+example is unique at that dimension up to affine input change and complementation.
+
+\sub{1 \quad An explicit vectorial pair}
+Let $K=\F_{2^m}$ with $m\ge2$. For $x,y\in K^3$ put
+\[
+ Q(x,y)=x\cdot y,\qquad F(x,y)=x\cdot y+y_1 y_2 y_3.
+\]
+These are maps $\F_2^{6m}\to\F_2^m$ after a choice of binary basis. Use $m=2$ and
+$K=\F_2[t]/(t^2+t+1)$ for the twelve-bit example. Define
+\[
+ H(y)=(y_2y_3,y_1y_3,y_1y_2),\qquad \phi(x,y)=(x+H(y),y).
+\]
+This extends the Boolean shear in [2, Lemma III.1(iii)] to $K$.
+The permutation $\phi$ is an involution. The eight terms in the expansion of
+$\prod_i(y_i+b_i)$ give $(H(y)+H(b))\cdot(y+b)$. Consequently
+\begin{equation}
+ \boxed{\quad F(u+v)=Q(\phi(u)+\phi(v)) \quad\text{for all }u,v\in K^6.\quad}
+\end{equation}
+In the graph development of $F$, point $(u,z)$ lies in the block with translation
+label $(v,w)$ exactly when $z+w=F(u+v)$. Applying $(u,z)\mapsto(\phi(u),z)$ to
+both points and block labels gives an incidence isomorphism by (1).
+
+\labeltext{Bentness.} A vectorial map is bent if every nonzero binary linear
+functional $\lambda$ on its output gives a bent Boolean component. For either map,
+in the Walsh sum of $\lambda(x\cdot y+g(y))$ at binary frequency $(a,b)$,
+summing over $x$ gives zero unless $\lambda(x\cdot y)=a(x)$ for all $x$.
+Exactly one $y$ works by nondegeneracy of this pairing. The magnitude is $2^{3m}$,
+as required.
+
+\labeltext{Inequivalence.} Each nonzero component of $Q$ has degree two. For $F$,
+taking differences along the three separate $y$ coordinates with increments
+$r,s,t$ gives $\lambda(rst)$, which can be one. Multiplication is binary bilinear,
+so the degree is exactly three. Invertible affine input and output changes and
+addition of an affine map preserve degree above one. Thus the maps are
+extended-affine (EA) inequivalent. \sq
+
+\sub{Which designs are compared?}
+Problem V.1 asks whether the isomorphism relation for vectorial graph
+developments can be strictly coarser than EA equivalence. Problem V.2 asks
+whether a Boolean bent function has a 2-transitive \emph{support} development
+exactly when it is EA equivalent to $x\cdot y+g(y)$ with $\deg g\le3$.
+These use different incidence tests. Identity (1) is stronger than required
+for V.1 and has a Boolean counterpart that directly treats V.2.
+\newpage
+\topic{2 \quad One construction for both problems}
+Write $D=[d]$ for $d\ge3$ and introduce one $K$-coordinate $z_S$ for each
+nonempty proper subset $S$ of $D$. Here $K=\F_{2^m}$, now allowing $m=1$.
+Let $\partn(S)$ be the set of unordered partitions into nonempty blocks. Define
+\[
+ P_S(z)=\sum_{\pi\in\partn(S)}\prod_{A\in\pi}z_A,\qquad
+ \Phi(z)=(P_S(z))_{\varnothing\ne S\subsetneq D},
+\]
+\[
+ f_d(z)=\sum_{\substack{\pi\in\partn(D)\\|\pi|\ge2}}\prod_{A\in\pi}z_A,
+ \qquad q_d(z)=\sum_{\{S,D\setminus S\}}z_S z_{D\setminus S}.
+\]
+The last sum counts each complementary pair of nonempty sets once.
+The map $\Phi$ is triangular by increasing subset size, with $P_S=z_S$ plus
+terms in smaller sets. In particular it is a permutation.
+
+\labeltext{Partition identity.} For all $z,w$ one has
+\begin{equation}
+ \boxed{ f_d(z+w)=q_d(\Phi(z)+\Phi(w)). }
+\end{equation}
+Indeed, a partition into $k\ge2$ blocks contributes to $q_d(\Phi(z))$ once
+for each division of its blocks into two unordered nonempty groups.
+There are $2^{k-1}-1$ such divisions, an odd number. For the mixed terms of
+the right side, each coloring of the blocks by $z$ and $w$ using both colors
+occurs exactly once, since the two unions of color classes determine the
+complementary pair. These are precisely the terms in the left side. \sq
+
+Every nonzero component of $q_d$ is a nondegenerate quadratic. For $f_d$,
+the coordinates containing $d$ occur linearly, with coefficients $P_S$ on the
+complementary nonempty sets $S\subseteq[d-1]$. These coefficients form a
+permutation by triangularity. The Walsh argument on page 1 applies unchanged.
+The all-singleton partition gives degree $d$ in every nonzero component, by
+taking differences in its $d$ separate coordinates. This yields
+\[
+                    n=m(2^d-2)
+\]
+binary inputs. For $d=3$ it gives page 1. For $m=1$ the description by the
+block containing $d$ identifies $f_d$ with the family in [2, Theorem I.6],
+with their parameter $t=d-1$.
+
+\sub{The Boolean counterexample}
+For $m=1$, (2) identifies the support developments, whose incidence tests
+are $f_d(z+w)=1$ and $q_d(\Phi(z)+\Phi(w))=1$. The quadratic design is
+2-transitive. Indeed translations act transitively, and every linear map $L$
+preserving the polar form of $q_d$ permutes the blocks. The difference
+$q_d(Lx)+q_d(x)$ is linear, hence equals the polar pairing with some $a$.
+Thus $q_d(Lx)=q_d(x+a)+q_d(a)$, where $q_d(a)=0$ by the unequal weights
+of $q_d$ and its complement. The symplectic group is transitive on nonzero
+vectors by extending each to a symplectic basis.
+
+For $D=[4]$, abbreviating singleton subscripts, the example is
+\[
+ f_4(z)=q_4(z)+\sum_{1\le i<j\le4}z_i z_j z_{D\setminus\{i,j\}}
+                  +z_1 z_2 z_3 z_4.
+\]
+Degree four rules out EA equivalence to $x\cdot y+g(y)$ with $\deg g\le3$.
+\newpage
+\topic{3 \quad A sharp bound for comparison with a quadratic map}
+\labeltext{Theorem 1.} Let $F:V=\F_2^n\to W=\F_2^m$ be bent of degree $d\ge3$.
+If its graph development is isomorphic to that of a quadratic bent map $Q$ of the
+same dimensions, then
+\[
+                         \boxed{n\ge m(2^d-2).}
+\]
+Section 2 attains the bound for all $m,d$ in this range.
+
+\sub{Step 1 \quad Recover a common space of functions from incidence}
+Write $\Delta_a F(y)=F(y+a)+F(y)$ and
+$B_F(x,y)=F(x+y)+F(x)+F(y)+F(0)$.
+For every $a\ne0$, $\Delta_a F$ takes each value $2^{n-m}$ times. Indeed every
+nonzero component has balanced derivatives in nonzero directions, since the
+Fourier transform of its sign autocorrelation is its squared Walsh spectrum,
+which is constant. Fourier inversion on $W$ gives the asserted counts.
+
+Two distinct points $(x,z),(x',z')$ have no common block if $x=x'$, and otherwise
+have $2^{n-m}$ common blocks by the derivative counts. The same holds for two
+block labels by symmetry. An isomorphism therefore permutes fibers on both
+sides. Write $a,b$ for the induced input permutations. We may center both at zero
+by replacing $Q(t)$ by $Q(t+a(0)+b(0))$ and translating $a,b$ accordingly.
+This leaves the quadratic polar form $B_Q$ unchanged.
+
+Relabel outputs within fibers by $z\mapsto z+F(x)$ and
+$w\mapsto w+F(y)+F(0)$. Incidence becomes $z+w=B_F(x,y)$. Normalize the target
+in the same manner. If $\sigma_x,\tau_y$ are the resulting permutations on
+output labels, then
+\[
+ z+w=B_F(x,y)\quad\Longleftrightarrow\quad
+ \sigma_x(z)+\tau_y(w)=B_Q(a(x),b(y)).
+\]
+Putting $x=0$ or $y=0$ shows all these permutations equal a single $\tau$.
+Since $B_F$ takes every value, $\tau(z+t)+\tau(z)$ depends only on $t$.
+Hence $L(t)=\tau(t)+\tau(0)$ is linear and invertible, and
+\[
+                    L B_F(x,y)=B_Q(a(x),b(y)).
+\]
+For every nonzero $\lambda\in W^*$ the scalar form $\lambda L^{-1}B_Q$ is
+nondegenerate by bentness. Consequently the rows of $\lambda B_F$ range over
+the \emph{same} $n$-dimensional binary space
+\[
+ U=\{\ell\circ b:\ell\in V^*\}
+   =\{\lambda B_F(x,\cdot): x\in V\}.
+\]
+In particular, for any nonempty list of directions the function
+\[
+ y\longmapsto \Delta_{v_1}\cdots\Delta_{v_k}(\lambda F)(y)
+                 +\Delta_{v_1}\cdots\Delta_{v_k}(\lambda F)(0)
+\]
+belongs to $U$. It is the sum of the rows indexed by the subset sums of the
+directions, counted with multiplicity.
+
+\sub{A computational criterion}
+Conversely, stack the binary matrices $\lambda B_F$ for a basis of $W^*$.
+If this stack has rank $n$, the graph development is isomorphic to a quadratic
+one. Indeed each nonzero component has $2^n$ distinct rows, since coincident
+rows would give a constant derivative. Thus its rows fill the common span.
+Choose a basis $b_1,\ldots,b_n$ of that span. The map $b(y)=(b_i(y))_i$ is
+bijective by column distinctness and symmetry. In these coordinates every
+$\lambda B_F$ is linear in each variable and zero on the diagonal. Hence
+$B_F(x,y)=B(b(x),b(y))$ for an alternating bilinear map $B$ with nonsingular
+components. The quadratic map $\sum_{i<j}B(e_i,e_j)u_i u_j$ has polar $B$ and
+is bent. The normalized incidence test above gives the isomorphism. \sq
+\newpage
+\topic{4 \quad Counting independent differences}
+\sub{Step 2 \quad Compare the highest derivatives}
+Let $T_\lambda(v_1,\ldots,v_d)=\Delta_{v_1}\cdots\Delta_{v_d}(\lambda F)(0)$.
+This is symmetric, alternating and multilinear. Indeed the $d$ differences kill
+lower terms and replace each degree-$d$ monomial by a determinant in the
+direction coordinates over $\F_2$. Choose $\lambda_0$ with $T=T_{\lambda_0}\ne0$.
+
+The image of $x\mapsto T_\lambda(x,-,\ldots,-)$ is independent of nonzero
+$\lambda$. It consists of the $(d-1)$-fold differences at zero of members of $U$
+by Step 1. The radical is common too, since it consists of the vectors annihilating
+all forms in this image in one slot, by symmetry. Denote it by $R$ and work on
+$E=V/R$, so that each contraction map is injective. Comparing those maps
+gives invertible linear operators $C_\lambda$ on $E$ for $\lambda\ne0$ satisfying
+\[
+ T_\lambda(u,v,\ldots)=T(C_\lambda u,v,\ldots)=T(u,C_\lambda v,\ldots).
+\]
+The second equality follows from symmetry. Either $C_\lambda$ or its inverse
+can therefore be moved between any two slots of $T$ (substitute inverse images
+in both slots). We will use this without assuming distinct operators commute.
+
+\sub{Step 3 \quad Separate the subset sums}
+Choose $v_1,\ldots,v_d$ with $T(v_1,\ldots,v_d)=1$, using the same notation
+for vectors and their classes. For $\varnothing\ne I\subsetneq D=[d]$ let
+$\Delta_I=\prod_{i\in I}\Delta_{v_i}$. Consider the functions in $U$
+\[
+ h_{I,\lambda}(y)=\Delta_I(\lambda F)(y)+\Delta_I(\lambda F)(0),
+ \qquad \lambda\text{ running over a basis of }W^*.
+\]
+A relation would take the form $\sum_I h_{I,\mu_I}=0$ by linearity.
+Choose $I$ of smallest size $k$ with $\mu_I\ne0$. Apply $d-k$ more differences
+at zero. Terms with larger index sets vanish and the result is the identity
+\[
+ \sum_{|J|=k} T_{\mu_J}\big((v_j)_{j\in J},(w_i)_{i\notin I}\big)=0
+ \qquad\text{for every choice of }w_i.
+\]
+Take $w_i=v_i$ except for one $p\notin I$, where
+$w_p=C_{\mu_I}^{-1}v_p$ (choose any lift). The $I$ term is one.
+Every other nonzero term has $j\in J\setminus I$. If $j\ne p$ it has a
+repeated argument. If $j=p$, write this term using $T$ with $C_{\mu_J}$
+acting in a third slot, possible since $d\ge3$. Move $C_{\mu_I}^{-1}$ from
+the $w_p$ slot to that same third slot. Two copies of $v_p$ remain, so this term
+also vanishes. This contradiction proves independence and Theorem 1. \sq
+
+\labeltext{Scope.} Twelve bits are minimal for a quadratic versus nonquadratic
+vectorial pair with $m\ge2$. The proof does not exclude smaller EA-inequivalent
+pairs with both maps nonquadratic or both quadratic.
+\newpage
+\topic{5 \quad Why a Boolean counterexample needs fourteen bits}
+\labeltext{Theorem 2.} Let $f:\F_2^n\to\F_2$ be bent of degree $d$, with $n\ge6$,
+and suppose the development of its support has a 2-transitive automorphism group.
+Then $n\ge 2^d-2$. If $d\le3$, $f$ is EA equivalent to $x\cdot y+g(y)$ with
+$\deg g\le3$. If $n=2^d-2$, $f$ is $f_d$ of Section 2 up to an affine input
+permutation and a constant.
+
+\sub{From the design to an algebra}
+The sole classification input is Kantor's theorem [3], as applied in [1, Remark
+III.9 and Example III.10]. For the bent parameters, the 2-transitive symmetric
+design is the symplectic design or its complement. In particular the incidence
+matrix $(f(x+y))_{x,y}$ has binary rank $n+2$. For a nonsingular quadratic,
+this rank follows directly since translates span the function, all linear forms
+and the constant one, by first and second differences. Complementation gives
+the same calculation.
+
+The algebraic description below also appears in [4, Lemma 2].
+Let $V=\F_2^n$ and let its group algebra act by translations $T_v f(x)=f(x+v)$.
+Put
+\[
+ A=\F_2[V]/\Ann(f), \qquad \lambda(a)=(af)(0).
+\]
+Here $\Ann(f)$ consists of operators killing $f$. Thus $a\mapsto af$ identifies
+$A$ with the translate span and $\dim A=n+2$. The pairing $(a,b)\mapsto
+\lambda(ab)$ is nondegenerate, since testing against all $T_v$ gives every
+value of $af$.
+
+The ideal $\M$ generated by $1+T_v$ is nilpotent. It is generated by the $n$
+differences along a basis, each squaring to zero, and $A/\M=\F_2$.
+Every $a\in\M$ has $a^2=0$. By the degree of $f$, $\M^{d+1}=0$ and
+$\M^d=\langle s\rangle$ where $sf$ is the constant one. In fact
+$\Ann(\M)=\langle s\rangle$, since being killed by every difference means
+being constant.
+
+The units $1+\M$ form an elementary abelian group of order $2^{n+1}$.
+The translations form a subgroup $H$ of order $2^n$ missing $1+s$,
+since no nonzero derivative of a bent function is constant. Hence
+\[
+                         1+\M=H\times\langle1+s\rangle .
+\]
+
+\sub{The dimension bound}
+Apply [2, Theorem IV.2] to $\M$ with exponent $d$. We include the argument
+to identify a basis for the equality case.
+Choose $t_i=1+T_{v_i}$ for $1\le i\le d$ such that $t_1\cdots t_d=s$,
+using a nonzero $d$-fold difference. All $2^d$ monomials
+$t_S=\prod_{i\in S}t_i$, including $1$, are independent. Multiply a putative
+relation by $t_{D\setminus S}$ for an inclusion-minimal index $S$ in that
+relation. Only the term $t_S$ survives and gives $s\ne0$. Thus $2^d\le n+2$.
+\newpage
+\topic{6 \quad Low degree and the equality case}
+\sub{A large subspace of directions}
+As in [4, Proposition 5], we seek an ideal $J$ with $J^2=0$ and $\dim J=n/2+1$.
+Start with $J=\langle s\rangle$, or with $J=\M^2$ if $d\le3$ (then
+$\M^4=0$). The orthogonal complement of $J$ under $\lambda(ab)$ is
+$\Ann(J)$, since $J$ is an ideal and the pairing is nondegenerate.
+Thus $J\subseteq\Ann(J)$. If inclusion is strict, choose $a\in\Ann(J)\setminus J$
+such that $\M a\subseteq J$. Such a class exists in $\Ann(J)/J$ by taking
+the last nonzero image under successive powers of $\M$. Since $a$ kills
+$s$ it lies in $\M$, so $a^2=0$. Enlarging $J$ by $\langle a\rangle$
+preserves both the ideal and square-zero properties. At equality the dimension
+is half that of $A$.
+
+The input subspace $X=\{v:T_v\in H\cap(1+J)\}$ has dimension $n/2$,
+since $1+s\in1+J$ and $H$ has index two. All second differences along $X$
+vanish. In coordinates adapted to $X$ and a complement this gives
+\[
+                 f(x,y)=x\cdot\pi(y)+g(y).
+\]
+The map $\pi$ is a permutation, since $a\cdot\pi(y)$ is balanced for every
+nonzero $a$ by bentness. When $d\le3$, the choice $J\supseteq\M^2$
+also gives $J\M^2=0$. All third differences with one direction in $X$
+vanish, so $\pi$ is affine. An affine change of $y$ gives the claimed form.
+
+The sufficiency direction of V.2 holds [2, Theorem I.5]. Indeed, affine input
+changes preserve support developments up to isomorphism. An added linear term
+in $x$ is absorbed by translating $y$, with remaining terms absorbed in $g$.
+For each cubic monomial of $g$ use the shear on page 1 on its three indices.
+Adding those shears in the $x$ coordinates removes all cubics by (1). The
+remaining function is quadratic bent, so its design is 2-transitive. Thus any
+counterexample has $d\ge4$ and $n\ge14$.
+
+\sub{Uniqueness at the threshold}
+When $n+2=2^d$, the monomials form a basis, so $A$ is
+$\F_2[t_1,\ldots,t_d]/(t_1^2,\ldots,t_d^2)$. We can choose generators so that
+$1+t_S\in H$ for every nonempty proper $S$. Process sizes $k=d-1,\ldots,1$.
+If $|S|=k$ and $1+t_S\notin H$, choose $i\in S$ and replace
+\[
+                 t_i\ \longleftarrow\ t_i+t_{D\setminus(S\setminus\{i\})}.
+\]
+This change is invertible, being the identity in degree one modulo $\M^2$
+and triangular by degree. It adds $s$ to $t_S$ and fixes all other $t_R$
+with $|R|\ge k$ by repeated factors. Thus $1+t_S$ is multiplied by $1+s$
+and enters $H$, without disturbing any completed steps.
+
+The $n$ resulting units $1+t_S$ form a basis of $H$, since the least-degree
+terms in a nonempty product cannot cancel. Write $[s]$ for top coefficient
+in this basis of monomials. The functional $\lambda$ is $a\mapsto[s](wa)$
+for a unit $w$, by complementary monomial pairing and $\lambda(s)=1$.
+Write $w=h(1+s)^\epsilon$ for $h\in H$. Absorb $h$ by an input translation.
+Then in the new linear coordinates $z_S$ the function is
+\[
+       [s]\prod_{\varnothing\ne S\subsetneq D}(1+z_S t_S)+\epsilon
+                         = f_d(z)+\epsilon ,
+\]
+since exactly the partitions contribute. This proves Theorem 2. \sq
+\newpage
+\topic{7 \quad The Boolean rank criterion and finite checks}
+\labeltext{Corollary of [3] and [4, Theorem 1].} For a Boolean bent function on $n\ge6$ bits, the support
+development is 2-transitive if and only if the binary rank of $(f(x+y))_{x,y}$
+is $n+2$. Every such function belongs to the completed Maiorana--McFarland
+class by the ideal argument on page 6. The permutation $\pi$ need not be affine
+in higher degrees. The class membership also follows from [4, Proposition 5].
+
+\sub{Proof of the converse in the notation of Section 5}
+Assume the stated rank. The algebra on page 5 and its group decomposition
+used only this rank and bentness. Let $\chi:1+\M\to\F_2$ be the character
+with kernel $H$, written additively. On $E=\M/\langle s\rangle$ put
+\[
+       q(\bar a)=\lambda(a)+\chi(1+a),\qquad B(\bar a,\bar b)=\lambda(ab).
+\]
+These are well defined, since replacing $a$ by $a+s$ changes both summands
+of $q$ by one and does not change $ab$. The polar form of $q$ is
+$P(\bar a,\bar b)=\chi(1+ab)$ by $(1+a)(1+b)(1+ab)=1+a+b$.
+It is bilinear since $(1+ab)(1+ac)=1+a(b+c)$, and alternating since $a^2=0$.
+Both $P$ and $B$ are nondegenerate. For $a\in\M\setminus\langle s\rangle$,
+the ideal $a\M$ is nonzero and contains $s$ by taking its last nonzero product
+with powers of $\M$. Thus some $b\in\M$ has $ab=s$.
+
+The map $x\mapsto u_x=\overline{T_x+1}$ is bijective by the group decomposition.
+Take the invertible linear operator $C$ with $P(u,Cv)=B(u,v)$. Expansion gives
+\[
+ f(x+y)=f(0)+q(u_x)+q(u_y)+B(u_x,u_y)
+       =f(0)+q(u_x+C u_y)+q(u_y)+q(Cu_y).
+\]
+Every column has the same weight as the column at zero, and that weight differs
+from half the length. Hence $q(u_y)+q(Cu_y)=0$ for all $y$. The two permutations
+$x\mapsto u_x$, $y\mapsto C u_y$ identify the incidence matrix with that of a
+nonsingular quadratic or its complement. Section 2 gives 2-transitivity. \sq
+
+\sub{Reproducing the finite examples}
+Run \texttt{python verify.py} with Python 3.10 or later and NumPy. The program
+checks the permutation, all nonzero component degrees by the binary M\"obius
+transform, all Walsh magnitudes and both identities on every ordered input pair.
+It also checks the stacked rank on page 3 for the cubic (12) and the support
+incidence rank for the quartic (16).
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Example & $(n,m)$ & Degrees & $|W|$ & Pairs checked\\
+\midrule
+Cubic over $\F_4$ & $(12,2)$ & $2,3$ & $64$ & $16\,777\,216$\\
+Quartic over $\F_2$ & $(14,1)$ & $2,4$ & $128$ & $268\,435\,456$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\newpage
+\topic{8 \quad Relation to earlier work}
+\labeltext{Vectorial isomorphism.} Edel and Pott [5, Example 1] gave the Boolean
+quadratic and cubic example, recalled in [1, Example III.6]. The scalar shear
+appears in [2, Lemma III.1(iii)]. Over $\F_{2^m}$ the same polynomial identity
+works on the entire output at once. This gives one relabeling of the vectorial
+graph design, a stronger requirement than separate isomorphisms for each
+Boolean component. It directly answers [1, Problem V.1].
+
+\labeltext{The dimension bound.} Theorem 1 uses the row space shared by all
+nonzero components. A bound for a single Boolean component would miss the
+factor $m$. The construction in Section 2 attains the bound for every $m\ge1$
+and $d\ge3$. For $m=1$ both the functions and the permutation agree with
+[2, Definitions IV.3 and IV.6] after indexing the second group of coordinates
+by complementary subsets.
+
+\labeltext{Boolean designs.} The counterexamples to V.2 are due to Wu, Wang
+and Hyun [2, Theorem I.6]. The dimension estimate for $\M$ and the algebra
+at equality are [2, Theorem IV.2]. For rank background see [6, Lemma 3,
+Theorem 2 and Open Problem 3]. Obuchi [4, Theorem 1 and Proposition 5]
+establishes the symplectic design criterion and membership in the completed
+Maiorana--McFarland class. Section 7 gives a proof for reference.
+
+\labeltext{Additional steps in Theorem 2.} For $d\le3$ the ideal can be chosen
+to contain $\M^2$, forcing an affine coefficient permutation. At equality the
+algebra alone does not specify the coordinates of the translation subgroup
+or the evaluation functional. The generator changes on page 6 account for
+both, giving uniqueness of the function up to an affine input change and
+complementation. These arguments and Theorem 1 are research claims.
+This AI-assisted note has not been peer reviewed and makes no priority claim.
+
+\sub{References}
+{\small
+[1] A. A. Polujan and A. Pott, \emph{On design-theoretic aspects of Boolean and
+vectorial bent functions}, \arx{2003.12308}, Definition III.5 and Problems V.1--V.2.\par
+[2] Y. Wu, J. Wang and J. Y. Hyun, \emph{A Novel Approach to Counterexamples of the
+Polujan-Pott Conjecture via Set-Partition Permutations}, \arx{2609.13968}.\par
+[3] W. M. Kantor, \emph{Classification of 2-transitive symmetric designs},
+Graphs and Combinatorics \textbf{1} (1985), 165--166, Theorem 1.\par
+[4] Y. Obuchi, \href{https://github.com/ObuchiYuki/bent-translation-designs/blob/main/PROOF.md}{\emph{Translation Designs of Bent Functions with Minimal 2-Rank Are Symplectic}},
+public research note, 8 December 2026, Theorem 1, Lemma 2 and Proposition 5.\par
+[5] Y. Edel and A. Pott, \href{https://doi.org/10.1007/978-3-642-10868-6_23}{\emph{On Designs and Multiplier Groups Constructed from Almost Perfect Nonlinear Functions}}, Cryptography and Coding (2009), 383--401, Example 1, as cited in [1].\par
+[6] J. Y. Hyun, J. Kwon, J. Wang and Y. Wu, \emph{Designs, linear codes, plateaued functions, and their interconnections}, \arx{2605.24355}, Section IV.\par}
+\end{document}

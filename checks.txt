@@ -1,0 +1,14 @@
+V.1   n=12, m=2
+  q, mask 1: degree 2, |Walsh| = 64
+  q, mask 2: degree 2, |Walsh| = 64
+  q, mask 3: degree 2, |Walsh| = 64
+  f, mask 1: degree 3, |Walsh| = 64
+  f, mask 2: degree 3, |Walsh| = 64
+  f, mask 3: degree 3, |Walsh| = 64
+  Stacked polar rank of f = 12
+  Permutation and identity verified on all 16,777,216 ordered input pairs.
+V.2   n=14, m=1
+  q, mask 1: degree 2, |Walsh| = 128
+  f, mask 1: degree 4, |Walsh| = 128
+  Support incidence rank of f = 16
+  Permutation and identity verified on all 268,435,456 ordered input pairs.

@@ -1,0 +1,63 @@
+# Bent functions with isomorphic translation designs
+
+[Research note (PDF)](bent-designs.pdf) · [LaTeX source](bent-designs.tex) · [Verifier](verify.py) · [Expected output](checks.txt)
+
+This note addresses [Polujan and Pott, Section V](https://arxiv.org/abs/2003.12308). The two questions concern different incidence structures. V.1 uses translates of the **graph** of a vectorial function. V.2 uses translates of the **support** of a Boolean function.
+
+## V.1 • A vectorial example and a sharp bound
+
+For $x,y$ in $K^3$ with $K=\mathbb F_{2^m}$ and $m\ge 2$, take
+
+$$
+Q(x,y)=x\cdot y, \qquad F(x,y)=x\cdot y+y_1y_2y_3.
+$$
+
+Both maps are bent. Their binary algebraic degrees are two and three, so they are extended-affine inequivalent. The permutation
+
+$$
+\phi(x,y)=(x+(y_2y_3,y_1y_3,y_1y_2),y)
+$$
+
+satisfies $F(u+v)=Q(\phi(u)+\phi(v))$ over the whole output field. Applying $(u,z)\mapsto(\phi(u),z)$ to both points and block labels gives an isomorphism of graph developments. This answers V.1 affirmatively.
+
+**Theorem 1.** If an $m$-output bent function on $n$ binary inputs has degree $d\ge 3$ and its graph development is isomorphic to that of a quadratic bent map, then
+
+$$
+n\ge m(2^d-2).
+$$
+
+Section 2 attains equality for every such degree and output dimension. The factor $m$ comes from proving independence of differences across all output coordinates inside one shared row space. The smallest quadratic versus nonquadratic vectorial example has $(n,m)=(12,2)$. This bound leaves open smaller pairs where both maps are quadratic or both are nonquadratic.
+
+## V.2 • The smallest Boolean counterexample
+
+The Boolean partition family of [Wu, Wang and Hyun](https://arxiv.org/abs/2609.13968) already disproves the necessity direction of V.2. Section 2 gives a direct proof by counting two-colorings of partition blocks.
+
+**Theorem 2.** For a Boolean bent function of degree $d$ on $n\ge 6$ bits with a 2-transitive support development, $n\ge 2^d-2$. In degree at most three the function has the proposed form up to EA equivalence. At equality the partition function is unique up to an affine input permutation and output complementation. Consequently the first possible counterexample has **14 variables and degree four**.
+
+## What was known?
+
+- [Edel and Pott, Example 1](https://doi.org/10.1007/978-3-642-10868-6_23), as quoted in [Polujan and Pott, Example III.6](https://arxiv.org/abs/2003.12308), give the Boolean cubic pair. [Wu, Wang and Hyun, Lemma III.1(iii)](https://arxiv.org/abs/2609.13968) give the scalar shear. The application here uses the same identity over an extension field to relabel every component simultaneously.
+- Wu, Wang and Hyun also give the Boolean family and its permutation, and prove the dimension and equality statement for the auxiliary algebra in Theorem IV.2.
+- [Hyun, Kwon, Wang and Wu, Section IV](https://arxiv.org/abs/2605.24355) discuss minimal rank and the special family $x\cdot y+g(y)$. [Obuchi, Theorem 1 and Proposition 5](https://github.com/ObuchiYuki/bent-translation-designs/blob/main/PROOF.md) give the symplectic characterization of minimal-rank Boolean translation designs and membership in the completed Maiorana–McFarland class.
+
+The strongest candidate contributions are the **sharp vectorial bound** and the **classification of the Boolean functions at equality**. The latter requires identifying the translation subgroup and evaluation functional after determining the algebra. Section 8 details the overlap. This AI-assisted research note has not been peer reviewed. No claim of priority is made.
+
+## Reproduce the checks
+
+Use Python 3.10 or later with NumPy. From the repository root run
+
+```sh
+python -m pip install numpy
+python verify.py
+```
+
+The program checks permutations, algebraic degrees, Walsh spectra, binary ranks and the incidence identity for every ordered input pair. Compare its output with [checks.txt](checks.txt).
+
+| Example | Degrees | Absolute Walsh magnitude | Rank tested | Ordered input pairs |
+|---|---|---:|---|---:|
+| Vectorial, 12 bits | 2 and 3 | 64 | Stacked polar matrix, 12 | 16,777,216 |
+| Boolean, 14 bits | 2 and 4 | 128 | Support incidence matrix, 16 | 268,435,456 |
+
+The computations verify these two examples. The general bounds and uniqueness argument rely on the proofs.
+
+To build the PDF with a LaTeX distribution, run `pdflatex -halt-on-error bent-designs.tex`.
