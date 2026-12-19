@@ -1,0 +1,17 @@
+Dual for peak 54. U, T, maximum outside exceptional direction 100000004 500000002 184257538
+Odd pair, exceptional direction. U, D 10000005 80000005
+114 rows, 89 columns, rank 84 modulo 1009
+Even pair with ten changes. Peak counts [(30, 21), (38, 6)]
+Peak cap, U, D, slack, mandatory rows, admissible columns 25 100000010 1500000006 144 111 111
+111 rows, 111 columns, rank 111 modulo 1009
+Only candidate with 15 changes (74, 81, 103, 124, 137, 164, 191, 271, 276, 290, 313, 460, 471, 481, 506)
+Peak cap, U, D, slack, mandatory rows, admissible columns 24 100000007 2582505548 17494634 120 265
+436 rows, 265 columns, rank 265 modulo 1009
+41 admissible distributions [(2, 13, 13, 13)]
+43 admissible distributions [(3, 12, 14, 14), (4, 13, 13, 13), (2, 13, 13, 15), (1, 14, 14, 14)]
+All arithmetic checks passed.
+88 rows, 93 columns, rank 88 modulo 1009
+Switched pair, exceptional direction. U, D 100000006 799999998
+Switched pair, cap, U, D 25 100000007 1499999995
+Switched pair, cap, U, D 24 100000010 2524381144
+Switched checks passed.

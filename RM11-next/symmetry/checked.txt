@@ -1,0 +1,17 @@
+30239 feasible layers
+3f83 3f83 124
+3f85 3f83 108
+3f89 3f85 92
+3f91 3f91 68
+3b6d0 377c1 66
+646f8 3a98e 64
+ 1 55 55 55 55 55 55 55 55 55 55 55 55 55 55 11 55 11 55 55 55 11
+cap 64 layers 30239 pairs 457213680 minimum 64 masks 646f8 3a98e
+models 544 layers 4260
+compatible 0
+Order 55 nonlinearity 992 nearest affine words 572
+Rotation nonlinearity 990 nearest affine words 253
+Mode 0 nonlinearity 992 nearest affine words 273
+Mode 1 nonlinearity 992 nearest affine words 294
+Mode 2 nonlinearity 992 nearest affine words 357
+Mode 3 nonlinearity 992 nearest affine words 196

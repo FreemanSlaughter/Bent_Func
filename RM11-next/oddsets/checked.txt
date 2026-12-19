@@ -1,0 +1,6 @@
+Distinguished positions checked on 14 and 16 points: 8 and 204
+Models set aside for tensor argument: 1
+Triples excluded by extra weighted sums: 9
+Unresolved placements: 0
+6 neither, plane only, sum only, both [6, 18, 2, 4]
+10 neither, plane only, sum only, both [13, 0, 0, 0]

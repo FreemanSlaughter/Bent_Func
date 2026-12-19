@@ -1,0 +1,114 @@
+Checking family
+Seed 1 absolute autocorrelations [(0, 129), (8, 298), (16, 60), (24, 9), (32, 2), (40, 13), (512, 1)] group bound 6
+Seed 2 absolute autocorrelations [(0, 150), (8, 196), (16, 148), (24, 12), (32, 5), (512, 1)] group bound 6
+Seed 3 absolute autocorrelations [(0, 183), (8, 223), (16, 84), (24, 6), (32, 4), (40, 10), (56, 1), (512, 1)] group bound 12
+Seeds 1 1 classes at least 9716837639349967257600
+Seeds 1 2 classes at least 19433675278699934515200
+Seeds 1 3 classes at least 9716837639349967257600
+Seeds 2 2 classes at least 9716837639349967257600
+Seeds 2 3 classes at least 9716837639349967257600
+Seeds 3 3 classes at least 2429209409837491814400
+Order of GL(9,2) 699612310033197642547200 total lower bound 60730235245937295360000
+24-change example, peak 56 nonzero autocorrelations 768
+Checking search
+Seed 0 peak and multiplicity (56, 840)
+Seed 1 peak and multiplicity (56, 840)
+Seed 2 peak and multiplicity (56, 840)
+hot proposed moves 189000000 records checked 5
+Best peak and multiplicity (64, 288)
+Distribution of best peak by trial [(64, 24), (66, 9), (68, 29), (70, 13), (72, 422), (74, 406), (76, 882), (78, 214), (80, 362), (82, 100), (84, 54), (86, 3), (88, 2)]
+cold proposed moves 151200000 records checked 4
+Best peak and multiplicity (56, 840)
+Distribution of best peak by trial [(56, 2038), (58, 86), (60, 1018), (62, 51), (64, 75), (66, 11), (68, 29), (70, 2), (72, 29), (74, 3), (76, 6), (80, 4), (82, 1), (84, 2), (86, 2), (88, 1), (92, 1), (94, 1)]
+Distance to starting seed 24
+Seed absolute autocorrelation [(0, 1665), (32, 298), (64, 60), (96, 9), (128, 2), (160, 13), (2048, 1)]
+Candidate absolute autocorrelation [(0, 1280), (16, 249), (32, 376), (48, 100), (64, 21), (80, 6), (112, 13), (128, 2), (2048, 1)]
+near proposed moves 63840000 records checked 4
+Best peak and multiplicity (56, 840)
+Distribution of best peak by trial [(56, 1015), (58, 4), (60, 559), (62, 15), (64, 36), (66, 4), (68, 19), (70, 5), (72, 20), (76, 3)]
+Checking layers
+Dual for peak 54. U, T, maximum outside exceptional direction 100000004 500000002 184257538
+Odd pair, exceptional direction. U, D 10000005 80000005
+114 rows, 89 columns, rank 84 modulo 1009
+Even pair with ten changes. Peak counts [(30, 21), (38, 6)]
+Peak cap, U, D, slack, mandatory rows, admissible columns 25 100000010 1500000006 144 111 111
+111 rows, 111 columns, rank 111 modulo 1009
+Only candidate with 15 changes (74, 81, 103, 124, 137, 164, 191, 271, 276, 290, 313, 460, 471, 481, 506)
+Peak cap, U, D, slack, mandatory rows, admissible columns 24 100000007 2582505548 17494634 120 265
+436 rows, 265 columns, rank 265 modulo 1009
+41 admissible distributions [(2, 13, 13, 13)]
+43 admissible distributions [(3, 12, 14, 14), (4, 13, 13, 13), (2, 13, 13, 15), (1, 14, 14, 14)]
+All arithmetic checks passed.
+88 rows, 93 columns, rank 88 modulo 1009
+Switched pair, exceptional direction. U, D 100000006 799999998
+Switched pair, cap, U, D 25 100000007 1499999995
+Switched pair, cap, U, D 24 100000010 2524381144
+Switched checks passed.
+Checking rankfour
+O mask 7 profile 000 central value 0 blocks 56 gap 9856
+O mask 7 profile 100 central value 0 blocks 92 gap 12288
+O mask 7 profile 200 central value -2 blocks 36 gap 4352
+O mask 7 profile 200 central value -1 blocks 92 gap 23040
+O mask 7 profile 200 central value 0 blocks 102 gap 7680
+O mask 7 profile 200 central value 1 blocks 102 gap 640
+O mask 7 profile 200 central value 2 blocks 56 gap 1024
+O mask 7 profile 300 central value -2 blocks 92 gap 504
+O mask 7 profile 300 central value -1 blocks 117 gap 13312
+O mask 7 profile 300 central value 0 blocks 117 gap 2176
+O mask 7 profile 300 central value 1 blocks 102 gap 6912
+O mask 7 profile 300 central value 2 blocks 66 gap 6912
+O mask 7 profile 210 central value -2 blocks 45 gap 4352
+O mask 7 profile 210 central value -1 blocks 137 gap 256
+O mask 7 profile 210 central value 0 blocks 148 gap 64
+O mask 7 profile 210 central value 1 blocks 148 gap 64
+O mask 7 profile 210 central value 2 blocks 92 gap 1024
+O mask 7 profile 110 central value 0 blocks 137 gap 7680
+O mask 7 profile 111 central value 0 blocks 198 gap 512
+O mask 11 profile 111 central value 0 blocks 195 gap 168
+k 1 maximum 256 normalized h at equality 1
+k 2 maximum -512 normalized h at equality 0
+k 3 maximum 0 normalized h at equality 0
+k 4 maximum 1024 normalized h at equality 20
+k 5 maximum 256 normalized h at equality 0
+k 6 maximum 0 normalized h at equality 0
+All rank-four cases excluded.
+Checking oddsets
+Distinguished positions checked on 14 and 16 points: 8 and 204
+Models set aside for tensor argument: 1
+Triples excluded by extra weighted sums: 9
+Unresolved placements: 0
+6 neither, plane only, sum only, both [6, 18, 2, 4]
+10 neither, plane only, sum only, both [13, 0, 0, 0]
+Checking branches
+[((0, 0, 0, 0, 0, 0, 0, 4), 16), ((0, 0, 0, 0, 2, 2, 2, 2), 112), ((1, 1, 1, 1, 1, 1, 1, 3), 128)]
+0 76 68 60 52 0
+6 50 100 60 30 10
+8 52 84 76 28 8
+10 46 92 68 34 6
+10 50 80 80 30 6
+12 44 88 72 36 4
+12 48 76 84 32 4
+16 40 80 80 40 0
+20 20 104 88 12 12
+24 16 96 96 16 8
+Checking allodd
+Block contributions and counts [(4, 512), (16, 19600)]
+Checking symmetry
+30239 feasible layers
+3f83 3f83 124
+3f85 3f83 108
+3f89 3f85 92
+3f91 3f91 68
+3b6d0 377c1 66
+646f8 3a98e 64
+ 1 55 55 55 55 55 55 55 55 55 55 55 55 55 55 11 55 11 55 55 55 11
+cap 64 layers 30239 pairs 457213680 minimum 64 masks 646f8 3a98e
+models 544 layers 4260
+compatible 0
+Order 55 nonlinearity 992 nearest affine words 572
+Rotation nonlinearity 990 nearest affine words 253
+Mode 0 nonlinearity 992 nearest affine words 273
+Mode 1 nonlinearity 992 nearest affine words 294
+Mode 2 nonlinearity 992 nearest affine words 357
+Mode 3 nonlinearity 992 nearest affine words 196
+All checks passed.

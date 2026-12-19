@@ -1,0 +1,1 @@
+Block contributions and counts [(4, 512), (16, 19600)]

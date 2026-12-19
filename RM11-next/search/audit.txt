@@ -1,0 +1,15 @@
+Seed 0 peak and multiplicity (56, 840)
+Seed 1 peak and multiplicity (56, 840)
+Seed 2 peak and multiplicity (56, 840)
+hot proposed moves 189000000 records checked 5
+Best peak and multiplicity (64, 288)
+Distribution of best peak by trial [(64, 24), (66, 9), (68, 29), (70, 13), (72, 422), (74, 406), (76, 882), (78, 214), (80, 362), (82, 100), (84, 54), (86, 3), (88, 2)]
+cold proposed moves 151200000 records checked 4
+Best peak and multiplicity (56, 840)
+Distribution of best peak by trial [(56, 2038), (58, 86), (60, 1018), (62, 51), (64, 75), (66, 11), (68, 29), (70, 2), (72, 29), (74, 3), (76, 6), (80, 4), (82, 1), (84, 2), (86, 2), (88, 1), (92, 1), (94, 1)]
+Distance to starting seed 24
+Seed absolute autocorrelation [(0, 1665), (32, 298), (64, 60), (96, 9), (128, 2), (160, 13), (2048, 1)]
+Candidate absolute autocorrelation [(0, 1280), (16, 249), (32, 376), (48, 100), (64, 21), (80, 6), (112, 13), (128, 2), (2048, 1)]
+near proposed moves 63840000 records checked 4
+Best peak and multiplicity (56, 840)
+Distribution of best peak by trial [(56, 1015), (58, 4), (60, 559), (62, 15), (64, 36), (66, 4), (68, 19), (70, 5), (72, 20), (76, 3)]

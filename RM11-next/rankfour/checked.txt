@@ -1,0 +1,27 @@
+O mask 7 profile 000 central value 0 blocks 56 gap 9856
+O mask 7 profile 100 central value 0 blocks 92 gap 12288
+O mask 7 profile 200 central value -2 blocks 36 gap 4352
+O mask 7 profile 200 central value -1 blocks 92 gap 23040
+O mask 7 profile 200 central value 0 blocks 102 gap 7680
+O mask 7 profile 200 central value 1 blocks 102 gap 640
+O mask 7 profile 200 central value 2 blocks 56 gap 1024
+O mask 7 profile 300 central value -2 blocks 92 gap 504
+O mask 7 profile 300 central value -1 blocks 117 gap 13312
+O mask 7 profile 300 central value 0 blocks 117 gap 2176
+O mask 7 profile 300 central value 1 blocks 102 gap 6912
+O mask 7 profile 300 central value 2 blocks 66 gap 6912
+O mask 7 profile 210 central value -2 blocks 45 gap 4352
+O mask 7 profile 210 central value -1 blocks 137 gap 256
+O mask 7 profile 210 central value 0 blocks 148 gap 64
+O mask 7 profile 210 central value 1 blocks 148 gap 64
+O mask 7 profile 210 central value 2 blocks 92 gap 1024
+O mask 7 profile 110 central value 0 blocks 137 gap 7680
+O mask 7 profile 111 central value 0 blocks 198 gap 512
+O mask 11 profile 111 central value 0 blocks 195 gap 168
+k 1 maximum 256 normalized h at equality 1
+k 2 maximum -512 normalized h at equality 0
+k 3 maximum 0 normalized h at equality 0
+k 4 maximum 1024 normalized h at equality 20
+k 5 maximum 256 normalized h at equality 0
+k 6 maximum 0 normalized h at equality 0
+All rank-four cases excluded.

@@ -1,0 +1,5 @@
+Evaluations 500000000 best peak 68 loss 5568
+Mode 0 evaluations 100000000 best peak 64 loss 2288
+Mode 1 evaluations 100000000 best peak 64 loss 2368
+Mode 2 evaluations 100000000 best peak 64 loss 2624
+Mode 3 evaluations 100000000 best peak 64 loss 1872

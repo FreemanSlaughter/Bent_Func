@@ -62,6 +62,12 @@ For $RM(1,11)$, the notes bound the number of zeros by 88 when the Walsh peak is
 
 [Research draft (PDF)](RM11/rm11.pdf) · [Proofs and reproduction guide](RM11/) · [Verification script](RM11/run.sh) · [Expected output](RM11/checks.txt)
 
+### RM(1,11) revisited
+
+The follow-up lowers the eight-flat zero bound to **74** and reduces the sixteen-point case at 32 small coefficients to **19 configurations**. A separate argument counts more than $6\cdot10^{22}$ extended-affine classes of nonlinearity 996. The searches and local certificates leave the exact radius unresolved.
+
+[Follow-up (PDF)](RM11-next/next.pdf) · [Proofs and search records](RM11-next/) · [Switched 996 example](RM11-next/search/switched-996.txt) · [Verification transcript](RM11-next/checks.txt)
+
 ## Other results
 
 - **[Affine agreement in small dimensions](problem1/)** · Nagy's Problem 1. Six inputs are minimal for a counterexample when the output dimension is unrestricted. The note proves the conjecture for two outputs and equality for three-output vectorial bent maps. [Paper](problem1/nagy-problem-1.pdf) · [Lean certificate](problem1/Certificate.lean)
