@@ -1,0 +1,5 @@
+Matched all basis tables in both coordinate systems
+Ranks 40 44 22
+Recovered planted solution and matched 11 outer checks 0
+Ranks 40 44 22
+Recovered planted solution and matched 11 outer checks 1

@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{143D59}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={The fourteen-variable case of the homogeneous rotation conjecture},pdfauthor={Freeman Slaughter}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Bent functions and cyclic symmetry}
+\fancyhead[R]{\small\sffamily\color{ink}Fourteen variables \quad / \quad \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.02}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\topic}[1]{\par{\Large\sffamily\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}}
+\newcommand{\sub}[1]{\par\medskip\textbf{\sffamily\color{ink}#1}\par}
+\newcommand{\sq}{\hfill\(\square\)}
+\newcommand{\ones}{\mathbf{1}}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}A restriction on fourteen-variable counterexamples\par}
+{\large\sffamily\color{sea}The St\u{a}nic\u{a}--Maitra conjecture and the Maiorana--McFarland class\par}
+\medskip
+{\sffamily\small\textbf{Freeman Slaughter} \quad University of South Florida \quad
+\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+\medskip
+\href{https://doi.org/10.1016/j.dam.2007.04.029}{St\u{a}nic\u{a} and Maitra}
+conjectured that a homogeneous rotation-symmetric Boolean bent function must
+be quadratic. See also \href{https://arxiv.org/abs/1303.2282}{Zhang and Gao, Conjecture 1.1}.
+We prove the following partial result without computer enumeration.
+
+\lead{Theorem.} Suppose $f\colon V=\F_2^{14}\to\F_2$ is homogeneous, invariant under
+a cyclic shift $\rho$ by one position, and bent. If $f$ is not quadratic, then
+$\deg f=4$ and there is no seven-dimensional subspace $U$ of $V$ on every
+coset of which $f$ is affine. In particular, $f$ is outside the entire
+extended-affine closure of the Maiorana--McFarland class.
+
+Indeed, $x\cdot\pi(y)+g(y)$ is affine on all cosets of the $x$-space, and
+the existence of such a space survives invertible affine substitutions and
+addition of affine terms. No compatibility between $U$ and $\rho$ is assumed.
+
+\sub{1 \quad Reducing to quartics}
+Write $W_f(u)=\sum_x(-1)^{f(x)+u\cdot x}$. Bentness gives $W_f=128H$
+with $H$ sign-valued. Walsh inversion gives
+$\sum_u H(u)(-1)^{u\cdot a}=128(-1)^{f(a)}$.
+If the degree is at least six, homogeneity makes $f$ zero on inputs of
+weight at most five. Take
+\[
+ p(j)=(4-j)(6-j)(7-j)(9-j)(11-j).
+\]
+As $\wt u=\sum_i(1-(-1)^{u_i})/2$, the character expansion of $p(\wt u)$
+uses only those frequencies. Inversion and the triangle inequality imply
+\[
+ 128p(0)=\sum_u H(u)p(\wt u)
+ \le\sum_{j=0}^{14}\binom{14}{j}|p(j)|=\frac{494}{9}p(0),
+\]
+a contradiction. Constant and affine functions are immediately excluded.
+
+Let $d=\rho^2$ and $\tau=\rho^7$. Label the coordinates by
+$\mathbb Z_7\times\mathbb Z_2$, so $d$ translates the first index and $\tau$
+swaps the two layers. Modulo seven only the four words constant on each
+layer contribute to $W_f(0)$. The two alternating words have the same
+sign. If $f(\ones)=0$, the sum is $0$ or $4$ modulo seven, incompatible
+with $\pm128\equiv\pm2$. Hence $f(\ones)=1$. All odd-degree supports come
+in distinct $\tau$-pairs, which rules out homogeneous odd degree.
+Only degree four remains above two.
+\newpage
+\topic{2 \quad An obstruction from opposite pairs}
+Write the coordinates as $(t,t+z)$ with $t,z\in L=\F_2^7$. Identify the diagonal
+$(t,t)$ with $L$. A selected monomial means a monomial of coefficient one
+in the algebraic normal form of $f$. On the diagonal all selected monomials
+cancel in pairs except those consisting of two full opposite pairs. These
+give a cyclic quadratic $q$ on $L$. Write $Q$ for its alternating polar
+form. Since $q(\ones)=1$, its graph is one seven-cycle or the complete
+graph on seven vertices. In both cases $Q$ has radical $\langle\ones\rangle$.
+For the cycle the kernel equations equate neighbors of each vertex, and for
+the complete graph every kernel vector is constant. Thus $Q$ is nonsingular
+on the even-weight space $W\subset L$ of dimension six.
+
+Define an alternating four-form $\Omega$ on $L$. Its coefficient on four
+distinct pair indices is the parity of the number of selected $\tau$-pairs of
+monomials choosing one coordinate from each of those pairs. Let $T$ be the
+alternating four-form of the quartic part of $f$, equivalently the fourth
+difference in four directions. Then
+\[
+ T((a,a),(b,b),(c,c),(0,z))=\Omega(a,b,c,z).
+ \tag{1}
+\]
+For three distinct diagonal basis indices, each complementary pair on four
+distinct indices contributes once if the fourth index is new. If it repeats
+one of the three, the monomial must use both coordinates at that index,
+and complementary choices at the other two indices cancel. This proves (1)
+by multilinearity. Four diagonal arguments give zero since $q$ is quadratic.
+
+\lead{Key identity.} In the exterior algebra over $\F_2$,
+\[
+                 Q\wedge\Omega=\operatorname{Pf}_3(Q).
+ \tag{2}
+\]
+Here the coefficient of the right side on six indices is the parity of
+perfect matchings on those indices using edges of $Q$. Equivalently it
+is the six-linear alternating form summing products of three pairings
+over all fifteen matchings. This definition works in any basis.
+
+Indeed, let $S$ consist of the twelve coordinates in six opposite pairs.
+The sum of $(-1)^f$ over the coordinate subspace on $S$ equals
+$2^{-2}\sum_{\operatorname{supp}u\subseteq S^c}W_f(u)$, a multiple of 16.
+In the expansion $\prod_M(1-2x_M)$ over selected monomials, only partitions
+into three disjoint quartics can contribute modulo 16. A tuple of $r$ distinct
+terms with union $A\subseteq S$ contributes $(-2)^r2^{12-|A|}$.
+Thus the number of partitions is even. Under $\tau$ only fixed partitions
+matter for parity. Three fixed parts give the right side of (2). One fixed
+part and two exchanged parts give the left side.
+
+Restricting (2) to $W$ gives a nonzero volume form, as is seen in a
+symplectic basis for $Q|_W$. This also proves that the restrictions in $t$
+for fixed $z$ cannot all be quadratic, by (1).
+\newpage
+\topic{3 \quad Invariant spaces and derivative directions}
+Call a subspace $U$ an $\mathcal M$-subspace if $f$ is affine on every
+coset of $U$. This is equivalent to $D_aD_bf=0$ for $a,b\in U$, with
+$D_a f(x)=f(x+a)+f(x)$. In particular, $T(a,b,\cdot,\cdot)=0$ there.
+
+\lead{Lemma.} Any $\rho$-invariant subspace on which
+$T(a,b,\cdot,\cdot)=0$ for all pairs of directions lies in the
+two-dimensional space $E$ of words constant on each layer.
+
+The operator $\sum_{i=0}^6 d^i$ projects onto $E$. If the proposed space
+is not contained in $E$, it therefore contains a nonzero $d,\tau$-invariant
+subspace in the kernel of that projection. There $\tau+1$ has square zero,
+so its kernel in this subspace is nonzero. It consists of diagonal words
+from $W$ and is $d$-invariant. The factorization
+\[
+ X^7+1=(X+1)(X^3+X+1)(X^3+X^2+1)
+\]
+shows that it contains an irreducible three-dimensional $d$-invariant
+subspace $Y\subset W$. Indeed the cubic factors are irreducible and the
+trivial summand is absent from $W$.
+
+The restriction of $Q$ to $Y$ has a nonzero radical because an alternating
+form in odd dimension is singular. This radical is invariant, so $Q|_Y=0$.
+Also $\Omega$ vanishes with two arguments in $Y$ by (1). Evaluate (2)
+on a basis of $W$ starting with a basis of $Y$. In every summand of
+$Q\wedge\Omega$ at least two of the first three arguments enter the same
+factor. All summands vanish, contradicting (2). This proves the lemma.
+
+\lead{Two consequences.} The radical
+$R=\{a:T(a,\cdot,\cdot,\cdot)=0\}$ is $\rho$-invariant, hence $R\subseteq E$.
+Also there is no nonzero direction in which $D_a f$ is affine.
+Such directions form a $\rho$-invariant subspace of $R$, since
+$D_{a+b}f(x)=D_a f(x+b)+D_b f(x)$ and three further differences of an
+affine derivative vanish. Every nonzero $\rho$-invariant subspace of $E$
+contains $\ones$, since $\rho$ interchanges the two layer indicators.
+
+But $D_{\ones}f$ equals one at zero and at every unit vector. Indeed each
+coordinate occurs equally often among the selected monomials. If their
+number is $m$, this incidence count is $4m/14$, an even integer. Hence
+$f(\ones+e_i)=f(\ones)$ and $f(e_i)=0$. An affine derivative with these
+values would be constant. This contradicts balance of every nonzero
+derivative of a bent function, which follows by inverting $W_f^2$.
+\newpage
+\topic{4 \quad Intersecting the rotated spaces}
+Suppose there is a seven-dimensional $\mathcal M$-subspace $U$.
+The same holds for each $\rho^i U$. We first give an intersection argument
+that applies to any nonempty family of seven-dimensional $\mathcal M$-subspaces
+$U_i$ of a bent function on fourteen variables.
+
+Write
+\[
+ I=\bigcap_i U_i,\quad S=\sum_i U_i,\quad s=\dim I,\quad r=14-\dim S.
+\]
+For $a\in I$, the derivative $D_a f$ is constant on cosets of every $U_i$
+and hence of $S$. These functions depend linearly on $a$ because
+$D_a f$ is invariant under translation by $I$. In a basis of $I$ they
+define a map $V/S\to\F_2^s$ all of whose nonzero components are
+balanced. Character inversion gives uniform fibers, hence $s\le r$.
+
+\lead{Duality gives equality.} Each $U_i^\perp$ is a seven-dimensional
+$\mathcal M$-subspace for the dual bent function $f^*$ defined by
+$W_f=128(-1)^{f^*}$. Indeed in coordinates adapted to $U_i$ write
+\[
+ f(x,y)=x\cdot\pi(y)+g(y).
+\]
+The derivatives in the $x$ directions imply uniform fibers of $\pi$,
+so $\pi$ is a permutation. Summing over $x$ gives
+$f^*(u,v)=g(\pi^{-1}(u))+v\cdot\pi^{-1}(u)$ in the dual coordinates.
+The free $v$ directions are precisely $U_i^\perp$.
+Applying the preceding inequality to the dual family gives $r\le s$.
+Thus $r=s$ and the map of derivatives is a permutation.
+
+\lead{Small intersections are impossible.} If $1\le s\le2$, a nonzero
+component of the permutation is balanced on at most two bits and therefore
+affine. This contradicts page 3. If $s=3$, all components have degree at most
+two since balanced three-bit functions have even weight. Thus $I\subseteq R$,
+impossible as $\dim R\le2$. For a pair with $s=0$ the two spaces are
+complementary and $f$ is separately affine in the two blocks of variables,
+hence quadratic. Every pair must therefore intersect in dimension at least four.
+
+Now intersect the rotations of $U$ one at a time, starting with $U$ itself.
+Each new intersection loses at most three dimensions because inside $U$
+each rotated space cuts out a subspace of codimension at most three.
+An intersection of dimension at least four stays nonzero, and hence stays
+of dimension at least four by the preceding argument. The final intersection
+is $\rho$-invariant, contradicting the lemma on page 3. \sq
+
+\medskip
+{\small\color{ink}This argument leaves the unrestricted quartic case open.
+Separate finite calculations address coordinate permutations and spaces
+invariant under $\rho^2$. AI-assisted research draft. No priority claim or
+independent peer review.\par}
+\end{document}

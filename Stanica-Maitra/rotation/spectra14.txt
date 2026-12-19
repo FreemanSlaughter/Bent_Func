@@ -1,0 +1,10 @@
+Normalized balanced cubics on the dual diagonal
+16 ((0, 64), (16, 64)) 140
+40 ((0, 36), (8, 56), (16, 28), (24, 7), (40, 1)) 42
+40 ((0, 64), (8, 42), (24, 21), (40, 1)) 7
+Normalized cyclic functions of degree at most three invariant under complementation
+16 ((0, 64), (16, 64)) 21
+40 ((0, 64), (8, 42), (24, 21), (40, 1)) 7
+Counts by magnitude at all ones, representative count and projection count
+16 48 224
+40 12 64

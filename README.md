@@ -34,6 +34,12 @@ These AI-assisted research drafts have not been peer reviewed. They make no clai
 
 [Ten-input proof (PDF)](Pott-Question-5/ten.pdf) · [Proofs, eight-input results and verification](Pott-Question-5/)
 
+## The Stănică–Maitra conjecture
+
+On fourteen inputs, a counterexample must be a homogeneous quartic. Its dual must have degree six and restrict to a balanced cubic on the diagonal of opposite pairs. The diagonal calculation excludes **12 of 72** representative families.
+
+[Research note (PDF)](Stanica-Maitra/progress.pdf) · [Proofs and verification](Stanica-Maitra/) · [Case table](Stanica-Maitra/rotation/remaining.tsv)
+
 ## Other results
 
 - **[Affine agreement in small dimensions](problem1/)** · Nagy's Problem 1. Six inputs are minimal for a counterexample when the output dimension is unrestricted. The note proves the conjecture for two outputs and equality for three-output vectorial bent maps. [Paper](problem1/nagy-problem-1.pdf) · [Lean certificate](problem1/Certificate.lean)

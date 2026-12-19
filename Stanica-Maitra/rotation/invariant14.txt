@@ -1,0 +1,6 @@
+Projected cases remaining: 320 of 8192
+By diagonal type: [(1, 80), (2, 80), (4, 80), (7, 80)]
+  Search [674, 8360, 2090] {'singular': 8276, 'offsets': 30432, 'passed': 23351918, 'max_dim': 18, 'W0': 5092764, 'W1': 306048}
+  Search [1011, 12540, 3135] {'singular': 11774, 'offsets': 45024, 'passed': 23166044, 'max_dim': 18, 'W0': 6778361, 'W1': 440577}
+  Diagonal [10707, 14964, 3741] ruled out by projection
+All C7-invariant spaces of dimension at least 3 excluded.

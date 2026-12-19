@@ -1,0 +1,22 @@
+Direction, dimension and stabilizer 129 7 [1, 3, 5, 9, 11, 13]
+Linear constraint rank 15
+Dimensions 58 23 35
+Equation count and projection ranks 108 5 89
+Outer cases, consistent outer cases, quadratic survivors 147456 88844 118
+Cubic survivors 81
+Passing frequency zero (73-bit orbit mask, W(0), W(e_0))
+23262299430413748224 128 1024
+2700467797359586440064 128 768
+2960278034365957796016 128 768
+No bent candidate satisfies this constraint.
+Direction, dimension and stabilizer 277 6 [1, 9, 11]
+Linear constraint rank 16
+Dimensions 57 26 31
+Equation count and projection ranks 108 5 89
+Outer cases, consistent outer cases, quadratic survivors 1179648 831720 197
+Cubic survivors 126
+Passing frequency zero (73-bit orbit mask, W(0), W(e_0))
+23262299430413748224 128 1024
+2700467797359586440064 128 768
+2960278034365957796016 128 768
+No bent candidate satisfies this constraint.

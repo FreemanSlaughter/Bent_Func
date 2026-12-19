@@ -1,0 +1,5 @@
+H 1 18 15 gp 4194304 gw 2424832 gl 1126834 gf 145774327808 gg 2225946 gchk 29 survivors 29 support 0 passing 0
+H 1 26 15 gp 4194304 gw 2424832 gl 1125271 gf 146023495680 gg 2229106 gchk 32 survivors 32 support 1 passing 0
+H 7 2 21 gp 4194304 gw 2490368 gl 1133527 gf 144791324672 gg 2208771 gchk 39 survivors 39 support 0 passing 0
+H 7 27 21 gp 4194304 gw 2490368 gl 1133999 gf 144872994816 gg 2213761 gchk 27 survivors 27 support 0 passing 0
+All 4 cases excluded for absolute sum 72.

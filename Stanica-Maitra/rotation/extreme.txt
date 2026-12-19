@@ -1,0 +1,25 @@
+H 7 0 2 gp 4194304 gw 1302528 gl 1005987 gf 49437081600 gg 754556 gchk 364 survivors 364 support 0 passing 0
+H 1 3 2 gp 4194304 gw 1327104 gl 1045379 gf 49196433408 gg 749936 gchk 356 survivors 356 support 0 passing 0
+H 7 4 2 gp 4194304 gw 1302528 gl 997581 gf 48590290944 gg 741667 gchk 356 survivors 356 support 8 passing 0
+H 4 7 2 gp 4194304 gw 1327104 gl 1045271 gf 49281105920 gg 752056 gchk 388 survivors 388 support 1 passing 0
+H 2 9 2 gp 4194304 gw 1327104 gl 1044757 gf 49113989120 gg 749813 gchk 380 survivors 380 support 3 passing 0
+H 1 13 2 gp 4194304 gw 1327104 gl 1047352 gf 49468276736 gg 755432 gchk 382 survivors 382 support 3 passing 0
+H 7 27 2 gp 4194304 gw 1302528 gl 1006434 gf 49428430848 gg 753260 gchk 369 survivors 369 support 2 passing 0
+H 7 31 2 gp 4194304 gw 1302528 gl 998268 gf 48641015808 gg 742934 gchk 365 survivors 365 support 4 passing 0
+H 4 1 3 gp 4194304 gw 1318912 gl 1050059 gf 48938942464 gg 748576 gchk 375 survivors 375 support 13 passing 0
+H 1 3 3 gp 4194304 gw 1245184 gl 1017184 gf 45944799232 gg 700180 gchk 389 survivors 389 support 4 passing 0
+H 4 10 3 gp 4194304 gw 1318912 gl 1060242 gf 49854152704 gg 764019 gchk 468 survivors 468 support 23 passing 0
+H 1 13 3 gp 4194304 gw 1245184 gl 1018613 gf 45789478912 gg 697727 gchk 348 survivors 348 support 2 passing 0
+H 1 16 3 gp 4194304 gw 1245184 gl 1018002 gf 45733380096 gg 697574 gchk 339 survivors 339 support 2 passing 0
+H 4 23 3 gp 4194304 gw 1318912 gl 1058945 gf 49749295104 gg 762349 gchk 443 survivors 443 support 15 passing 0
+H 4 28 3 gp 4194304 gw 1318912 gl 1050919 gf 49016799232 gg 748369 gchk 351 survivors 351 support 12 passing 0
+H 1 30 3 gp 4194304 gw 1245184 gl 1016409 gf 45872316416 gg 701812 gchk 353 survivors 353 support 1 passing 0
+H 7 0 7 gp 4194304 gw 1335296 gl 1091017 gf 49235165184 gg 751079 gchk 351 survivors 351 support 0 passing 0
+H 7 4 7 gp 4194304 gw 1335296 gl 1093107 gf 49282220032 gg 753603 gchk 398 survivors 398 support 5 passing 0
+H 4 7 7 gp 4194304 gw 1167360 gl 955373 gf 43031855104 gg 657745 gchk 339 survivors 339 support 5 passing 0
+H 4 10 7 gp 4194304 gw 1167360 gl 957226 gf 43168956416 gg 659535 gchk 298 survivors 298 support 1 passing 0
+H 4 17 7 gp 4194304 gw 1167360 gl 956537 gf 43106566144 gg 657044 gchk 331 survivors 331 support 5 passing 0
+H 7 27 7 gp 4194304 gw 1335296 gl 1094766 gf 49567170560 gg 756906 gchk 381 survivors 381 support 2 passing 0
+H 4 28 7 gp 4194304 gw 1167360 gl 956257 gf 43100536832 gg 658708 gchk 301 survivors 301 support 3 passing 0
+H 7 31 7 gp 4194304 gw 1335296 gl 1095391 gf 49466769408 gg 755423 gchk 337 survivors 337 support 5 passing 0
+All 24 cases excluded for absolute sum 96.

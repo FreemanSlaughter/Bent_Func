@@ -1,0 +1,371 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{143D59}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={The diagonal of the dual and the homogeneous rotation conjecture},pdfauthor={Freeman Slaughter}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Bent functions and cyclic symmetry}
+\fancyhead[R]{\small\sffamily\color{ink}Research note \quad / \quad \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.02}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\topic}[1]{\par{\Large\sffamily\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}}
+\newcommand{\sub}[1]{\par\medskip\textbf{\sffamily\color{ink}#1}\par}
+\newcommand{\sq}{\hfill\(\square\)}
+\newcommand{\ones}{\mathbf{1}}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}The diagonal of the bent dual\par}
+{\large\sffamily\color{sea}Restrictions on the St\u{a}nic\u{a}--Maitra conjecture in fourteen variables\par}
+\medskip
+{\sffamily\small\textbf{Freeman Slaughter} \quad University of South Florida \quad
+\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+\medskip
+
+\href{https://doi.org/10.1016/j.dam.2007.04.029}{St\u{a}nic\u{a} and Maitra}
+conjectured that every homogeneous rotation-symmetric Boolean bent
+function is quadratic. Homogeneity refers to the algebraic normal form
+over $\F_2$. Rotation symmetry refers to the cyclic shift by one coordinate.
+The unrestricted conjecture remains open here. The opposite-pair
+approach builds on the \href{https://doi.org/10.6084/m9.figshare.34737294.v4}{twelve-variable work of Vono, de Toledo and Santos}.
+
+\sub{Main result in fourteen variables}
+Let $f$ be a hypothetical counterexample. Its Walsh transform satisfies
+$W_f(u)=\sum_x(-1)^{f(x)+u\cdot x}=128(-1)^{g(u)}$, defining its dual $g$.
+Put the fourteen coordinates in two layers of length seven, with each
+coordinate opposite its partner. The half-turn swaps the layers. Set
+\[
+ h(v)=g(v,v),\qquad m(z)=\sum_{t\in\F_2^7}(-1)^{f(t,t+z)}.
+\]
+\lead{Theorem 1 (computer-assisted).} The function $h$ must be a
+\textbf{balanced cubic}. In particular its cubic part cannot vanish,
+even when the sextic part of $g$ is nonzero away from the diagonal.
+
+The argument eliminates twelve entire families of quartics. Each family
+leaves sixty independent binary coefficients before the new tests.
+The table distinguishes projections from their orbits under index
+multiplication. The latter are the cases that require separate searches.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+ & Projections & Representatives \\
+\midrule
+After the opposite-pair tests & 320 & 72 \\
+Excluded by the diagonal theorem & 32 & 12 \\
+Remaining after this step & 288 & 60 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Final numerical check.} The reduced equations left 25,421,595
+assignments. Six passed the first ten Walsh tests. At frequency mask
+$11$, corresponding to coordinates $0,1,3$, their coefficients were
+$64,192,192,192,384,0$. Bentness requires absolute value $128$.
+The program \texttt{final\_six.py} recomputes these six failures
+directly from their monomials.
+
+\lead{Other restrictions.} Every nonzero first difference of $f$ must have
+degree three, and every nonzero first difference of $g$ must have degree
+five. In particular $\deg g=6$. The two functions cannot be equivalent
+under invertible affine substitutions and addition of affine terms.
+Pages 2--3 prove the diagonal theorem. Pages 4--5 describe the additional
+tests. The final pages give an exclusion for the completed
+Maiorana--McFarland class in a family of dimensions.
+
+\medskip
+{\small\color{ink}The accompanying archive contains the proofs, source
+code and computation transcripts. This is an AI-assisted research draft.
+No claim of priority or independent peer review is made.\par}
+\newpage
+\topic{1 \quad A formula for the diagonal cubic}
+
+The earlier note \textit{A restriction on fourteen-variable counterexamples}
+in the archive reduces the problem to homogeneous quartics. Briefly, the
+degree-five polynomial $p(j)=(4-j)(6-j)(7-j)(9-j)(11-j)$ gives a
+contradiction for degrees at least six. In that case $f$ vanishes through
+weight five, so inversion against the character expansion of $p(\wt u)$
+gives $128p(0)=\sum_u(-1)^{g(u)}p(\wt u)$. But the sum of absolute
+values is only $494p(0)/9$.
+
+Modulo seven, only four inputs constant on each layer contribute to $W_f(0)$.
+The two alternating inputs have the same sign, so $f(\ones)=0$ would
+give $0$ or $4$ instead of $\pm128\equiv\pm2$. Hence $f(\ones)=1$.
+This excludes odd degree, since no odd support is fixed by layer exchange.
+Affine functions are never bent here.
+
+\sub{From integer coefficients to the dual}
+For a support $S$ let $c_S$ be the integer multilinear coefficient of
+$x_S$ in $(-1)^f$. Inversion and the product over the selected quartics give
+\[
+ c_S=\frac{(-2)^{|S|}}{128}\!
+       \sum_{u:\,\operatorname{supp}u\supseteq S}(-1)^{g(u)},
+ \qquad
+ (-1)^f=\prod_M(1-2x_M),\qquad x_i^2=x_i.
+\]
+Thus $2^{\lceil |S|/4\rceil}\mid c_S$. For $|S|\le7$ the indicated sign sum
+is a multiple of four. The parity of $g$ over this face is therefore zero.
+These parities are precisely the coefficients of $g(\ones+x)$ of degree
+at least seven, proving $\deg g\le6$. For $|S|=8$ the coefficient on $S^c$
+in $g(\ones+x)$, hence also in $g$, equals $c_S/4$ modulo two. The product
+counts exactly the unordered partitions of $S$ into two selected quartics.
+
+\sub{Counting the fixed partitions}
+On the diagonal the nonfixed monomials of $f$ cancel. The fixed ones give
+a cyclic quadratic $q(t)=f(t,t)$ with edge set $Q$ on the seven pair indices.
+Its degrees are even and $q(\ones)=1$, so complementation changes $q$ by
+one. Hence $m(0)=0$. Orthogonality gives $W_h(z)=m(z)$ by inverting
+$W_f(v,v)=\sum_z(-1)^{v\cdot z}m(z)$. Thus $h$ is balanced.
+
+The dual inherits the symmetries. Only fixed monomials contribute to $h$,
+so $\deg h\le3$. For a four-set $J$ of pair indices, let $D_J$ be the
+parity of the number of selected exchanged pairs of monomials meeting
+exactly those four indices. On the eight coordinates over $J$, a fixed
+partition is either two fixed monomials or one exchanged pair. Therefore
+\[
+ \boxed{\quad h_{J^c}=\operatorname{Pf}_2(Q)_J + D_J \quad}
+\]
+where the first term counts perfect matchings on $J$ modulo two.
+\newpage
+\topic{2 \quad Excluding all lower diagonal degrees}
+Suppose $\deg h\le2$. A nonzero cyclic quadratic part on seven variables
+has polar rank six. Indeed its radical contains $\ones$, and the even-weight
+subspace splits under the shift into two nonisomorphic dual simple
+modules of dimension three. This follows from
+\[
+ X^7+1=(X+1)(X^3+X+1)(X^3+X^2+1).
+\]
+Each simple module is isotropic by invariance and odd dimension, so
+a nonzero invariant alternating form must pair them nonsingularly.
+Balance then forces $h(v+\ones)=h(v)+1$. Summing on the two-element
+cosets of $\langle\ones\rangle$ shows that $W_h$ is zero at even weights
+and has magnitude $16$ at odd weights, using the nonsingular quadratic on
+the six-dimensional quotient after adding an odd-weight frequency.
+If $h$ is affine it must be parity plus a constant, with a single Walsh
+value of magnitude $128$. In either case, for one bit $b$ and all $z$,
+\[
+             m(z)/16\equiv b\,\wt(z)\pmod 2.             \tag{1}
+\]
+
+\sub{The twelve families}
+Record the parity $C$ of selected exchanged pairs projecting to each triple
+of opposite pairs, in addition to $Q,D$. The three masks use respectively
+three, five and five cyclic orbits, ordered by increasing least support
+mask with the first bit least significant. The 73 orbit coefficients map
+onto these 13 bits. The fixed-partition conditions on five, six and seven
+pairs in \texttt{invariant14.md} leave 320 projections in 72 multiplier
+orbits. The condition $D=\operatorname{Pf}_2(Q)$ selects precisely
+\[
+\begin{array}{c|c|l}
+ Q&D& C\text{ for representatives}\\ \hline
+ 7&31&0,2,6,25,27,31\\
+ 1&5 &1,7,9,15,18,26 .
+\end{array}
+\]
+
+\sub{The finite test}
+For any coordinate subcube of dimension $j\ge10$, inversion gives its
+sign sum as $2^{j-7}$ times a sum of $2^{14-j}$ signs. This is divisible
+by $16$, so its weight is zero modulo eight. There are 108 such subcubes
+up to rotation when the free coordinates vary and the others are zero.
+For $z\ne0$, layer exchange identifies $t$ and $t+z$. On one representative
+of each such pair, let $w_z$ count the ones of $f(t,t+z)$. Then
+$m(z)=128-4w_z$, so (1) supplies 19 more weight congruences modulo eight.
+
+The solver described on page 4 exhausts a relaxation of these equations.
+For every solution it evaluates Walsh coefficients of the original
+fourteen-variable function. None passes. Thus $\deg h=3$. \sq
+\newpage
+\topic{3 \quad How to check the finite exclusions}
+
+\sub{An exhaustive calculation for Theorem 1}
+In each family change coordinates to $(t,t+z)$ and order the free basis
+by decreasing degree in $t$. Elimination gives blocks $A,B,E$ of sizes
+$25,30,5$ and respective leading $t$-degrees $2,1,0$. Each truth table
+is a fixed table $p$ plus a binary sum of selected basis tables $p_i$.
+
+For each set of test inputs $X$, expand the weight over the integers.
+For a nonempty selection $I$ of variable indices its coefficient is
+\[
+ (-2)^{|I|-1}\sum_{x\in X}(-1)^{p(x)}\prod_{i\in I}p_i(x).
+\]
+The constant is the weight of $p$ on $X$. Terms of degree at least four
+vanish modulo eight. The program checks divisibility by four of every
+remaining coefficient before dividing by four and taking parity. Include
+the bit $b$ in (1). This gives a system of 127 binary equations.
+
+Take the quotient of the target by the span of the cubic coefficients
+having at least two factors from $B,E$. This span has dimension 40.
+Every solution survives the quotient. At fixed $A$ we now have 22 linear
+equations in $(B,b)$ and 44 equations whose only quadratic terms are
+products of two $B$ variables. Their quadratic coefficients are independent
+of $A$. These dimensions and dependencies are checked during elimination.
+
+For each of the $2^{25}$ choices of $A$, solve the linear system. In the
+44 remaining equations project out the five columns of $E$ and enumerate
+the linear solution space in Gray order. At each hit restore all compatible
+$E$ by checking its 32 values. The final sign tests use the original
+coordinate order. See \texttt{diagonal14.py}, \texttt{diagonal14.cpp},
+\texttt{screen14.cpp} and the transcript \texttt{diagonal14.txt}.
+
+\sub{Independent derivative and slice restrictions}
+Write $T$ for the fourth differential of $f$ and
+$r(a)=\operatorname{rank}(x\mapsto T(a,x,\cdot,\cdot))$.
+The files \texttt{radical14.md} and \texttt{directions14.md} give the
+bounds $r(\ones)\ge9$, $r(a)\ge10$ for nonconstant diagonal $a$,
+and $r(a)\ge6$ for all $a\ne0$. Thus every nonzero derivative is cubic.
+
+For the dual, page 2 gives its sextic coefficients on arbitrary six-sets.
+The search in \texttt{rad14.md} excludes a nonzero radical of this six-form.
+Consequently $\deg D_a g=5$ for $a\ne0$. Separately, \texttt{extreme.md}
+excludes $|m(\ones)|\in\{72,96\}$ by checking the possible spectra of $h$ and
+their lifts. These checks impose further conditions on the remaining
+families. Their candidate counts can overlap.
+\newpage
+\topic{4 \quad Two possible spectra on the opposite-pair slice}
+Let $a(t)=f(t,t+\ones)$, the restriction to the 128 words with one
+selected bit in every opposite pair. Layer exchange gives
+$a(t+\ones)=a(t)$. It descends to a function $\bar a$ on the
+six-dimensional quotient by complementation. Also $\deg a\le3$,
+since its degree-four part in $t$ is the same as that of $f(t,t)$,
+which vanishes in degree four. We have
+\[
+              W_a(0)=m(\ones)=W_h(\ones).
+\]
+
+\lead{Corollary (computer-assisted).} The only remaining absolute
+values of $m(\ones)$ are $16$ and $40$. The possible absolute Walsh
+spectra of $\bar a$ and the numbers of corresponding cases are as follows.
+A superscript in parentheses denotes multiplicity.
+\begin{center}
+\begin{tabular}{@{}clrr@{}}
+\toprule
+$|m(\ones)|$ & $|W_{\bar a}|$ & Projections & Representatives\\
+\midrule
+$16$ & $8^{(64)}$ &224&48\\
+$40$ & $4^{(42)},\,12^{(21)},\,20^{(1)}$ &64&12\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular, in the first row $\bar a$ must be bent. Neither row is
+known here to be attainable by a counterexample.
+
+\sub{Derivation}
+Up to adding a constant, a cyclic function of degree at most three on
+seven variables has one linear, three quadratic and five cubic orbit bits.
+Enumerating the $512$ choices shows that a balanced function can have
+$|W_h(\ones)|$ equal to $16,40,72,96$ or $128$. The last value requires
+an affine function and is excluded by Theorem 1. Two separate finite
+tests in \texttt{extreme.md} rule out $96$ and $72$. For $96$ only
+119 candidates after the reduced equations have the required spectral
+support. For $72$ just one passes the exact spectrum test. Direct Walsh
+tests reject them all.
+
+For each remaining projection the formula on page 2 fixes the five
+cubic bits of $h$. Among balanced completions with the two remaining
+magnitudes, the magnitude is unique for that projection. For $a$,
+keep the cyclic functions invariant under complementation and sort by
+$|W_a(0)|$. Their spectra vanish on odd frequencies. The even frequencies
+give twice the Walsh coefficients of $\bar a$, giving the displayed
+table. The short check is in \texttt{spectra14.py}. The file
+\texttt{remaining.tsv} lists the six or seven possible choices of $h$
+up to a constant for each representative. The constant is determined by
+$g(0)=f(0,\ones)$, using the congruence modulo seven on page 2.
+
+When $|m(\ones)|=16$, the dual diagonal $h$ also has 64 Walsh
+coefficients of magnitude $16$ and 64 zeros. Thus exactly 64 of the
+slices indexed by $z$ must balance and the other 64 must have absolute
+sign sum $16$.
+\newpage
+\topic{5 \quad A dimension-independent intersection lemma}
+We give a separate, noncomputational result. Write $n=2m$, $V=\F_2^n$.
+An $\mathcal M$-subspace is a subspace on every coset of which $f$ is
+affine. Equivalently $D_aD_bf=0$ for $a,b$ in the space, using
+$D_af(x)=f(x+a)+f(x)$. A member of the completed Maiorana--McFarland
+class admits an $m$-dimensional $\mathcal M$-subspace. Indeed
+$x\cdot\pi(y)+c(y)$ has the $x$-space, and the property survives
+invertible affine substitutions and addition of affine functions.
+
+\lead{Lemma.} For a nonempty family $(U_i)$ of such $m$-spaces of a
+bent function, put $I=\bigcap_i U_i$, $S=\sum_i U_i$. There is a bijection
+\[
+ P: V/S\longrightarrow I^*,\qquad P(x+S)(a)=D_a f(x).
+\]
+It commutes with every linear symmetry of $f$ permuting the family, with
+the induced dual action on $I^*$. If no nonzero derivative is affine,
+then $\dim I\ge3$.
+
+\sub{Proof}
+Each $D_af$ with $a\in I$ is invariant under $S$. The identity
+$D_{a+b}f(x)=D_af(x+b)+D_bf(x)$ gives linearity in $a$.
+All nonzero components are balanced, by inversion of the squared Walsh
+transform of a bent function. Thus character orthogonality gives uniform
+fibers and $\dim I\le\operatorname{codim} S$. Equivariance follows by
+applying the linear symmetry in the derivative formula.
+
+The annihilators $U_i^\perp$ are $\mathcal M$-subspaces of the dual.
+In coordinates adapted to $U_i$ write $f(x,y)=x\cdot\pi(y)+c(y)$.
+Uniformity for just this one space makes $\pi$ a permutation.
+Summing over $x$ gives the dual
+$c(\pi^{-1}(u))+v\cdot\pi^{-1}(u)$, affine in the $v$ directions.
+Applying the inequality to these annihilators gives the reverse
+inequality, hence bijectivity.
+
+Suppose some intersection is zero. Take a minimal such family
+$U_1,\ldots,U_k$. Its sum is $V$ by the equality just proved. Choose
+$0\ne a\in\bigcap_{i<k}U_i$. The derivative $D_af$ factors through
+$V/\sum_{i<k}U_i$. Its restriction to $U_k$ is affine since $f$ is
+affine on $U_k$ and on $a+U_k$. But $U_k$ maps onto the quotient.
+Composing with a linear section makes $D_af$ affine on the quotient,
+hence everywhere. Finally, if $\dim I$ is one or two then a nonzero
+component of $P$ is balanced on at most two bits, hence affine.
+Both conclusions contradict the hypothesis. \sq
+\newpage
+\topic{6 \quad An exclusion in other dimensions}
+\lead{Theorem 2.} Write $n=2^r h_0$ with $h_0$ odd and $r\ge1$.
+Suppose $h_0\mid 2^k+1$ for some $k\ge1$. A rotation-symmetric
+homogeneous bent function of even degree $d>2$ on $n$ variables lies
+outside the completed Maiorana--McFarland class.
+
+\sub{Extracting the linear part}
+For $a\in V$ put $T_j(a)=\sum_{J\subseteq\operatorname{supp}a,\ |J|=j}
+\prod_{i\in J}D_{e_i}$, where $e_i$ are unit vectors. Expanding translation
+gives $D_a=\sum_{j\ge1}T_j(a)$. Also $T_iT_j=\binom{i+j}i T_{i+j}$
+since $D_{e_i}^2=0$. For $H=D_af$, homogeneity gives
+\[
+ T_{d-2}(a)H=(d-1)T_{d-1}(a)f+\binom d2 T_d(a)f
+          =H_1+\text{constant},
+\]
+where $H_1$ is the linear part of $H$. An affine derivative would therefore
+be constant, contrary to balance in every nonzero direction. Also any
+period of $H$ is a period of $H_1$.
+
+\sub{The action of the half-turn}
+Suppose the class contains $f$. Apply the lemma to all rotations of an
+$m$-dimensional $\mathcal M$-subspace. The linear parts of the derivatives
+in $I$ define an equivariant linear map $L:V/S\to I^*$, since taking linear
+parts commutes with coordinate permutations. In particular
+$L(e_i+S)=P(e_i+S)+P(0+S)$.
+
+Write $N=2^r$. Over a splitting field the shift $\rho$ has one Jordan
+block of size $N$ for each $h_0$-th root $\lambda$, since it is cyclic
+with polynomial $(X^{h_0}-1)^N$. Let $i_\lambda,s_\lambda$ be the
+dimensions of $I,S$ there. Binary Frobenius invariance implies
+$i_{\lambda^{-1}}=i_{\lambda^{2^k}}=i_\lambda$. Thus on this component
+the image of $L$ has dimension at most
+$\min(N-s_\lambda,i_\lambda)\le N/2$. Hence
+$(\rho^{h_0}-1)^{N/2}=1+\tau$, with $\tau=\rho^{n/2}$, kills the image.
+
+By the unit-vector formula and injectivity of $P$, we have
+$e_i+\tau e_i\in S$ for all $i$. Thus $\tau$ acts trivially on $V/S$,
+hence on $I^*$ by surjectivity and so on $I$. For $a\in I$ its support
+is paired under $\tau$. On functions of $V/S$ the paired differences
+agree, so $\prod_{i\in\operatorname{supp}a}(1+tD_{e_i})=1$.
+Taking the coefficient of $t^{d-2}$ on $D_af$ gives $H_1=0$.
+Therefore $L=0$, forcing $S=V$ by injectivity of $P$, a contradiction. \sq
+\end{document}

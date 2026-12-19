@@ -1,0 +1,6 @@
+Multiplier 9 orbit bits 27 outer bits 14 equations including parity 43 projected equations 12
+Outer assignments 16384, consistent 1601, candidate vectors 413184
+All cubics 56, also zero frequency 0, bent 0
+Multiplier 13 orbit bits 47 outer bits 25 equations including parity 73 projected equations 33
+Outer assignments 33554432, consistent 35788, candidate vectors 1002352
+All cubics 93, also zero frequency 6, bent 0

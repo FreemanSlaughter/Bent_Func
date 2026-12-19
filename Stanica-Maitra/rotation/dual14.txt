@@ -1,0 +1,8 @@
+Frequency masks [0, 129, 1, 387, 645, 1419]
+Q 1 Omega 5 linear ranks 15 27 5
+Counts through the five stages [32768, 3648, 29184, 3840, 3584]
+Passing successive frequencies [452, 95, 4, 2, 0, 0]
+Q 7 Omega 31 linear ranks 15 27 5
+Counts through the five stages [32768, 3648, 29184, 3840, 3584]
+Passing successive frequencies [380, 66, 18, 8, 2, 0]
+All candidates excluded.
