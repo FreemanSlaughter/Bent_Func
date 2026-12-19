@@ -1,0 +1,13 @@
+0 1 146 overlap 68 minimum peak 56 peak count 840 distance of record from seed 0
+0 1 321 overlap 86 minimum peak 56 peak count 840 distance of record from seed 0
+0 1 144 overlap 103 minimum peak 56 peak count 840 distance of record from seed 0
+0 2 238 overlap 67 minimum peak 56 peak count 840 distance of record from seed 0
+0 2 386 overlap 86 minimum peak 56 peak count 840 distance of record from seed 0
+Absolute spectrum of word996.hex [(8, 120), (24, 184), (40, 904), (56, 840)]
+Changed positions [103, 137, 164, 290, 313, 471, 481, 506, 649, 676, 703, 783, 802, 825, 972, 983, 1188, 1295, 1495, 1505, 1660, 1807, 1812, 2042]
+No nonzero affine derivative. Nonzero shifts by absolute autocorrelation [(0, 476), (8, 426), (16, 609), (24, 149), (32, 208), (40, 52), (48, 70), (56, 11), (64, 28), (72, 1), (80, 13), (88, 1), (96, 3)]
+0 2 258 overlap 107 minimum peak 56 peak count 840 distance of record from seed 24
+1 2 221 overlap 67 minimum peak 56 peak count 840 distance of record from seed 0
+1 2 397 overlap 86 minimum peak 56 peak count 840 distance of record from seed 0
+1 2 273 overlap 102 minimum peak 56 peak count 840 distance of record from seed 0
+Proposals 43200000 peak at most 56 26 records checked 62

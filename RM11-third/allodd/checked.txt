@@ -1,0 +1,2 @@
+Possible complementary marks after the rank-six tests [96, 112, 120, 128, 136, 144, 160]
+When all sections over the hyperplane are nonsingular [96, 112, 128]

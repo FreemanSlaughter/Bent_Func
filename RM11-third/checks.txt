@@ -1,0 +1,207 @@
+Checking config/models.txt
+0 000011223557bcde 607 605 606 596 440 400 456 320 552 928 256 32 640 128 512 0
+1 000011344557bcde 607 605 606 596 440 400 672 200 64 808 256 32 640 128 512 0
+2 001122344557bcde 583 581 414 404 378 336 674 232 64 800 256 8 640 128 512 0
+3 001122344799bcde 615 613 318 308 506 464 674 744 576 552 800 256 160 128 512 0
+4 0011223447bcddde 103 101 926 916 890 848 130 232 64 8 160 128 800 256 512 0
+5 001133344557bcde 631 629 446 436 696 656 672 194 64 778 256 8 640 128 512 0
+6 00000001245689af 1023 1021 1022 1012 1016 976 992 576 384 320 64 256 640 512 128 0
+7 00000111245689af 975 973 974 964 968 624 592 608 384 320 64 256 640 512 128 0
+8 00000123345689af 1023 1021 1022 1012 1016 624 432 16 32 320 64 256 640 512 128 0
+9 00011122245689af 963 961 962 588 580 584 432 400 416 320 64 256 640 512 128 0
+10 00011123345689af 1011 1009 1010 636 628 632 432 16 32 320 64 256 640 512 128 0
+11 00011124445689af 963 961 962 588 580 584 384 368 336 352 64 256 640 512 128 0
+12 000111245689accf 1011 1009 1010 156 148 152 96 848 16 64 928 128 32 256 512 0
+13 00012333345689af 1023 1021 1022 636 444 52 56 16 32 320 64 256 640 512 128 0
+14 00012334567789af 255 253 254 156 108 4 8 848 784 832 256 512 160 128 32 0
+15 000123345689addf 255 253 254 924 108 772 776 80 784 64 160 896 32 256 512 0
+16 01233333345689af 1023 639 447 61 62 52 56 16 32 320 64 256 640 512 128 0
+17 01233334567789af 255 159 111 13 14 4 8 848 784 832 256 512 160 128 32 0
+18 012334567789abbf 63 39 27 1 2 212 196 208 64 128 808 800 776 256 512 0
+Checking config/cut_results.txt
+0 k=10 low=810 gram=0 spectrum=0 special=0 remaining=0
+0 k=14 low=641 gram=0 spectrum=0 special=0 remaining=0
+0 k=18 low=183 gram=4 spectrum=0 special=0 remaining=0
+1 k=10 low=0 gram=0 spectrum=0 special=0 remaining=0
+1 k=14 low=0 gram=0 spectrum=0 special=0 remaining=0
+1 k=18 low=0 gram=0 spectrum=0 special=0 remaining=0
+2 k=10 low=1888 gram=0 spectrum=0 special=0 remaining=0
+2 k=14 low=1808 gram=90 spectrum=0 special=0 remaining=0
+2 k=18 low=811 gram=718 spectrum=31 special=0 remaining=0
+3 k=10 low=24499 gram=0 spectrum=0 special=0 remaining=0
+3 k=14 low=84372 gram=0 spectrum=0 special=0 remaining=0
+3 k=18 low=74911 gram=164 spectrum=16 special=0 remaining=0
+3 k=22 low=34493 gram=0 spectrum=0 special=0 remaining=0
+4 k=8 low=237 gram=0 spectrum=0 special=0 remaining=0
+4 k=12 low=316 gram=0 spectrum=0 special=0 remaining=0
+4 k=16 low=88 gram=17 spectrum=2 special=0 remaining=0
+5 k=8 low=8 gram=1 spectrum=1 special=1 remaining=0
+5 k=12 low=2 gram=0 spectrum=0 special=0 remaining=0
+5 k=16 low=0 gram=0 spectrum=0 special=0 remaining=0
+8 k=10 low=1754 gram=1 spectrum=0 special=0 remaining=0
+8 k=14 low=2109 gram=0 spectrum=0 special=0 remaining=0
+8 k=18 low=789 gram=0 spectrum=0 special=0 remaining=0
+10 k=10 low=7742 gram=6 spectrum=0 special=0 remaining=0
+10 k=14 low=14654 gram=60 spectrum=0 special=0 remaining=0
+10 k=18 low=9553 gram=271 spectrum=0 special=0 remaining=0
+12 k=10 low=5944 gram=1 spectrum=0 special=0 remaining=0
+12 k=14 low=11298 gram=0 spectrum=0 special=0 remaining=0
+12 k=18 low=6197 gram=0 spectrum=0 special=0 remaining=0
+13 k=8 low=2523 gram=0 spectrum=0 special=0 remaining=0
+13 k=12 low=23536 gram=0 spectrum=0 special=0 remaining=0
+13 k=16 low=39813 gram=139 spectrum=9 special=0 remaining=0
+13 k=20 low=26071 gram=120 spectrum=0 special=0 remaining=0
+13 k=24 low=10336 gram=0 spectrum=0 special=0 remaining=0
+14 k=8 low=21819 gram=0 spectrum=0 special=0 remaining=0
+14 k=12 low=315615 gram=0 spectrum=0 special=0 remaining=0
+14 k=16 low=696432 gram=159 spectrum=0 special=0 remaining=0
+14 k=20 low=546756 gram=41 spectrum=0 special=0 remaining=0
+14 k=24 low=257373 gram=0 spectrum=0 special=0 remaining=0
+15 k=8 low=16166 gram=0 spectrum=0 special=0 remaining=0
+15 k=12 low=283173 gram=0 spectrum=0 special=0 remaining=0
+15 k=16 low=743730 gram=15 spectrum=0 special=0 remaining=0
+15 k=20 low=658614 gram=47 spectrum=0 special=0 remaining=0
+15 k=24 low=343210 gram=0 spectrum=0 special=0 remaining=0
+16 k=10 low=664 gram=0 spectrum=0 special=0 remaining=0
+16 k=14 low=816 gram=0 spectrum=0 special=0 remaining=0
+16 k=18 low=329 gram=0 spectrum=0 special=0 remaining=0
+16 k=22 low=76 gram=0 spectrum=0 special=0 remaining=0
+17 k=10 low=15010 gram=0 spectrum=0 special=0 remaining=0
+17 k=14 low=42997 gram=1 spectrum=0 special=0 remaining=0
+17 k=18 low=32433 gram=0 spectrum=0 special=0 remaining=0
+17 k=22 low=12943 gram=0 spectrum=0 special=0 remaining=0
+18 k=10 low=39982 gram=0 spectrum=0 special=0 remaining=0
+18 k=14 low=164248 gram=0 spectrum=0 special=0 remaining=0
+18 k=18 low=183348 gram=1368 spectrum=35 special=0 remaining=0
+18 k=22 low=111339 gram=0 spectrum=0 special=0 remaining=0
+Checking config/checked.txt
+Affine cuts 0 1 2 3 4 5 8 10 12 13 14 15 16 17 18
+Projections 6 7 9 11
+All 19 models covered exactly once.
+Supplementary quartic tests
+ 3 0  inconsistent
+ 3 1  10   176  (3, 12, 48, 192, 768)
+ 4 0  14   470  (3, 12, 48, 192, 768)
+ 4 1  14   470  (3, 12, 48, 192, 768)
+ 9 0  24  2325  (3, 12, 48, 192, 768)
+ 9 1  inconsistent
+10 0  inconsistent
+10 1  16   697  (3, 12, 48, 192, 768)
+15 0  16   697  (3, 12, 48, 192, 768)
+15 1  inconsistent
+18 0  inconsistent
+18 1  20  1351  (3, 12, 48, 192, 768)
+Model 6 excluded. Projected counts passing cuts {14: 228, 15: 9}
+Model 7 excluded. Successive counts {'signed': 526, 'moments': 8927, 'cuts': 1325, 'cost': 52, 'affine': 4}
+Rows b=0,...,15 and columns support=0,...,7
+[[0 1 1 0 1 0 0 2]
+ [0 0 3 0 0 0 0 0]
+ [0 0 0 0 3 0 0 0]
+ [0 0 0 0 0 0 0 0]
+ [0 0 0 0 3 0 0 0]
+ [0 3 0 0 0 0 0 0]
+ [0 0 0 1 0 1 1 0]
+ [0 0 0 0 0 0 0 0]
+ [0 0 3 0 0 0 0 0]
+ [0 0 0 1 0 1 1 0]
+ [0 3 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0]
+ [0 0 0 1 0 1 1 0]]
+signed margins 1322
+negative moments 10673
+hyperplane cuts 5894
+profiles admitting masks 17
+affordable masks 53
+tables of cost twelve 9785
+three-shift sums 107
+pair moments 1
+after cubic tensor 0
+Model 11 signed profiles 1679
+Model 11 after moments, cuts, cost 34103 4061 1931
+Model 11 affine test, XOR costs, mixed moments 215 91 0
+Checking fourteen/checked.txt
+signed margins before symmetry 30708
+Z0  margins  profiles  quint-cuts  shift-sums  triple-cuts  affine  survivors
+-2 246 1520 868 681 680 34 0
+-10 165 235267 148234 97834 72781 1257 0
+-18 60 1138128 595846 275350 157241 54 0
+Checking allodd/checked.txt
+Possible complementary marks after the rank-six tests [96, 112, 120, 128, 136, 144, 160]
+When all sections over the hyperplane are nonsingular [96, 112, 128]
+Checking local/local25.txt
+Seed 1
+T, U, slack, rows, columns 499999998 100000006 160 107 53
+Rank modulo 1009 48 possible support [74, 81, 103, 124, 137, 164, 191, 271, 276, 290, 313, 460, 471, 481, 506]
+Ten changes allowing multiplicity three, peaks [(30, 21), (38, 6)]
+Nine-change candidates on the restricted support 9340 all excluded
+Second dual numerator and denominator 2400000006 100000008
+Distributions [(2, 7, 7, 7), (3, 6, 6, 8), (4, 5, 7, 7), (5, 6, 6, 6)]
+Odd-pair direction, numerator and denominator 146 80000005 10000005
+Seed 2
+T, U, slack, rows, columns 499999999 100000005 130 107 58
+Rank modulo 1009 53 possible support [25, 38, 67, 124, 173, 200, 247, 271, 304, 341, 362, 388, 443, 478, 481]
+Ten changes allowing multiplicity three, peaks [(30, 21), (38, 6)]
+Nine-change candidates on the restricted support 9340 all excluded
+Second dual numerator and denominator 2399999976 100000008
+Distributions [(2, 7, 7, 7), (3, 6, 6, 8), (4, 5, 7, 7), (5, 6, 6, 6)]
+Odd-pair direction, numerator and denominator 146 800000006 100000006
+Seed 3
+T, U, slack, rows, columns 499999997 100000005 140 89 89
+Rank modulo 1009 84 possible support [74, 81, 103, 124, 137, 164, 191, 271, 276, 290, 313, 460, 471, 481, 506]
+Ten changes allowing multiplicity three, peaks [(30, 21), (38, 6)]
+Nine-change candidates on the restricted support 9340 all excluded
+Second dual numerator and denominator 2399999985 100000003
+Distributions [(2, 7, 7, 7), (3, 6, 6, 8), (4, 5, 7, 7), (5, 6, 6, 6)]
+Odd-pair direction, numerator and denominator 62 1099999990 100000006
+Odd-pair direction, numerator and denominator 73 1000000006 100000008
+Odd-pair direction, numerator and denominator 146 799999998 100000006
+Odd-pair direction, numerator and denominator 243 1100000000 100000006
+Odd-pair direction, numerator and denominator 247 1099999995 100000007
+Odd-pair direction, numerator and denominator 287 1100000015 100000007
+Odd-pair direction, numerator and denominator 497 1100000004 100000008
+Direction 62 inconsistent modulo 1009
+Direction 73 candidate totals 87 all excluded by peak rows
+Direction 243 inconsistent modulo 1009
+Direction 247 inconsistent modulo 1009
+Direction 287 inconsistent modulo 1009
+Direction 497 inconsistent modulo 1009
+Checking search/direct.txt
+Direct spectrum [(8, 120), (24, 184), (40, 904), (56, 840)]
+Nonlinearity 996 nonzero affine derivatives 0
+Checking search/audit.txt
+0 1 146 overlap 68 minimum peak 56 peak count 840 distance of record from seed 0
+0 1 321 overlap 86 minimum peak 56 peak count 840 distance of record from seed 0
+0 1 144 overlap 103 minimum peak 56 peak count 840 distance of record from seed 0
+0 2 238 overlap 67 minimum peak 56 peak count 840 distance of record from seed 0
+0 2 386 overlap 86 minimum peak 56 peak count 840 distance of record from seed 0
+Absolute spectrum of word996.hex [(8, 120), (24, 184), (40, 904), (56, 840)]
+Changed positions [103, 137, 164, 290, 313, 471, 481, 506, 649, 676, 703, 783, 802, 825, 972, 983, 1188, 1295, 1495, 1505, 1660, 1807, 1812, 2042]
+No nonzero affine derivative. Nonzero shifts by absolute autocorrelation [(0, 476), (8, 426), (16, 609), (24, 149), (32, 208), (40, 52), (48, 70), (56, 11), (64, 28), (72, 1), (80, 13), (88, 1), (96, 3)]
+0 2 258 overlap 107 minimum peak 56 peak count 840 distance of record from seed 24
+1 2 221 overlap 67 minimum peak 56 peak count 840 distance of record from seed 0
+1 2 397 overlap 86 minimum peak 56 peak count 840 distance of record from seed 0
+1 2 273 overlap 102 minimum peak 56 peak count 840 distance of record from seed 0
+Proposals 43200000 peak at most 56 26 records checked 62
+Checking orbits/checked.txt
+rows [893, 1954, 3502, 4290, 5035, 5022, 4272, 3502, 1933, 884]
+energy [288, 276, 280, 252, 240, 244, 264, 284, 304, 324]
+0 144 68 990
+1 120 64 992
+2 116 64 992
+3 108 64 992
+4 104 64 992
+5 104 64 992
+6 104 64 992
+7 100 64 992
+8 100 64 992
+9 144 64 992
+10 144 64 992
+11 140 64 992
+12 140 64 992
+13 256 72 988
+14 240 66 991
+15 236 68 990
+All checks passed.

@@ -68,6 +68,12 @@ The follow-up lowers the eight-flat zero bound to **74** and reduces the sixteen
 
 [Follow-up (PDF)](RM11-next/next.pdf) · [Proofs and search records](RM11-next/) · [Switched 996 example](RM11-next/search/switched-996.txt) · [Verification transcript](RM11-next/checks.txt)
 
+### RM(1,11) and the 36-point bound
+
+The third draft gives computer-assisted exclusions for **all 19 remaining sixteen-point configurations and the fourteen-point case** at 32. At nonlinearity 1000, every ten-flat carrying only Walsh magnitudes 16 and 48 must have at least **36** coefficients of magnitude 16. In the eight-flat branch this requires at least 63 small coefficients and at most 66 zeros. The exact radius remains open in this work. A separate search gives a word at 996 with no nonzero affine derivative.
+
+[Research draft (PDF)](RM11-third/third.pdf) · [Proofs and reproducibility guide](RM11-third/) · [996 truth table](RM11-third/search/word996.hex) · [Direct checker](RM11-third/search/direct.py) · [Verification transcript](RM11-third/checks.txt)
+
 ## Other results
 
 - **[Affine agreement in small dimensions](problem1/)** · Nagy's Problem 1. Six inputs are minimal for a counterexample when the output dimension is unrestricted. The note proves the conjecture for two outputs and equality for three-output vectorial bent maps. [Paper](problem1/nagy-problem-1.pdf) · [Lean certificate](problem1/Certificate.lean)

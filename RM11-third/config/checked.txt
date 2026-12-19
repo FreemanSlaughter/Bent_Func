@@ -1,0 +1,47 @@
+Affine cuts 0 1 2 3 4 5 8 10 12 13 14 15 16 17 18
+Projections 6 7 9 11
+All 19 models covered exactly once.
+Supplementary quartic tests
+ 3 0  inconsistent
+ 3 1  10   176  (3, 12, 48, 192, 768)
+ 4 0  14   470  (3, 12, 48, 192, 768)
+ 4 1  14   470  (3, 12, 48, 192, 768)
+ 9 0  24  2325  (3, 12, 48, 192, 768)
+ 9 1  inconsistent
+10 0  inconsistent
+10 1  16   697  (3, 12, 48, 192, 768)
+15 0  16   697  (3, 12, 48, 192, 768)
+15 1  inconsistent
+18 0  inconsistent
+18 1  20  1351  (3, 12, 48, 192, 768)
+Model 6 excluded. Projected counts passing cuts {14: 228, 15: 9}
+Model 7 excluded. Successive counts {'signed': 526, 'moments': 8927, 'cuts': 1325, 'cost': 52, 'affine': 4}
+Rows b=0,...,15 and columns support=0,...,7
+[[0 1 1 0 1 0 0 2]
+ [0 0 3 0 0 0 0 0]
+ [0 0 0 0 3 0 0 0]
+ [0 0 0 0 0 0 0 0]
+ [0 0 0 0 3 0 0 0]
+ [0 3 0 0 0 0 0 0]
+ [0 0 0 1 0 1 1 0]
+ [0 0 0 0 0 0 0 0]
+ [0 0 3 0 0 0 0 0]
+ [0 0 0 1 0 1 1 0]
+ [0 3 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0]
+ [0 0 0 0 0 0 0 0]
+ [0 0 0 1 0 1 1 0]]
+signed margins 1322
+negative moments 10673
+hyperplane cuts 5894
+profiles admitting masks 17
+affordable masks 53
+tables of cost twelve 9785
+three-shift sums 107
+pair moments 1
+after cubic tensor 0
+Model 11 signed profiles 1679
+Model 11 after moments, cuts, cost 34103 4061 1931
+Model 11 affine test, XOR costs, mixed moments 215 91 0

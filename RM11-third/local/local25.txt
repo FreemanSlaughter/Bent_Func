@@ -1,0 +1,36 @@
+Seed 1
+T, U, slack, rows, columns 499999998 100000006 160 107 53
+Rank modulo 1009 48 possible support [74, 81, 103, 124, 137, 164, 191, 271, 276, 290, 313, 460, 471, 481, 506]
+Ten changes allowing multiplicity three, peaks [(30, 21), (38, 6)]
+Nine-change candidates on the restricted support 9340 all excluded
+Second dual numerator and denominator 2400000006 100000008
+Distributions [(2, 7, 7, 7), (3, 6, 6, 8), (4, 5, 7, 7), (5, 6, 6, 6)]
+Odd-pair direction, numerator and denominator 146 80000005 10000005
+Seed 2
+T, U, slack, rows, columns 499999999 100000005 130 107 58
+Rank modulo 1009 53 possible support [25, 38, 67, 124, 173, 200, 247, 271, 304, 341, 362, 388, 443, 478, 481]
+Ten changes allowing multiplicity three, peaks [(30, 21), (38, 6)]
+Nine-change candidates on the restricted support 9340 all excluded
+Second dual numerator and denominator 2399999976 100000008
+Distributions [(2, 7, 7, 7), (3, 6, 6, 8), (4, 5, 7, 7), (5, 6, 6, 6)]
+Odd-pair direction, numerator and denominator 146 800000006 100000006
+Seed 3
+T, U, slack, rows, columns 499999997 100000005 140 89 89
+Rank modulo 1009 84 possible support [74, 81, 103, 124, 137, 164, 191, 271, 276, 290, 313, 460, 471, 481, 506]
+Ten changes allowing multiplicity three, peaks [(30, 21), (38, 6)]
+Nine-change candidates on the restricted support 9340 all excluded
+Second dual numerator and denominator 2399999985 100000003
+Distributions [(2, 7, 7, 7), (3, 6, 6, 8), (4, 5, 7, 7), (5, 6, 6, 6)]
+Odd-pair direction, numerator and denominator 62 1099999990 100000006
+Odd-pair direction, numerator and denominator 73 1000000006 100000008
+Odd-pair direction, numerator and denominator 146 799999998 100000006
+Odd-pair direction, numerator and denominator 243 1100000000 100000006
+Odd-pair direction, numerator and denominator 247 1099999995 100000007
+Odd-pair direction, numerator and denominator 287 1100000015 100000007
+Odd-pair direction, numerator and denominator 497 1100000004 100000008
+Direction 62 inconsistent modulo 1009
+Direction 73 candidate totals 87 all excluded by peak rows
+Direction 243 inconsistent modulo 1009
+Direction 247 inconsistent modulo 1009
+Direction 287 inconsistent modulo 1009
+Direction 497 inconsistent modulo 1009

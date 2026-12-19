@@ -1,0 +1,11 @@
+# A four-bit projection for model 6
+
+Use the sixteen-point model with label zero seven times and the other nine isotropic labels once each. The checker records its representative in paired coordinates. Write a point as $(a,b)$ with $a$ the low six bits and $b$ the high four. Put $T=E+d$ as in the cubic moment identity, and write $w(u)$ for the number of $e\in E$ with $q(u+e)=1$. Because $Z(e)=14$, there are nine negatives per column and $\sum_{u\in U} w(u)=144$. Direct enumeration gives weights $3,7,11,15$. Hence at least twenty sites have weight three. Outside $b=0$ the only six possible sites of that weight all have $a=51$. Also every point of $T$ outside $b=0$ has $a=51$.
+
+Let $f_b$ count the sites of $U$ over $b$, and put $k=f_0$. Then $k\ge14$. The fifteen nonzero linear cuts on the four bits each contain at least eight sites and each nonzero $b$ occurs in eight cuts, so $8(32-k)\ge120$, giving $k\le17$. The parity vector of $f$ equals that of $T$ or its complement. Indeed, the difference is orthogonal to all degree-at-most-three functions on four bits by the cubic identity, so it is constant.
+
+For each $k$ the parity is fixed by its value at zero. Distribute the remaining sites in pairs over the fifteen other fibers. Testing the fifteen lower bounds of eight leaves 228 vectors for $k=14$, nine for $k=15$, and none otherwise. In all nine vectors at 15 the occupied fibers can supply fewer than twenty sites of weight three. At 14 all six external sites of weight three are needed. Every surviving vector has at most six nonzero indices $b$ with $f_b\ge2$, including at least one with $f_b=2$.
+
+For each $b$ take the binary sum $X_b$ of $a+51$ in that fiber over both $U$ and $T$. Each coordinate of $X$ is orthogonal to every polynomial of degree at most two in $b$, again by the cubic identity. It is therefore affine on four bits. For nonzero $b$ all contributions from $T$ vanish. A singleton fiber of $U$ must contain one of the six required sites, by the checker’s list of surviving counts. Thus $X$ has support at most seven, including the possible contribution at zero. A nonzero affine function has weight at least eight, forcing $X=0$. This contradicts the two distinct sites at any nonzero $b$ with $f_b=2$.
+
+Run `python3 six_check.py` to verify the finite counts.

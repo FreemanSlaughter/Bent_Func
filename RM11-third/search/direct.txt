@@ -1,0 +1,2 @@
+Direct spectrum [(8, 120), (24, 184), (40, 904), (56, 840)]
+Nonlinearity 996 nonzero affine derivatives 0

@@ -1,0 +1,5 @@
+signed margins before symmetry 30708
+Z0  margins  profiles  quint-cuts  shift-sums  triple-cuts  affine  survivors
+-2 246 1520 868 681 680 34 0
+-10 165 235267 148234 97834 72781 1257 0
+-18 60 1138128 595846 275350 157241 54 0
