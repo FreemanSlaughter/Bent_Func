@@ -36,9 +36,9 @@ These AI-assisted research drafts have not been peer reviewed. They make no clai
 
 ## The Stănică–Maitra conjecture
 
-On fourteen inputs, a counterexample must be a homogeneous quartic. Its dual must have degree six and restrict to a balanced cubic on the diagonal of opposite pairs. The diagonal calculation excludes **12 of 72** representative families.
+**All 48 families with a bent six-variable quotient are eliminated.** In fourteen variables, a counterexample would have to be a homogeneous quartic with absolute sign sum 40 on the slice with one 1 in each opposite pair. Twelve representative families remain at this stage.
 
-[Research note (PDF)](Stanica-Maitra/progress.pdf) · [Proofs and verification](Stanica-Maitra/) · [Case table](Stanica-Maitra/rotation/remaining.tsv)
+[Computer-assisted proof (PDF)](Stanica-Maitra/fourteen-search.pdf) · [Reproduction and short checks](Stanica-Maitra/rotation/search.md) · [Twelve families](Stanica-Maitra/rotation/magnitude40.tsv) · [Earlier results](Stanica-Maitra/)
 
 ## Other results
 

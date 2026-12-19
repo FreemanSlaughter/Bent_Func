@@ -1,0 +1,3 @@
+Linear systems 7936, inconsistent 2758
+Quadratic pullbacks 992, free dimensions 0 through 30
+Gray code points 3144192, accepted 16483

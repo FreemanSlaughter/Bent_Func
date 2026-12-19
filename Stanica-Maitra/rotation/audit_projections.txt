@@ -1,0 +1,11 @@
+Quartic orbits, projection rank, free bits 73 13 60
+Balanced normalized diagonals by signed sum [(-96, 2), (-40, 49), (16, 147), (72, 1), (128, 1)]
+Admissible projections by Q [(1, 80), (2, 80), (4, 80), (7, 80)]
+Diagonal options (signed sum, count) ((-96, 1), (16, 7)) representatives 8
+Diagonal options (signed sum, count) ((-40, 6),) representatives 8
+Diagonal options (signed sum, count) ((-40, 7), (72, 1)) representatives 4
+Diagonal options (signed sum, count) ((16, 6),) representatives 40
+Diagonal options (signed sum, count) ((16, 7), (128, 1)) representatives 12
+Magnitude 16 representatives 48 projections 224 listed masks 296
+Magnitude 40 representatives 12 projections 64 listed masks 76
+Exact match for cases.txt and remaining.tsv

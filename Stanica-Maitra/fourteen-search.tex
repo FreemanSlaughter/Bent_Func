@@ -1,0 +1,329 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{143D59}
+\definecolor{sea}{HTML}{006963}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={Homogeneous rotation-symmetric bent functions in fourteen variables},pdfauthor={Freeman Slaughter}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Bent functions and cyclic symmetry}
+\fancyhead[R]{\small\sffamily\color{ink}Research note \quad / \quad \thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\linespread{1.02}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\topic}[1]{\par{\Large\sffamily\bfseries\color{ink}#1}\par\medskip}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}}
+\newcommand{\sub}[1]{\par\medskip\textbf{\sffamily\color{ink}#1}\par}
+\newcommand{\sq}{\hfill\(\square\)}
+\newcommand{\ones}{\mathbf{1}}
+\newcommand{\wt}{\operatorname{wt}}
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink}Homogeneous rotation-symmetric bent\\[2pt]functions in fourteen variables\par}
+\medskip
+{\sffamily\small\textbf{Freeman Slaughter} \quad University of South Florida \quad
+\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+\medskip
+
+\href{https://doi.org/10.1016/j.dam.2007.04.029}{St\u{a}nic\u{a} and Maitra}
+conjectured that every homogeneous rotation-symmetric Boolean bent function is quadratic.
+Here homogeneity means that all terms in the algebraic normal form have
+the same degree. Rotation symmetry means invariance under the cyclic shift by one position.
+We study the case of fourteen variables.
+
+\lead{Result (computer-assisted).}
+A counterexample in fourteen variables would have to be a quartic whose
+sign sum on the words with one 1 in each opposite pair has magnitude
+\textbf{40}. In particular, the restriction of the quartic to those words
+cannot induce a bent function on the quotient by complementation.
+
+\sub{The finite calculation}
+Group coordinates into the seven pairs $i,i+7$. The half-turn interchanges
+the two layers. For a hypothetical quartic $f$, define
+\[
+ f_z(t)=f(t+z,t),\qquad m(z)=\sum_{t\in\F_2^7}(-1)^{f_z(t)}.
+\]
+The sign sum in the result is $m(\ones)$. The calculation divides quartics
+into families by fixing thirteen parities of their 73 monomial orbit
+coefficients. Index multipliers allow us to work with representatives.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Condition & Projections & Representatives\\
+\midrule
+Initial necessary conditions & 320 & 72\\
+Dual diagonal of degree below three & 32 & 12\\
+Cubic diagonal, $|m(\ones)|=16$ & 224 & 48\\
+Cubic diagonal, $|m(\ones)|=40$ & 64 & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two rows use the earlier exclusions of magnitudes 72 and 96.
+The new calculation eliminates all 48 representatives in the third row.
+Each represents a family of $2^{60}$ quartics even before including its
+images under index multipliers. The twelve representatives in the last
+row remain to be decided.
+
+\sub{Proof materials}
+The \href{https://github.com/FreemanSlaughter/Bent_Func/tree/main/Stanica-Maitra}{accompanying archive}
+contains the previous proofs, the source of the computations, the family
+tables and all final candidates in the original cyclic coordinates.
+The conjecture in arbitrary dimension remains open here.
+
+{\small\color{ink}AI-assisted research draft. The computation has internal
+cross-checks and awaits independent replication and peer review.
+No claim of publication priority is made.\par}
+\newpage
+\topic{1 \quad Necessary conditions on a quartic}
+
+\lead{Degree.} Write $W_f(u)=\sum_x(-1)^{f(x)+u\cdot x}=128(-1)^{g(u)}$
+for the Walsh transform of a bent function, with dual $g$. If the degree
+is at least six, $f$ vanishes through weight five. The character expansion of
+$p(\wt u)$, with $p(j)=(4-j)(6-j)(7-j)(9-j)(11-j)$, has frequencies of
+weight at most five. Inversion then gives the contradiction
+\[
+128p(0)=\sum_u(-1)^{g(u)}p(\wt u)
+\le\sum_{j=0}^{14}\binom{14}{j}|p(j)|=\tfrac{494}{9}p(0).
+\]
+Modulo seven, only the four words constant on each layer contribute
+to $W_f(0)$. The alternating words have equal signs. If $f(\ones)=0$,
+then the residue would be $0$ or $4$, inconsistent with $\pm128\equiv\pm2$.
+Thus $f(\ones)=1$. A monomial of odd degree has a distinct partner under
+the half-turn, so odd degree is impossible. Constants are never bent here.
+This leaves degree four above two.
+
+\sub{Thirteen projection bits}
+Among the $\bigl(\binom{14}{4}+\binom{7}{2}\bigr)/14=73$ quartic
+monomial orbits, three consist of monomials on two complete pairs.
+Write $Q$ for the selected edges on the seven labels. Its edge count
+is odd. The other monomials occur in exchanged pairs. Record the
+parity of these pairs over each three-set or four-set of labels in $C$
+or $D$, respectively. The numbers of cyclic orbits are $3,5,5$.
+Every bit is attained by an individual orbit. Fixing $(Q,C,D)$ leaves
+60 free bits.
+
+Over the integers, with $x_i^2=x_i$, the coefficient $c_S$ of $x_S$ in
+$(-1)^f$ satisfies
+\[
+ c_S=[x_S]\prod_{M}(1-2x_M)
+ =\frac{(-2)^{|S|}}{128}\sum_{u:\ \operatorname{supp}u\supseteq S}(-1)^{g(u)}.
+\]
+The product runs over selected monomials. For $|S|=10,12$, $16\mid c_S$,
+so the number of triples with union $S$ is even. For $|S|=14$, $128\mid c_S$
+and the number of covering quadruples is even. On unions of complete
+pairs, only tuples fixed as sets by the half-turn contribute to parity.
+They consist of individual fixed monomials and exchanged pairs.
+
+In the binary ring $X_i^2=X_i$, form
+$\prod_{E\in Q}(1+yX_E)\prod_{E\in C\cup D}(1+y^2X_E)$.
+The coefficients of $y^3X_J$ for $|J|=5,6$ and of $y^4X_{[7]}$ must vanish.
+Repeated identical projected sets cannot jointly cover all seven labels
+with two exchanged pairs. Testing all $2^{13}$ choices with odd edge
+count required gives 320 projections, or 72 representatives under
+multiplication of the labels by units modulo seven. See \texttt{cases.py}.
+\newpage
+\topic{2 \quad Determining the slice spectra}
+
+\lead{Dual diagonal.} Put $h(v)=g(v,v)$. The dual inherits both the
+cyclic symmetry and layer exchange. Since $W_f(v,v)$ is the Walsh
+transform of $m$ at $v$, inversion gives $m(z)=W_h(z)$.
+The diagonal $f(t,t)$ is the quadratic on $Q$. Its graph has even
+vertex degrees and an odd number of edges, so complementation changes
+its value by one. Hence $W_h(0)=m(0)=0$ and $h$ is balanced.
+
+The product formula gives $2^{\lceil |S|/4\rceil}\mid c_S$.
+For $|S|\le7$ the sign sum in the coefficient formula is divisible by
+four. The corresponding parities of $g$ on these faces vanish. They
+are the coefficients on $S^c$ in $g(\ones+x)$, so $\deg g\le6$.
+For $|S|=8$, the corresponding coefficient of degree six is
+$c_S/4$ modulo two, the parity of partitions into two selected quartics.
+On the diagonal only fixed monomials contribute, so $\deg h\le3$.
+Counting the fixed partitions over any four-set $J$ of labels gives
+\[
+             h_{J^c}=D_J+\#\{\text{perfect matchings of }Q
+             \text{ on }J\}\pmod 2.
+\]
+
+\sub{Previous exclusions used here}
+The earlier \href{https://github.com/FreemanSlaughter/Bent_Func/blob/main/Stanica-Maitra/progress.pdf}{diagonal theorem}
+excludes the twelve representatives with zero cubic part. It uses weight
+congruences on subspaces and the fact that a balanced cyclic quadratic
+on seven bits has Walsh magnitude 16 at odd weights and zero elsewhere.
+The affine possibility has one nonzero coefficient, at $\ones$.
+Both satisfy $m(z)/16\equiv b\,\wt(z)\pmod 2$ for some common bit $b$.
+
+There are $2^9$ normalized cyclic functions of degree at most three on
+seven bits, using orbit generators $1,3,5,9,7,11,13,19,21$ in binary
+mask notation. Computing all 128 Walsh coefficients for each balanced
+one gives possible magnitudes $16,40,72,96,128$ at $\ones$.
+Magnitude 128 forces affinity. The separate searches in
+\href{https://github.com/FreemanSlaughter/Bent_Func/blob/main/Stanica-Maitra/rotation/extreme.md}{\texttt{extreme.md}}
+exclude 72 and 96. Matching the cubic parts above now gives the 60 rows
+of \texttt{remaining.tsv}. For each, the list of $h+h(0)$ prescribes
+all the slice sums up to simultaneous sign.
+
+\lead{Why six variables appear.}
+$f_{\ones}$ is cyclic and invariant under complementation.
+Its degree is at most three because its quartic part cancels on the diagonal.
+Direct enumeration of the same 512 functions, now retaining those
+invariant under complementation and with Walsh magnitude 16 at zero,
+gives 21. Each has 64 nonzero coefficients of magnitude 16.
+They occur at the characters trivial on $\langle\ones\rangle$.
+Dividing by two gives magnitude eight everywhere on the six-dimensional
+quotient. The converse follows at frequency zero. See \texttt{spectra14.py}.
+\newpage
+\topic{3 \quad Turning weight tests into equations}
+
+Work with the basis of quartic orbit sums written in the variables
+$(t,z)$. Eliminate leading terms in order of decreasing degree in $t$,
+then in $z$. The routine \texttt{extreme.basis} records the corresponding
+linear combinations of the original orbit sums. Each new basis vector
+projects either to zero or to a single projection bit. Choose one pivot
+per bit. Fix those 13 coordinates, correcting every nonpivot column
+by its pivot if needed. This gives a one-to-one parametrization
+\[
+      f_z(t)=p_z(t)+\sum_{i=1}^{60} x_i p_{i,z}(t)
+        \quad\text{over }\F_2,\qquad x=(A,B,E).
+\]
+The three consecutive blocks have sizes $25,30,5$ and maximal $t$-degrees
+$2,1,0$. These properties are checked from the basis. The fixed term
+$p_z$ need not have degree two.
+
+\sub{Coordinate subspaces}
+Take the 108 cyclic orbit representatives of coordinate subspaces of
+dimension $j\ge10$ with all other coordinates zero. By inversion the
+sign sum on each subspace is $2^{j-7}$ times a sum of $2^{14-j}$ signs.
+It is divisible by 16, including at $j=10$ since that sum has even
+length. Thus the weight on each subspace is divisible by eight.
+
+For a set of inputs $X$, the integer weight of the displayed binary sum
+has constant term $\wt_X(p)$ and coefficient on every nonempty $I$
+equal to
+\[
+ (-2)^{|I|-1}\sum_{u\in X}(-1)^{p(u)}\prod_{i\in I}p_i(u).
+\]
+This follows by multiplying the signs and taking half of one minus the
+result. Terms with $|I|\ge4$ vanish modulo eight. The generator checks
+divisibility by four of the remaining coefficients, divides by four
+and reduces modulo two. For the subspaces it does this in all 73
+coordinates before substituting the projection. We obtain a vector of
+108 cubic equations.
+
+\sub{Keeping a necessary subsystem}
+Quotient the equation space by the span of the coefficient vectors of
+cubic terms with at least two factors from $(B,E)$. The computed rank
+is 40. All remaining terms nonlinear in $(B,E)$ are quadratic in $B$
+alone, with coefficients independent of $A$. Write their sum as $R(B)$.
+Its coefficient vectors have rank 44 or 49. Keep 32 pivot coordinates
+of this system. Quotienting also by the span of the quadratic coefficients
+provides a separate set of 18 or 13 equations linear in $B$ for fixed $A$.
+Every operation preserves all original solutions, since a linear image of
+zero is zero.
+\newpage
+\topic{4 \quad The 48 families of magnitude 16}
+
+For $z\ne0$, layer exchange gives $f_z(t)=f_z(t+z)$. In each pair
+take the word whose bit at the least set position of $z$ is zero. Let
+$w_z$ count the ones on these 64 representatives. Then
+\[
+                    m(z)=128-4w_z .
+\]
+For these 48 rows the enumerated diagonal spectra take only the values
+$0,\pm16$. In particular $w_z$ is divisible by four, and
+$w_z/4$ modulo two records whether the coefficient is nonzero.
+The weight expansion on the preceding page gives this bit as a cubic
+polynomial. For all 17 nonconstant cyclic masks other than the single-bit
+orbit, the generator checks coefficient divisibility and verifies that
+the polynomial is affine in $B$ for fixed $A$ and independent of $E$.
+
+\sub{Enumeration for each projection}
+Visit all $2^{25}$ choices of $A$. Where a multiplier fixes $(Q,C,D)$,
+it may be used to keep only a least $A$ in its orbit. This is valid
+because the space of changes in $(B,E)$ maps into itself, as the
+generator checks on its 35 columns. Thus the multiplier induces a
+well-defined affine permutation of the outer block. The test is optional
+and ties are retained.
+
+The $(B,E)$ columns vanish on $z=1$ and are constant in $t$ on $z=127$.
+Hence $m(1)$ and $|m(127)|$ are determined by $A$. Require the latter
+to equal 16. For every distinct possible diagonal support consistent with
+$|m(1)|$, impose its bits at $z=47,55$ together with the 18 or 13
+linear equations. The two support bits suffice for this stage because
+dropping conditions can only enlarge the set searched.
+
+Solve for $B=b_0+Xu$ by binary elimination. The retained 32 equations are
+\[
+             K(A)+L(A)B+M(A)E+R(B)=0.
+\]
+Project out the column space of $M(A)$ and substitute $b_0+Xu$.
+The system is quadratic in $u$. Enumerate all $u$ in reflected Gray
+order with the low bits evaluated in parallel. A first pass can reject
+a point using just the low 16 bits of the projected equations. For each
+hit check the full equations and restore every compatible $E$ by testing
+all 32 values.
+
+\sub{Returning to the function}
+For each surviving triple compute the actual sums on all 19 nonzero
+cyclic orbits. Require each to belong to $\{0,\pm16\}$. Since $m(0)=0$,
+adding the sums with their orbit sizes gives $W_f(0)$, which must have
+magnitude 128. The final test works with the quartic itself and requires
+the same magnitude at every frequency.
+\newpage
+\topic{5 \quad Results for the 48 families}
+
+The following counts are grouped by the representative mask $D$.
+A trial is a choice of $A$, a spectral target and a value of $B$ after
+linear elimination. It represents up to 32 possibilities for $E$.
+The column headed 32 eq.\ counts triples $(A,B,E)$ satisfying the retained
+equations. The next two columns count survivors of the direct slice
+and zero-frequency checks.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$D$ & Families & Trials & 32 eq. & Slices & $W_f(0)$\\
+\midrule
+2  & 8 & 4,963,649,847,296 & 37,209 & 3,559 & 586\\
+3  & 8 & 6,789,607,981,056 & 50,669 & 4,358 & 785\\
+5  & 6 & 158,799,238,144 & 1,201 & 100 & 15\\
+7  & 8 & 8,876,492,324,864 & 66,634 & 5,849 & 1,054\\
+11 & 12 & 291,689,603,072 & 2,126 & 191 & 32\\
+31 & 6 & 136,400,691,200 & 1,035 & 95 & 22\\
+\midrule
+Total & 48 & 21,216,639,685,632 & 158,874 & 14,152 & 2,494\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sub{A short final check in cyclic coordinates}
+The 2,494 remaining quartics are distinct. Using the original coordinate
+order, evaluate their monomial orbits and test the indicated Walsh
+frequencies in sequence. Bit $i$ of a mask selects coordinate $i$.
+The computation requires only four nonzero frequencies.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Frequency mask & First failures & Remaining\\
+\midrule
+$1$ & 2,399 & 95\\
+$3$ & 82 & 13\\
+$5$ & 11 & 2\\
+$9$ & 2 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every bent quartic in the 48 families would have survived. This excludes
+magnitude 16 and proves the stated result. \sq
+
+\sub{Reproduction}
+The \href{https://github.com/FreemanSlaughter/Bent_Func/blob/main/Stanica-Maitra/rotation/search.md}{search instructions}
+give the software requirements and commands. From the \texttt{rotation}
+directory run \texttt{python3 finalists.py 48} to verify the last table
+using just Python. The file \texttt{finalists48.txt} lists the original
+73-bit orbit masks. The longer enumeration uses \texttt{families.py}
+and \texttt{family48.cpp}. The transcript \texttt{families48.txt}
+uses frequencies in $(t,z)$ coordinates. Its intermediate Walsh counts
+therefore differ from those in the last table.
+\end{document}
