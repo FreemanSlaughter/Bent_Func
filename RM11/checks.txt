@@ -1,0 +1,74 @@
+
+witness/witness.py
+9 variables, minimum distance 242 peak 28
+distance counts [(242, 210), (246, 226), (250, 46), (254, 30), (258, 30), (262, 46), (266, 226), (270, 210)]
+11 variables, minimum distance 996 peak 56
+distance counts [(996, 840), (1004, 904), (1012, 184), (1020, 120), (1028, 120), (1036, 184), (1044, 904), (1052, 840)]
+
+witness/scalar.py
+Order 89 periods and multiplicities [(-23, 1), (-7, 11), (9, 11)]
+Order 23 periods and multiplicities [(-9, 11), (-1, 56), (7, 22)]
+Quartics tested 49152 largest excess -2944
+
+hyperplane/verify.py
+m = 28 nonnegative profiles from the numerical identities 94
+m = 32 nonnegative profiles from the numerical identities 3015
+rank 10 necessary triples [(0, 0, 16), (0, 1, 14), (0, 2, 12), (2, 0, 12)]
+All arithmetic checks passed.
+
+hyperplane/nine.py
+2 2 [(1, 1)]
+4 4 [(1, 1), (4, 1)]
+4 8 [(5, 1)]
+6 8 [(3, 6), (6, 18)]
+6 16 [(6, 1), (9, 10), (12, 10), (15, 1)]
+6 32 [(21, 1)]
+All 10 normalized survivors fail the exact moment identity.
+Eight sites, dimension 3 normalized choices 16 q left []
+Eight sites, dimension 4 normalized choices 1320 q left []
+Eight sites, dimension 5 normalized choices 1300 q left [16, 19]
+Eight sites, dimension 6 normalized choices 114 q left [38, 41]
+Eight sites, dimension 7 normalized choices 1 q left [85]
+
+b1codes/fourteen.py
+(1, 3, 3, 7) q(d) 0
+[(-10, 64), (-2, 576), (6, 384)] top 32 192
+13 in a size-three class 200 needed 208
+(1, 3, 5, 5) q(d) 1
+[(-10, 61), (-2, 585), (6, 375), (14, 3)] top 32 216
+13 in a size-three class 200 needed 232
+(3, 3, 3, 5) q(d) 0
+
+b1codes/sixteen.py
+Odd multiplicities 6 [('distinct', 30), ('excluded_all', 0), ('excluded_empty', 9), ('excluded_marked', 59), ('marked', 156), ('orbits', 86)]
+Odd multiplicities 10 [('distinct', 13), ('excluded_all', 0), ('excluded_marked', 20), ('marked', 48), ('orbits', 13)]
+Checked 88 strict inequalities. Smallest margin 4
+
+odd_peak/distance.py
+B, D, U, M: 48 516456 10009 108255
+Initial lower bounds (even, odd): 52 41
+B, D, U, M: 52 2000000008 100000004 500000002
+Initial lower bounds (even, odd): 20 15
+Maximum slack 72
+114 rows, 89 columns, rank 84 modulo 1009
+114 rows, 89 columns, rank 84 modulo 1009
+Candidate changes in each ordinary layer: [(81, 124, 137, 460, 506), (74, 103, 137, 471, 481), (74, 81, 191, 271, 313), (164, 276, 313, 481, 506), (103, 124, 191, 276, 290), (164, 271, 290, 460, 471)]
+d = 15 number tested 216 smallest peak 66
+d = 20 number tested 1296 smallest peak 68
+d = 17, T, slack, two-layer bounds 500000002 54 [66, 66, 66, 66, 66, 66]
+Strengthened lower bounds (even, odd): 22 19
+
+b1quartic/endpoint.py
+Counter({0: 376, -512: 70, 512: 66})
+Counter({12: 480, 4: 32})
+[4, 4, 4, 16, 4, 4, 4, 16, 4, 4, 4, 16, 16, 16, 16, 4]
+
+b1quartic/complement.py
+Counter({'examined': 100000, 'surjections': 1024, 'noncolliding': 160})
+
+b1codes/small.cpp
+k = 0, normalized pairs = 2, L = 1
+k = 2, normalized pairs = 8, L = 4
+k = 4, normalized pairs = 25664, L = 4 16
+
+All checks passed.

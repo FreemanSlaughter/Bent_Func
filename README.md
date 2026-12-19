@@ -56,6 +56,12 @@ For $RM(1,11)$, the notes bound the number of zeros by 88 when the Walsh peak is
 
 [Six proofs (PDF)](Balanced-nonlinearity/followup.pdf) · [Results and source](Balanced-nonlinearity/) · [Python checks](Balanced-nonlinearity/check.py) · [Expected output](Balanced-nonlinearity/checks.txt)
 
+## The covering radius of $RM(1,11)$
+
+**The interval remains 996 through 1000.** At nonlinearity 1000, every ten-dimensional frequency flat containing only Walsh magnitudes 16 and 48 must contain at least 32 coefficients of magnitude 16. In the eight-flat case this improves the preceding zero count from 88 to 80. The draft also gives exact lower bounds on the number of changes needed to improve the Kavut–Yücel example.
+
+[Research draft (PDF)](RM11/rm11.pdf) · [Proofs and reproduction guide](RM11/) · [Verification script](RM11/run.sh) · [Expected output](RM11/checks.txt)
+
 ## Other results
 
 - **[Affine agreement in small dimensions](problem1/)** · Nagy's Problem 1. Six inputs are minimal for a counterexample when the output dimension is unrestricted. The note proves the conjecture for two outputs and equality for three-output vectorial bent maps. [Paper](problem1/nagy-problem-1.pdf) · [Lean certificate](problem1/Certificate.lean)

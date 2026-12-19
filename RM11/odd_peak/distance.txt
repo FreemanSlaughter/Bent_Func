@@ -1,0 +1,12 @@
+B, D, U, M: 48 516456 10009 108255
+Initial lower bounds (even, odd): 52 41
+B, D, U, M: 52 2000000008 100000004 500000002
+Initial lower bounds (even, odd): 20 15
+Maximum slack 72
+114 rows, 89 columns, rank 84 modulo 1009
+114 rows, 89 columns, rank 84 modulo 1009
+Candidate changes in each ordinary layer: [(81, 124, 137, 460, 506), (74, 103, 137, 471, 481), (74, 81, 191, 271, 313), (164, 276, 313, 481, 506), (103, 124, 191, 276, 290), (164, 271, 290, 460, 471)]
+d = 15 number tested 216 smallest peak 66
+d = 20 number tested 1296 smallest peak 68
+d = 17, T, slack, two-layer bounds 500000002 54 [66, 66, 66, 66, 66, 66]
+Strengthened lower bounds (even, odd): 22 19

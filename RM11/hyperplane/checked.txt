@@ -1,0 +1,4 @@
+m = 28 nonnegative profiles from the numerical identities 94
+m = 32 nonnegative profiles from the numerical identities 3015
+rank 10 necessary triples [(0, 0, 16), (0, 1, 14), (0, 2, 12), (2, 0, 12)]
+All arithmetic checks passed.
