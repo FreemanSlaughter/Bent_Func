@@ -1,0 +1,2 @@
+Nonzero masks by Walsh peak: {32: 992, 256: 31}
+Minimum component nonlinearity: 384

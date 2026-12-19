@@ -28,6 +28,12 @@ The [quadratic classification](Polujan-Pott/quadratic-dimensions.pdf) gives exac
 
 These AI-assisted research drafts have not been peer reviewed. They make no claim of publication priority.
 
+## Pott et al., Question 5
+
+**The sharp maximum component nonlinearity on ten inputs is 384.** The bound holds for every ten-bit to ten-bit map with 992 bent components, including non-plateaued maps. The map $(x,y)\mapsto(xy,y^3)$ over $\mathbb F_{32}$ attains it. The eight-input result is conditional.
+
+[Ten-input proof (PDF)](Pott-Question-5/ten.pdf) · [Proofs, eight-input results and verification](Pott-Question-5/)
+
 ## Other results
 
 - **[Affine agreement in small dimensions](problem1/)** · Nagy's Problem 1. Six inputs are minimal for a counterexample when the output dimension is unrestricted. The note proves the conjecture for two outputs and equality for three-output vectorial bent maps. [Paper](problem1/nagy-problem-1.pdf) · [Lean certificate](problem1/Certificate.lean)
