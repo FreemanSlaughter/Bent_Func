@@ -1,0 +1,30 @@
+Cyclic, degree 2 for lengths k through 2k: [0, 2, 4] prediction at 2k: 0
+Cyclic, degree 3 for lengths k through 2k: [1, 4, 6, 18] prediction at 2k: 10
+Cyclic, degree 4 for lengths k through 2k: [0, 6, 6, 22, 40] prediction at 2k: 24
+Field of order 4, i = 2 at length 6 actual 144 predicted 16
+Field of order 4, i = 1 at length 7 actual 960 predicted 832
+All 349 forms have witnesses of weight at most 32.
+Class 301 after the stated change of coordinates: [10, 19, 50, 75, 76, 80, 83, 111, 171, 204, 208, 216, 223, 240, 299, 330, 341, 344, 351, 356, 357, 370, 384, 389, 395, 405, 432, 448, 453, 484, 485, 495]
+w=0: 36 first-cut translation classes in one orbit, 84 triples, all force parity zero.
+Weight, polar orbit size, candidate lists, reduced lists, even completions possible
+16 63 0 0 0
+16 588 1920 120 54
+24 1764 256 64 12
+24 588 192 48 0
+24 1764 0 0 0
+24 1764 192 48 6
+24 5292 0 0 0
+24 3528 64 16 3
+28 1764 36 36 0
+28 7 36 36 0
+28 441 36 36 0
+28 5292 36 36 0
+28 504 64 64 0
+24 3528 0 0 0
+28 3528 36 36 0
+28 1176 64 64 1
+28 1176 36 36 0
+w=16: 120 projection cases, 54 allow parity zero, 0 allow parity one.
+w=24: 176 projection cases, 21 allow parity zero, 0 allow parity one.
+w=28: 344 projection cases, 1 allow parity zero, 0 allow parity one.
+All checks passed.

@@ -40,6 +40,14 @@ These AI-assisted research drafts have not been peer reviewed. They make no clai
 
 [Proof (PDF)](Stanica-Maitra/fourteen-search.pdf) · [Results and supporting arguments](Stanica-Maitra/) · [Reproduction and short checks](Stanica-Maitra/rotation/search.md)
 
+## Nonlinearity recurrences and the Reed–Muller relative covering radius
+
+**Two recurrence counterexamples have short proofs.** For cyclic monomials the Castro–Medina–Stănică nonlinearity recurrence fails infinitely often in every degree $k\ge 2$. The Yang–Hong–Xu exponential sum recurrence fails over every field of order greater than two.
+
+**The proposed relative radius of $RM(5,9)$ inside $RM(6,9)$ is 32.** A computer-assisted proof gives a weight-32 representative and excludes smaller supports by a parity test on 724 projected configurations. The upper bound uses the Brier–Langevin classification.
+
+[Proofs (PDF)](Recurrences-and-radius/proofs.pdf) · [Reproduction guide](Recurrences-and-radius/) · [Python checker](Recurrences-and-radius/certificate/run.py) · [Expected output](Recurrences-and-radius/certificate/checked.txt)
+
 ## Other results
 
 - **[Affine agreement in small dimensions](problem1/)** · Nagy's Problem 1. Six inputs are minimal for a counterexample when the output dimension is unrestricted. The note proves the conjecture for two outputs and equality for three-output vectorial bent maps. [Paper](problem1/nagy-problem-1.pdf) · [Lean certificate](problem1/Certificate.lean)
