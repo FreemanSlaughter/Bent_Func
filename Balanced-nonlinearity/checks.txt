@@ -1,0 +1,44 @@
+balanced/check_degree.py
+Weight 2048 degree 8 nonlinearity 2008
+Absolute Walsh coefficients [(0, 64), (48, 512), (64, 3008), (80, 512)]
+balanced/check_moments.py
+Dimension 6 rank 6 length bound 8
+Dimension 8 rank 28 length bound 46
+Dimension 10 rank 44 length bound 66
+flat/check_flat.py
+All 256 row transforms verified.
+Four-bit loss cap 44 exceptional profiles [(42, 6, 2, 2, 1)]
+Four-bit loss cap 48 exceptional profiles []
+8 signs, peak 4
+64 signs, peak 12
+4096 signs, peak 76
+Nine-flat example nonlinearity 2010
+b2/profiles.py
+K = 52 sorted profiles = 1
+4 8 8 8 8 8 8
+K = 53 sorted profiles = 2
+3 7 7 9 9 9 9
+5 7 7 7 9 9 9
+K = 54 sorted profiles = 5
+2 6 6 10 10 10 10
+2 8 8 8 8 10 10
+4 6 8 8 8 10 10
+6 6 6 6 10 10 10
+6 6 8 8 8 8 10
+K = 55 sorted profiles = 10
+1 5 5 11 11 11 11
+1 7 7 9 9 11 11
+1 9 9 9 9 9 9
+3 5 7 9 9 11 11
+3 7 7 9 9 9 11
+5 5 5 7 11 11 11
+5 5 7 7 9 11 11
+5 5 9 9 9 9 9
+5 7 7 7 9 9 11
+7 7 7 7 9 9 9
+rotation/small.py
+2 bits, bent functions by degree [(2, 1)]
+4 bits, bent functions by degree [(2, 2)]
+6 bits, bent functions by degree [(2, 2)]
+8 bits, bent functions by degree [(2, 8)]
+All checks passed.

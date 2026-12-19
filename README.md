@@ -48,6 +48,14 @@ These AI-assisted research drafts have not been peer reviewed. They make no clai
 
 [Proofs (PDF)](Recurrences-and-radius/proofs.pdf) · [Reproduction guide](Recurrences-and-radius/) · [Python checker](Recurrences-and-radius/certificate/run.py) · [Expected output](Recurrences-and-radius/certificate/checked.txt)
 
+## Balanced nonlinearity and rotation symmetry
+
+**Two sharp results for Dobbertin’s conjecture in twelve variables.** The maximum balanced nonlinearity is **2008** at degree at most eight and **2010** for changes to a quadratic bent function confined to a nine-dimensional affine flat. The unrestricted case remains open in these notes.
+
+For $RM(1,11)$, the notes bound the number of zeros by 88 when the Walsh peak is at most 48 and the even values of $W/16$ form an eight-flat. For the Stănică–Maitra conjecture, the notes cover all power-of-two dimensions in the completed Maiorana–McFarland class and exclude odd degrees in additional families of dimensions.
+
+[Six proofs (PDF)](Balanced-nonlinearity/followup.pdf) · [Results and source](Balanced-nonlinearity/) · [Python checks](Balanced-nonlinearity/check.py) · [Expected output](Balanced-nonlinearity/checks.txt)
+
 ## Other results
 
 - **[Affine agreement in small dimensions](problem1/)** · Nagy's Problem 1. Six inputs are minimal for a counterexample when the output dimension is unrestricted. The note proves the conjecture for two outputs and equality for three-output vectorial bent maps. [Paper](problem1/nagy-problem-1.pdf) · [Lean certificate](problem1/Certificate.lean)

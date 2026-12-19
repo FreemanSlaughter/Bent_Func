@@ -1,0 +1,30 @@
+title-meta: 'Balanced nonlinearity and rotation symmetry'
+
+author-meta: 'Freeman Slaughter, University of South Florida, fslaughter@usf.edu'
+date: ''
+fontsize: 11pt
+geometry: 'a4paper,top=22mm,left=22mm,right=22mm,bottom=22mm'
+colorlinks: true
+urlcolor: teal
+linkcolor: teal
+toc-depth: 1
+header-includes:
+  - |
+    \usepackage{fancyhdr}
+    \usepackage{titlesec}
+    \usepackage{needspace}
+    \definecolor{ink}{HTML}{163345}
+    \definecolor{accent}{HTML}{086B69}
+    \setlength{\headheight}{15pt}
+    \pagestyle{fancy}
+    \fancyhf{}
+    \fancyhead[L]{\small\sffamily\color{accent}BOOLEAN NONLINEARITY}
+    \fancyhead[R]{\small\sffamily\color{ink}Research draft}
+    \fancyfoot[L]{\small\sffamily\color{ink}Balanced nonlinearity and rotation symmetry}
+    \fancyfoot[R]{\small\sffamily\thepage}
+    \titleformat{\section}{\color{ink}\sffamily\Large\bfseries}{\thesection}{0.6em}{}
+    \titleformat{\subsection}{\color{accent}\sffamily\large\bfseries}{\thesubsection}{0.6em}{}
+    \setlength{\emergencystretch}{2em}
+    \raggedbottom
+    \widowpenalty=10000
+    \clubpenalty=10000
