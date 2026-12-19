@@ -1,0 +1,15 @@
+initial 8083
+rank10 histograms 533
+rank10 p=6 86
+rank10 p=8 39
+rank10 p=4 119
+rank10 p=2 140
+rank8 histograms 140
+systems 789
+separated 778
+rank10 p=0 149
+integer tables 42
+pair counts before energy 8
+size-four obstruction 4
+after energy 1
+One final pattern, excluded by the four-flat argument.

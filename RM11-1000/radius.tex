@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=21mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,titlesec,xcolor,fontspec,fancyvrb}
+\usepackage{hyperref}
+\hypersetup{pdftitle={The covering radius of RM(1,11) is 1000},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu},
+colorlinks=true,urlcolor=teal,linkcolor=teal}
+\definecolor{ink}{HTML}{163345}
+\definecolor{accent}{HTML}{086B69}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}REED--MULLER CODES}
+\fancyhead[R]{\small\sffamily\color{ink}Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}Freeman Slaughter\quad / \quad University of South Florida}
+\fancyfoot[R]{\small\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\large\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\F}{\mathbb F}
+\newcommand{\RM}{\mathrm{RM}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\wt}{\operatorname{wt}}
+\raggedbottom
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink} The covering radius of RM(1,11) is 1000\par}
+{\sffamily\textbf{Freeman Slaughter}\quad University of South Florida\quad
+\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+\smallskip
+\textbf{Theorem.} The maximum distance from a binary word of length 2048 to the first-order Reed--Muller code $\RM(1,11)$ is exactly \textbf{1000}. We give a word, a direct test of all 4096 distances and a second proof by line sums in the projective plane over $\F_8$.
+\subsection*{Upper bound}
+The code consists of all affine truth tables $x\mapsto a\cdot x+b$. Write $F(x)=(-1)^{f(x)}$ on $\F_2^{11}$ and $W(a)=\sum_x F(x)(-1)^{a\cdot x}$. The distance to $a\cdot x+b$ is $1024-(-1)^b W(a)/2$, so the minimum distance to the code is $\NL(f)=1024-\|W\|_\infty/2$. By character orthogonality, the mean of $W$ is $F(0)$ and its mean square is 2048.
+
+Suppose $\NL(f)>1000$. Then $|W(a)|\le46$. With $S=\{x:f(x)=1\}$ we have
+\[
+ W(a)=2048[a=0]-2|S|+4\,|\{x\in S:a\cdot x=1\}|.
+\]
+For even $|S|$ every coefficient is divisible by four, giving $|W(a)|\le44$ and $44^2<2048$, a contradiction. For odd $|S|$, put $p=\sum_{x\in S}x$ in $\F_2^{11}$. Translating by $p$ multiplies $W(a)$ by $(-1)^{a\cdot p}$ and makes the new binary sum $p+|S|p=0$. The last count is now even for every $a$, so the coefficients have one common residue, 2 or 6 modulo eight. Negate $F$ if needed to choose 6. Then $-42\le W(a)\le46$, hence
+\[
+ (W(a)+42)(46-W(a))\ge0,\qquad W(a)^2\le4W(a)+1932 .
+\]
+Averaging gives a mean square at most 1936, again impossible.
+\subsection*{An explicit word and the lower bound}
+Read the eight strings below as one hexadecimal integer. Bit $x$ from the right, starting at zero, is $f(x)$. The following Python 3.10 code doubles the list of words once for each coordinate function, starting from the two constants. This generates every affine word exactly once.
+\begin{Verbatim}[fontsize=\small,frame=leftline,rulecolor=\color{accent},xleftmargin=8pt,framesep=5pt]
+from collections import Counter
+f = int(
+    "4cdd540eedcf68330e1a98db5f327ba5f9f3d0f554c2980fd70ec286a4b79f69"
+    "5432bd3f347da4c3686f77c23262e799af98eba4bb68a85532a40e68c2985401"
+    "32bb7016b7f32a4d8ca4b0e7f526ed1b6f3f0eaf1c468ad17d4ae0682c7bf987"
+    "c452dbcfc2eba235c89fdd923898bd635f58d794776454a932a40e68c2985401"
+    "3258ddcf2c46ed4d5fa4db921c7b2a1bc8520e94f5f3f9d1c49fd768b7268a87"
+    "7d3fb016c264bd356f4a70e77798a2638cbbe0af38eb54a932a40e68c2985401"
+    "cd6788c05b3d84cc505b423dab48975a97cdf15ba03060f0ab90149712cd6796"
+    "280c67f13d97183c06f1ab2444675b66f1223d0acd82abaab3e52f79cb9d57fe", 16)
+code = [0, (1 << 2048) - 1]
+for j in range(11):
+    v = sum(1 << x for x in range(2048) if (x >> j) & 1)
+    code += [w ^ v for w in code]
+print(sorted(Counter((f ^ w).bit_count() for w in code).items()))
+\end{Verbatim}
+The pairs of distances and multiplicities are
+\[
+ (1000,1792),\quad (1016,256),\quad (1032,256),\quad (1048,1792).
+\]
+Thus this word attains the upper bound. \hfill$\square$
+
+\clearpage
+\section*{Construction from thirteen orbits}
+Here is a geometric description of the word and a second way to check its nonlinearity. The thirteen rows below determine all its bits and reduce the spectral calculation to thirteen representative lines.
+\subsection*{Coordinates and symmetries}
+Let $K=\F_2[\alpha]/(\alpha^3+\alpha+1)$, writing each element $a_0+a_1\alpha+a_2\alpha^2$ as the digit $a_0+2a_1+4a_2$. The input $(u,v,w,s)\in K^3\times\F_2^2$ has index $u+8v+64w+512s$ in these digits, with $s=0,1,2,3$ in binary order. For a fixed triple the four signs $(-1)^f$ form a tuple in that order.
+
+At the zero triple assign $A=(1,-1,-1,-1)$. For a nonzero triple use the tuple $B_q$ of its projective point $q=[u:v:w]$. There are $(8^3-1)/7=73$ points. The label $abc$ gives the coordinates normalized so the last nonzero coordinate equals one. Define commuting permutations of order three
+\[
+ R(a,b,c)=(b,a+b,c),\qquad D(a,b,c)=(a^2,b^2,c^2),
+\]
+renormalizing after each map. Put $J(t_0,t_1,t_2,t_3)=(t_0,t_3,t_1,t_2)$. Use the first three columns of the table to set $B_{D^i R^j p}=J^j B_p$ for $0\le i,j<3$. A plus or minus stands for $1$ or $-1$.
+\subsection*{Point labels and line sums}
+Use the bilinear form $[(a,b,c),(u,v,w)]=av+bu+cw$. For each $p$ sum the tuples on the nine points of its polar line, and then take the two-bit Walsh transform
+\[
+ C_p=\sum_{q:\,[p,q]=0}B_q,\qquad
+ (Ht)_a=\sum_{s=0}^3(-1)^{a\cdot s}t_s .
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{ccccc}
+\toprule
+$p$ & Orbit size & $B_p$ & $C_p$ & $HC_p$\\
+\midrule
+\texttt{001} & 1 & \texttt{+---} & $(-3,3,3,3)$ & $(6,-6,-6,-6)$ \\
+\texttt{010} & 3 & \texttt{-+++} & $(-1,1,1,1)$ & $(2,-2,-2,-2)$ \\
+\texttt{011} & 3 & \texttt{-+++} & $(-3,3,3,3)$ & $(6,-6,-6,-6)$ \\
+\texttt{021} & 9 & \texttt{+-++} & $(-3,-3,3,-3)$ & $(-6,6,-6,-6)$ \\
+\texttt{031} & 9 & \texttt{-+--} & $(3,3,-3,3)$ & $(6,-6,6,6)$ \\
+\texttt{121} & 9 & \texttt{--++} & $(3,3,-3,3)$ & $(6,-6,6,6)$ \\
+\texttt{131} & 9 & \texttt{++--} & $(-3,-3,3,-3)$ & $(-6,6,-6,-6)$ \\
+\texttt{210} & 3 & \texttt{----} & $(1,-1,-1,-1)$ & $(-2,2,2,2)$ \\
+\texttt{241} & 3 & \texttt{+---} & $(3,-3,-3,-3)$ & $(-6,6,6,6)$ \\
+\texttt{251} & 9 & \texttt{-+-+} & $(3,-3,-3,-3)$ & $(-6,6,6,6)$ \\
+\texttt{261} & 3 & \texttt{++++} & $(-5,1,1,1)$ & $(-2,-6,-6,-6)$ \\
+\texttt{271} & 9 & \texttt{+---} & $(-1,5,1,1)$ & $(6,-6,2,-6)$ \\
+\texttt{310} & 3 & \texttt{++++} & $(3,-3,-3,-3)$ & $(-6,6,6,6)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+To verify the assignments, list the nine images of each representative as above. Repeated images give the same tuple, and the thirteen lists are disjoint after duplicates within each list are removed. Adding the 73 assigned tuples once each gives $\sum_q B_q=(1,-1,-1,-1)=A$.
+
+For example, at $001$ the line is $w=0$. The three orbits of $010$, $210$ and $310$ give respectively three copies each of $(-1,1,1,1)$, $(-1,-1,-1,-1)$ and $(1,1,1,1)$. Their sum is $(-3,3,3,3)$.
+
+\clearpage
+\section*{From the lines to the full spectrum}
+Before projective normalization, $R$ preserves the form and $D$ squares its value. Rescaling preserves the zero relation. Thus $C_{Rp}=JC_p$ and $C_{Dp}=C_p$. The cycle $1\mapsto2\mapsto3\mapsto1$ on the three nonzero labels comes from an invertible binary linear map. Applying $J$ to a tuple therefore permutes its Walsh coefficients. The last column of the table suffices to count all coefficients over nonzero triples.
+\subsection*{The character sum}
+Let $\Tr(t)=t+t^2+t^4$ be the trace to $\F_2$. Index the characters on $K^3$ by $z\in K^3$ using $x\mapsto(-1)^{\Tr([z,x])}$. These are all 512 characters since for any $z\ne0$ we can choose $x$ with $[z,x]=1$ and $\Tr(1)=1$.
+
+For each projective point $q$ choose a representative $v_q$. Summing over its seven nonzero scalar multiples gives
+\[
+ \sum_{\lambda\in K^\times}(-1)^{\Tr(\lambda[z,v_q])}
+ =\begin{cases}7&[z,v_q]=0,\\-1&[z,v_q]\ne0.\end{cases}
+\]
+Indeed the complete sum over $K$ for a nontrivial character vanishes. For nonzero $z$, writing $p=[z]$ for its projective point, the transform over the first nine bits is consequently the tuple
+\[
+ A-\sum_q B_q+8C_p=8C_p.
+\]
+At $z=0$ the tuple is $A+7\sum_q B_q=8A$. The remaining two bits give $8HC_p$ and $8HA$ respectively, with $HA=(-2,2,2,2)$.
+\subsection*{Counting the coefficients}
+Multiply the four entries in each last-column tuple by eight and count them with multiplicity seven times the orbit size. Including $8HA$ once gives
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{lrrrr}
+\toprule
+Walsh coefficient & $-48$ & $-16$ & $16$ & $48$\\
+\midrule
+Multiplicity & 882 & 106 & 150 & 910\\
+\bottomrule
+\end{tabular}
+\end{center}
+The peak is 48, so $\NL(f)=1024-48/2=1000$. This calculation also gives the distance distribution on the first page, since each slope contributes distances $1024\pm W(a)/2$.
+
+\subsection*{A consequence in higher odd dimensions}
+For $n=11+2k$ add the quadratic $\sum_{i=1}^k x_i y_i$ on $2k$ fresh bits to $f$. Each two-bit factor has Walsh magnitude two everywhere. The transform factors over the disjoint sets of variables, giving
+\[
+ \rho(\RM(1,n))\ \ge\ 2^{n-1}-24\cdot2^k .
+\]
+In particular this construction gives nonlinearity 4048 on thirteen bits and 16288 on fifteen.
+\subsection*{Reproducibility}
+For comparison, the nine-variable word of \href{https://arxiv.org/abs/0808.0684}{Kavut and Yücel, \S 3.1} has peak 28 and gives 996 on eleven bits by adding one quadratic pair. The word here was found by searching signs on 44 input orbits. The accompanying \texttt{geometry.py} checks the incidence table and reconstructs the word. The independent \texttt{verify.py} contains the word itself. The proof of optimality uses neither a search assumption nor a classification of optimal words.
+
+{\small\itshape This AI-assisted research draft has not been peer reviewed or formally verified. No claim of priority is made.}
+\end{document}

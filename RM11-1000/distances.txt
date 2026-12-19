@@ -1,0 +1,6 @@
+Hamming distance  number of affine functions
+1000 1792
+1016 256
+1032 256
+1048 1792
+Nonlinearity 1000

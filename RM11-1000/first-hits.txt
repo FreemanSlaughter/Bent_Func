@@ -1,0 +1,1 @@
+mode 18 first peak 48 trial 6 proposal 24891 threshold 46

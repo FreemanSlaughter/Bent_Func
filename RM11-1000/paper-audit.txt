@@ -1,0 +1,10 @@
+TeX orbits and incidence rows OK [(-48, 882), (-16, 106), (16, 150), (48, 910)]
+word1000 weight 1032 spectrum [(-48, 882), (-16, 106), (16, 150), (48, 910)] distances [(1000, 1792), (1016, 256), (1032, 256), (1048, 1792)]
+Degree 7 zero autocorrelation count 696 marks 256 minimum count 48 multiplicity 7
+All 2048 entries by projective plane OK
+word1000-alt weight 1032 spectrum [(-48, 868), (-16, 148), (16, 108), (48, 924)] distances [(1000, 1792), (1016, 256), (1032, 256), (1048, 1792)]
+Degree 7 zero autocorrelation count 738 marks 256 minimum count 48 multiplicity 7
+All 2048 entries by projective plane OK
+Residue 0 mod 4 endpoints -44 44 mean square <= 1936
+Residue 2 mod 8 endpoints -46 42 mean square <= 1936
+Residue 6 mod 8 endpoints -42 46 mean square <= 1936

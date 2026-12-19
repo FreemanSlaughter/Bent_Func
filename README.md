@@ -56,21 +56,29 @@ For $RM(1,11)$, the notes bound the number of zeros by 88 when the Walsh peak is
 
 [Six proofs (PDF)](Balanced-nonlinearity/followup.pdf) · [Results and source](Balanced-nonlinearity/) · [Python checks](Balanced-nonlinearity/check.py) · [Expected output](Balanced-nonlinearity/checks.txt)
 
-## The covering radius of $RM(1,11)$
+## The covering radius of $RM(1,11)$ is 1000
 
-**The interval remains 996 through 1000.** At nonlinearity 1000, every ten-dimensional frequency flat containing only Walsh magnitudes 16 and 48 must contain at least 32 coefficients of magnitude 16. In the eight-flat case this improves the preceding zero count from 88 to 80. The draft also gives exact lower bounds on the number of changes needed to improve the Kavut–Yücel example.
+**Two explicit eleven-variable Boolean functions attain nonlinearity 1000.** Each truth table is at least 1000 bits away from every affine word. Exactly 1792 of the 4096 affine words achieve that distance. The first page of the proof gives a complete example, a Python check and the matching upper bound. The next two pages give a geometric verification in the projective plane over $\mathbb F_8$.
+
+[Three-page proof (PDF)](RM11-1000/radius.pdf) · [Standalone Python checker](RM11-1000/verify.py) · [Both truth tables and reproduction guide](RM11-1000/) · [Independent checks](RM11-1000/AUDIT.md) · [Research supplement (PDF)](RM11-1000/supplement.pdf)
+
+To check the example from the repository root, run `python3 RM11-1000/verify.py` with Python 3.10 or newer. Only the standard library is needed. These AI-assisted research drafts have not been peer reviewed. No priority claim is made.
+
+### Earlier bounds on RM(1,11)
+
+The first draft gave the interval 996 through 1000. At nonlinearity 1000, every ten-dimensional frequency flat containing only Walsh magnitudes 16 and 48 must contain at least 32 coefficients of magnitude 16. In the eight-flat case this improves the preceding zero count from 88 to 80. The draft also gives exact lower bounds on the number of changes needed to improve the Kavut–Yücel example.
 
 [Research draft (PDF)](RM11/rm11.pdf) · [Proofs and reproduction guide](RM11/) · [Verification script](RM11/run.sh) · [Expected output](RM11/checks.txt)
 
 ### RM(1,11) revisited
 
-The follow-up lowers the eight-flat zero bound to **74** and reduces the sixteen-point case at 32 small coefficients to **19 configurations**. A separate argument counts more than $6\cdot10^{22}$ extended-affine classes of nonlinearity 996. The searches and local certificates leave the exact radius unresolved.
+The follow-up lowers the eight-flat zero bound to **74** and reduces the sixteen-point case at 32 small coefficients to **19 configurations**. A separate argument counts more than $6\cdot10^{22}$ extended-affine classes of nonlinearity 996. The follow-up predates the optimal examples above.
 
 [Follow-up (PDF)](RM11-next/next.pdf) · [Proofs and search records](RM11-next/) · [Switched 996 example](RM11-next/search/switched-996.txt) · [Verification transcript](RM11-next/checks.txt)
 
 ### RM(1,11) and the 36-point bound
 
-The third draft gives computer-assisted exclusions for **all 19 remaining sixteen-point configurations and the fourteen-point case** at 32. At nonlinearity 1000, every ten-flat carrying only Walsh magnitudes 16 and 48 must have at least **36** coefficients of magnitude 16. In the eight-flat branch this requires at least 63 small coefficients and at most 66 zeros. The exact radius remains open in this work. A separate search gives a word at 996 with no nonzero affine derivative.
+The third draft gives computer-assisted exclusions for **all 19 remaining sixteen-point configurations and the fourteen-point case** at 32. At nonlinearity 1000, every ten-flat carrying only Walsh magnitudes 16 and 48 must have at least **36** coefficients of magnitude 16. In the eight-flat branch this requires at least 63 small coefficients and at most 66 zeros. A separate search gives a word at 996 with no nonzero affine derivative.
 
 [Research draft (PDF)](RM11-third/third.pdf) · [Proofs and reproducibility guide](RM11-third/) · [996 truth table](RM11-third/search/word996.hex) · [Direct checker](RM11-third/search/direct.py) · [Verification transcript](RM11-third/checks.txt)
 

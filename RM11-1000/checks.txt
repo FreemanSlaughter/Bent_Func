@@ -1,0 +1,23 @@
+Distance, count [(1000, 1792), (1016, 256), (1032, 256), (1048, 1792)]
+Minimum distance to RM(1,11) 1000
+Walsh value, count [(-48, 882), (-16, 106), (16, 150), (48, 910)]
+Marks in each affine ten-flat, count [(48, 7), (112, 84), (120, 588), (124, 672), (128, 1392), (132, 672), (136, 588), (144, 84), (208, 7)]
+Matched paper-audit.txt
+Matched checked.txt
+Matched distances.txt
+Matched plane.txt
+Matched catalog.txt
+All 12 masks give distinct truth tables with the same absolute histogram, including word1000.hex.
+Matched masks.txt
+Binary enumeration and projective catalog agree on all 12 normalized words.
+word1000 weight 1032, degree 7 Walsh histogram [(-48, 882), (-16, 106), (16, 150), (48, 910)]
+word1000-alt weight 1032, degree 7 Walsh histogram [(-48, 868), (-16, 148), (16, 108), (48, 924)]
+Matched distances.txt
+Matched equivalence.txt
+Matched stabilizer.txt
+Matched sections/pencil/checked.txt
+Matched sections/odd/checked.txt
+Matched sections/four/checked.txt
+Matched sections/six/checked.txt
+Matched sections/joint/shapes.txt
+All integer checks passed.

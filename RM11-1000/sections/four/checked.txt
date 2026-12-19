@@ -1,0 +1,41 @@
+deficit k O-odd normalized-blocks
+0 1 6 15
+0 4 0 20
+6 1 0 15
+6 1 4 180
+6 1 6 240
+6 1 10 20
+6 3 10 60
+8 2 0 60
+8 2 4 240
+8 2 6 180
+8 5 6 300
+10 5 10 300
+12 1 0 72
+12 1 4 1380
+12 1 6 1455
+12 1 10 96
+12 3 4 1080
+12 3 6 1080
+12 4 0 240
+12 4 4 1560
+12 4 6 1440
+12 6 0 120
+12 6 4 1800
+12 6 6 1080
+12 6 10 72
+12 7 6 105
+Profile 0000 center 1 blocks 56 gap 4440
+Profile 1000 center 0 blocks 92 gap 996732
+Profile 2000 center -1 blocks 92 gap 48
+Profile 2000 center 0 blocks 102 gap 6236
+Profile 2000 center 1 blocks 102 gap 9264
+Profile 1100 center 0 blocks 137 gap 6236
+Profile 3000 center -1 blocks 117 gap 980364
+Profile 3000 center 0 blocks 117 gap 404
+Profile 3000 center 1 blocks 102 gap 993792
+Profile 2100 center -1 blocks 137 gap 64
+Profile 2100 center 0 blocks 148 gap 996520
+Profile 2100 center 1 blocks 148 gap 48
+Profile 1110 center 0 blocks 198 gap 24
+Profile 1101 center 0 blocks 195 gap 996520

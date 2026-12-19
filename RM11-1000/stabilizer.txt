@@ -1,0 +1,6 @@
+Partial linear maps by dimension [1, 3, 6, 42, 84, 168, 504, 504, 252, 252, 252, 252]
+Representative (1960, 102583039) matching shifts [(0, 63), (512, 63), (1024, 63), (1536, 63)]
+Partial linear maps by dimension [1, 3, 6, 42, 84, 168, 504, 504, 252, 252, 252, 252]
+Representative (694, 245250177) matching shifts [(0, 63), (512, 63), (1024, 63), (1536, 63)]
+Stabilizers 252 252
+Total number of words in the two orbits 51137582323101113888668054022943198412800

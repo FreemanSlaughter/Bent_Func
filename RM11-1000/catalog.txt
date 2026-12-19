@@ -1,0 +1,17 @@
+delta -2 first-layer candidates 0
+delta 0 first-layer candidates 430
+sign -1 masks 1960 102583039
+sign -1 masks 1960 203133439
+sign -1 masks 694 245250177
+sign -1 masks 694 240881153
+sign -1 masks 694 238900481
+sign -1 masks 1960 169748351
+sign -1 masks 6230 434287873
+sign -1 masks 6230 367122561
+sign -1 masks 6230 333737473
+sign -1 masks 7496 291620735
+sign -1 masks 7496 297970431
+sign -1 masks 7496 295989759
+tested 59726576 solutions 12 0
+delta 2 first-layer candidates 430
+tested 29863288 solutions 0 0
