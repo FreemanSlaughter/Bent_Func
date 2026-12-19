@@ -1,0 +1,12 @@
+Q=7 C=2 D=1  signed 600  balance 14852  Gray scans 3
+Q=2 C=10 D=1  signed 600  balance 16392  Gray scans 3
+Q=2 C=11 D=1  signed 600  balance 15048  Gray scans 3
+Q=7 C=27 D=1  signed 600  balance 13896  Gray scans 3
+Q=2 C=10 D=15  signed 600  balance 14280  Gray scans 3
+Q=2 C=11 D=15  signed 600  balance 15556  Gray scans 3
+Q=1 C=18 D=15  signed 400  balance 15300  Gray scans 3
+Q=1 C=26 D=15  signed 400  balance 14496  Gray scans 3
+Q=7 C=2 D=21  signed 400  balance 16200  Gray scans 3
+Q=4 C=3 D=21  signed 600  balance 13644  Gray scans 3
+Q=2 C=11 D=21  signed 600  balance 17104  Gray scans 3
+Q=7 C=27 D=21  signed 400  balance 17280  Gray scans 3

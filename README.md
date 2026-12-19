@@ -36,9 +36,9 @@ These AI-assisted research drafts have not been peer reviewed. They make no clai
 
 ## The Stănică–Maitra conjecture
 
-**All 48 families with a bent six-variable quotient are eliminated.** In fourteen variables, a counterexample would have to be a homogeneous quartic with absolute sign sum 40 on the slice with one 1 in each opposite pair. Twelve representative families remain at this stage.
+**Computer-assisted proof in fourteen variables.** Every homogeneous rotation-symmetric Boolean bent function on fourteen variables is quadratic. There are exactly **56** in a fixed cyclic coordinate order. The two new searches exclude the 48 families with a bent six-variable quotient and the 12 families with absolute sign sum 40. All 5,763 final quartics fail at one of four Walsh frequencies. The general conjecture remains open here.
 
-[Computer-assisted proof (PDF)](Stanica-Maitra/fourteen-search.pdf) · [Reproduction and short checks](Stanica-Maitra/rotation/search.md) · [Twelve families](Stanica-Maitra/rotation/magnitude40.tsv) · [Earlier results](Stanica-Maitra/)
+[Proof (PDF)](Stanica-Maitra/fourteen-search.pdf) · [Results and supporting arguments](Stanica-Maitra/) · [Reproduction and short checks](Stanica-Maitra/rotation/search.md)
 
 ## Other results
 

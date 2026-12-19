@@ -1,0 +1,1 @@
+Q=7 C=2 D=21 sampled 134 outer states, 2546 slices, 10720 signed changes, 268 symmetry images
