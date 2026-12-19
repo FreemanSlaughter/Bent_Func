@@ -1,0 +1,14 @@
+6 2 [1, 6, 1] 8
+8 2 [1, 8, 28, 8, 1] 46
+10 2 [1, 10, 45, 120, 45, 10, 1] 232
+10 3 [1, 10, 44, 10, 1] 66
+12 2 [1, 12, 66, 220, 494, 220, 66, 12, 1] 1092
+12 3 [1, 12, 65, 208, 65, 12, 1] 364
+d 2 coefficient [1] ranks [116, 116]
+d 2 coefficient [5] ranks [68]
+d 3 coefficient [13, 49, 193, 769] ranks [74, 74]
+d 3 coefficient [53, 197, 773] ranks [40]
+Q 164
+budget 1696
+rank12 deficit 10801/128
+odd residue cases verified

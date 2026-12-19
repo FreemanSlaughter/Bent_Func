@@ -1,0 +1,8 @@
+word4048 distances [(4048, 7168), (4080, 1024), (4112, 1024), (4144, 7168)]
+Balanced 6840 affine derivative directions [2048, 4096, 6144]
+switched4048 distances [(4048, 7168), (4080, 1024), (4112, 1024), (4144, 7168)]
+Balanced 5874 affine derivative directions []
+word4048-alt distances [(4048, 7168), (4080, 1024), (4112, 1024), (4144, 7168)]
+Balanced 6882 affine derivative directions [2048, 4096, 6144]
+switched4048-alt distances [(4048, 7168), (4080, 1024), (4112, 1024), (4144, 7168)]
+Balanced 5790 affine derivative directions []

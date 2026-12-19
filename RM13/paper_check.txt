@@ -1,0 +1,2 @@
+Upper bounds on the mean square under peak < 96 (8104, 8096, 8120)
+Seed in the main paper matches seed A.

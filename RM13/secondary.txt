@@ -1,0 +1,7 @@
+d 2 leading ranks [1, 10, 45, 120, 45, 10, 1] sum 232
+dimensions and pairing ranks (165, 242, 116, 68)
+Q pairing rank 164
+d 3 leading ranks [1, 10, 44, 10, 1] sum 66
+dimensions and pairing ranks (110, 209, 74, 40)
+budget 1696 base 1456 extra room 240
+lower bias 55/128 slack 165/32

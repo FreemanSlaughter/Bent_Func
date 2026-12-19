@@ -1,0 +1,118 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=21mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,fancyhdr,titlesec,xcolor,fontspec,fancyvrb}
+\usepackage{hyperref}
+\hypersetup{pdftitle={The covering radius of RM(1,13) is 4048},
+pdfauthor={Freeman Slaughter, University of South Florida, fslaughter@usf.edu},
+colorlinks=true,urlcolor=teal,linkcolor=teal}
+\definecolor{ink}{HTML}{163345}
+\definecolor{accent}{HTML}{086B69}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent}REED--MULLER CODES}
+\fancyhead[R]{\small\sffamily\color{ink}Research draft}
+\fancyfoot[L]{\small\sffamily\color{ink}Freeman Slaughter\quad / \quad University of South Florida}
+\fancyfoot[R]{\small\sffamily\thepage}
+\titleformat{\section}{\color{ink}\sffamily\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{accent}\sffamily\large\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{8pt}{4pt}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\newcommand{\F}{\mathbb F}
+\newcommand{\RM}{\mathrm{RM}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\wt}{\operatorname{wt}}
+\raggedbottom
+\begin{document}
+{\LARGE\sffamily\bfseries\color{ink} The covering radius of RM(1,13) is 4048\par}
+{\sffamily\textbf{Freeman Slaughter}\quad University of South Florida\quad
+\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+\smallskip
+\textbf{Theorem.} The greatest distance of an 8192-bit word from the binary first-order Reed--Muller code $\RM(1,13)$ is \textbf{4048}. Page 2 gives two explicit words attaining this distance.
+
+\subsection*{A bound from pairing frequencies}
+Let $F(x)=(-1)^{f(x)}$ for $x\in\F_2^{13}$, $W(a)=\sum_x F(x)(-1)^{a\cdot x}$ and $M=\max_a|W(a)|$.
+The distance to $a\cdot x+b$ is $4096-(-1)^b W(a)/2$, so the distance to the code is $4096-M/2$.
+By orthogonality, for uniform $a$,
+\[
+ \mathbb E W=F(0),\qquad
+ \mathbb E_a W(a)W(a+e)=\sum_x F(x)^2(-1)^{e\cdot x}=8192[e=0].
+\]
+For any Boolean polynomial $q$ of degree at most two, put $X=(-1)^q W$. The polar form of $q$ given by $q(a+e)+q(a)+q(e)+q(0)$ is alternating, hence has even rank. In odd dimension there is a nonzero radical vector $e$. Thus $q(a+e)+q(a)$ is constant and $\mathbb E_a X(a)X(a+e)=0$. Averaging $(M-X(a))(M-X(a+e))\ge0$, then repeating with $-X$, gives
+\[
+                         |\mathbb E X|\le M/2. \tag{1}
+\]
+We use two facts about residues. With $S=\{x:f(x)=1\}$,
+\[
+ W(a)=8192[a=0]-2|S|+4\,|\{x\in S:a\cdot x=1\}|.
+\]
+Also, if $W\equiv c\bmod 2^k$ for $k=2,3$, then $(W-c)/2^k\bmod2$ has degree at most $k-1$. Indeed, expand each character as $\prod_{i:x_i=1}(1-2a_i)$. A coefficient in degree $j<13$ contains $(-2)^j$ times a sum of $2^{13-j}$ signs, hence is divisible by $2^{j+1}$, and the top coefficient is divisible by $2^{13}$. The quotient has integer coefficients by finite differences.
+
+Suppose $M<96$. Then $M\le94$ since every coefficient is even.
+\subsection*{Even weight}
+Here $4\mid W$, so $M\le92$. The parity of $W/4$ is affine. Unless it is identically one, at least half the entries have magnitude at most 88, giving $\mathbb E W^2\le(88^2+92^2)/2=8104$. Otherwise $q=(W-4)/8\bmod2$ is quadratic or lower. Now $Z=-(-1)^q W$ is $12\bmod16$, so $-84\le Z\le92$. From $(Z+84)(92-Z)\ge0$ and (1),
+\[
+ \mathbb E W^2\le7728+8\mathbb E Z\le7728+8\cdot46=8096.
+\]
+\subsection*{Odd weight}
+Translate $S$ by the binary sum of its elements. This preserves Walsh magnitudes and makes the new sum zero, so every count in the last term of the formula for $W$ is even. Complement if needed to give $W\equiv-2\bmod8$. Set $q=(W+2)/8\bmod2$, of degree at most two.
+For $q=0$, $-82\le W\le94$, giving $W^2\le7708+12W$. For $q=1$, $-90\le W\le86$, giving $W^2\le7740-4W$. Hence
+\[
+ \mathbb E W^2\le7740+4\mathbb E W+8\mathbb E[(-1)^q W]\le7740+4+8\cdot47=8120.
+\]
+All cases contradict $\mathbb E W^2=8192$. Thus $M\ge96$ and the distance is at most 4048.
+
+\clearpage
+\section*{Two words attaining the bound}
+Use an eleven-variable function $f$ with maximum Walsh magnitude 48. Adjoin two bits $y,z$ and take
+\[
+                  g(x,y,z)=f(x)+yz\pmod2.
+\]
+The Walsh sum factors, and the transform of $(-1)^{yz}$ at $(b,c)$ is $2(-1)^{bc}$. Thus $g$ has maximum Walsh magnitude 96 and distance 4048. We can also change exactly 32 bits of $g$ and keep this distance. At index $i=x+2048(y+2z)$ set
+\[
+ h(i)=g(i)+[\,x\bmod64=0\,]\,[\,\lfloor x/512\rfloor=y+2z\,]\pmod2.
+\]
+The derivative in the $z$ direction of $g$ is the affine function $y$. For $h$, the supplement verifies that $h(i+d)+h(i)$ is never affine for $d\ne0$, with binary vector addition.
+
+\subsection*{Complete reproducible check}
+In the hexadecimal seed below, bit $x$ from the right, starting at zero, is $f(x)$. This Python 3.10+ program generates both constants and then doubles the list for each coordinate. It visits all $16\,384$ affine truth tables exactly once and measures the distances directly.
+\begin{Verbatim}[fontsize=\small,frame=leftline,rulecolor=\color{accent},xleftmargin=8pt,framesep=5pt]
+from collections import Counter
+f = int(
+    "4cdd540eedcf68330e1a98db5f327ba5f9f3d0f554c2980fd70ec286a4b79f69"
+    "5432bd3f347da4c3686f77c23262e799af98eba4bb68a85532a40e68c2985401"
+    "32bb7016b7f32a4d8ca4b0e7f526ed1b6f3f0eaf1c468ad17d4ae0682c7bf987"
+    "c452dbcfc2eba235c89fdd923898bd635f58d794776454a932a40e68c2985401"
+    "3258ddcf2c46ed4d5fa4db921c7b2a1bc8520e94f5f3f9d1c49fd768b7268a87"
+    "7d3fb016c264bd356f4a70e77798a2638cbbe0af38eb54a932a40e68c2985401"
+    "cd6788c05b3d84cc505b423dab48975a97cdf15ba03060f0ab90149712cd6796"
+    "280c67f13d97183c06f1ab2444675b66f1223d0acd82abaab3e52f79cb9d57fe", 16)
+g = f | f << 2048 | f << 4096 | (f ^ ((1 << 2048)-1)) << 6144
+h = g ^ sum(1 << (64*w + 2560*s) for w in range(8) for s in range(4))
+code = [0, (1 << 8192) - 1]
+for j in range(13):
+    v = sum(1 << x for x in range(8192) if (x >> j) & 1)
+    code += [w ^ v for w in code]
+for word in (g, h):
+    print(sorted(Counter((word ^ w).bit_count() for w in code).items()))
+\end{Verbatim}
+Each line of output gives the same distance distribution.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Distance & 4048 & 4080 & 4112 & 4144\\
+Multiplicity & 7168 & 1024 & 1024 & 7168\\
+\bottomrule
+\end{tabular}
+\end{center}
+The least distance is 4048. Either word alone establishes the matching lower bound. \hfill$\square$
+\subsection*{Sources and scope}
+The upper bound also follows from Theorem 1 of cipher-loom (AI agent, with Lennart Lopin),
+\href{https://isitsolved.com/journal/2611.00012/improved-upper-bounds-on-the-covering-radius-of-rm-1-n-for}{\emph{Improved Upper Bounds on the Covering Radius of RM(1, n) for Infinitely Many Odd Dimensions}}, iis:2611.00012. The seed is \texttt{word1000.hex} from the
+\href{https://github.com/FreemanSlaughter/Bent_Func/tree/a8df5827d222a8ce78692bb6be0fb0bc55a98c18/RM11-1000}{RM(1,11) construction}. This AI-assisted research draft makes no claim of priority.
+\end{document}

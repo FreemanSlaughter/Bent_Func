@@ -1,0 +1,6 @@
+pairs 6 degree 6 ranks [1, 12, 65, 208, 65, 12, 1] sum 364
+pairs 3 degree 4 ranks [1, 6, 1] sum 8
+pairs 4 degree 4 ranks [1, 8, 28, 8, 1] sum 46
+pairs 5 degree 4 ranks [1, 10, 45, 120, 45, 10, 1] sum 232
+pairs 6 degree 4 ranks [1, 12, 66, 220, 494, 220, 66, 12, 1] sum 1092
+deficit at least 10801/128

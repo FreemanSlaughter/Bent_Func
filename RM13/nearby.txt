@@ -1,0 +1,29 @@
+Seed A B counts [172, 12, 12, 12, 12, 12, 12, 12] max signed transform of W on P 2496 min signed transform of V outside fiber 1568
+Seed B B counts [172, 12, 12, 12, 12, 12, 12, 12] max signed transform of W on P 2688 min signed transform of V outside fiber 1568
+All other optimal mask choices within distance 48
+036a 03a6 056c 05c6 063a 065c 06a3 06ac 06c5 06ca
+09ac 09ca 0a36 0a63 0a6c 0a9c 0ac6 0ac9 0c56 0c65
+0c6a 0c9a 0ca6 0ca9 122e 1247 1274 128b 12b8 12e2
+1427 144e 1472 148d 14d8 14e4 1724 1742 177e 17bd
+17db 17e7 182b 184d 188e 18b2 18d4 18e8 1b28 1b7d
+1b82 1bbe 1bd7 1beb 1d48 1d7b 1d84 1db7 1dde 1ded
+1e22 1e44 1e77 1e88 1ebb 1edd 248e 24e8 27be 27eb
+284e 28e4 2b7e 2be7 2dee 2e48 2e7b 2e84 2eb7 2ede
+2eed 306a 30a6 356f 35f6 360a 365f 36a0 36af 36f5
+36fa 39af 39fa 3a06 3a60 3a6f 3a9f 3af6 3af9 3f56
+3f65 3f6a 3f9a 3fa6 3fa9 428e 42e8 47de 47ed 482e
+48e2 4bee 4d7e 4de7 4e28 4e7d 4e82 4ebe 4ed7 4eeb
+506c 50c6 536f 53f6 560c 563f 56c0 56cf 56f3 56fc
+59cf 59fc 5c06 5c60 5c6f 5c9f 5cf6 5cf9 5f36 5f63
+5f6c 5f9c 5fc6 5fc9 6acf 6afc 6caf 6cfa 6fac 6fca
+72be 72eb 74de 74ed 78ee 7b2e 7be2 7d4e 7de4 7e2b
+7e4d 7e8e 7eb2 7ed4 7ee8 824e 82e4 842e 84e2 87ee
+8bde 8bed 8dbe 8deb 8e24 8e42 8e7e 8ebd 8edb 8ee7
+90ac 90ca 93af 93fa 95cf 95fc 9a0c 9a3f 9ac0 9acf
+9af3 9afc 9c0a 9c5f 9ca0 9caf 9cf5 9cfa 9f3a 9f5c
+9fa3 9fac 9fc5 9fca a6cf a6fc ac6f acf6 af6c afc6
+b27e b2e7 b4ee b72e b7e2 b8de b8ed bd8e bde8 be27
+be4e be72 be8d bed8 bee4 c6af c6fa ca6f caf6 cf6a
+cfa6 d2ee d47e d4e7 d74e d7e4 d8be d8eb db8e dbe8
+de2e de47 de74 de8b deb8 dee2 f6ac f6ca fa6c fac6
+fc6a fca6

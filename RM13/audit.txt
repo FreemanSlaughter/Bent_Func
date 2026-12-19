@@ -1,0 +1,9 @@
+Distances per family [(0, 1), (32, 60), (48, 192), (64, 390), (80, 192), (96, 60), (128, 1)]
+Seed A
+Local extrema (2496, 34, 54, 152, 1568)
+Full replacements tested 896 distinct signatures 17
+Seed B
+Local extrema (2688, 34, 54, 156, 1568)
+Full replacements tested 896 distinct signatures 17
+Elementary lower bound on selector classes 387052371941680861947408207052800
+Combined class count 387052371941681947808045417065677

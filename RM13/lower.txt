@@ -1,0 +1,8 @@
+Example A
+11 variables, distance and multiplicity [(1000, 1792), (1016, 256), (1032, 256), (1048, 1792)]
+13 variables, distance and multiplicity [(4048, 7168), (4080, 1024), (4112, 1024), (4144, 7168)]
+Balanced directions in 11 and 13 variables 696 6840
+Example B
+11 variables, distance and multiplicity [(1000, 1792), (1016, 256), (1032, 256), (1048, 1792)]
+13 variables, distance and multiplicity [(4048, 7168), (4080, 1024), (4112, 1024), (4144, 7168)]
+Balanced directions in 11 and 13 variables 738 6882

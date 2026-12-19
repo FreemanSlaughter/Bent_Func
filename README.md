@@ -56,6 +56,16 @@ For $RM(1,11)$, the notes bound the number of zeros by 88 when the Walsh peak is
 
 [Six proofs (PDF)](Balanced-nonlinearity/followup.pdf) · [Results and source](Balanced-nonlinearity/) · [Python checks](Balanced-nonlinearity/check.py) · [Expected output](Balanced-nonlinearity/checks.txt)
 
+## The covering radius of $RM(1,13)$ is 4048
+
+**Four explicit thirteen-variable Boolean functions attain nonlinearity 4048.** Each has exactly 7168 nearest affine words. Two come from adjoining a two-bit quadratic to the eleven-variable examples below. Changing 32 positions in either gives an optimum with no affine derivative in any nonzero direction.
+
+[Two-page proof (PDF)](RM13/radius.pdf) · [Truth tables and reproduction guide](RM13/) · [Independent checks](RM13/AUDIT.md) · [Research supplement (PDF)](RM13/supplement.pdf)
+
+The upper bound was also obtained in [Theorem 1 of iis:2611.00012](https://isitsolved.com/journal/2611.00012/improved-upper-bounds-on-the-covering-radius-of-rm-1-n-for). The supplement classifies all optimal words within 48 changes of the two direct sums, gives a lower bound of $3.87\cdot10^{32}$ extended-affine classes and proves that every optimum has Walsh coefficients divisible by eight.
+
+Run `python3 -B RM13/verify.py` from the repository root to check all four words. The AI-assisted drafts have not been peer reviewed and make no priority claim.
+
 ## The covering radius of $RM(1,11)$ is 1000
 
 **Two explicit eleven-variable Boolean functions attain nonlinearity 1000.** Each truth table is at least 1000 bits away from every affine word. Exactly 1792 of the 4096 affine words achieve that distance. The first page of the proof gives a complete example, a Python check and the matching upper bound. The next two pages give a geometric verification in the projective plane over $\mathbb F_8$.
