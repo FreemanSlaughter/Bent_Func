@@ -1,0 +1,3 @@
+classes 122, lines 273, quartets checked 2273
+13 variables, peak 800, distance 3696
+14 variables, relaxed peak 1536, compatible peak 1408, distance 7488

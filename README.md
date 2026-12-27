@@ -56,6 +56,12 @@ For $RM(1,11)$, the notes bound the number of zeros by 88 when the Walsh peak is
 
 [Six proofs (PDF)](Balanced-nonlinearity/followup.pdf) · [Results and source](Balanced-nonlinearity/) · [Python checks](Balanced-nonlinearity/check.py) · [Expected output](Balanced-nonlinearity/checks.txt)
 
+## Cubic examples for $RM(2,13)$ and $RM(2,14)$
+
+Two cubic Boolean functions have exact distances **3,696** and **7,488** from the corresponding second-order Reed–Muller codes. These distances give lower bounds on the covering radii. The paper gives direct proofs and a separate computational verification.
+
+[Paper (PDF)](RM2-13-14/note/RM2-13-14.pdf) · [Source and truth tables](RM2-13-14/) · [Distance certificate](RM2-13-14/certificate/)
+
 ## The covering radius of $RM(1,13)$ is 4048
 
 **Four explicit thirteen-variable Boolean functions attain nonlinearity 4048.** Each has exactly 7168 nearest affine words. Two come from adjoining a two-bit quadratic to the eleven-variable examples below. Changing 32 positions in either gives an optimum with no affine derivative in any nonzero direction.

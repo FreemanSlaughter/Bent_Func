@@ -1,0 +1,13 @@
+certificate/audit
+certificate/classify
+certificate/spectra
+certificate/check_lifts
+certificate/*.log
+certificate/*.bin
+certificate/reps.new
+certificate/alt/profiles
+certificate/alt/*.log
+certificate/alt/*.bin
+note/*.aux
+note/*.out
+note/*.log

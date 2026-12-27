@@ -1,0 +1,360 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Cubic examples for RM(2,13) and RM(2,14)},pdfauthor={Freeman Slaughter}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\RM}{\mathrm{RM}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\SL}{\operatorname{SL}}
+\begin{document}
+\title{\texorpdfstring{Cubic examples for $\RM(2,13)$ and $\RM(2,14)$}{Cubic examples for RM(2,13) and RM(2,14)}}
+\titlerunning{Cubic examples for second-order Reed--Muller codes}
+\author{Freeman Slaughter}
+\authorrunning{F. Slaughter}
+\institute{University of South Florida\\\email{fslaughter@usf.edu}}
+\maketitle
+\begin{abstract}
+Two cubic Boolean functions have distances $3696$ and $7488$ from the
+second-order Reed--Muller codes in $13$ and $14$ variables, respectively.
+We give direct proofs of both distances and an independent computational certificate.
+\end{abstract}
+
+\section{The examples}
+Let $K=\F_{16}=\F_2[a]/(a^4+a+1)$ and $k=\F_4\subset K$. Write
+$\Tr$ and $\tr$ for their respective absolute traces, and set
+$\omega=a^2+a+1\in k\setminus\F_2$.
+For $x,y,z\in K$ and $u,v\in\F_2$, put
+\begin{align*}
+ f_{13}(x,y,z,u)&=\Tr(xyz)+u\,\tr(x^5),\\
+ f_{14}(x,y,z,u,v)&=\Tr(xyz)+\tr\big((u+\omega v)x^5\big).
+\end{align*}
+The norm $x^5=x\,x^4$ belongs to $k$ and is binary quadratic.
+
+\begin{theorem}
+Writing $d_2(f)$ for the minimum Hamming distance from $f$ to a
+Boolean polynomial of degree at most two, we have
+\[
+ d_2(f_{13})=3696,\qquad d_2(f_{14})=7488.
+\]
+Consequently $\rho(\RM(2,13))\ge3696$ and $\rho(\RM(2,14))\ge7488$.
+\end{theorem}
+
+For comparison, $\Tr(xyz)$ on $K^3$ has distance $1800$
+\cite[Theorem~3.2]{werby}. Ignoring a thirteenth variable doubles
+that distance to $3600$. In fourteen variables the product construction
+on $\F_{32}^2$ with a four-bit selector gives $7440$ by the formula
+of \cite[Corollary~1]{kl} quoted in \cite[Remark~4.5]{werby}.
+The supplement checks this case in \texttt{PRODUCT.md}. The appendix proves both of our distances directly.
+
+Write $x=\sum_{i=0}^3 x_i a^i$.
+The quadratics $u x_0$ and $u x_0+v(x_0+x_1)$ attain the stated
+distances. On the slice with zero selector the distance is $1800$,
+and on each other slice it is $1896$, verified by direct summation.
+It remains to exclude closer quadratics.
+
+\section{Reduction of the computation}
+Let $X=(X_0,X_1,X_2)=(x,y,z)$, with subscripts taken modulo three.
+Modulo affine functions, binary quadratics in $X$ have the basis
+description
+\begin{align*}
+ &\Tr\left(\sum_i b_i X_iX_{i+1}\right)
+ +\Tr\left(\sum_{i,j} m_{ij}X_i^2 X_j\right) + H(X),\\
+ &H(X)=\tr\left(\sum_i d_iX_i^5\right)
+       +\Tr\left(\sum_i e_i X_iX_{i+1}^4\right),
+\end{align*}
+where $d_i\in k$ and the other coefficients belong to $K$.
+The three parts give $12+36+18=66$ binary parameters.
+Evaluating their polar forms on all pairs of distinct binary basis
+vectors gives rank $66=\binom{12}2$ (\texttt{check.py}).
+
+Translating $X$ changes $\Tr(xyz)$ by an arbitrary first part and an
+affine function. It changes the selector terms by a polynomial of degree
+at most two, with no pure quadratic part in $X$. We may therefore omit
+the first part. Write
+\[
+ C(X)=xyz+\sum_{i,j}m_{ij}X_i^2X_j.
+\]
+Substitution by $T\in\SL(3,K)$ preserves the coefficient of $xyz$,
+which transforms by the determinant. It preserves the family of $H$
+because these are the $k$-traces of Hermitian forms for conjugation
+$w\mapsto w^4$. Thus we need one $C$ from each orbit, with all $H$ and
+all transformed selector terms.
+
+\paragraph{Orbit verification.}
+For a form with zero diagonal coefficients $m_{ii}$, a determinant-one
+substitution gives another such form exactly when all its columns are
+zeros of $C$. For each unmarked form among $16^6$ choices, enumerate
+ordered independent triples of projective zeros. Scale the first two
+columns arbitrarily and the third to give determinant one. For columns
+$A_i,A_j$, the transformed coefficient of $X_i^2X_j$ for $i\ne j$
+is $\nabla C(A_i)\cdot A_j$. Mark the resulting forms and count the
+substitutions fixing the original form. This gives $121$ disjoint orbits.
+
+One more representative is
+$xyz+a^{-1}x^3+y^3+az^3=\operatorname{Norm}_{K(\theta)/K}
+(x+\theta y+\theta^2 z)/a$, where $\theta^3=a$ and $a$ is a noncube.
+It has no projective zero. Its three distinct linear factors over the
+extension are conjugate. Unique factorization forces a stabilizer to
+act by $w\mapsto c w^{16^j}$ with $0\le j<3$ and norm-one $c$.
+Conversely every such map preserves the form, hence has determinant
+one. The stabilizer has size $3(16^3-1)/15=819$. For the $122$
+representatives the sum of the orbit sizes is
+\[
+ \sum_C\frac{(4095)(4080)(3840)}{15\,|\operatorname{Stab}(C)|}
+ =68\,719\,476\,736=16^9.
+\]
+This proves completeness. A second program checks the zero triples
+by interpolation instead of differentiation.
+
+\section{Compatible Walsh coefficients}
+For a binary linear form $s$ write
+\[
+ W_H(s)=\left|\sum_{X\in K^3}(-1)^{\Tr(C(X))+H(X)+s(X)}\right|,
+ \qquad P_H=\max_s W_H(s).
+\]
+For each representative, integer Walsh transforms give $P_H$ for all
+$2^{18}$ forms $H$. The transformed selector terms are
+$D_c(X)=\tr(c\,\ell(X)^5)$ where $\ell$ ranges over $273$ projectively
+normalized nonzero $K$-linear forms. Scaling $\ell$ multiplies $c$
+by an element of $k^*$, and every such multiplier occurs. Every nonzero
+row extends to a determinant-one matrix.
+
+In thirteen variables the two slopes and constants are independent.
+The maximum of $P_H+P_{H+D_c}$ over $C,H,\ell$ and $c\in k^*$ is $800$.
+In fourteen variables the four offsets are the set
+$\{D_c:c\in k\}$. The constants are arbitrary, since every function of
+two selector bits is quadratic. The four slopes must be affine in
+$(u,v)$, equivalently their sum is zero. Hence the quantity to maximize is
+\[
+ \sum_{c\in k}W_{H+D_c}(s_c),
+ \qquad \sum_{c\in k}s_c=0.
+\]
+The sum of the separate peaks can reach $1536$. To check a proposed
+peak of $1408$, discard every quartet whose separate peaks sum to less
+than $1408$. Place a largest peak first by translating $H$ within
+the quartet, breaking ties by index. This leaves $2273$ quartets.
+Discard any slope whose value plus the other three peaks is below
+$1408$. Enumerate the first three remaining slopes and determine the
+fourth by addition. The maximum is $1408$.
+Since a peak $M$ gives distance $(2^n-M)/2$, this proves the theorem.
+The accompanying \texttt{certificate/run.sh} reproduces the calculation.
+
+\begin{thebibliography}{2}
+\bibitem{kl} Kolokotronis, N., Limniotis, K.:
+Maiorana--McFarland functions with high second-order nonlinearity.
+IACR Cryptology ePrint Archive, Report 2011/212 (2011).
+\url{https://eprint.iacr.org/2011/212}
+\bibitem{werby} Werby, T.:
+Exact second-order nonlinearity of the cubic power functions
+$x^{2^{2r}+2^r+1}$ on $\F_{2^{4r}}$ and $\F_{2^{5r}}$.
+Hexagon 2612.00972v2 (2026).
+\url{https://hexagonmath.org/pdf/2612.00972v2}
+\end{thebibliography}
+\clearpage
+\appendix
+\section{Direct proofs of the distances}
+We give a second proof of both conclusions of the theorem. It requires
+no computer calculation. In this appendix all dimensions and ranks are
+binary unless a field is specified. Write $E=K^2$ for the $(y,z)$ space.
+For a Boolean function $g$ on a finite space write
+$S(g)=\sum_w(-1)^{g(w)}$.
+
+\paragraph{Attainment.}
+Choose $\alpha\in K$ with $\alpha+\alpha^4=1$ and write
+$x=b+c\alpha$ for $b,c\in k$. Then $x^5=b(b+c)+\alpha^5c^2$.
+In the fourteen-variable example put $t=u+\omega v\in k$,
+and in the thirteen-variable example put $t=u\in\F_2$.
+Add the binary quadratic $\tr(t\alpha^5 c^2)$.
+For $t\in k$, summation over $t$ retains the seven values of $x$
+with $b(b+c)=0$. For $t\in\F_2$, it retains the ten values
+with $\tr(b(b+c))=0$, since all four $c$ work for $b=0$
+and two work for each nonzero $b$. In both cases $x=0$ is retained.
+The sum over $y,z$ equals $256$ for $x=0$ and $16$ otherwise.
+The resulting sign sums are
+\[
+ 4(256+6\cdot16)=1408,\qquad 2(256+9\cdot16)=800.
+\]
+
+\paragraph{Two facts on alternating forms.}
+A binary quadratic on $m$ bits with polar rank $r$ has absolute
+sign sum zero or $2^{m-r/2}$. Indeed, squaring and grouping ordered
+pairs by their difference gives $2^m$ times the sum of the signs of
+$g(w)+g(0)$ on the polar radical. This restriction is linear in $w$,
+so nonvanishing requires it to be zero throughout the radical.
+
+Let $U$ be zero or a binary two-space and $B$ alternating on
+$E\oplus U$. Some restriction of $B$ to $L\oplus U$ is singular,
+where $L$ ranges over the $17$ one-dimensional $K$-subspaces of $E$.
+To see this, fix a binary basis $e_1,\dots,e_4$ of $K$.
+Use $(e_i,se_i)$ as a basis of the line of slope $s\in K$, and
+$(0,e_i)$ at infinity, appending a basis of $U$ in each case.
+The Pfaffian of the restricted matrix is alternating multilinear in
+these vectors. Expand the four finite-slope vectors. Every term using
+fewer than four vectors $(0,se_i)$ has degree less than four in the
+bits of $s$, so its sum over $K$ is zero in $\F_2$. The last term
+vanishes at $s=0$ and equals the Pfaffian at infinity for all $15$
+nonzero $s$, since multiplication by $s$ has binary determinant one.
+Thus the $17$ Pfaffians sum to zero. They cannot all equal one.
+
+\subsection{Fourteen variables}
+Fix a quadratic $q$ and let $B$ be its polar form on $E\oplus U$,
+where $U=k$ is the space of $t$. For a line $L$ put $W=L\oplus U$.
+Let $s$ be the rank on $W$, $R$ its radical, $d=6-s$, and
+$b=|R\cap U|-1$. Take a $K$-basis $(\alpha,\beta),(\gamma,\delta)$
+of $E$ with first vector spanning $L$, so
+\[
+ (y,z)=h(\alpha,\beta)+w(\gamma,\delta).
+\]
+For fixed $(x,w)$ the function $f_{14}$ is affine in $(h,t)$ because
+$h^2$ is binary linear. Summing $f_{14}+q$ in signs over this slice
+gives zero or absolute value $2^{6-s/2}$. The difference from the
+origin along $(h,t)\in R$, up to an affine function of $(x,w)$, is
+\[
+ \Tr\big((\alpha\delta+\beta\gamma)h x w\big)+\tr(t x^5).
+\]
+For $h\ne0$ its rank on $(x,w)$ is eight, by the nonsingular cross
+pairing. For $h=0$ and $t\ne0$ it is four. Indeed for nonzero $x$,
+$z\mapsto x^4z+xz^4$ maps $K$ onto $k$ by the relative trace.
+
+These differences are linear on $R$. By character orthogonality the
+number of slices on which they all vanish is at most
+\[
+ 2^{-d}\big(256+(2^d-1-b)16+64b\big).
+\]
+Multiplying by $2^{6-s/2}$ gives bounds $1408$ for $s=0$, $1280$
+for $s=2$, and $1408$ for $s=4$ with $b\le1$.
+The parity argument supplies a line with $s\le4$.
+
+In the remaining case $s=4$, $b=3$, the form vanishes on $U\times U$.
+The map $A:E\to U^*$ given by $A(e)(t)=B(e,t)$ vanishes on $L$,
+and the restriction to $L$ is nonsingular.
+If $A$ has rank two, sum over $t$ first. For each $x$ this prescribes
+$A(y,z)$, leaving four cosets of $L$. On each the sum in signs over
+$h$ has absolute value four. Thus the total is at most
+$16\cdot4\cdot4\cdot4=1024$.
+If $A$ has rank one, choose a line on which $A$ is nonzero. Now
+$R\cap U$ has dimension one, so $s\le4$ and $b=1$.
+If $A=0$, the parity argument with $U$ omitted gives a line of
+rank at most two, unchanged on adjoining $U$. This proves the bound
+$1408$ in every case.
+
+\subsection{Thirteen variables}
+Put $p(x)=\tr(x^5)$. As above this quadratic has rank four.
+For a fixed quadratic $q$, summing over $u$ gives a factor two
+and imposes
+\[
+ A(y,z)=p(x)+\ell(x)
+\]
+for a binary linear functional $A$ on $E$ and affine $\ell$.
+For fixed $x$ the remaining quadratic on $E$ has polar form
+\[
+ C_x=C+J_x,\qquad J_x(v,w)=\Tr(x\det(v,w)).
+\]
+Here $C$ is fixed, $J_x$ is nonsingular for $x\ne0$, and each $J_x$
+vanishes on every $K$-line. We bound the absolute sum after imposing
+the condition by $400$, before the factor two.
+
+We use a rank estimate. If an alternating form on $Y\oplus Z$ has
+rank $r$ on $Z$ and the radical of that restriction pairs with $Y$
+in rank $j$, the full rank is at least $r+2j$. Split off a nonsingular
+complement to the radical in $Z$. The remaining matrix has a zero
+block on the radical and a cross block of rank $j$.
+
+\paragraph{Case \texorpdfstring{$A=0$}{A zero}.}
+Only a set $X$ of at most ten $x$ survive. Write
+$g_x=2^{4-\operatorname{rank}(C_x)/2}$.
+The sum for fixed $x$ has magnitude at most $16g_x$.
+Choose a $K$-line $L$ on which $C$ has minimum rank $r$, either zero
+or two by parity. Let $R$ be its radical on $L$ and let $e_x$ be
+the kernel dimension of the pairing of $R$ with a complementary
+$K$-line under $C_x$. Each nonzero vector of $R$ lies in this kernel
+for exactly one $x\in K$, by the trace pairing. The rank estimate
+with $j=4-r-e_x$ gives
+\[
+ \sum_{x\in X}(2^{e_x}-1)\le 2^{4-r}-1,
+ \qquad g_x\le 2^{r/2+e_x}.
+\]
+For $r=0$ this gives $\sum_{x\in X}g_x\le25$ as required.
+For $r=2$ it gives at most $26$.
+
+Suppose $26$ occurs. All inequalities are tight. No $C_x$ has rank
+two, since such a form is a wedge of two binary functionals and the
+kernel of either contains a $K$-line, as seen by writing it as
+$\Tr(ay+bz)$. This would give $r=0$. Thus no $e_x$ is two. Exactly
+three $e_x$ are one and seven are zero, giving three rank-four
+forms and seven rank-six forms.
+
+Choose two rank-four forms $C_a,C_b$. Their radicals $P,Q$ are
+complementary four-spaces since $C_a+C_b=J_{a+b}$ is nonsingular.
+For $x=a+\lambda(a+b)$ and $v=v_P+v_Q$ we have
+\[
+ C_x(v,\cdot)=J_{a+b}\big(\lambda v_P+(1+\lambda)v_Q,\cdot\big),
+\]
+because $C_a$ vanishes on $P$ and agrees with $J_{a+b}$ on $Q$.
+For $\lambda\notin\{0,1\}$ singularity therefore requires a nonzero
+$v_P$ with $\mu v_P\in Q$, where $\mu=\lambda/(1+\lambda)$.
+The third rank-four form forces $Q=\mu_0 P$ for its $\mu_0$.
+A fourth singular form gives a distinct $\mu$, hence two distinct
+nonzero vectors $v_P$ and $(\mu/\mu_0)v_P$ of $P$ on one $K$-line
+$L'$. The intersections of $L'$ with $P$ and $Q$ each have
+dimension at least two and sum to $L'$. Therefore $C_a$ vanishes
+on $L'$, since $P$ is its radical and $J_{a+b}$ vanishes on $L'$.
+This contradicts $r=2$.
+
+\paragraph{Case \texorpdfstring{$A\ne0$}{A nonzero}.}
+Choose determinant-one coordinates on $E$ so that $A$ depends only
+on $y$. The permitted pairs for each $x$ form a translate of
+$Y\oplus K$ for a binary hyperplane $Y\subset K$. Write $r$ for
+the rank of $C$ on the $z$-axis.
+
+If $r=0$, let $e_x$ be the kernel dimension of the pairing from
+$Y$ to the dual of the $z$-axis. Every nonzero vector of $Y$ lies
+in one such kernel. The restricted rank is at least $2(3-e_x)$,
+so the total is at most $16(16+7)=368$.
+If $r=2$, let $e_x$ be the kernel dimension of the pairing from
+the two-dimensional radical on the $z$-axis to $Y^*$. Each nonzero
+vector lies in exactly two kernels because restriction to $Y$
+is two-to-one on the dual. The rank is at least $2+2(2-e_x)$,
+so the total is at most $16(16+2\cdot3)=352$.
+
+For $r=4$ eliminate the nonsingular $z$ block. The remaining alternating
+form $D_x$ on $Y$ has rank zero or two, giving respective bounds
+$32$ and $16$ per slice. Identify the binary dual of $K$ with $K$ by the trace pairing, and let $\beta$ be the
+alternating form given by the inverse of the $z$ block. The cross
+block is a fixed map plus $v\mapsto xv$. Thus the Schur complement
+gives
+\[
+ D_x(v,w)=\beta(xv,xw)+\text{an affine function of }x.
+\]
+Each of the seven nonzero linear combinations of the three upper
+triangular entries is $D_x(v,w)$ for independent $v,w\in Y$, since
+every nonzero bivector in dimension three is decomposable.
+If all seven functions have nonzero polar rank, their absolute sign
+sums are at most eight. Orthogonality bounds the number of $x$ with
+$D_x=0$ by $(16+7\cdot8)/8=9$.
+
+Otherwise $\beta(xv,xw)$ has zero polar form for some pair. With
+$\lambda=w/v$ we obtain $\beta(\lambda a,b)=\beta(a,\lambda b)$
+for all $a,b\in K$. The same holds for all scalars in $\F_2[\lambda]$.
+If this field were $K$, then $\beta(a,b)=\beta(1,ab)$, impossible
+since every element is a square and $\beta$ is nonsingular alternating.
+Thus $\lambda\in k\setminus\F_2$.
+
+Define $B$ by $\tr(cB(a,b))=\beta(ca,b)$ for every $c\in k$.
+The scalar identity gives $k$-bilinearity, and
+$\beta(ca,a)=\beta(\sqrt c\,a,\sqrt c\,a)=0$ gives alternation.
+As multiplication by $x$ on $K$ has determinant $x^5$ over $k$,
+\[
+ \beta(xv,xw)=\tr(x^5 B(v,w)).
+\]
+This has rank four unless $v,w$ lie on the same $k$-line. Exactly
+one $k$-line is contained in $Y$, since each of the five lines
+meets $Y$ in one or three nonzero vectors, totaling seven. Thus at
+most one of the seven combinations has zero polar rank. Orthogonality
+now gives $(16+16+6\cdot4)/8=7$ as an upper bound on the number of
+common zeros. In either case the sum is at most $9\cdot32+7\cdot16=400$,
+as required.\hfill$\square$
+
+\end{document}
