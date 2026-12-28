@@ -2,11 +2,13 @@
 
 Freeman Slaughter, University of South Florida, fslaughter@usf.edu
 
-[**One-page reproduction PDF**](reproduce.pdf) · [Full proofs (PDF)](polujan-pott.pdf) · [Literature and priority](LITERATURE.md) · [Run the checks](#reproduction)
+[**Problem 5.2 only · One-page PDF**](problem-5.2.pdf) · [Both constructions](reproduce.pdf) · [Full proofs (PDF)](polujan-pott.pdf) · [Literature and priority](LITERATURE.md) · [Run the checks](#reproduction)
 
 **A 58-variable cubic bent function can have degree at least two on every 29-dimensional affine flat.** This answers [Polujan and Pott, Problem 5.2](https://arxiv.org/pdf/1908.11271v5#page=18) affirmatively. [Gillot, Langevin and Polujan](https://arxiv.org/pdf/2504.21779#page=21) explicitly asked whether every cubic bent function must be affine on some half-dimensional flat. No earlier cubic counterexample was located in the literature search. These are AI-assisted drafts pending peer review.
 
 ## Problem 5.2
+
+**Three is the smallest possible degree of an abnormal bent function.** Quadratic bent functions always have an affine restriction to a half-dimensional subspace. The [standalone note](problem-5.2.pdf) gives the cubic example, the dimension bounds and three references. [LaTeX source](problem-5.2.tex)
 
 * [An explicit 58-variable cubic bent function](proof58.md) has no affine restriction to a 29-flat, including no constant restriction. Adjoining independent binary products gives examples in every even dimension at least 58.
 * [The 114-variable construction](existence.md) has a separate existence proof by counting and an optional explicit pair of coefficient lists given by a recurrence.
@@ -31,4 +33,4 @@ python3 check.py --extended
 
 The first command runs every finite check used by the proofs and checks the 12-variable coefficient mask and both 14-bit linear maps against the [handout source](reproduce.tex). It also performs full Walsh transforms of the exported Problem 5.1 examples from 10 to 18 variables. The second repeats these checks and includes dimensions 20 and 22. The checker verifies the 58-variable coefficient list against the formula on every input of weight at most three. This is exact because both expressions have degree at most three. The Walsh magnitude on 58 variables follows by the analytic factorization in Section 1.
 
-The files checks51.txt, checks52.txt, and checks58.txt record the expected verifier output. To build the PDFs, run pdflatex twice on each of [reproduce.tex](reproduce.tex) and [polujan-pott.tex](polujan-pott.tex).
+The files checks51.txt, checks52.txt, and checks58.txt record the expected verifier output. To build the PDFs, run pdflatex twice on each of [problem-5.2.tex](problem-5.2.tex), [reproduce.tex](reproduce.tex) and [polujan-pott.tex](polujan-pott.tex).

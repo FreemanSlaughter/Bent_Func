@@ -1,0 +1,69 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.83in,right=.83in,top=.70in,bottom=.67in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyvrb}
+\definecolor{ink}{HTML}{102B43}
+\definecolor{accent}{HTML}{006659}
+\definecolor{quiet}{HTML}{42586A}
+\definecolor{pale}{HTML}{EAF5F1}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,
+  pdfauthor={Freeman Slaughter},
+  pdftitle={Cubic bent functions can be abnormal},
+  pdfsubject={An affirmative answer to Polujan--Pott Open Problem 5.2}]{hyperref}
+\newcommand{\heading}[1]{\par\vspace{6pt}{\sffamily\large\bfseries\color{accent}#1}\par}
+\newcommand{\refentry}[2]{\par\noindent\hangindent=1.8em\hangafter=1\makebox[1.8em][l]{\textbf{[#1]}}#2\par}
+\newcommand{\src}[1]{\href{https://github.com/FreemanSlaughter/Bent_Func/blob/main/Cubic-bent/#1}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\color{ink}
+{\sffamily\bfseries\small\color{accent}POLUJAN--POTT\quad / \quad OPEN PROBLEM 5.2\hfill RESEARCH NOTE}\par
+\vspace{2pt}
+{\sffamily\bfseries\fontsize{23}{26}\selectfont Cubic bent functions can be abnormal\par}
+{\large Freeman Slaughter}\quad University of South Florida\quad
+\href{mailto:fslaughter@usf.edu}{\texttt{fslaughter@usf.edu}}\par
+\vspace{4pt}
+\begingroup\setlength{\fboxsep}{10pt}
+\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\textbf{Three is the smallest possible algebraic degree of an abnormal bent function.}
+The 58-variable example below has degree at least two on every 29-dimensional affine subspace. It admits neither a constant nor a nonconstant affine restriction of that dimension.
+\end{minipage}}\endgroup
+
+\heading{The question and its significance}
+Polujan and Pott asked, “Do non-weakly normal cubic bent functions exist?” [1, Problem 5.2].
+The answer is \textbf{yes}. Abnormal examples were already known in every degree from four upward [1]. Gillot, Langevin and Polujan [2, \S6(2)] later asked whether every cubic bent function must be normal or weakly normal. The example below is neither.
+
+The degree bound is sharp. The polar form of a quadratic bent function is nonsingular and alternating. It always vanishes on some half-dimensional subspace, where the function is therefore affine. Functions of lower degree cannot be bent in positive dimension.
+
+\heading{The 58-variable example}
+For \(i=1,2\), take \(a_i,u_i\in\mathbb F_2^{14}\) and \(t_i\in\mathbb F_2\). Set \(q(a)=\sum_{j=0}^{6}a_ja_{13-j}\). The lists below give the columns of \(L_i\) in order, encoding a vector \(w\) by \(\sum_j 2^jw_j\).
+\begin{Verbatim}[fontsize=\small]
+L1   2283   588 9246  923 15707 14713 9585 15231 11244 3706 8362   976 16300 12730
+L2   6728 15910 4764 6617 10977 10110 9749 14500  2006 7447 3785 16367  5766  7626
+\end{Verbatim}
+Let \(x_i,y_i\) be the high and low seven bits of \(L_i u_i\), respectively. Cube \(y_i\) modulo \(z^7+z+1\), with the low bit as constant coefficient. All dot products and sums are binary.
+\[
+ F=t_1t_2+\sum_{i=1}^{2}\bigl[x_i\cdot y_i^3+(1+t_i)(a_i\cdot u_i)+t_i q(a_i)\bigr].
+\]
+Every Walsh coefficient has magnitude \(2^{29}\). The proof reduces the exclusion of affine 29-dimensional restrictions to properties of two trilinear forms on 14 variables. Two independent checks show that neither vanishes on any of the \(635{,}037{,}975\) Lagrangian subspaces for the polar form of \(q\).
+
+\textbf{Dimension.} Adding \(xy\) in two new variables preserves abnormality [3]. Repeating this step gives examples in every even dimension \(n\ge58\). Results through dimension eight [2] leave the smallest possible dimension between 10 and 58.
+
+\vspace{2pt}
+{\sffamily\bfseries\small
+\src{proof58.md}{Proof of the example}\quad\textcolor{quiet}{/}\quad
+\src{anf58.txt}{All 527 monomials}\quad\textcolor{quiet}{/}\quad
+\src{verify58.cpp}{Verifier}\quad\textcolor{quiet}{/}\quad
+\src{existence.md}{Computer-free proof in 114 variables}}\par
+\vspace{4pt}\hrule\vspace{3pt}
+{\sffamily\bfseries\color{accent}References}\par
+{\small\setlength{\parskip}{3pt}
+\refentry{1}{A. Polujan and A. Pott. \href{https://doi.org/10.1007/s10623-019-00712-y}{Cubic bent functions outside the completed Maiorana--McFarland class}. \emph{Designs, Codes and Cryptography} \textbf{88} (2020), 1701--1722. \href{https://arxiv.org/pdf/1908.11271v5\#page=17}{Preprint, pp.~17--18}.}
+\refentry{2}{V. Gillot, P. Langevin and A. Polujan. \href{https://doi.org/10.1109/TIT.2026.3685370}{Normality of 8-bit Bent Functions}. \emph{IEEE Transactions on Information Theory} \textbf{72} (2026), 4352--4364. \href{https://arxiv.org/pdf/2504.21779\#page=21}{Preprint, Def.~3.3, Thm.~5.17 and \S6(2)}.}
+\refentry{3}{A. Canteaut, M. Daum, H. Dobbertin and G. Leander. \href{https://doi.org/10.1016/j.dam.2005.03.027}{Finding nonnormal bent functions}. \emph{Discrete Applied Mathematics} \textbf{154} (2006), 202--218.}
+}
+\vfill
+{\footnotesize\sffamily\color{quiet}AI-assisted research draft. Not peer reviewed.\hfill
+\href{https://github.com/FreemanSlaughter/Bent_Func/tree/main/Cubic-bent}{github.com/FreemanSlaughter/Bent\_Func}}\par
+\end{document}
