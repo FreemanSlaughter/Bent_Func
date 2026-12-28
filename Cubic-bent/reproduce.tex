@@ -1,0 +1,55 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.78in,top=0.66in,bottom=0.6in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyvrb,qrcode}
+\definecolor{navy}{HTML}{102E49}
+\definecolor{teal}{HTML}{06675D}
+\definecolor{light}{HTML}{EDF5F3}
+\definecolor{slate}{HTML}{405667}
+\usepackage[colorlinks=true,urlcolor=teal,pdftitle={An abnormal cubic bent function in 58 variables},pdfauthor={Freeman Slaughter}]{hyperref}
+\newcommand{\head}[2]{\par\vspace{7pt}{\sffamily\bfseries\large\color{navy}#1\hspace{.65em}{\color{teal}#2}}\par\vspace{1pt}}
+\newcommand{\repo}{https://github.com/FreemanSlaughter/Bent_Func/tree/main/Cubic-bent}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\color{navy}
+{\sffamily\bfseries\small\color{teal}POLUJAN--POTT\quad / \quad CUBIC BENT FUNCTIONS\hfill REPRODUCTION NOTE}\par
+\vspace{4pt}
+{\sffamily\bfseries\fontsize{19.8}{23}\selectfont An abnormal cubic bent function in 58 variables\par}
+{\large Freeman Slaughter}\quad University of South Florida\quad
+\href{mailto:fslaughter@usf.edu}{\texttt{fslaughter@usf.edu}}\par
+\vspace{3pt}\hrule\vspace{4pt}
+\textbf{Every restriction of the function below to a 29-dimensional affine flat has degree at least two.}
+This non-weakly normal cubic bent function answers \href{https://arxiv.org/abs/1908.11271v5}{Polujan and Pott's Problem 5.2} affirmatively. The cubic case was listed as open in \href{https://arxiv.org/pdf/2504.21779\#page=21}{Gillot, Langevin and Polujan, \S6(2)}. The known extension by quadratic summands gives examples in every even dimension \(n\ge58\). The least dimension remains undetermined here.
+\head{5.2}{Build the 58-variable example}
+Use binary vectors \(a_i,u_i\in\mathbb F_2^{14}\) and bits \(t_i\), for \(i=1,2\). All sums and dot products are binary. Set \(q(a)=\sum_{j=0}^{6}a_ja_{13-j}\). Encode a vector \(w\) as \(\sum_j2^jw_j\). The lists give the \emph{columns} of each linear map \(L_i\), starting with column zero.
+\begin{Verbatim}[fontsize=\small]
+L1   2283   588 9246  923 15707 14713 9585 15231 11244 3706 8362   976 16300 12730
+L2   6728 15910 4764 6617 10977 10110 9749 14500  2006 7447 3785 16367  5766  7626
+\end{Verbatim}
+Let \(x_i,y_i\) be the high and low seven bits of \(L_i u_i\), respectively. Cube \(y_i\) modulo \(z^7+z+1\), with the low bit as the constant term. Define
+\[
+  \boxed{\displaystyle F=t_1t_2+\sum_{i=1}^2
+     \bigl[x_i\cdot y_i^3+(1+t_i)(a_i\cdot u_i)+t_i q(a_i)\bigr].}
+\]
+\textbf{Why it works.} Each 28-variable block is bent at either fixed selector value. Its Walsh sign has affine exponent in that one bit. Summing over both bits with \(t_1t_2\) gives Walsh magnitude \(2^{29}\). To exclude an affine 29-flat, the proof studies the third differences of the two functions \(u_i\mapsto x_i\cdot y_i^3\). Two independent enumerations show that neither trilinear form vanishes on any of the \(635{,}037{,}975\) Lagrangians per block for the polar form of \(q\). The \href{https://github.com/FreemanSlaughter/Bent_Func/blob/main/Cubic-bent/polujan-pott.pdf}{full proof} handles the interaction of the two blocks and gives a separate computer-free existence argument in 114 variables.
+\head{5.1}{Reconstruct a homogeneous example on 12 variables}
+\href{https://askcryp.to/t/18965}{Zhang, Pa\v{s}ali\'c, Bapi\'c and Wang} already reported a solution with indecomposability in 2022. Our alternative construction covers every even \(n\ge10\). Its homogeneous cubics lie outside the completed Maiorana--McFarland class, have no affine derivative in a nonzero direction, and admit no direct sum even up to extended affine equivalence.
+
+For \(n=12\), order triples \(0\le i<j<k<12\) lexicographically. Include \(x_ix_jx_k\) if the corresponding bit of this hexadecimal integer is one, starting with the least significant bit. Sum the 121 terms modulo two. Every Walsh coefficient has magnitude 64. The proof also rules out every classical indirect sum of bent functions for this 12-variable example, even up to extended affine equivalence.
+\begin{center}\vspace{-4pt}\texttt{0e1dc68b7bd53bff38f277c3c9ecb056cc34cac96f185ece324f98f}\vspace{-4pt}\end{center}
+\vspace{4pt}
+\begingroup\setlength{\fboxsep}{9pt}
+\noindent\colorbox{light}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\begin{minipage}[c]{.84\linewidth}
+{\sffamily\bfseries\color{teal}REPRODUCE BOTH EXAMPLES}\quad {\footnotesize Python 3.10+ and g++ (C++17)}\par
+\vspace{2pt}\texttt{git clone https://github.com/FreemanSlaughter/Bent\_Func.git}\\
+\texttt{cd Bent\_Func/Cubic-bent}\\
+\texttt{python3 -B check.py}\par
+\vspace{2pt}{\small Expected last line\enspace \texttt{All checks passed.}\quad \href{\repo}{Proofs, coefficients and code}}
+\end{minipage}\hfill\begin{minipage}[c]{.14\linewidth}\centering\color{navy}\qrcode[height=0.76in,level=M]{https://github.com/FreemanSlaughter/Bent_Func/tree/main/Cubic-bent}\end{minipage}
+\end{minipage}}\endgroup\par
+\vspace{3pt}{\footnotesize\color{slate}\sffamily AI-assisted research draft. Not peer reviewed.\hfill \href{https://github.com/FreemanSlaughter/Bent_Func/blob/main/Cubic-bent/LITERATURE.md}{Literature and priority notes}}
+\end{document}

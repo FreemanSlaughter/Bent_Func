@@ -1,0 +1,21 @@
+114 variables, seed 1
+lex triple coefficients, first = low bit
+8bacdb13b92e2a5920730c3fb4a20094f802bfaee25f79da23d65eb28cae1c4b2540f39b62e07b517c80ca7a9ff
+contraction ranks 8=23 10=2706 12=13654
+projection spaces 29212, Lagrangians accounted for 635037975, vanishing 0
+114 variables, seed 2
+lex triple coefficients, first = low bit
+08257e13bbc2c7f25fd684a6d96db8a3a80ddf3cbca55ac645aa4440276ffed230c1574e0bb32e209660423a662
+contraction ranks 8=9 10=2440 12=13934
+projection spaces 29212, Lagrangians accounted for 635037975, vanishing 0
+58 variables, block 1
+lex triple coefficients, first = low bit
+f4c1fea4fc4c32948acebf60137c69a5827cfece52d7559b40ca5196344637e4fb0ec7a185af78f49e8c6f5fb87
+contraction ranks 6=127 12=16256
+projection spaces 29212, Lagrangians accounted for 635037975, vanishing 0
+58 variables, block 2
+lex triple coefficients, first = low bit
+6286330590f8302f7330b0c10a5a7d8258aff6e412a5194d2921dc7043522c2ad7ca8b1772c6e97d21bad7ca618
+contraction ranks 6=127 12=16256
+projection spaces 29212, Lagrangians accounted for 635037975, vanishing 0
+PASS

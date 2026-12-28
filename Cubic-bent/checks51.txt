@@ -1,0 +1,11 @@
+h4: Walsh magnitude 32, M-index 2
+n=10: 72 terms, radical zero, centroid dimension 1, 2 idempotents
+d=6: all 8 matrices invertible, algebra dimension 36
+n=12: 121 terms, radical zero, centroid dimension 2, 2 idempotents
+d=8: all 8 matrices invertible, algebra dimension 64
+n=14: 190 terms, radical zero, centroid dimension 2, 2 idempotents
+d=10: all 8 matrices invertible, algebra dimension 100
+n=16: 276 terms, radical zero, centroid dimension 2, 2 idempotents
+d=12: all 8 matrices invertible, algebra dimension 144
+n=18: 404 terms, radical zero, centroid dimension 2, 2 idempotents
+Block: 75 cubic and 10 coupling terms, radical zero, centroid dimension 1, 2 idempotents, coupling test passed

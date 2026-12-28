@@ -6,6 +6,16 @@ The [one-page summary](Nagy-Counterexamples.pdf) states both questions and gives
 
 ---
 
+## An abnormal cubic bent function in 58 variables
+
+[**One-page reproduction PDF**](Cubic-bent/reproduce.pdf) · [Full proofs](Cubic-bent/polujan-pott.pdf) · [Coefficients and verification](Cubic-bent/) · [Literature comparison](Cubic-bent/LITERATURE.md)
+
+**Problem 5.2 has an affirmative answer.** The explicit 58-variable cubic bent function is **non-weakly normal**. It restricts to degree at least two on every 29-dimensional affine flat, excluding even constant restrictions. This answers [Polujan and Pott’s cubic question](https://arxiv.org/pdf/1908.11271v5#page=18), also raised by [Gillot, Langevin and Polujan](https://arxiv.org/pdf/2504.21779#page=21). A known extension gives examples in every even dimension from 58 onward. A separate counting argument proves existence in 114 variables without computation.
+
+**Problem 5.1 has prior art.** [Zhang et al.](https://askcryp.to/t/18965) reported a solution and indecomposability in 2022. The alternative construction here works in every even dimension from 10 onward. No extended affine change turns its 12-variable example into a classical indirect sum of bent functions. The [proof](Cubic-bent/polujan-pott.pdf#page=11) and [reproducible test](Cubic-bent/indirect12.py) distinguish it from that construction method.
+
+These AI-assisted drafts have not been peer reviewed. The literature search found no earlier cubic example for 5.2. The minimum dimension remains undetermined here.
+
 ## Counterexamples to Nagy’s Problem 1 for vectorial bent functions
 
 **For every output dimension $m\ge 10$, there is a vectorial bent function farther from every affine map than the Liu–Mesnager–Chen conjecture allows.** [Nagy’s Theorem 18](https://doi.org/10.1007/s12095-025-00808-4) already disproved the unrestricted conjecture. The [follow-up paper](bent-case/bent-counterexample.pdf) disproves the equality in his Equation (5) for the bent case, including a quadratic example with 20 inputs and 10 outputs.

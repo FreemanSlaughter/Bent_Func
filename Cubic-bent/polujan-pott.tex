@@ -1,0 +1,413 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=.94in,bottom=.94in,left=.92in,right=.92in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,titlesec,microtype,graphicx}
+\usepackage{longtable,calc,array,fancyvrb,enumitem,needspace}
+\definecolor{ink}{HTML}{152F49}
+\definecolor{accent}{HTML}{006957}
+\usepackage[colorlinks=true,urlcolor=accent,linkcolor=accent,citecolor=accent,pdftitle={Two questions on cubic bent functions},pdfauthor={Freeman Slaughter}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Freeman Slaughter}
+\fancyhead[R]{\small\sffamily\color{ink}Cubic bent functions}
+\fancyfoot[L]{\footnotesize\sffamily\color{accent}RESEARCH NOTE\quad / \quad POLUJAN--POTT 5.1 AND 5.2}
+\fancyfoot[R]{\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\thesection}{.55em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{accent}}{\thesubsection}{.55em}{}
+\titleformat{\subsubsection}{\sffamily\bfseries\color{ink}}{\thesubsubsection}{.55em}{}
+\titlespacing*{\section}{0pt}{1.2em}{.55em}
+\titlespacing*{\subsection}{0pt}{.85em}{.4em}
+\titlespacing*{\subsubsection}{0pt}{.75em}{.25em}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}}
+\setlist{leftmargin=1.6em,topsep=2pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{2em}
+\setlength{\tabcolsep}{5pt}
+\setcounter{secnumdepth}{2}
+\clubpenalty=10000\widowpenalty=10000
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+{\sffamily\bfseries\color{accent}\small BOOLEAN FUNCTIONS\quad / \quad RESEARCH NOTE}\par
+{\fontsize{24}{28}\selectfont\sffamily\bfseries\color{ink}Two questions on cubic bent functions\par}
+{\large Freeman Slaughter}\quad University of South Florida\quad
+\href{mailto:fslaughter@usf.edu}{\small\texttt{fslaughter@usf.edu}}\par
+\vspace{3pt}\hrule\vspace{5pt}
+We revisit two questions in Section 5 of Polujan and Pott~\cite{pp}.
+For \textbf{Problem 5.2} we exhibit a cubic bent function with no affine restriction to a half-dimensional flat and obtain examples in every even dimension from 58 onward. Section~2 gives an independent existence proof without computation. For \textbf{Problem 5.1}, previously addressed by Zhang et al.~\cite{zhang}, Section~3 gives an alternative family in every even dimension from 10 onward. The 12-variable example excludes even the classical indirect sum of bent functions under extended affine equivalence.
+
+Here an affine restriction includes a constant one. Bentness on \(2m\) variables means that every Walsh sum \(W_f(b)=\sum_z(-1)^{f(z)+b\cdot z}\) has absolute value \(2^m\).
+\section{Problem 5.2 in 58 variables}\label{problem-5.2-in-58-variables}
+
+\textbf{Theorem.} There is a cubic bent function on 58 variables whose restriction to every 29-flat has degree at least two. The proof uses finite checks on 14-variable functions.
+
+\subsection{Construction}\label{construction}
+
+All vector spaces are binary. Put \(V=\mathbb F_2^{14}\), write \(a\cdot u\) for its standard dot product, and set \[
+q(a)=\sum_{j=0}^6 a_j a_{13-j}.
+\] Its polar form is \(\omega(a,b)=a\cdot Jb\), where \(J\) reverses coordinates. It is nonsingular. A Lagrangian is a seven-dimensional subspace on which \(\omega\) vanishes. Write \(P^0\) for the dot-product annihilator of \(P\), and \(P^\omega\) for its symplectic orthogonal. The dot-product annihilator of a Lagrangian \(D\) is \(JD\), itself Lagrangian.
+
+Encode vectors by the integer \(\sum_j 2^j u_j\). Let \(L_i\) be the linear maps with the following columns in order from \(j=0\) through \(13\).
+
+\begin{Verbatim}[fontsize=\footnotesize]
+L1   2283   588 9246  923 15707 14713 9585 15231 11244 3706 8362   976 16300 12730
+L2   6728 15910 4764 6617 10977 10110 9749 14500  2006 7447 3785 16367  5766  7626
+\end{Verbatim}
+
+Write \(L_i u=(x,y)\) with high seven bits \(x\) and low seven bits \(y\). Identify seven-bit vectors with polynomials modulo \(z^7+z+1\), using the least significant bit for the constant coefficient. Put \[
+\phi_i(u)= x\cdot y^3,\qquad
+H_{i,0}(a,u)=a\cdot u+\phi_i(u),\qquad
+H_{i,1}(a,u)=q(a)+\phi_i(u).
+\] The example on \(58\) variables is \[
+F(a_1,u_1,a_2,u_2,t_1,t_2)=
+ H_{1,t_1}(a_1,u_1)+H_{2,t_2}(a_2,u_2)+t_1t_2 .
+\] Here \(a_i,u_i\in V\), and \(t_1,t_2\) are single bits called selectors.
+
+\subsection{Degree and bentness}\label{degree-and-bentness}
+
+Cubing is quadratic because squaring is linear. As \(\gcd(3,127)=1\), it permutes \(\mathbb F_{128}\). Thus each \(\phi_i\) is Maiorana--McFarland bent after an invertible linear change. Summing first over \(x\) in the Walsh transform fixes \(y\) uniquely and gives magnitude \(2^7\). The same calculation with \(a\) gives magnitude \(2^{14}\) for \(H_{i,0}\). The function \(H_{i,1}\) is a direct sum of two bent functions since the polar of \(q\) is nonsingular. Each has degree at most three, and the difference of the two choices is \(a\cdot u+q(a)\). Hence \(F\) has degree exactly three.
+
+For each frequency on the four large vector variables the Walsh sums in each block are \(2^{14}\) times a sign depending on one selector bit. A sign on one bit has affine exponent. The remaining sum over the selectors is a Walsh coefficient of \(t_1t_2\) up to sign. It has magnitude 2, so every Walsh coefficient of \(F\) has magnitude \(2^{29}\).
+
+\subsection{The finite checks}\label{the-finite-checks}
+
+Write \(D_af(x)=f(x+a)+f(x)\). Let \(T_i(a,b,c)=D_aD_bD_c\phi_i\) be the alternating trilinear form of \(\phi_i\) and \(X_i=L_i^{-1}\{(x,0)\}\). The third difference is constant because the degree is at most three. The following properties are used.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  No Lagrangian of \(V\) has \(T_i\) identically zero on its triples.
+\item
+  For \(v\ne0\), the form \(T_i(v,-,-)\) on \(V\) has rank 6 if \(v\in X_i\) and rank 12 otherwise. The restriction of \(\omega\) to \(X_i\) has rank 6.
+\item
+  Among \(v\ne0\), the number for which \(T_i(v,-,-)+\omega\) has rank 8 is zero for the first block and one for the second.
+\end{enumerate}
+
+The verifier \texttt{verify58.cpp} computes the tensor entries by third differences, checks invertibility of \(L_i\), and obtains the ranks by binary elimination. For property 1 it enumerates reduced row echelon bases, with columns indexed from 0 to 13. Two pivot positions summing to 13 would force the corresponding rows to have symplectic pairing 1, since every other possible term in the pairing contains a coordinate before one of their pivots. Thus a seven-dimensional isotropic space has exactly one pivot in each of the seven antidiagonal pairs.
+
+For each of the 128 pivot choices, construct rows in decreasing order of pivot position. Apart from its pivot, a row may use only nonpivot positions to the right of the pivot. It must have zero symplectic pairing with each earlier row and zero trilinear value with each pair of earlier rows. These are linear constraints on the new row, so their full solution space with pivot bit 1 can be enumerated by elimination. Exhausting the choices counts the following partial bases.
+
+{\small \begin{longtable}[]{@{}lrrrrrrrr@{}}
+\toprule\noalign{}
+Block & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 128 & 576 & 20160 & 310632 & 625128 & 85859 & 381 & 0 \\
+2 & 128 & 576 & 20160 & 310160 & 621636 & 76150 & 307 & 0 \\
+\end{longtable}}
+
+One additional fact follows directly from the definition. If \(a\in X_i\) corresponds to \((x,0)\), and \(b,c\) have low parts \(y_b,y_c\) in the \(L_i\) coordinates, then \[
+T_i(a,b,c)=x\cdot(y_b^2 y_c+y_b y_c^2).
+\] Thus \(T_i(X_i,X_i,V)=0\), and any \(D\subseteq V\) with \(T_i(X_i,D,D)=0\) has image of dimension at most one modulo \(X_i\), since \(yz(y+z)\ne0\) for independent \(y,z\).
+
+\subsection{The simultaneous Lagrangian obstruction}\label{the-simultaneous-lagrangian-obstruction}
+
+We claim no Lagrangian \(D\) of \((V\oplus V,\omega\oplus\omega)\) has \(T_1\oplus T_2\) zero on all triples. Suppose otherwise. Let \(D_i=D\cap V_i\), identifying \(V_1,V_2\) with the two summands. The projection of \(D\) onto \(V_i\) equals \(D_i^\omega\) by self-orthogonality \(D=D^{\omega\oplus\omega}\). Hence \[
+T_i(D_i,D_i^\omega,D_i^\omega)=0.
+\] If \(6\le\dim D_i\le7\), extend \(D_i\) to a Lagrangian in \(V_i\). At most one new vector is needed, so the displayed vanishing and alternation imply vanishing on this Lagrangian, contradicting property 1.
+
+If \(1\le d=\dim D_i\le5\), each nonzero \(a\in D_i\) has contraction rank at most \(2d\), since the contraction vanishes on the codimension-\(d\) subspace \(D_i^\omega\). By property 2 this forces \(D_i\subseteq X_i\). The image of \(D_i^\omega\) in \(V_i/X_i\) has dimension at least six, because its codimension there equals \(\dim(D_i\cap X_i^\omega)\le1\). But the contraction by \(a\) descends to a rank-six form on this seven-dimensional quotient, where isotropic subspaces have dimension at most four. This is impossible.
+
+Therefore both \(D_i=0\), so \(D\) is the graph of an invertible map identifying the two symplectic forms and trilinear forms. The shifted rank counts in property 3 preclude such an identification.
+
+\subsection{Excluding a 29-flat}\label{excluding-a-29-flat}
+
+Suppose \(F\) is affine on a 29-flat. Let \(S\) be its projection onto the two selectors, \(r=\dim S\), and \(E\) the common direction space in the 56 large variables at each fixed selector in \(S\). Write \(P\) for the projection of \(E\) onto \(u_1,u_2\), \(p=\dim P\), and \(K\) for the kernel of that projection in \(E\). Then \[
+\dim E=29-r,\qquad \dim K=29-r-p,\qquad (T_1\oplus T_2)|_{P^3}=0.
+\] The last equality follows by taking three differences on any fixed-selector slice. At each such slice the polar form on \(K\) of \(\sum_{t_i=1}q(a_i)\) vanishes.
+
+We use the elementary fact that a bent function on \(2d\) bits cannot be affine on a flat larger than dimension \(d\). Indeed the signed sum matching an affine restriction is the average, up to signs, of Walsh coefficients at extensions of its slope, so its magnitude is at most \(2^d\). Consequently \(r\ne0\), since the fixed-selector functions are bent.
+
+\subsubsection{\texorpdfstring{When \(00\in S\)}{When 00\textbackslash in S}}\label{when-00in-s}
+
+By polarizing between \(K\) and \(E\) at \(00\), we find \(K\subseteq P^0\). If \(r=1\), these spaces have the same dimension \(28-p\). If the other selector has weight one, the projection of \(K\) onto its selected \(a_i\) is isotropic. Extending that projection to a Lagrangian and taking its dot-product annihilator shows that \(P=K^0\) contains a Lagrangian supported on \(u_i\) alone, contradicting property 1. If the other selector is \(11\), then \(K\) is isotropic for \(\omega\oplus\omega\). Extending and taking its annihilator in the same way contradicts the simultaneous obstruction.
+
+If \(r=2\), \(K\) has codimension one in \(P^0\). Selectors \(10\) and \(01\) make each projection of \(K\) isotropic. Extend the projections to Lagrangians and take their dot-product annihilators \(B_i\). Then \(B_1\oplus B_2\subseteq K^0\), in which \(P\) has codimension one. Thus \(P\) contains a subspace of codimension at most one in \(B_1\oplus B_2\). The direct sum of two nonzero alternating three-forms cannot vanish on a hyperplane. Indeed if a defining functional vanishes on one summand then that summand lies in the hyperplane. Otherwise choose a triple with nonzero value in the first summand, and add multiples of one fixed vector of the second summand to put all three vectors in the hyperplane. This preserves the value. Applying this to \(T_i|_{B_i^3}\), nonzero by property 1, gives a contradiction.
+
+\subsubsection{\texorpdfstring{When \(00\notin S\)}{When 00\textbackslash notin S}}\label{when-00notin-s}
+
+Here \(r=1\) and, exchanging the two blocks if needed, the selectors are \(01\) and either \(10\) or \(11\). Let \(P_i\) be the projection of \(P\) onto the \(i\)-th summand and \(V_i'=P\cap V_i\). Set \(p_i=\dim P_i\), \(\ell_i=\dim V_i'\), and \[
+m=p_1-\ell_1=p_2-\ell_2.
+\] At \(01\), the subspace \(C=E\cap\{a_1\text{ only}\}\) lies in \(P_1^0\) by polarizing between \(C\) and \(E\). Restrict the directions in \(E\) to \(u_1=0\) and project those directions onto \(a_2,u_2\). On the projected flat \(H_{2,1}\) is affine. Indeed, the first block is affine with \(u_1\) fixed, and one can pull the remaining restriction back through any affine section of the projection. The dimension is at most 14 by bentness, so \[
+28-p_1-\dim C\le14.
+\] Thus \(C=P_1^0\). The other selector has first bit one, making \(C\) isotropic. Therefore \(P_1\) contains a Lagrangian.
+
+At \(01\) the projection of \(K\) onto \(a_2\) is isotropic and its kernel is \(C\). Hence \[
+28-p=\dim K\le 14-p_1+7,\qquad \ell_2=p-p_1\ge7.
+\] If \(m\ge3\), then \(p_2\ge10\). For every nonzero \(v\in V_2'\), the contraction \(T_2(v,-,-)\) vanishes on \(P_2\), so its rank is at most \(2(14-p_2)\le8\). Therefore \(V_2'\subseteq X_2\) by property 2. As \(\ell_2\ge7\), equality holds. But then \(T_2(X_2,P_2,P_2)=0\), which implies \(p_2\le8\) by the field formula above. Thus \(m\le2\).
+
+Finally \(T_1(V_1',P_1,P_1)=0\) by the vanishing on \(P\), so the restriction \(T_1|_{P_1^3}\) factors through \(P_1/V_1'\), of dimension at most two. It is therefore zero, contradicting the Lagrangian in \(P_1\).
+
+This exhausts the selector projections, so \(F\) has no affine restriction to any 29-flat. \(\square\)
+
+The example also has no affine derivative in a nonzero direction. If the third difference contracted by a direction vanishes, testing on two vectors of the \(a_i\)-space forces the direction's \(t_i\) component to vanish, by nonsingularity of \(\omega\). Testing next on the \(t_i\) direction and an arbitrary block vector forces the \(a_i,u_i\) components to vanish, since the polar of \(a_i\cdot u_i+q(a_i)\) is nonsingular.
+
+\subsection{Extension to every even dimension at least 58}\label{extension-to-every-even-dimension-at-least-58}
+
+This is a special case of the extension of Canteaut et al.~\cite{cd}. If \(f\) on \(2m\) variables is bent and admits no affine restriction to an \(m\)-flat, then \(f(z)+xy\) on \(2m+2\) variables has the same property in dimension \(m+1\). Bentness follows by factoring the Walsh sum. Suppose it is affine on an \((m+1)\)-flat. If the pure \(y\)-direction lies in its direction space, the derivative \(x\) must be constant there, and projection to \(z\) gives an \(m\)-flat where \(f\) is affine. Otherwise fix \(x\) to an occurring value. This leaves dimension at least \(m\) and projection to \(z\) is injective on the slice. The term \(xy\) is affine there, giving the same contradiction. Iteration proves the claim. This extension concerns Problem 5.2 only.
+
+\subsection{An independent way to check all the Lagrangians}\label{an-independent-way-to-check-all-the-lagrangians}
+
+Write \(V=X\oplus X^*\) using the first seven coordinates and the reversed last seven. For each possible projection \(W\le X\) of a Lagrangian, its intersection with \(X^*\) is the annihilator of \(W\). Modulo that annihilator the Lagrangian is the graph of a map \(W\to W^*\) represented by a symmetric matrix, with arbitrary diagonal. Conversely every such choice works. The file \texttt{verify52.cpp} enumerates all 29,212 projection spaces, takes a basis of the annihilator, then lifts the rows of a reduced basis of \(W\), one symmetric matrix row at a time. A nonzero triple prunes its entire set of completions. With \(j\) rows left, that set has \(2^{j(j+1)/2}\) elements. This accounts for all 635,037,975 Lagrangians in each block. The two masks read by this check are reproduced independently by \texttt{example58.py} from the complete truth tables of \(\phi_i\) using the Boolean Möbius transform.
+
+\clearpage
+\section{An independent existence proof in 114 variables}\label{an-independent-existence-proof-in-114-variables}
+
+This second proof of Problem 5.2 uses 114 variables. We retain \(V,q,\omega,J\) and the annihilator notation of the 58-variable example. The following counting argument is independent of its coefficient checks.
+
+\subsection{Choosing the two alternating forms}\label{choosing-the-two-alternating-forms}
+
+There are alternating trilinear forms \(T_1,T_2\) on \(V\) such that neither vanishes on any Lagrangian and \(T_1\oplus T_2\) vanishes on no Lagrangian of \(V\oplus V\). To see this, choose the two forms independently and uniformly.
+
+The number of Lagrangians in a binary symplectic space of dimension \(2h\) is \(N_h=\prod_{j=1}^h(2^j+1)<4\cdot 2^{h(h+1)/2}\). Indeed, counting pairs of a Lagrangian and a nonzero vector in it gives \((2^h-1)N_h=(2^{2h}-1)N_{h-1}\) by passing to the perpendicular of that vector modulo its span. The bound follows from \(\prod(1+2^{-j})\le\exp(\sum2^{-j})<4\). Restriction to a fixed 7-space is onto the space of alternating three-forms there, of dimension \(\binom73=35\), by extending a basis. Thus the probability of any failure on either single block is less than \(2\cdot 2^{30-35}=1/16\).
+
+For a Lagrangian \(D\) in the sum put \(D_i=D\cap V_i\). The projections of \(D\) are \(D_i^\omega\), so \(\dim D_1=\dim D_2=7-r\) for some \(0\le r\le7\). If \(r=0\), vanishing would already be a single-block failure. Otherwise the restriction map \((T_1,T_2)\mapsto (T_1\oplus T_2)|_{D^3}\) has rank \[
+ 2\binom{7+r}{3}-\binom{2r}{3}\ \ge\ 112.
+\] Indeed the image from block 1 consists of all forms on \(D\) factoring through \(D/D_2\), and analogously for block 2. Their intersection consists of those factoring through \(D/(D_1+D_2)\). The displayed bound follows by substituting \(1\le r\le7\). A union bound over fewer than \(2^{107}\) joint Lagrangians gives an additional failure probability below \(1/32\). In particular a good pair exists.
+
+\subsection{Realization with 114 variables}\label{realization-with-114-variables}
+
+Let \(\phi_i\) be the homogeneous cubic with coefficients \(T_i(e_j,e_k,e_l)\) for \(j<k<l\). For each \(i\) introduce four vectors \(a,b,v,u\in V\) and put \[
+ \begin{aligned}
+ H_{i,0}(a,b,v,u)&=a\cdot u+b\cdot v+\phi_i(u),\\
+ H_{i,1}(a,b,v,u)&=q(a)+q(b)+v\cdot u+\phi_i(u).
+ \end{aligned}
+\] Use independent blocks, one bit \(t_i\) per block, and add \(t_1t_2\) to the sum of the two selected functions. Each slice is bent. For the first, summing over \(a,b\) fixes \(u,v\). For the second, summing over \(v\) fixes \(u\), leaving the nonsingular quadratics in \(a,b\). The same two-bit Walsh calculation as before gives magnitude \(2^{57}\). The common cubic part in each pair ensures degree three.
+
+Suppose there is an affine restriction on a 57-flat. Its selector projection \(S\) has dimension \(r=1\) or \(2\), by the bound for bent slices. For their common direction \(E\) and its projection \(P\) onto \((u_1,u_2)\), put \(p=\dim P\) and \(K=\ker(E\to P)\). Then \[
+ \dim K=57-r-p,\qquad (T_1\oplus T_2)|_{P^3}=0.
+\] For \(t\in S\), on directions with \(u_1=u_2=0\) the polar form is the sum of the polars of \(b\cdot v\) in type 0 and \(q(a)+q(b)\) in type 1. It has rank 56 and radical \(R_t\) consisting of the \(a\) coordinates of type 0 and \(v\) coordinates of type 1. The space \(K\) is isotropic for this form. Its image modulo the radical has dimension at most 28. Thus, identifying \(R_t\) with the two copies of \(V\), we have \[
+ C_t=K\cap R_t\ \subseteq\ P^0,\qquad
+ \dim C_t\ge 29-r-p .
+\] The inclusion follows by taking a second difference between an element of \(C_t\) and an arbitrary direction of \(E\). Only the pairing with \(u\) remains.
+
+If \(r=1\), then \(C_t=P^0\). Order the two selectors \(t,t'\) so the set \(I\) of positions changing from 0 to 1 is nonempty. At \(t'\) the polar on \(C_t\) is exactly the sum of \(\omega\) over \(I\). Unchanged coordinates are radical, and a change from 1 to 0 leaves only a \(v\)-direction whose pairing with other \(v\)-directions is zero. The projection of \(C_t\) onto \(I\) is therefore isotropic. Extend it to a Lagrangian there and take the dot-product annihilator within those coordinates. This gives a Lagrangian in \(P\) supported on \(I\), contradicting the choice of the forms.
+
+If \(r=2\), use \(C_{00}\). Its projections are isotropic by the settings \(10,01\), and it has codimension at most one in \(P^0\). As in the earlier hyperplane argument, \(P\) then contains a subspace of codimension at most one in the sum of two single-block Lagrangians. The two restricted three-forms are nonzero, giving the same contradiction. This finishes the proof without computation. \(\square\)
+
+\subsection{An optional explicit pair for the larger construction}\label{an-optional-explicit-pair-for-the-larger-construction}
+
+One may also use the following coefficients. In each block enumerate the triples \(0\le j<k<l<14\) in lexicographic order. Start with unsigned 64-bit word \(w=i\) in block \(i=1,2\). For each triple, successively replace \(w\) by \(w\oplus(w\ll13)\), then \(w\oplus(w\gg7)\), then \(w\oplus(w\ll17)\), truncating to 64 bits after each step. The resulting low bit is the next coefficient. Here \(\ll,\gg\) denote left and right bit shifts.
+
+The two enumerations in \texttt{verify52.cpp} and \texttt{rref52.cpp} verify no vanishing single-block Lagrangian. The counts of nonzero vectors giving contraction ranks \(8,10,12\) respectively are \((23,2706,13654)\) and \((9,2440,13934)\). These facts also exclude a joint vanishing Lagrangian \(D\). With \(D_i\) as above, we would have \(T_i(D_i,D_i^\omega,D_i^\omega)=0\). If \(D_i\ne0\), the minimum contraction rank forces \(\dim D_i\ge4\). The form on \(D_i^\omega\) descends to the symplectic quotient \(D_i^\omega/D_i\) of dimension at most six. Every alternating three-form there vanishes on some Lagrangian. In dimension six choose independent perpendicular vectors \(a,b\), then choose a third vector outside their span perpendicular to both and in the kernel of \(T(a,b,-)\). The three linear constraints leave dimension at least three. Smaller dimensions are immediate. Lifting gives a forbidden single-block Lagrangian. If both intersections are zero, \(D\) is a graph identifying the forms, contrary to their different rank counts.
+
+\clearpage
+\section{Problem 5.1 in every even dimension from 10}\label{problem-5.1-in-every-even-dimension-from-10}
+
+\textbf{Theorem.} For each even \(n\ge10\) there is an explicit homogeneous cubic bent function on \(\mathbb F_2^n\) with no affine derivative in a nonzero direction, outside the completed Maiorana--McFarland class \(\mathcal M^\#\), which admits no direct-sum decomposition even up to extended affine (EA) equivalence.
+
+Zhang et al.~\cite{zhang} explicitly reported a solution to Problem 5.1 and indecomposability. This alternative construction covers the ten dimensions missing from the original direct-sum argument of Polujan and Pott~\cite{pp}. The proof uses finite calculations on spaces of dimension at most 18. The ten dimensions are \(12,14,16,18,24,26,28,36,38,48\). All data are given below and in the companion verifier \texttt{verify51.py}, which requires only Python 3.10 or later. The call \texttt{anf(n)} gives the entire list of monomial triples with zero-based variable indices.
+
+\subsection{Conventions}\label{conventions}
+
+All vector spaces are binary. Encode vectors as integers with coordinate zero in the low bit. For a dimension \(d\) and an integer \(a\), let \(A(a)\) be the alternating matrix whose strict upper triangle is the binary expansion of \(a\) starting with its low bit, in lexicographic order of pairs \(i<j\). Write \(q_A(x)=\sum_{i<j} A_{ij}x_i x_j\). Its polar form is \(x^T A y\). Use the polynomial bases of \(\mathbb F_8\) and \(\mathbb F_{32}\) modulo \(z^3+z+1\) and \(z^5+z^2+1\) respectively, with the low bit the constant coefficient. The dot product is binary in these coordinates. Cubing in both fields is a permutation of degree at most two since their multiplicative group orders are prime to 3 and squaring is linear.
+
+For a Boolean function \(p\) of degree at most three with \(p(0)=0\) and an ordered basis \(b=(b_i)\), put \[
+ [p]_b(t)=p\left(\sum_i t_i b_i\right)+\sum_i p(b_i)t_i.
+\] All bases used below satisfy \(p(b_i+b_j)=p(b_i)+p(b_j)\) for \(i<j\). These identities remove every quadratic term, and the linear correction removes every linear term. Thus \([p]_b\) is homogeneous cubic whenever \(p\) has degree three. The change preserves bentness and the dimensions of subspaces on which all second differences vanish identically.
+
+Call \(W\) an \(\mathcal M\)-subspace of \(p\) if \(D_aD_b p\) is identically zero for all \(a,b\in W\), where \(D_a p(t)=p(t+a)+p(t)\). Every member of \(\mathcal M^\#\) has such a subspace of half the total dimension, obtained by transporting the first coordinate space of a Maiorana--McFarland representation. We will bound this dimension strictly below half.
+
+\subsection{Five starting functions}\label{five-starting-functions}
+
+For \(s=10\) take \(h_{10}=h_4^{10}\) from Appendix A of the paper. Its monomial list is given in \texttt{hstr} in the verifier. Direct checks give Walsh magnitude 32 and maximum \(\mathcal M\)-subspace dimension 2.
+
+For \(s\in\{12,14,16,18\}\) set \(d=s-6\) and take four \(d\times d\) alternating matrices \(A_0,A_1,A_2,A_3\) encoded as follows.
+
+\begin{center}\resizebox{\linewidth}{!}{\begin{tabular}{rrrrr}
+\toprule
+$s$ & $A_0$ & $A_1$ & $A_2$ & $A_3$\\
+\midrule
+12 & 1361 & 5419 & 27009 & 2180 \\
+14 & 52097040 & 208469409 & 112892791 & 38892659 \\
+16 & 5676121607430 & 8669903714677 & 18083271090632 & 12758048485853 \\
+18 & 58888016376959537194 & 23938230463395744358 & 22275013146522376449 & 19713287080976216187 \\
+\bottomrule
+\end{tabular}}\end{center}
+
+Use coordinates \((x,u,v)\) in that order from low to high bits, with \(x\in\mathbb F_2^d\) and \(u,v\in\mathbb F_8\). Define \[
+ A(v)=A_0+v_0 A_1+v_1 A_2+v_2 A_3,\qquad
+ p_s(x,u,v)=q_{A(v)}(x)+u\cdot v^3,\qquad h_s=[p_s]_{b_s}.
+\] The ordered bases are given here as integer lists.
+
+\begin{Verbatim}[fontsize=\footnotesize]
+12   2116 3911 1217 2113 3308 376 1375 3047 3265 640 2440 3599
+14   9539 12726 9606 10236 14087 212 7457 9254 2285 5893 6293 5949 8187 5383
+16   16914 31991 18757 57487 35772 52712 29466 26368
+     9567 61088 56143 13661 28455 40959 50737 45121
+18   152809 197687 51604 13349 224498 236075 95156 101333 139971
+     145507 242715 179542 142124 26880 201972 115750 79561 96296
+\end{Verbatim}
+
+For each row the following finite checks hold.
+
+\begin{itemize}
+\tightlist
+\item
+  All eight \(A(v)\) are nonsingular.
+\item
+  The unital algebra generated by \(A_0^{-1} A_j\) for \(j=1,2,3\) is the full matrix algebra. Its dimension is respectively \(36,64,100,144\).
+\item
+  The listed vectors form a basis and satisfy the pair identities for \(p_s\).
+\end{itemize}
+
+For any Walsh frequency, summation over \(u\) fixes \(v\) uniquely and gives a factor 8. The remaining Walsh sum has magnitude \(2^{d/2}\) because the polar matrix of the quadratic slice is nonsingular. Indeed, squaring the sum and grouping pairs of inputs by their difference leaves only the zero difference, since every nonzero difference gives a nonconstant affine function. Thus \(h_s\) is bent.
+
+To exclude \(\mathcal M^\#\) work with \(p_s\). For any \(\mathcal M\)-subspace \(W\), let \(S\) be its projection onto \(v\), let \(K\) consist of \(k\) with \((0,k,0)\in W\), and let \(H\) be the projection of \(W\cap\{v=0\}\) onto \(x\). By rank-nullity, \[
+ \dim W=\dim S+\dim K+\dim H.
+\] The coefficient of \(u\) in a second difference with \(v\) directions \(a,b\) is \(a^2 b+ab^2=ab(a+b)\). Thus \(\dim S\le1\). For directions in \(W\cap\{v=0\}\) the second difference is \(x_1^T A(v)x_2\) where \(x_1,x_2\) are their \(x\) parts. Therefore \(H\) is totally isotropic for all \(A(v)\) and hence for all four \(A_j\). In particular \(\dim H\le d/2\). Equality would make \(H\) its own orthogonal complement under \(A_0\). Then \(A_0^{-1} A_j H\subseteq H\) for each \(j\), since \(H\) is isotropic for \(A_j\). The full matrix algebra preserves no nonzero proper subspace, so \(\dim H\le d/2-1\).
+
+If \(S=0\) we have \(\dim K\le3\). Otherwise take any \(0\ne a\in S\). A second difference with one direction \((0,k,0)\) and one projecting to \(a\) shows that \(k\cdot((v+a)^3+v^3)=0\) for all \(v\). The linear part \(v\mapsto a^2v+av^2\) has kernel \(\{0,a\}\) and rank 2, so \(\dim K\le1\). In either case \(\dim S+\dim K\le3\), giving \(\dim W\le s/2-1\).
+
+\subsection{A coupled extension by ten variables}\label{a-coupled-extension-by-ten-variables}
+
+Choose \(s=10+(n\bmod 10)\) and \(r=(n-s)/10\). Let \(X\) be the space of the seed \(h_s\) and set \(\ell(x)=x_0\) in its homogeneous coordinates. For a ten-dimensional auxiliary space use a binary vector \(w\) with low five bits \(v\) and high five bits \(u\). Put \[
+ g(w)=u\cdot v^3+q_{A(798)}(v),\qquad q(w)=v_0v_1,
+\] where \(A(798)\) is \(5\times5\). Use the basis \[
+ b=(554,5,334,68,756,656,241,250,790,258)
+\] and set \(G=[g]_b\), \(Q(y)=q(\sum_j y_j b_j)\). The pair identities for \(g\) and \(q(b_j)=0\) hold on this basis, so \(G\) is homogeneous cubic and \(Q\) homogeneous quadratic. Our function on \(X\oplus Y\), with \(Y\) the sum of \(r\) independent ten-dimensional spaces \(Y_i\), is \[
+ F(x,y)=h_s(x)+\sum_{i=1}^r\bigl(G(y_i)+\ell(x)Q(y_i)\bigr).
+\] It is homogeneous cubic. Changing each auxiliary basis back to \((u,v)\) coordinates and discarding an overall linear term, the expression becomes \[
+ h_s(x)+u\cdot\Pi(v)+\Phi(v)+\ell(x)q_*(v),
+\] where \(\Pi\) cubes each field coordinate and \(\Phi,q_*\) sum the corresponding block terms. For any Walsh frequency, summing first over \(u\) fixes \(v\) uniquely and gives a factor \(2^{5r}\). The remaining sum is, up to sign, a Walsh coefficient of \(h_s\) at a shifted frequency. Thus \(F\) is bent.
+
+For an \(\mathcal M\)-subspace \(W\), use the same \(S,K,H\) notation as above with \(x\in X\) and \(u,v\in\mathbb F_2^{5r}\). Evaluating a second difference at the origin with one direction \((0,k,0)\) and another projecting to \(a\) gives \(k\cdot(\Pi(a)+\Pi(0))=0\). The \(2^{\dim S}\) distinct vectors \(\Pi(a)+\Pi(0)\) thus lie in \(K^\perp\), so \(\dim S+\dim K\le5r\). Restriction to \(v=0\) shows that \(H\) is an \(\mathcal M\)-subspace of \(h_s\), and hence \(\dim H<s/2\). Therefore \(\dim W<n/2\) as required.
+
+\subsection{Tensor certificate against affine derivatives and direct sums}\label{tensor-certificate-against-affine-derivatives-and-direct-sums}
+
+For a cubic \(p\), let \(T_p(a,b,c)=D_aD_bD_cp\). This constant is an alternating trilinear form. Its radical consists precisely of those \(a\) for which \(D_ap\) is affine. The centroid of \(T\) is the space of linear maps \(A\) satisfying \[
+ T(Aa,b,c)=T(a,Ab,c)=T(a,b,Ac).
+\] A splitting as a sum on complementary nonzero variable spaces would give a nontrivial idempotent in the centroid, namely projection onto one summand. This obstruction is preserved by EA equivalence since third differences ignore translations and affine output additions and transform by the input linear map.
+
+Write \(T_i\) for the copy of the cubic tensor of \(G\) on \(Y_i\), and let \(B_i\) be the polar bilinear form of \(Q\) on \(Y_i\). Put \(T_G=\bigoplus_i T_i\), \(B=\bigoplus_i B_i\). The finite checks below give the following facts.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(T_{h_s}\) and all \(T_i\) have zero radical, and their centroids have only the two scalar idempotents.
+\item
+  For the identity \(D_i\) on \(Y_i\), there is \textbf{no} \(w\) with \(T_i(w,y,z)=B_i(D_i y,z)\) for all \(y,z\).
+\end{enumerate}
+
+The only mixed terms of \(T_F\) are \(T_F(x,y,z)=\ell(x)B(y,z)\) for \(x\in X\), \(y,z\in Y\), and permutations. In particular \(T_F(X,X,Y)=0\). Testing a radical vector against \(X,X\) makes its \(X\) part vanish by the first fact. Testing next against \(Y,Y\) makes its \(Y\) part vanish. This proves the claim on derivatives.
+
+Suppose an idempotent \(A\) in the centroid of \(T_F\) has block form \(A(x,y)=(Px+Ry,Sx+Dy)\). Comparing the first and third slots of \(x,x',y\) gives \[
+ \ell(x')B(Sx,y)=T_{h_s}(x,x',Ry).
+\] With \(x'=x\) the right side vanishes. All \(x\) with \(\ell(x)=1\) span \(X\), so \(B(Sx,y)=0\) for all \(x,y\). Hence \(R=0\) by the zero radical of \(T_{h_s}\). Since \(A\) is idempotent and \(R=0\), both \(P\) and \(D\) are idempotent. On three \(X\) inputs the centroid condition puts \(P\) in the centroid of \(T_{h_s}\), so \(P=\lambda I\). On three \(Y\) inputs it gives \(D\in\operatorname{Cent}(T_G)\). This forces \(D\) to be block diagonal. Indeed, for \(i\ne j\), placing one argument in \(Y_i\) and two in \(Y_j\) shows that the \(Y_j\) component of \(D(Y_i)\) lies in the radical of \(T_j\). Each diagonal block is idempotent because \(R=0\).
+
+Replace \(A\) by \(A+\lambda I\), still an idempotent in the centroid, and use \(S,D\) for the resulting blocks. Now \(P=0\). On \(x,y,z\) we get \[
+ T_G(Sx,y,z)=\ell(x)B(Dy,z).
+\] Taking \(x=e_0\) and restricting \(y,z\) to \(Y_i\) forces \(D_i=0\) since the only other idempotent is the identity, excluded by the second fact. Then \(S=0\) by the zero radical of \(T_G\). Therefore the original idempotent was scalar, and an EA direct-sum decomposition is impossible.
+
+\subsection{Reproducing the finite facts}\label{reproducing-the-finite-facts}
+
+Run \texttt{python3\ verify51.py} with Python 3.10 or later. The verifier enumerates the 1024 Walsh sums of \(h_{10}\). For each nonzero \(a\) it computes \(N_a=\{b:D_aD_b h_{10}=0\}\) by testing at zero and the ten unit vectors, which determine an affine function. For each distinct nonzero \(a,b\) with \(b\in N_a\), it verifies \(N_a\cap N_b=\{0,a,b,a+b\}\). At least one such pair exists. Hence an \(\mathcal M\)-plane exists and no three-dimensional \(\mathcal M\)-subspace exists.
+
+For every tensor, \(T(e_i,e_j,e_k)\) is read from the cubic monomial coefficients on distinct indices, and zero on repeated indices. Binary row reduction checks the radical and solves the centroid equations on ordered triples of basis vectors. The verifier enumerates every centroid element, tests idempotence, and checks inconsistency of the equations for \(w\) in fact 2 on all ordered pairs of basis vectors for the auxiliary block.
+
+{\small \begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2000}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2667}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.2667}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Function
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Cubic terms
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Centroid dimension
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Idempotents including zero
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(h_{10}\) & 72 & 1 & 2 \\
+\(h_{12}\) & 121 & 2 & 2 \\
+\(h_{14}\) & 190 & 2 & 2 \\
+\(h_{16}\) & 276 & 2 & 2 \\
+\(h_{18}\) & 404 & 2 & 2 \\
+\(G\) & 75 & 1 & 2 \\
+\end{longtable}}
+
+For the matrix-algebra check, the verifier starts with the identity. When a product is independent of the products seen so far it keeps that matrix and appends its three right products by the generators to the queue. This finds the dimension of the span of all words by binary elimination. All checks are deterministic. The basis search used to find the examples is unnecessary for verification.
+\clearpage
+\subsection{The 12-variable example also excludes the classical indirect sum}\label{the-12-variable-example-also-excludes-the-classical-indirect-sum}
+
+\textbf{Proposition.} The example \(h_{12}\) is not EA-equivalent to any classical indirect sum of bent functions. Here the indirect sum is exactly \href{https://doi.org/10.1007/978-3-0348-7865-4_1}{Carlet's construction} in the form \[
+ f_0(x)+g_0(y)+\bigl(f_0(x)+f_1(x)\bigr)\bigl(g_0(y)+g_1(y)\bigr),
+\] where \(x,y\) range over complementary spaces of positive even dimensions \(a,b\), and each \(f_i,g_i\) is bent on its respective space. This distinction is specific to the 12-variable example. In fact, the ten-variable extension above uses a classical indirect sum with the differences \(\ell\) and \(Q\). Its blocks \(h_s,h_s+\ell,G,G+Q\) are bent by the same Walsh argument.
+
+\textbf{Necessary conditions.} A constant difference would give a direct sum. Otherwise the maximal mixed degree is the sum of the two difference degrees. A leading product uses variables from both spaces, so the pure terms cannot cancel it. Since the degree is three, we can exchange blocks so that \(f_0+f_1\) is affine with nonzero linear part \(\lambda\).
+
+We must have \(a\ge6\). Every bent function on two or four bits has degree at most two. For four bits, the signed sum on each coordinate hyperplane is half the sum or difference of two Walsh coefficients of magnitude four. Consequently its weight is even, eliminating every cubic coefficient on the coordinate hyperplanes through zero. The full weight is also even, eliminating the quartic term. Thus for \(a\le4\) every nonzero direction in \(\ker\lambda\) would give an affine derivative, which is impossible for \(h_{12}\).
+
+For \(u\ne0\) put \(N_u=\{v:D_uD_v h_{12}\equiv0\}\), the period space of \(D_u h_{12}\). These spaces are transported by the linear part of an EA change and contain \(u\). An indirect sum forces subspaces \(A,B\) of dimensions \(a-1,b\), with trivial intersection, such that \(B\subseteq N_u\) for all \(0\ne u\in A\). Indeed take \(A=\ker\lambda\) in the first block and \(B\) the second block. The mixed second difference vanishes. By symmetry, \[
+ |N_u|\ge 2^{b+1}\quad(0\ne u\in A),\qquad
+ |N_v|\ge 2^a\quad(0\ne v\in B).
+\]
+
+\textbf{The finite obstruction.} For each direction, compute the radical of \(T_{h_{12}}(u,-,-)\). Within that radical \(D_uD_v h_{12}\) is constant, so testing its value at zero determines membership in \(N_u\). Put \(W=\{u\ne0:|N_u|\ge64\}\). The check in \texttt{indirect12.py} gives \[
+\begin{array}{c|rrrrr}
+ |N_u|&2&8&32&128&512\\ \hline
+ \text{count}&1024&2560&400&100&11
+\end{array}
+\qquad
+\begin{array}{c|rrrr}
+ |N_u\cap W|,\ u\in W &31&39&47&111\\ \hline
+ \text{count}&56&32&16&7
+\end{array}
+\] For \(a=10\) no direction qualifies for \(B\). For \(a=8\) only 11 qualify and 15 are needed. For \(a=b=6\) all nonzero directions in both spaces must belong to \(W\). Each of the 31 nonzero directions of \(A\) then requires at least 63 members of \(W\) in its period space. Only seven qualify. This excludes every split. \(\square\)
+
+\clearpage
+\section*{Appendix\quad Two explicit homogeneous cubics}
+For direct use, these are the monomials of the first two examples for Problem 5.1. A word \(ijk\) denotes \(x_ix_jx_k\). Indices start at zero, with \(\mathtt a,\mathtt b\) denoting 10 and 11. Add the indicated terms modulo two. The ten-variable function is \(h_4^{10}\) of \cite{pp}.
+
+\textbf{10 variables, 72 monomials}
+\begin{Verbatim}[fontsize=\small]
+015 016 017 019 023 024 026 028 029 034 035 037 038 039 046 056 057
+059 068 069 089 124 127 128 129 135 136 137 145 148 156 158 159 167
+169 178 179 189 236 238 245 246 247 249 257 258 269 278 279 289 346
+348 349 357 359 367 368 369 379 389 457 458 459 468 469 478 479 489
+567 579 589 679
+\end{Verbatim}
+\textbf{12 variables, 121 monomials}
+\begin{Verbatim}[fontsize=\small]
+012 013 014 015 019 01a 024 025 026 027 028 02b 036 039 03a 047 048
+049 056 057 059 05a 05b 067 069 07a 07b 09a 09b 0ab 123 125 126 128
+12b 136 137 139 13b 147 148 14b 157 158 168 169 178 179 17b 189 18b
+19b 238 239 23b 247 248 24a 24b 256 257 25a 268 269 26a 26b 289 28a
+28b 29a 29b 345 346 347 34a 357 358 359 35a 369 36a 36b 37a 37b 389
+38a 38b 39a 39b 3ab 456 457 459 45a 45b 469 46b 479 47b 489 48a 48b
+49b 4ab 567 568 56a 56b 579 58a 59a 59b 67a 67b 689 68b 69a 69b 79a
+79b 7ab
+\end{Verbatim}
+
+\subsection*{Verification materials}
+The companion files include the two constructions in executable form. For Problem 5.1, \texttt{verify51.py} exposes \texttt{anf(n)} for arbitrary even \(n\ge10\). For Problem 5.2, \texttt{example58.py} produces the 527 monomials of the 58-variable example in \texttt{anf58.txt}, listing the variables in the order \(a_1,u_1,a_2,u_2,t_1,t_2\), low bit first within each vector. The programs \texttt{verify58.cpp} and \texttt{verify52.cpp} check the Lagrangian condition by two different enumerations. Neither computation requires a truth table on 58 variables.
+\subsection*{Scope and related work}
+Gillot, Langevin and Polujan~\cite{glp} asked about cubic bent functions from dimension ten onward. The 58-variable example answers existence and leaves the minimum open. The \href{https://github.com/FreemanSlaughter/Bent_Func/blob/main/Cubic-bent/LITERATURE.md}{literature comparison} explains the prior solution to 5.1. This AI-assisted draft has not been peer reviewed.
+\begingroup\footnotesize
+\begin{thebibliography}{4}\setlength{\itemsep}{1pt}
+\bibitem{pp} A. Polujan and A. Pott.
+\href{https://arxiv.org/abs/1908.11271v5}{Cubic bent functions outside the completed Maiorana--McFarland class}.
+arXiv:1908.11271v5 (2020), Section 5 and Appendix A.
+\bibitem{glp} V. Gillot, P. Langevin and A. Polujan.
+\href{https://arxiv.org/abs/2504.21779}{Normality of 8-bit bent functions}.
+\href{https://doi.org/10.1109/TIT.2026.3685370}{IEEE Trans. Inf. Theory 72 (2026), 4352--4364}. See arXiv:2504.21779, Theorem 5.17 and Section 6.
+\bibitem{zhang} F. Zhang, E. Pa\v{s}ali\'{c}, A. Bapi\'{c} and B. Wang.
+\href{https://doi.org/10.1016/j.ic.2024.105149}{Constructions of several special classes of cubic bent functions outside the completed Maiorana--McFarland class}.
+\emph{Information and Computation} 297 (2024), 105149. See also \href{https://askcryp.to/t/18965}{the 2022 abstract of ePrint 2022/1587}.
+\bibitem{cd} A. Canteaut, M. Daum, H. Dobbertin and G. Leander.
+\href{https://doi.org/10.1016/j.dam.2005.03.027}{Finding nonnormal bent functions}. Discrete Appl. Math. 154 (2006), 202--218.
+\end{thebibliography}
+\endgroup
+\end{document}
