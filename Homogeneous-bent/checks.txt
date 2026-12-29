@@ -1,0 +1,24 @@
+Cubic pair and sum verified for k = 5,...,24.
+Cubic k=9: rank 81 with 84 unknowns.
+Cubic k=10: rank 100 with 120 unknowns.
+Cubic k=11: rank 121 with 165 unknowns.
+Cubic k=12: rank 144 with 220 unknowns.
+Cubic k=13: rank 169 with 286 unknowns.
+Cubic k=14: rank 196 with 364 unknowns.
+Cubic k=15: rank 225 with 455 unknowns.
+Cubic k=16: rank 256 with 560 unknowns.
+Cubic k=17: rank 289 with 680 unknowns.
+22-input design: 385 terms of H, all contractions and 9109 low-weight tests passed.
+Complement expansion checked at e = 2,4,...,1024.
+Incidence and external-point conditions passed on 64 points over GF(4).
+Incidence and external-point conditions passed on 512 points over GF(8).
+Verified all 24 gradient matrices, contractions and field irreducibility.
+Orbit ranks of relations, pairs and combined system: 900 5172 5244
+Full ranks of pairs and combined system: 41376 41952
+Independent gradient entries: 576
+Cubic component 1: 54 monomials, all degree 3. Walsh +32 at 528 inputs, -32 at 496 inputs.
+Cubic component 2: 59 monomials, all degree 3. Walsh +32 at 528 inputs, -32 at 496 inputs.
+Cubic component 3: 83 monomials, all degree 3. Walsh +32 at 528 inputs, -32 at 496 inputs.
+Quintic on 22 inputs: 22176 monomials, all degree 5. Walsh +2048 at 2098176 inputs, -2048 at 2096128 inputs.
+22 inputs, 22176 quintics only. Walsh +2048 at 2098176 frequencies and -2048 at 2096128.
+48 inputs, all 24 outputs vanish at 213053 points of weight below five. The field polynomial is irreducible.

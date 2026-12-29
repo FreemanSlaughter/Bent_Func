@@ -1,0 +1,81 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[left=23mm,right=23mm,top=20mm,bottom=20mm]{geometry}
+\definecolor{ink}{HTML}{12334B}
+\definecolor{sea}{HTML}{00645D}
+\definecolor{mist}{HTML}{EAF5F3}
+\usepackage[colorlinks,urlcolor=sea,pdftitle={A homogeneous bent quintic on 22 variables},pdfauthor={Freeman Slaughter}]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\linespread{1.06}
+\pagestyle{empty}
+\newcommand{\heading}[1]{\par\medskip{\large\sffamily\bfseries\color{ink}#1\par}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\refitem}[2]{\par\hangindent=1.7em\raggedright\makebox[1.7em][l]{\textcolor{sea}{[#1]}}#2\par}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+{\sffamily\bfseries\small\color{sea}POLUJAN\quad / \quad OPEN PROBLEM 4.6 \hfill RESEARCH NOTE\par}
+{\LARGE\sffamily\bfseries\color{ink}A homogeneous bent quintic on 22 variables\par}
+{\large Freeman Slaughter}\quad University of South Florida\quad
+\href{mailto:fslaughter@usf.edu}{\texttt{fslaughter@usf.edu}}
+
+\medskip
+\textbf{Can a homogeneous Boolean bent function have degree at least four?}
+Polujan posed this question in his dissertation [1, p.~107].
+Polujan and Pott [2] and later Carlet et al.~[3] recorded that only degrees two
+and three were known. \textbf{The answer is yes, and the degrees are unbounded.}
+
+\heading{The 22-variable example}
+Index the coordinates of \(x,b\in\F^{11}\) by \(U=\mathbb Z/11\mathbb Z\).
+Take the eleven translates
+\[
+ B_j=j+\{0,1,2,4,5,7\},\qquad C_j=U\setminus B_j,\qquad j\in U.
+\]
+Let \(Z\) and \(M\) have columns \(1_{B_j}\) and \(1_{C_j}\), respectively.
+Put \(y=x+Zb\). For \(A\subseteq U\), write
+\(\sigma_5(A)=\sum_{T\subseteq A,\ |T|=5}\prod_{i\in T}y_i\).
+All polynomial operations are over \(\F\).
+
+\begingroup
+\setlength{\fboxsep}{10pt}
+\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering\color{ink}
+\(\displaystyle
+ f(x,b)=\sigma_5(U)+\sum_{j\in U}\bigl(\sigma_5(B_j)+\sigma_5(C_j)\bigr)+y^TMb .
+\)}}
+\endgroup
+
+In the original variables \(x,b\), the algebraic normal form consists of
+\textbf{22,176 quintic monomials}. All \(2^{22}\) Walsh coefficients have
+absolute value \(2^{11}=2048\). The construction adapts the change of variables
+and intersection counts in du Preez et al.~[4].
+
+\heading{Two generalizations}
+\textbf{Quintics from designs.} The same formula works for every symmetric
+\(2\text{-}(4t-1,2t,t)\) design with \(t\equiv3\pmod4\), on \(8t-2\) variables.
+For each prime \(p\equiv11\pmod{16}\), translates of the squares including
+zero in \(\mathbb F_p\) give such a design on \(p\) points.
+
+\textbf{Unbounded degree.} The general construction uses the Wenger graph \(W^\prime_2(q)\) [5]. For \(e=2^s\), \(s\ge1\), there is a map
+\(F\colon\F^{2k}\to\F^k\) for which every nonzero linear combination of
+outputs is homogeneous bent of degree \(e+1\), whenever
+\[
+ k=(2e)^3\qquad\text{or}\qquad k\ge32e^3 .
+\]
+Thus degrees \(3,5,9,17,\ldots\) occur with the maximum possible number of
+outputs. A separate certificate gives degree five with \textbf{48 inputs and 24 outputs}.
+The existence of a homogeneous quartic remains undecided here.
+
+\heading{Literature}
+{\small\setlength{\parskip}{3pt}
+\refitem{1}{A. Polujan, \href{https://doi.org/10.25673/37956}{\emph{Boolean and Vectorial Functions: A Design-Theoretic Point of View}}, doctoral dissertation, Otto von Guericke University Magdeburg (2021), Problem 4.6.}
+\refitem{2}{A. A. Polujan and A. Pott, \href{https://doi.org/10.1007/s10623-019-00712-y}{\emph{Cubic bent functions outside the completed Maiorana--McFarland class}}, Des. Codes Cryptogr. 88 (2020), 1701--1722. \href{https://arxiv.org/pdf/1908.11271v5\#page=2}{Preprint, p.~2}.}
+\refitem{3}{C. Carlet et al., \href{https://doi.org/10.1007/978-3-032-23604-3_14}{\emph{On Counts and Densities of Homogeneous Bent Functions: An Evolutionary Approach}}, LNCS 16524 (2026), 216--232. \href{https://arxiv.org/pdf/2511.12652v1\#page=4}{Preprint, p.~4, Homogeneity}.}
+\refitem{4}{M. du Preez et al., \href{https://arxiv.org/abs/2612.37774}{\emph{Cubic Homogeneous Bent Functions with Charnes--R\"otteler--Beth Symmetry}}, arXiv:2612.37774 (2026), Theorem III.2 and Lemma IV.1.}
+\refitem{5}{S. M. Cioab\u{a}, F. Lazebnik and W. Li, \href{https://doi.org/10.1016/j.jctb.2014.02.008}{\emph{On the spectrum of Wenger graphs}}, J. Combin. Theory Ser. B 107 (2014), 132--139. \href{https://arxiv.org/pdf/1402.3341v1\#page=3}{Preprint, p.~3, equation (1)}.}
+}
+\vfill
+{\color{sea}\hrule}\smallskip
+{\small\sffamily\bfseries\href{https://github.com/FreemanSlaughter/Bent_Func/blob/main/Homogeneous-bent/homogeneous-bent.pdf}{Full proofs}\hfill
+\href{https://github.com/FreemanSlaughter/Bent_Func/tree/main/Homogeneous-bent}{Coefficients, verification and provenance on GitHub}}
+\end{document}

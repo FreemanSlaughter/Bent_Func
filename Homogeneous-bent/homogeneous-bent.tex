@@ -1,0 +1,429 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,booktabs}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=14pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{deep}{HTML}{12334B}
+\definecolor{sea}{HTML}{00645D}
+\usepackage[colorlinks,urlcolor=sea,citecolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={Homogeneous vectorial bent functions of unbounded degree},pdfauthor={Freeman Slaughter}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{deep}Homogeneous vectorial bent functions}
+\fancyhead[R]{\small\sffamily\color{sea}Freeman Slaughter\quad /\quad \thepage}
+\fancyfoot[L]{\footnotesize\sffamily\color{sea}\href{https://github.com/FreemanSlaughter/Bent_Func/tree/main/Homogeneous-bent}{github.com/FreemanSlaughter/Bent\_Func\quad / \quad Homogeneous-bent}}
+\fancyfoot[R]{\footnotesize\sffamily Research note\quad / \quad Polujan 4.31 and 4.6}
+\linespread{1.055}\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\D}[2]{D_{#1}^{[#2]}}
+\newcommand{\head}[1]{\par{\LARGE\bfseries\sffamily\color{deep}#1\par}\smallskip}
+\newcommand{\tagline}[1]{{\bfseries\sffamily\color{sea}#1}\enspace}
+\newcommand{\QED}{\hfill\(\square\)}
+\newcommand{\subhead}[1]{\par\smallskip{\large\sffamily\bfseries\color{deep}#1\par}}
+\begin{document}
+\raggedbottom
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+{\sffamily\footnotesize\bfseries\color{sea}POLUJAN'S DISSERTATION\quad /\quad OPEN PROBLEMS 4.31 AND 4.6\par}
+\head{Homogeneous vectorial bent functions\\of unbounded degree}
+{\large Freeman Slaughter}\quad University of South Florida\quad
+\href{mailto:fslaughter@usf.edu}{\texttt{fslaughter@usf.edu}}
+
+\tagline{Two existence questions.}
+Polujan [1, pp.~107, 123] asks whether there are nonquadratic homogeneous
+vectorial bent functions (4.31) and whether a homogeneous Boolean bent function
+can have degree at least four (4.6). Both answers are yes.
+We give a cubic map on ten inputs with two outputs and a quintic on 22 inputs.
+Both examples have direct proofs independent of the later computations.
+
+\tagline{Stronger result.}
+For each \(s\ge1\), degree \(2^s+1\) occurs with the maximum possible number of outputs in every sufficiently large even input dimension. These are exactly the degrees above two attainable, as
+dimension varies, by homogeneous members of the Maiorana--McFarland class
+with an affine permutation, allowing extended-affine equivalence.
+The restriction on the permutation matters for degree four.
+
+\tagline{Context.}
+Polujan and Pott [4, p.~2 of the preprint] and Carlet et al.~[3, p.~4 of the
+preprint] recorded that existence above degree three was unknown. The bounds
+in [1, Results 4.7--4.8] constrain degree relative to dimension and are compatible
+with our examples. We make no claim of minimality or priority.
+
+\subhead{A criterion in the original coordinates}
+A Boolean function is \(d\)-homogeneous if every monomial of its squarefree
+algebraic normal form has degree \(d\). A map on \(2k\) bits is vectorial bent
+if each nonzero linear combination of its outputs has all Walsh coefficients of
+absolute value \(2^k\). Our maps have every such combination \(d\)-homogeneous.
+
+The proof of Theorem III.2 in du Preez et al.~[2] tests for lower-degree terms
+at inputs of small weight after a change of variables. We use this principle and the separation of bentness from homogeneity in [2, Proposition VII.1].
+Let \(h\) be a squarefree form of degree \(d\ge3\) in \(k\) variables.
+For binary \(k\times k\) matrices \(Z=[z_0,\ldots,z_{k-1}]\) and
+\(G=[g_0,\ldots,g_{k-1}]\), set
+\begin{equation}
+ y=x+Zb,\qquad f(x,b)=h(y)+y^T G b,\qquad x,b\in\F^k. \tag{1}
+\end{equation}
+Let \(\D{v}{r}h\) denote the coefficient of \(T^r\) in \(h(y+Tv)\),
+computed \emph{before} reducing powers of \(T\). It is the sum of the formal
+partial derivatives indexed by \(r\)-subsets of \(\supp(v)\).
+
+\tagline{Lemma 1.}
+For odd \(d\), suppose for each \(j\) that
+\begin{equation}
+ \D{z_j}{r}h=0\quad(2\le r\le d-2),\qquad
+ \D{z_j}{d-1}h=g_j^T y. \tag{2}
+\end{equation}
+Then (1) has only degree-\(d\) terms. It is bent exactly when \(G\) is nonsingular.
+
+\emph{Proof.} Expand \(h(x+Zb)\) before Boolean reduction. For fixed \(j\),
+the coefficient of \(b_j^r\) is \(\D{z_j}{r}h\) at \(x+\sum_{i\ne j}z_i b_i\).
+Thus the only possible repeated powers have exponents \(d-1,d\).
+The sum of those terms for index \(j\) reduces to
+\[
+ b_j g_j^T(y+z_jb_j)+b_j h(z_j)=b_jg_j^T y,
+\]
+since \(g_j=\nabla h(z_j)\) and \(g_j^T z_j=d h(z_j)=h(z_j)\).
+No term repeats two indices in these exponents. The pairing cancels the
+displayed terms. Every surviving product is squarefree of degree \(d\).
+In the invertible coordinates \((y,b)\), summing over \(b\) at frequency
+\((u,v)\) leaves \(2^k\sum_{G^Ty=v}(-1)^{h(y)+u^Ty}\).
+This has one summand for every \(v\) if \(G\) is invertible, and none for some \(v\) otherwise. \QED
+
+\newpage
+\head{1\enspace Cubic maps starting on ten inputs}
+\tagline{Theorem 2 (Problem 4.31).}
+For every \(k\ge5\) there is a homogeneous cubic \((2k,2)\)-bent map.
+For every \(k\ge9\) one can attain \((2k,k)\).
+
+\subhead{Two coordinates with a common change of variables}
+Index coordinates modulo \(k\), take \(Se_j=e_{j+1}\) and
+\(z_j=e_j+e_{j+1}\). For any cubic form \(h\), use (1) with
+\(G_h=[\nabla h(z_j)]_j\). Lemma 1 has no intermediate conditions here.
+Write \(f_h\) for (1). Entry \((i,j)\) is the coefficient of \(y_i y_j y_{j+1}\) in \(h\) when the
+indices are distinct and is zero otherwise. This rule is linear in \(h\).
+
+For \(k=5\), abbreviate \(y_i y_j y_\ell\) by \([ij\ell]\) and put
+\[
+\begin{split}
+ h_1&=[012]+[023]+[034]+[124]+[134],\\
+ h_2&=[014]+[023]+[123]+[124]+[234].
+\end{split}
+\]
+Encoding a column \(v\) by \(\sum_i 2^i v_i\), the three matrices are
+\[
+\begin{array}{c|rrrrr|c}
+ &0&1&2&3&4&\text{binary rank}\\ \hline
+ G_{h_1}&4&17&1&3&8&5\\
+ G_{h_2}&16&24&19&4&2&5\\
+ G_{h_1+h_2}&20&9&18&7&10&5
+\end{array}
+\]
+Thus \(F=(f_{h_1},f_{h_2})\) is vectorial bent. This example begins just
+above the six- and eight-input exclusions reported in [1, p.~123].
+Its three nonzero components have 54, 59 and 83 cubic terms respectively.
+
+For \(k\ge6\) take
+\[
+ h_1=\sum_i y_i y_{i+1}y_{i+3}+y_0y_1y_4,\qquad
+ h_2=\sum_i y_i y_{i+1}y_{i+4}.
+\]
+Each displayed triple contains exactly one consecutive pair.
+Hence \(G_{h_1}=S^3+e_4e_0^T\) and \(G_{h_2}=S^4\). Left multiplication by
+\(S^{-3}\) gives \(I+e_1e_0^T\) and \(S\), both invertible.
+Their sum is \(I+N\), where \(N=S+e_1e_0^T\) breaks the cycle at the arrow
+\(0\to1\), so \(N^k=0\). This proves the two-output assertion.
+
+With a fixed pairing and fixed coordinates,
+two functions of the form (1) sum to a function of \(y\) alone, which cannot be
+bent on \(2k\) inputs. Compare the perturbations in [4, Proposition 3.7].
+Here the pairing itself varies linearly with \(h\).
+
+\subhead{Reaching Nyberg's bound}
+Call \(Z\) universal in degree \(d\) if every \(G\) can be realized in (1)
+with only degree-\(d\) terms, allowing the zero polynomial. Choose the \(k\)
+matrices for multiplication by the elements of a binary basis of
+\(\FF_{2^k}\). Their nonzero sums are invertible, giving \(k\) outputs
+by (1). Nyberg's bound is \(k\) [1, Result 1.10].
+
+For \(9\le k\le17\) take \(z_j=S^j(e_0+e_1+e_2+e_4)\). The linear map
+\(h\mapsto G_h\) has full rank \(k^2\) in all nine cases. This finite calculation is reproduced in \texttt{verify.py}.
+Row \((i,j)\) has a one precisely in columns \(\{i,a,b\}\) with
+\(\{a,b\}\subseteq\supp(z_j)\setminus\{i\}\).
+
+Block sums of universal matrices are universal. Indeed, realize \(G=I\) in
+one block. Its Boolean derivative in \(x_i\) is a homogeneous form of degree
+\(d-1\) equal to \(\partial_i h(y)+b_i\). Multiply it by any \(y_u\) from
+a different block. The disjoint variables preserve homogeneity and the product
+realizes a single off-diagonal entry in (1). Diagonal blocks are available
+by assumption. Every \(k\ge9\) is a sum of integers from 9 to 17. \QED
+
+\newpage
+\head{2\enspace A homogeneous quintic on 22 inputs}
+\tagline{Theorem 3 (Problem 4.6).}
+A symmetric \(2\text{-}(4t-1,2t,t)\) design with \(t\equiv3\bmod4\) yields a
+homogeneous quintic bent function on \(8t-2\) inputs.
+
+Let \(U\) be the set of \(k=4t-1\) points. The \(k\) blocks \(B_j\) have size
+\(2t\). Two different blocks meet in \(t\) points. Each point is in \(2t\)
+blocks and each pair in \(t\) blocks. Write \(C_j=U\setminus B_j\), and let
+\(Z,M\) have respective columns \(1_{B_j},1_{C_j}\). Write
+\(\sigma_r(A)=\sum_{T\subseteq A,\ |T|=r}\prod_{u\in T} y_u\).
+Take
+\begin{equation}
+ H=\sigma_5(U)+\sum_j\bigl(\sigma_5(B_j)+\sigma_5(C_j)\bigr),
+ \qquad f(x,b)=H(x+Zb)+(x+Zb)^TMb. \tag{3}
+\end{equation}
+
+\tagline{The small example.}
+In \(\mathbb Z/11\mathbb Z\) use all translates of
+\(\{0,1,2,4,5,7\}\). Each nonzero difference occurs three times.
+This is the case \(t=3\). Formula (3) completely specifies the function.
+
+\subhead{Why all terms below degree five cancel}
+Fix \(B=B_j\) and \(z=1_B\). For \(T\subseteq U\) of size \(5-r\), the
+coefficient of \(y_T\) in \(\D{z}{r}\sigma_5(A)\) is
+\[
+  1_{\{T\subseteq A\}}\binom{|(A\cap B)\setminus T|}{r}\pmod2.
+\]
+First take \(r=2\) and put \(a=|T\cap B|\). The contribution of \(U\)
+is \(\binom{2t-a}{2}\), with parities \(1,0,0,1\) for \(a=0,1,2,3\).
+The term from \(B\) cancels the last one and \(C_j\) contributes zero.
+For each \(i\ne j\) both \(B_i,C_i\) meet \(B\) in \(t\) points.
+Their contribution is one exactly when \(T\) lies in a single part of
+the partition \(\{B_i,C_i\}\) and \(a=0\) or \(1\), since
+\(\binom{t-a}{2}\) has parities \(1,1,0,0\).
+
+Across all partitions the number placing \(T\) in a single part is even.
+Indeed, for membership bits \(u,v,w\) the indicator that all agree is
+\(1+u+v+w+uv+uw+vw\). Its sum has parity
+\(k+3(2t)+3t=0\bmod 2\).
+Omitting the \(j\)-th partition thus contributes exactly the missing one
+at \(a=0\). Hence \(\D{z}{2}H=0\). Also
+\(\D{z}{1}\D{z}{2}=3\D{z}{3}\), by counting the choices of the first index,
+so the third contraction vanishes.
+
+For \(r=4\), the term from \(U\) gives every point and that from \(B\) gives
+precisely \(B\), since \(\binom{2t}{4}\) and \(\binom{2t-1}{4}\) are odd.
+Each other partition contributes the same constant at every point since
+\(\binom{t}{4}\equiv\binom{t-1}{4}\pmod 2\). There are \(k-1\) such
+partitions. Thus \(\D{z}{4}H=\sum_{u\in C_j}y_u\).
+Finally \(M^TM=I\), since complements have odd size \(2t-1\) and pairwise
+intersection \(t-1\). Lemma 1 proves the theorem. \QED
+
+\tagline{Paley family.}
+For any prime \(p\equiv11\bmod16\), the translates of \(\{u^2:u\in\FF_p\}\) give these blocks with \(t=(p+1)/4\).
+Indeed, for a nonzero shift \(a\), the number of pairs satisfying
+\(u^2-v^2=a\) is \(p-1\) by factoring. Exactly two pairs have a zero
+coordinate since \(-1\) is a nonsquare. The number of distinct pairs of
+square values is \(1+(p-3)/4=t\), the intersection number of any two distinct translates.
+This uses the intersection argument of [2, Lemma IV.1] with a different
+residue class. At \(p=11\) our block is the image under \(u\mapsto5-u\).
+
+\tagline{Direct verification.}
+At \(t=3\), \texttt{spectrum.py} evaluates (3) on all inputs and applies the
+Boolean M\"obius and Walsh transforms. The independent checker \texttt{audit.cpp}
+expands the formula in the Boolean ring first. Both give 22,176 monomials,
+all of degree five. Among the \(2^{22}\) Walsh coefficients, 2,098,176 equal
+\(+2048\) and 2,096,128 equal \(-2048\).
+
+\newpage
+\head{3\enspace Unbounded degrees at full output dimension}
+\tagline{Theorem 4.}
+Let \(e=2^s\), \(s\ge1\). There is a homogeneous \((2k,k)\)-bent map of
+degree \(e+1\) for \(k=(2e)^3\) and for every \(k\ge32e^3\).
+
+\subhead{A system of intersecting sets}
+Take a power of two \(q\ge2e\) and \(2e q^2\le k\le q^3\). In \(\FF_q^3\),
+keep all points with first coordinate in a fixed \(2e\)-element subset of
+\(\FF_q\), then any further points to give \(k\) in total.
+Use the retained points as rows and any \(k\) of the following \(q^3\) sets as columns
+\[
+ L_{a,b,c}=\{(t,at+b,at^2+c):t\in\FF_q\},\qquad a,b,c\in\FF_q.
+\]
+Before restricting the rows and columns, this is the Wenger graph \(W'_2(q)\)
+in the coordinates of [5, equation (1)]. Let \(Z\) be the restricted binary incidence matrix. Each column has weight at least \(2e\). Two distinct sets meet in at most
+one point, since two points determine the parameters. For \(u\) outside a
+fixed \(L=L_{a,b,c}\), at most one point of \(L\) shares any such set with \(u\).
+
+Indeed, write \(u=(r,ar+b+\delta,ar^2+c+\epsilon)\). If \(u\) shares
+a set of slope \(a'\) with the point at parameter \(t\) of \(L\), then
+\[
+ \delta=(a'-a)(r-t),\qquad
+ \epsilon=(a'-a)(r^2-t^2)=(r+t)\delta .
+\]
+Since \((\delta,\epsilon)\ne(0,0)\), we have \(\delta\ne0\) and \(t\)
+is determined. Only the incidence relations are used over \(\FF_q\).
+The polynomials below are binary.
+
+\subhead{Realizing one column at a time}
+Write \(L_j\) for the retained part of column \(j\) and fix \(L=L_j\). For \(v\in L\) set
+\(w_v=y_v+b_j=x_v+\sum_{\ell\ne j:\ v\in L_\ell} b_\ell\).
+These linear forms have disjoint variable supports and avoid \(b_j\).
+For \(m=d+e-2\) variables and a bit \(B\), the elementary symmetric form
+satisfies
+\[
+ \sigma_d(w+B\mathbf 1)=\sigma_d(w)
+ + B\sum_{i=1}^d\binom{e-2+i}{i}\sigma_{d-i}(w),\qquad \sigma_0=1.
+\]
+This follows by choosing the \(i\) places supplying \(B\) after the other
+\(d-i\) places are fixed. The binomial is odd exactly when adding \(i\)
+and \(e-2\) in binary has no carries. For \(1\le i\le e+1\) the only
+possibilities are \(1,e,e+1\).
+
+\tagline{Row \(u\notin L\).}
+Take \(A\subset L\) of size \(2e-2\) avoiding the possible point sharing a
+set with \(u\). With \(h=y_u\sigma_e(A)\), the function for an entry at
+\((u,j)\) is
+\[
+ h(y)+y_u b_j
+ =y_u\bigl(\sigma_e(w|_A)+b_j\sigma_{e-1}(w|_A)\bigr).
+\]
+All products are squarefree of degree \(e+1\) because \(y_u\) uses none
+of the variables of the other factors.
+
+\tagline{Rows in \(L\).}
+For each \(A\subset L\) of size \(2e-1\), set \(h=\sigma_{e+1}(A)\).
+The same identity, now on \(2e-1\) variables, gives
+\[
+ h(y)+ b_j\sum_{u\in A} y_u
+ =\sigma_{e+1}(w|_A)+b_j\sigma_e(w|_A).
+\]
+Here the two extra terms are \(b_j(\sigma_1(w|_A)+1)\), exactly the
+pairing since \(|A|\) is odd. Within any \(2e\)-subset of \(L\), the
+vectors \(1_A\) obtained by omitting one point form \(I+J\), with \(J\)
+all ones. Its square is \(I\) since \(2e\) is even. This realizes every
+remaining row and proves universality.
+
+Take \(q=2e\) for the first claim. Taking \(q=4e\) covers the interval
+\([32e^3,64e^3]\). Every integer at least \(32e^3\) is a sum of integers
+in this interval. Apply the block and field arguments on page 2. \QED
+
+\newpage
+\head{4\enspace Which degrees can this method reach?}
+\tagline{Theorem 5.}
+As the input dimension varies, a homogeneous bent function of degree \(d\ge3\)
+can be extended-affine equivalent to a Maiorana--McFarland function with
+affine permutation if and only if \(d-1\) is a power of two.
+
+\subhead{Normalization without changing homogeneity}
+Take a homogeneous \(f\) extended-affine equivalent to
+\(h_0(Y)+U^T\pi_0(Y)\), where \((Y,U)\) are invertible affine coordinates
+with \(k\) bits apiece. Choose \(k\) original variables whose columns in the
+linear part of \(Y\) are independent and call them \(x\). Call the rest \(b\).
+After this permutation of variables, \(Y=A(x+Zb)+a\) for invertible \(A\).
+Thus in coordinates \(y=x+Zb,b\) we have \(U=Cy+Db+c\), with \(D\)
+invertible by block triangularity. Collect all terms depending only on \(y\).
+Any added affine function is a sum of such a term and a linear function of \(b\).
+This yields
+\[
+ f(x,b)=h(y)+b^T\pi(y),\qquad y=x+Zb,
+\]
+where \(\pi\) is a permutation of the same degree as \(\pi_0\).
+In particular \(h(x)=f(x,0)\) has only degree-\(d\) terms and may be zero.
+We never assume that arbitrary linear changes of variables
+preserve homogeneity.
+
+\subhead{The obstruction for an affine permutation}
+If \(\pi\) is affine, fix \(j\) and put \(z=z_j\).
+The polynomial \(f(x,e_j)=h(x+z)+\pi_j(x+z)\) can have only degrees \(d\)
+and \(d-1\) in \(x\). Comparison of its homogeneous parts gives
+\[
+ \D{z}{r}h=0\quad(2\le r\le d-2),\qquad
+ \D{z}{d-1}h=\text{linear part of }\pi_j\ne0.
+\]
+For any \(a,b\ge0\), comparing coefficients in \(h(y+(S+T)z)\) gives
+\[
+ \D{z}{a}\D{z}{b}=\binom{a+b}{b}\D{z}{a+b}.
+\]
+If \(d-1\) has at least two set bits, let \(b\) be its highest power of
+two and put \(a=d-1-b\). Then \(2\le b\le d-2\) and
+\(\binom{d-1}{b}\) is odd. The left side annihilates \(h\), whereas
+the right side does not. This proves necessity. Theorem 4 proves sufficiency. \QED
+
+\subhead{A constraint on any quartic construction}
+\tagline{Proposition 6.}
+In the same normalization, if \(d\ge4\) is even then \(\deg\pi=d-1\).
+
+\emph{Proof.}
+The invertible linear substitution \((x,b)\leftrightarrow(y,b)\) preserves
+total degree, so \(\deg\pi\le d-1\). If \(\deg\pi\le d-2\),
+comparing the two highest degrees in \(f(x,e_j)\) with \(z=z_j\) gives
+\(f(x,e_j)=h(x)+\D{z}{1}h(x)\).
+Setting \(x=y+z\) and using the composition identity gives
+\[
+ \pi_j(y)=h(y)+h(y+z)+(\D{z}{1}h)(y+z)
+       =\sum_{\substack{2\le r\le d\\ r\ \mathrm{even}}}\D{z}{r}h(y).
+\]
+All degrees on the right are even. Hence \(\pi(e_i)=\pi(0)\) for every
+\(i\), contradicting injectivity. \QED
+
+Consequently a homogeneous quartic in the completed Maiorana--McFarland
+class would require a cubic permutation. The existence of a homogeneous
+quartic is a separate question from Problem 4.6 and remains undecided here.
+
+\newpage
+\head{5\enspace A quintic with 48 inputs and 24 outputs}
+\tagline{Proposition 7 (finite certificate).}
+There is a homogeneous \((48,24)\)-bent map of degree five. This smaller
+full-output example uses the coefficient list \texttt{v24.txt}. The answers to
+both dissertation questions on pages 2 and 3 are independent of this list.
+
+Take \(k=24\) and \(z_i=S^i v\) with \(S e_i=e_{i+1\bmod24}\) and
+\[
+ \supp(v)=\{1,3,4,6,7,11,12,14,15,17,18,23\}.
+\]
+Let \(P=X^{24}+X^4+X^3+X+1\). In the polynomial basis of
+\(\F[X]/(P)\), let \(G_j\) be multiplication by \(X^j\) for \(0\le j<24\).
+The polynomial is irreducible. Successive squaring gives
+\(X^{2^{24}}\equiv X\bmod P\) and
+\(\gcd(P,X^{2^i}+X)=1\) for \(i=8,12\). These two tests exclude every
+proper divisor of 24 as the degree of an irreducible factor.
+
+For each five-element subset \(A\subseteq\{0,\ldots,23\}\), let \(c_A\in\F^{24}\)
+be the corresponding hexadecimal word in the file, in increasing order of
+\(\sum_{i\in A}2^i\). Bit zero is the least significant bit. Put
+\[
+ h_j(y)=\sum_{|A|=5}(c_A)_j \prod_{u\in A} y_u,\qquad
+ F_j(x,b)=h_j(x+Zb)+(x+Zb)^TG_j b.
+\]
+The coefficients were obtained by solving the linear conditions (2).
+To verify them directly, for each \(i\) and each \(T\) of size 1, 2 or 3,
+compute
+\[
+ R_{i,T}=\bigoplus_{\substack{|A|=5,\ T\subseteq A\\
+ A\setminus T\subseteq\supp(z_i)}} c_A .
+\]
+The values vanish for \(|T|=2,3\). For \(T=\{u\}\), bit \(j\) of
+\(R_{i,T}\) is the coefficient of \(X^u\) in \(X^{i+j}\bmod P\).
+These are precisely the conditions in Lemma 1 for every component.
+The checker \texttt{verify24.py} tests these equalities by enumerating the
+removed subsets of each \(A\), and checks irreducibility as well.
+Every nonzero sum of the matrices is multiplication by a nonzero field
+element, proving the proposition. An independent rank calculation (\texttt{rank48.py}, with proof in the README) shows that (2) permits every \(24\times24\) matrix \(G\). \QED
+
+\tagline{Independent check.} The program \texttt{audit.cpp} tests all 24 outputs at
+the 213,053 inputs of weight at most four. Each coordinate has degree at most
+five, so vanishing on these inputs excludes every lower-degree term. It also
+verifies irreducibility by trial division.
+
+\subhead{References}
+{\small\setlength{\parskip}{3pt}\raggedright
+[1] A. Polujan, \href{https://doi.org/10.25673/37956}{\emph{Boolean and Vectorial Functions: A Design-Theoretic Point of View}}, doctoral dissertation, Otto von Guericke University Magdeburg
+(2021), Result 1.10 and Open Problems 4.6 and 4.31.
+
+[2] M. du Preez, B. Goodell, L. K\"olsch, C. O'Kuhn, F. Slaughter, K. Tandon and
+D. Vaghasiya, \href{https://arxiv.org/abs/2612.37774}{\emph{Cubic Homogeneous
+Bent Functions with Charnes--R\"otteler--Beth Symmetry}},
+arXiv:2612.37774v1 (2026), Theorem III.2, Lemma IV.1 and Proposition VII.1.
+
+[3] C. Carlet, M. \DJ urasevi\'c, D. Jakobovic, L. Mariot, S. Picek and A. Polujan,
+\href{https://doi.org/10.1007/978-3-032-23604-3_14}{\emph{On Counts and Densities
+of Homogeneous Bent Functions: An Evolutionary Approach}}, LNCS 16524 (2026),
+216--232. See the paragraph on homogeneity in
+\href{https://arxiv.org/pdf/2511.12652v1\#page=4}{arXiv:2511.12652v1, p.~4}.
+
+[4] A. A. Polujan and A. Pott, \href{https://doi.org/10.1007/s10623-019-00712-y}{\emph{Cubic bent functions outside the completed Maiorana--McFarland class}}, Des. Codes Cryptogr. 88 (2020), 1701--1722. \href{https://arxiv.org/pdf/1908.11271v5\#page=2}{Preprint, p.~2} and Proposition 3.7.
+
+[5] S. M. Cioab\u{a}, F. Lazebnik and W. Li, \href{https://doi.org/10.1016/j.jctb.2014.02.008}{\emph{On the spectrum of Wenger graphs}}, J. Combin. Theory Ser. B 107 (2014), 132--139. \href{https://arxiv.org/pdf/1402.3341v1\#page=3}{Preprint, p.~3, equation (1)}.\par
+}
+\end{document}

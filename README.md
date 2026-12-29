@@ -6,6 +6,14 @@ The [one-page summary](Nagy-Counterexamples.pdf) states both questions and gives
 
 ---
 
+## Homogeneous bent functions have unbounded degree
+
+[**Problem 4.6 in one page (PDF)**](Homogeneous-bent/problem-4.6.pdf) · [Proofs of 4.6 and 4.31](Homogeneous-bent/homogeneous-bent.pdf) · [Examples and checks](Homogeneous-bent/) · [Provenance and literature](Homogeneous-bent/LITERATURE.md)
+
+**Problem 4.6 has an affirmative answer.** An 11-point design gives a homogeneous bent function on 22 variables with 22,176 monomials, all of degree five. [Polujan and Pott](https://arxiv.org/pdf/1908.11271v5#page=2) and [Carlet et al.](https://arxiv.org/pdf/2511.12652v1#page=4) recorded that existence above degree three was unknown. A second construction attains degrees $3,5,9,17,\ldots$ with the maximum possible number of outputs in every sufficiently large even input dimension for each degree. Degree four remains undecided here.
+
+**Problem 4.31 also has an affirmative answer.** Two homogeneous cubic functions on ten variables and their sum are all bent. Such pairs exist in every larger even input dimension. The [48-input quintic certificate](Homogeneous-bent/verify24.py) gives 24 outputs, attaining Nyberg’s bound.
+
 ## A non-extendable bent function in eight variables
 
 [**Two-page proof of Polujan’s Problem 2.16**](Bent-extensions/nonextendable.pdf) · [Examples and reproducible checks](Bent-extensions/) · [Quadratic case, Problem 2.17](Bent-extensions/reduction.md)
