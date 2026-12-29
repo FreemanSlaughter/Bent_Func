@@ -1,0 +1,129 @@
+\documentclass[runningheads,orivec]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,microtype}
+\usepackage{xcolor}
+\definecolor{linkblue}{RGB}{0,56,111}
+\usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue,citecolor=linkblue,
+  pdfauthor={Freeman Slaughter},pdftitle={Cubic Bent Functions Can Be Abnormal},
+  pdfsubject={An affirmative answer to Open Problem 5.2 of Polujan and Pott},
+  pdfkeywords={Bent functions, abnormality, algebraic degree, affine subspaces}]{hyperref}
+\newcommand{\repo}[2]{\href{https://github.com/FreemanSlaughter/Bent_Func/blob/main/Cubic-bent/#1}{#2}}
+\newcommand{\F}{\mathbb{F}_2}
+\begin{document}
+\title{Cubic Bent Functions Can Be Abnormal}
+\titlerunning{Cubic Bent Functions Can Be Abnormal}
+\author{Freeman Slaughter}
+\authorrunning{F. Slaughter}
+\institute{University of South Florida\\
+\href{mailto:fslaughter@usf.edu}{\email{fslaughter@usf.edu}}}
+\maketitle
+
+\begin{abstract}
+We give an explicit cubic bent function on 58 variables whose restriction
+to every 29-dimensional affine subspace has degree at least two. This
+answers Open Problem 5.2 of Polujan and Pott affirmatively and shows
+that three is the minimum algebraic degree of an abnormal bent function.
+The construction yields examples in every even dimension at least 58.
+\keywords{Bent functions \and Normality \and Algebraic degree}
+\end{abstract}
+
+\section{The degree threshold}
+
+A Boolean function on \(2m\) variables is \emph{abnormal} if every restriction
+to an \(m\)-dimensional affine subspace has degree at least two~\cite[Definition~3.3]{glp}. Polujan and Pott
+recorded examples in every degree from four upward and asked whether
+non-weakly normal cubic bent functions exist~\cite[Open Problem~5.2]{pp}.
+Gillot, Langevin and Polujan later asked whether every cubic bent function
+must be normal or weakly normal~\cite[Sect.~6, question~(2)]{glp}.
+
+The example below is neither. Its degree is minimal because the polar
+form of a quadratic bent function is nonsingular and alternating. It
+vanishes on some half-dimensional subspace, where the function is
+therefore affine. No affine function is bent in positive dimension.
+
+Adding a product of two new variables preserves bentness and
+abnormality~\cite{cd}. Iteration gives cubic examples for every even
+\(n\ge58\). By the results through eight variables~\cite[Theorem~5.17]{glp},
+the least possible dimension lies between 10 and 58.
+
+\section{The construction}
+
+For \(i=1,2\), take \(a_i,u_i\in V=\F^{14}\) and \(t_i\in\F\). Set
+\(q(a)=\sum_{j=0}^{6}a_ja_{13-j}\).
+Write \(x_i,y_i\) for the high and low seven bits, respectively, of
+\(L_i u_i\), with the binary linear maps \(L_i\) specified in Table~\ref{tab:maps}.
+Identify seven-bit vectors with polynomials modulo \(z^7+z+1\), using the
+low bit for the constant coefficient. Cubing takes place in this field,
+and all dot products are binary. Define
+\begin{equation}\label{eq:F}
+ F=t_1t_2+\sum_{i=1}^{2}\bigl[x_i\cdot y_i^3+(1+t_i)(a_i\cdot u_i)+t_i q(a_i)\bigr].
+\end{equation}
+
+\begin{table}[ht]
+\caption{Columns of \(L_1,L_2\). The integer for \(w\in V\) is
+\(\sum_{j=0}^{13}2^jw_j\).}\label{tab:maps}
+\centering
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Column \(j\) & 0 & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+\(L_1e_j\)&2283&588&9246&923&15707&14713&9585\\
+\(L_2e_j\)&6728&15910&4764&6617&10977&10110&9749\\
+\midrule
+Column \(j\) & 7 & 8 & 9 & 10 & 11 & 12 & 13\\
+\midrule
+\(L_1e_j\)&15231&11244&3706&8362&976&16300&12730\\
+\(L_2e_j\)&14500&2006&7447&3785&16367&5766&7626\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Verification}
+
+\paragraph{Bentness.}
+Cubing is quadratic and permutes \(\mathbb F_{128}\) since
+\(\gcd(3,127)=1\). Both \(L_i\) are invertible, so
+\(\phi_i(u_i)=x_i\cdot y_i^3\) is Maiorana--McFarland bent up to a linear
+change of variables. The terms \(t_iq(a_i)\) ensure that \(F\) has degree
+exactly three.
+For \(t_i=0\), summing over \(a_i\) in the Walsh transform fixes \(u_i\).
+For \(t_i=1\), the block is a sum of two bent functions on disjoint variables.
+In either case the Walsh magnitude is \(2^{14}\), with sign exponent affine in
+\(t_i\). Summing over the two bits with the term \(t_1t_2\) gives
+\((2^{14})^2\cdot 2=2^{29}\) in absolute value at every frequency.
+
+\paragraph{Abnormality.}
+If \(F\) were affine on a 29-dimensional flat, its third
+differences would vanish there. Fixing the bits \(t_1,t_2\) leaves only the
+third differences of \(\phi_1,\phi_2\), two trilinear forms on \(V\).
+Independent \repo{verify58.cpp}{row-echelon} and \repo{verify52.cpp}{symmetric-matrix}
+enumerations show that neither form vanishes identically on any of the
+\(635{,}037{,}975\) seven-dimensional subspaces on which the polar of \(q\)
+vanishes. The \repo{proof58.md}{full proof} uses additional rank tests to
+rule out cancellation between blocks for every possible projection of
+the flat onto \((t_1,t_2)\).
+
+\paragraph{Supporting material.}
+The \repo{example58.py}{construction code}, \repo{anf58.txt}{list of 527 monomials}
+and a \repo{existence.md}{computer-free proof of existence in 114 variables}
+are available in the \href{https://github.com/FreemanSlaughter/Bent_Func/tree/main/Cubic-bent}{\texttt{Cubic-bent}} directory of
+\href{https://github.com/FreemanSlaughter/Bent_Func}{\texttt{github.com/FreemanSlaughter/Bent\_Func}}.
+
+\begin{thebibliography}{3}
+\raggedright
+\bibitem{cd} Canteaut, A., Daum, M., Dobbertin, H., Leander, G.:
+Finding nonnormal bent functions.
+Discrete Appl. Math. \textbf{154}(2), 202--218 (2006).
+\href{https://doi.org/10.1016/j.dam.2005.03.027}{doi:10.1016/j.dam.2005.03.027}
+\bibitem{glp} Gillot, V., Langevin, P., Polujan, A.:
+Normality of 8-bit bent functions. IEEE Trans. Inf. Theory
+\textbf{72}(6), 4352--4364 (2026).
+\href{https://doi.org/10.1109/TIT.2026.3685370}{doi:10.1109/TIT.2026.3685370}.
+\href{https://arxiv.org/pdf/2504.21779\#page=21}{arXiv:2504.21779, Sect.~6(2)}
+\bibitem{pp} Polujan, A.A., Pott, A.:
+Cubic bent functions outside the completed Maiorana--McFarland class.
+Des. Codes Cryptogr. \textbf{88}(9), 1701--1722 (2020).
+\href{https://doi.org/10.1007/s10623-019-00712-y}{doi:10.1007/s10623-019-00712-y}.
+\href{https://arxiv.org/pdf/1908.11271v5\#page=17}{arXiv:1908.11271v5, pp.~17--18}
+\end{thebibliography}
+\end{document}

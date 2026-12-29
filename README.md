@@ -8,7 +8,7 @@ The [one-page summary](Nagy-Counterexamples.pdf) states both questions and gives
 
 ## An abnormal cubic bent function in 58 variables
 
-[**Problem 5.2 only · One-page PDF**](Cubic-bent/problem-5.2.pdf) · [Both constructions](Cubic-bent/reproduce.pdf) · [Full proofs](Cubic-bent/polujan-pott.pdf) · [Coefficients and verification](Cubic-bent/) · [Literature comparison](Cubic-bent/LITERATURE.md)
+[**Problem 5.2 · LNCS PDF**](Cubic-bent/problem-5.2-lncs.pdf) · [One-page PDF](Cubic-bent/problem-5.2.pdf) · [Both constructions](Cubic-bent/reproduce.pdf) · [Full proofs](Cubic-bent/polujan-pott.pdf) · [Coefficients and verification](Cubic-bent/) · [Literature comparison](Cubic-bent/LITERATURE.md)
 
 **Problem 5.2 has an affirmative answer.** The explicit 58-variable cubic bent function is **non-weakly normal**. It restricts to degree at least two on every 29-dimensional affine flat, excluding even constant restrictions. This answers [Polujan and Pott’s cubic question](https://arxiv.org/pdf/1908.11271v5#page=18), also raised by [Gillot, Langevin and Polujan](https://arxiv.org/pdf/2504.21779#page=21). A known extension gives examples in every even dimension from 58 onward. A separate counting argument proves existence in 114 variables without computation.
 
