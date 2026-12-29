@@ -1,0 +1,4 @@
+Vectorial algebraic degree 2
+Polar rank distribution {14: 63}
+Fiber over 63 has size 238 and indicator degree 11
+No Boolean function of degree at most two extends F.

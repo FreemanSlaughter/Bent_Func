@@ -1,0 +1,3 @@
+Degree-ten rank of fivefold products 6
+pure cubic rank 70
+Planes checked and excluded 651 651

@@ -1,0 +1,7 @@
+Nonsingular alternating matrices: 112881664
+All 268435456 matrices agree with Gaussian elimination.
+Every one of 2033152 triples has an explicit completion.
+Every one of 2033152 triples has an explicit completion.
+Every one of 2033152 triples has an explicit completion.
+Every one of 2038272 triples has an explicit completion.
+Every one of 2050560 triples has an explicit completion.

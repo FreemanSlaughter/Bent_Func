@@ -1,0 +1,156 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{deep}{HTML}{12334B}
+\definecolor{sea}{HTML}{00645D}
+\usepackage[colorlinks,urlcolor=sea,citecolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={A non-extendable cubic bent map in eight variables},pdfauthor={Freeman Slaughter}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{deep}Non-extendable bent maps}
+\fancyhead[R]{\small\sffamily\color{sea}Freeman Slaughter\quad /\quad \thepage}
+\fancyfoot[L]{\footnotesize\sffamily\color{sea}\href{https://github.com/FreemanSlaughter/Bent_Func}{github.com/FreemanSlaughter/Bent\_Func}}
+\fancyfoot[R]{\footnotesize\sffamily Research note}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\VF}{\operatorname{VF}}
+\newcommand{\rk}{\operatorname{rank}_2}
+\newcommand{\D}{\mathcal D}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\head}[1]{\par\medskip{\Large\bfseries\sffamily\color{deep}#1\par}\smallskip}
+\newcommand{\tagline}[1]{{\bfseries\sffamily\color{sea}#1}\enspace}
+\newcommand{\QED}{\hfill\(\square\)}
+\begin{document}
+\raggedbottom
+{\sffamily\footnotesize\bfseries\color{sea}POLUJAN'S DISSERTATION\quad /\quad OPEN PROBLEM 2.16\par}
+{\LARGE\sffamily\bfseries\color{deep}A non-extendable cubic bent map\\in eight variables\par}
+{\large Freeman Slaughter}\quad University of South Florida\quad
+\href{mailto:fslaughter@usf.edu}{\texttt{fslaughter@usf.edu}}
+
+\medskip
+\tagline{Theorem.}
+There is a cubic binary \((8,3)\)-bent function \(F\) such that
+\((F,g)\) fails to be bent for every Boolean function \(g\).
+This answers Problem 2.16 of [1] affirmatively in the smallest possible
+input dimension. The classification for four and six inputs excludes
+any smaller example below the bound \(m=n/2\) [1,2]. The quadratic
+question, Problem 2.17, is separate.
+
+An \((n,m)\)-map is bent if every nonzero linear combination of its outputs
+has Walsh coefficients of magnitude \(2^{n/2}\). For a Boolean function
+\(f\), these are the sums of \((-1)^{f(v)+u\cdot v}\) over all inputs \(v\),
+one sum for each \(u\in\F^n\). An extension would add one output and
+preserve bentness. Any extension by several bits would also give one by a
+single bit, as would any larger bent map projecting linearly onto \(F\).
+
+\head{1\quad An explicit cubic map}
+Let \(V=\F^4\). Write \(y=(a,b,c,d)\) as \(a+2b+4c+8d\), and use
+the same convention for every vector in \(V\). All vector sums are
+bitwise exclusive or. The quadratic permutation
+\[
+ p(y)=y+9\,b(a+c)+2\,d(a+c)+6\,bd
+\]
+has values \(0,1,2,10,4,5,15,7,8,11,12,6,14,13,3,9\) in this order.
+The numerals \(9,2,6\) in the formula are vectors scaled by bits.
+Define three binary matrices by listing their \emph{columns}:
+\[
+ M_1=(1,2,4,8),\quad M_2=(6,3,12,11),\quad M_3=(5,15,7,9).
+\]
+For \(x,y\in V\) take
+\[
+ \boxed{F(x,y)=
+ \big(x\cdot M_1p(y)+ab,\quad x\cdot M_2p(y),\quad x\cdot M_3p(y)\big).}
+\]
+The first coordinate contains \(x_0ab\), so the degree is exactly three.
+For each \(0\ne u\in\F^3\), the columns of \(M_u=\sum_i u_iM_i\)
+are independent by direct elimination. Thus \(M_up(y)\) permutes \(V\).
+Summing first over \(x\) in the Walsh transform of \(u\cdot F\)
+leaves a single \(y\) contributing \(\pm16\). This proves bentness.
+
+\head{2\quad A parity condition on the graph}
+Suppose \((F,g)\) is bent. Write \(v=(x,y)\) and let \(L\) be any
+affine map to \(\F^3\). Put \(T=F+L\), and let \(E\) be the set where
+all three coordinates of \(T\) equal one. Expanding its indicator by
+output characters gives, with signs depending on \(L\),
+\[
+ |E|=32+2\sum_{u\ne0}\epsilon_u\equiv2\pmod4,\qquad
+ \sum_{v\in E}(-1)^{g(v)}=2\sum_{u\in\F^3}\eta_u\equiv0\pmod4 .
+\]
+Indeed each nonzero component of \(T\) is bent and so is
+\(g+u\cdot T\) for every \(u\), including zero. The first sum has
+seven signs and the second has eight. Thus \(\sum_{v\in E}g(v)\)
+is odd for every affine \(L\).
+
+\newpage
+\head{3\quad Every possible extension is affine in \(x\)}
+Over \(\F\), Section 2 says
+\(\langle g,\prod_i(F_i+L_i)\rangle=1\), where the inner product
+sums pointwise products over the 256 inputs. Take a proper subset
+\(S\subsetneq\{1,2,3\}\). Set \(L_i=0\) on \(S\).
+For each \(i\notin S\) sum independently over the choices \(L_i=0,\ell_i\),
+where \(\ell_i\) is any affine form. The right side cancels, giving
+\[
+ \left\langle g,\prod_{i\in S} F_i
+                  \prod_{i\notin S}\ell_i\right\rangle=0.
+\]
+Taking \(\ell_i\) to be input bits or the constant one shows that \(g\)
+is orthogonal to all squarefree monomials of degree at most three in
+the eleven graph coordinates \((x,y,F)\), except \(F_1F_2F_3\).
+
+\tagline{Finite calculation.}
+Make a matrix \(R\) with these 231 monomials as rows, evaluated at the
+256 inputs. For each \(y\) and each \(x\) of weight at least two, let
+\(\delta_{x,y}\) be the standard unit vector indexed by \((x,y)\).
+Make a matrix \(D\) with the 176 rows
+\[
+ \delta_{x,y}+\delta_{0,y}+
+ \sum_{i:x_i=1}(\delta_{e_i,y}+\delta_{0,y}).
+\]
+Binary elimination gives
+\(\rk R=\rk\binom{R}{D}=207\).
+To reproduce the calculation, process \(R\) then \(D\) with one initially
+empty pivot table. For each nonzero row, take its last nonzero position
+in the order \(x+16y\). If the position is occupied, add its stored row
+and repeat. Otherwise store the row there and move on. The first phase
+fills 207 positions and the second fills none. The accompanying
+\texttt{verify8\_cubic.py} implements this computation.
+
+Thus \(Dg=0\). For each \(y\) the values at zero and the four basis vectors
+determine \(g(\cdot,y)\) by affine interpolation. Since \(p\) is bijective,
+we may write \(g(x,y)=x\cdot\rho(p(y))+h(y)\) for arbitrary functions
+\(\rho:V\to V\) and \(h:V\to\F\).
+
+\head{4\quad Eleven equations contradict one another}
+For every \(u\in\F^3\), the slope map \(z\mapsto\rho(z)+M_uz\) must
+be a permutation. A missing slope would make the corresponding Walsh
+coefficient of \(g+u\cdot F\) zero by summing over \(x\).
+For \(z\ne w\), the three vectors \(M_i(z+w)\) are independent by Section 1.
+Write \(a_{zw}\) for the unique nonzero normal of their span.
+A collision for some \(u\) occurs exactly when \(\rho(z)+\rho(w)\) lies
+in that span. Hence every pair requires
+\[
+                  a_{zw}\cdot(\rho(z)+\rho(w))=1 .
+\]
+The following normals can be checked by three dot products each.
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c|ccccccccccc}
+\(zw\)&01&03&04&08&12&14&18&23&24&28&38\\ \hline
+\(a_{zw}\)&8&15&3&4&15&5&2&8&6&1&7
+\end{tabular}
+\end{center}
+At each of \(0,1,2,3,4,8\) the incident normals sum to zero.
+Adding these eleven equations therefore gives \(0=1\), a contradiction.\QED
+
+\medskip
+{\footnotesize
+[1] A. Polujan, \emph{Boolean and Vectorial Functions: A Design-Theoretic Point of View},
+doctoral dissertation, Otto von Guericke University Magdeburg (2021), Definition 2.1 and pp.~59--60.
+
+[2] A. Polujan and A. Pott, \emph{On design-theoretic aspects of Boolean and vectorial bent functions},
+IEEE Trans. Inform. Theory \textbf{67} (2021), 1027--1037. See also
+\href{https://arxiv.org/abs/2012.06866}{Meidl, Polujan and Pott, Remark 5.2}.
+\par}
+\end{document}

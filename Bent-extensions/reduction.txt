@@ -1,0 +1,2 @@
+Quartic dimension, cubic rank, augmented rank (15, 70, 71)
+Full homogeneous parity rank 15969

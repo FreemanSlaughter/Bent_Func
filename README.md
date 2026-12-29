@@ -6,6 +6,14 @@ The [one-page summary](Nagy-Counterexamples.pdf) states both questions and gives
 
 ---
 
+## A non-extendable bent function in eight variables
+
+[**Two-page proof of Polujan’s Problem 2.16**](Bent-extensions/nonextendable.pdf) · [Examples and reproducible checks](Bent-extensions/) · [Quadratic case, Problem 2.17](Bent-extensions/reduction.md)
+
+**Problem 2.16 has an affirmative answer in the smallest possible input dimension.** A cubic (8,3)-bent function admits no Boolean fourth coordinate of any degree. Thus a bent map can stop one output short of the dimension bound. Its binary [256,12,120] code has covering radius at most 119. The proof reduces the obstruction to eleven equations whose sum is a contradiction.
+
+**Problem 2.17 remains open.** [Every quadratic (8,3)-bent map extends quadratically](Bent-extensions/eight-inputs.md), so degree three is minimal for a non-extendable example on eight inputs. [Two quadratic outputs always extend](Bent-extensions/two-output.md) when the dimension bound permits. For [one quadratic (14,6)-bent map](Bent-extensions/quadratic14.md), the only remaining possibility is a cubic extension. Ruling it out would answer 2.17 affirmatively.
+
 ## Vanishing flats determine the EA class of every binary vectorial bent function
 
 [**Proofs of Polujan's Problems 3.65 and 3.69 (PDF)**](Vanishing-flats/vanishing-flats.pdf) · [Examples, references and verification](Vanishing-flats/)

@@ -1,0 +1,6 @@
+All 7 nonzero combinations of the matrices are invertible.
+231 monomial rows have binary rank 207.
+The row span contains all 176 affine restriction tests.
+120 equations on 64 slope bits have rank 57 and augmented rank 58.
+The eleven equations in the note sum to 0 = 1.
+No Boolean extension exists.

@@ -1,0 +1,5 @@
+2 quadratic blocks: all 2 link patterns pass
+3 quadratic blocks: all 4 link patterns pass
+Quadratic plus degree 3: pass for [11, 13]
+Quadratic plus degree 4: pass for [19, 25, 31]
+Quadratic plus degree 5: pass for [37, 41, 47, 55, 59, 61]
