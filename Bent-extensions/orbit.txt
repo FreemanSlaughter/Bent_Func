@@ -1,0 +1,5 @@
+Invariant cubic dimension: 52
+Free coefficients after parity: 41
+Independent coefficient rows for the first mod-4 test: 248
+Cubic parts surviving the first mod-4 test: 9
+All nine lower-term systems are inconsistent.

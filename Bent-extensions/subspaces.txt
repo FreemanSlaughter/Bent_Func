@@ -1,0 +1,6 @@
+Support below six 208
+Three-dimensional subspace with vanishing pair contractions 816
+Weight two modulo four 1024
+Seven-coordinate lists with zero divided square: 14720 smaller support, 35968 full support correctable, 0 full support uncorrectable
+Reduced pairs: 44722860, surviving triples: 0
+Five-spaces: 3548836819, passing rank test: 11468, completed: 0

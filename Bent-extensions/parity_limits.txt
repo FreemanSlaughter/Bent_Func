@@ -1,0 +1,4 @@
+1428 ordered quadratic (14,6)-bent maps.
+1356 different polar spaces before input equivalence.
+Every all-ones fiber has indicator degree 11.
+Every homogeneous cubic parity matrix has rank 70, rising to 71 with the odd row.
