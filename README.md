@@ -6,6 +6,14 @@ The [one-page summary](Nagy-Counterexamples.pdf) states both questions and gives
 
 ---
 
+## Vanishing flats determine the EA class of every binary vectorial bent function
+
+[**Proofs of Polujan's Problems 3.65 and 3.69 (PDF)**](Vanishing-flats/vanishing-flats.pdf) · [Examples, references and verification](Vanishing-flats/)
+
+**Problem 3.65 holds in every even dimension.** Four-point dependencies generate the full dual graph code. Thus the vanishing-flat design determines the extended-affine class, even in cases where the [graph development](Polujan-Pott/ten-input/ten.pdf) loses this information.
+
+**Problem 3.69 has answers yes and no, respectively.** A concrete 16-point design illustrates the known existence result of Guo and Shen. For every even $n\ge6$, a quadratic bent function has a subdesign with exactly the parameters of a two-output extension that no two-output map can realize, even after relabeling. The proof also gives an exact test for a proposed subdesign. The underlying function in these examples does extend.
+
 ## An abnormal cubic bent function in 58 variables
 
 [**Problem 5.2 · LNCS PDF**](Cubic-bent/problem-5.2-lncs.pdf) · [One-page PDF](Cubic-bent/problem-5.2.pdf) · [Both constructions](Cubic-bent/reproduce.pdf) · [Full proofs](Cubic-bent/polujan-pott.pdf) · [Coefficients and verification](Cubic-bent/) · [Literature comparison](Cubic-bent/LITERATURE.md)

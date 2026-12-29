@@ -1,0 +1,9 @@
+Cyclic: 60 blocks, all 120 pairs have multiplicity 3
+No five disjoint triples at infinity among 3003 choices
+Q, R, Q+R: Walsh magnitudes 8 on V and 4 on U
+VF(Q): 5040 blocks, all 2016 pairs have multiplicity 15, rank 56
+VF(Q,R): 2352 blocks, all 2016 pairs have multiplicity 7, rank 55
+Switched: 2352 blocks, all 2016 pairs have multiplicity 7, rank 56
+Three excluded blocks give a parity contradiction
+Q: all 64 links connected after deletion of the isolated vertex
+(Q,R): all 192 links connected after deletion of the isolated vertex

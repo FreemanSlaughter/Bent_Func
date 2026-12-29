@@ -1,0 +1,328 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[margin=24mm,top=23mm,bottom=24mm,headheight=14pt]{geometry}
+\usepackage{fancyhdr,xcolor}
+\definecolor{deep}{HTML}{12334B}
+\definecolor{sea}{HTML}{00645D}
+\usepackage[colorlinks,urlcolor=sea,citecolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={Vanishing flats determine binary vectorial bent functions up to EA equivalence},pdfauthor={Freeman Slaughter}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{deep}Vanishing flats and binary bent functions}
+\fancyhead[R]{\small\sffamily\color{sea}Freeman Slaughter\quad /\quad \thepage}
+\fancyfoot[L]{\footnotesize\sffamily\color{sea}\href{https://github.com/FreemanSlaughter/Bent_Func/tree/main/Vanishing-flats}{github.com/FreemanSlaughter/Bent\_Func\enspace /\enspace Vanishing-flats}}
+\fancyfoot[R]{\footnotesize\sffamily Research note}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\VF}{\operatorname{VF}}
+\newcommand{\rk}{\operatorname{rank}_2}
+\newcommand{\D}{\mathcal D}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\head}[1]{\par\medskip{\Large\bfseries\sffamily\color{deep}#1\par}\smallskip}
+\newcommand{\tagline}[1]{{\bfseries\sffamily\color{sea}#1}\enspace}
+\newcommand{\QED}{\hfill\(\square\)}
+\begin{document}
+\raggedbottom
+{\sffamily\footnotesize\bfseries\color{sea}POLUJAN'S DISSERTATION\quad /\quad OPEN PROBLEMS 3.65 AND 3.69\par}
+{\LARGE\sffamily\bfseries\color{deep}Vanishing flats determine binary vectorial\\bent functions up to EA equivalence\par}
+{\large Freeman Slaughter}\quad University of South Florida\quad
+\href{mailto:fslaughter@usf.edu}{\texttt{fslaughter@usf.edu}}
+
+\medskip
+\tagline{Theorem 1 (Problem 3.65).}
+Let \(F,F'\colon\F^n\to\F^m\) be bent, with \(n\ge4\) even and \(m\ge1\).
+Their vanishing-flat designs are isomorphic if and only if the functions are
+extended-affine (EA) equivalent. In fact the binary span of the blocks is
+\(C_F^\perp\), so every dependency among the augmented graph points is a sum
+of dependencies of size four. In particular,
+\[
+                   \rk\VF(F)=2^n-n-m-1.
+\]
+This proves both assertions of Polujan's Theorem 3.28 in every such dimension.
+The six-variable result was computational. The proof here uses only pair counts
+and real linear algebra.
+
+\tagline{Theorem 2 (Problem 3.69).}
+There is a simple \(2\text{-}(16,4,3)\) design with no
+\(2\text{-}(16,4,1)\) subdesign on the same points. In the other direction,
+for every even \(n\ge6\) a quadratic Boolean bent function \(Q\) admits a subdesign
+of \(\VF(Q)\) with exactly the parameters of a two-output bent map, yet this
+subdesign is not isomorphic to \(\VF(H)\) for \emph{any} two-output map \(H\).
+The same \(Q\) also has a genuine extension. Thus testing one proposed
+subdesign and deciding whether an extension exists are different questions.
+
+\head{1\quad The design and its binary code}
+Put \(X=\F^n\), \(Y=\F^m\), \(G=X\oplus Y\), \(N=2^n\), \(q=2^m\) and
+\(D=\{(x,F(x)):x\in X\}\). Bentness means that every nonzero component
+\(b\cdot F\) has Walsh transform of constant magnitude \(\sqrt N\).
+Equivalently, for every \(a\ne0\), the map
+\(D_aF(x)=F(x+a)+F(x)\) takes every value exactly \(t=N/q\) times.
+Indeed, the squared Walsh transform of a sign function is the Fourier transform
+of its autocorrelation, and uniformity is equivalent to zero sums for all
+nontrivial output characters. Also \(q\le\sqrt N\). To see this, count the
+zeros of \(F\) by character inversion. The count is
+\(N/q+(\sqrt N/q)\sum_{b\ne0}\epsilon_b\) with \(\epsilon_b=\pm1\).
+Uniform derivatives give \(q\mid N\), and the sign sum is odd, proving the bound.
+
+Identify points in \(X\) with their graph points. The blocks of \(\VF(F)\) are
+the four-element subsets of \(D\) summing to zero in \(G\).
+For \(a\ne0\), let \(L\) be the size of the derivative fiber containing \(x\).
+The pair \(x,x+a\) lies in \(L/2-1\) blocks, one for each other pair in
+that fiber. Consequently \(\VF(F)\) is a \(2\text{-}(N,4,t/2-1)\) design.
+Conversely, these parameters force every nonempty fiber to have size \(t\),
+so all \(q\) values occur and the map is bent.
+
+The code \(C_F\) is the row span over \(\F\) of the matrix with columns
+\((1,x,F(x))^T\). Its rows are independent since no nonzero component is affine.
+The words in \(C_F^\perp\) are precisely the indicators of even subsets of
+\(D\) with sum zero. The minimum weight is four since \(t\ge4\).
+
+\newpage
+\head{2\quad Generation by four-point dependencies}
+\tagline{Connectivity lemma.}
+Fix \(z\in G\setminus D\). Join two vertices \(u,v\in D\) when
+\(z+u+v\in D\). The vertex over the input of \(z\) is isolated.
+The remaining \(N-1\) vertices form a connected \(t\)-regular graph.
+
+\textit{Proof.}
+There are no loops because \(z\notin D\). The neighbors of \(u\) are
+\(D\cap(z+u+D)\). A nonzero vertical translate of a function graph is
+disjoint from it. A translate by a vector of nonzero input part meets it
+in exactly \(t\) points by the derivative condition. This gives the degrees.
+
+Form the real matrix \(B\) with rows indexed by \(G\), columns by \(D\), and
+entries \(B_{w,u}=1_D(z+w+u)\). Its submatrix on the rows \(D\) is the
+adjacency matrix \(A\). Each column has squared norm \(N\). Distinct columns
+have inner product \(t\), since their shifts differ by the sum of two distinct
+graph points and hence have nonzero input difference. Therefore
+\[
+ B^T B=(N-t)I+tJ,\qquad
+ \|Ah\|_2^2\le\|Bh\|_2^2=(N-t)\|h\|_2^2
+ \quad\text{if }\sum_{u\in D}h_u=0,
+\]
+where \(J\) has all entries one. Two nontrivial components would give a
+nonzero zero-sum vector \(h\) supported on them, constant on each, with
+\(Ah=th\). This forces \(t^2\le N-t\), contrary to
+\(t=N/q\ge\sqrt N\). The inequality \(t^2>N-t\) is strict even for \(m=n/2\).\QED
+
+\tagline{Triple replacement.}
+Let \(W\) be the binary span of the blocks. For a fixed \(z\notin D\),
+all triples of distinct graph points summing to \(z\) have the same
+indicator modulo \(W\). Each edge \(uv\) determines the triple
+\(\{u,v,z+u+v\}\), whose points are distinct. Every such triple arises
+in this way. Two distinct triples sharing a point share exactly one, and
+their symmetric difference is a block. A path between the edges supplies
+a chain of triples sharing points. Connectivity proves the assertion.
+
+\tagline{Spanning.}
+Take an even zero-sum set \(S\subseteq D\) with \(|S|\ge6\) and choose
+a triple \(T\subset S\) of sum \(z\). If \(z\in D\), then \(z\notin T\)
+and adding the block \(T\cup\{z\}\) by symmetric difference shortens \(S\)
+by at least two. Otherwise choose a nonisolated point of \(S\setminus T\),
+possible since it has at least three points. An incident edge gives a
+triple \(T'\) of sum \(z\) containing this point. Replacing \(S\) by
+\((S\setminus T)\mathbin{\triangle}T'\) shortens it by at least two and
+preserves its coset modulo \(W\). Induction ends at a block or the empty set.
+Thus \(W=C_F^\perp\), proving the rank formula.
+
+\tagline{Recovering EA equivalence.}
+An isomorphism permutes the block spans and hence the two codes. After
+matching columns, their full-rank generator matrices differ by an invertible
+row transformation. The first row of the change-of-basis matrix is \((1,0,\ldots,0)\)
+because both generators start with the all-ones row and have independent rows. Thus it induces an affine bijection of \(G\)
+carrying one graph onto the other. The complement of \(D+D\) consists
+exactly of the nonzero vertical vectors. The linear part therefore preserves
+\(0\oplus Y\), giving the form
+\((x,y)\mapsto(Px+p,Rx+Sy+s)\) with \(P,S\) invertible.
+This is EA equivalence. Conversely such a map preserves four-point zero sums.
+For \(n=2\), \(m=1\) is forced. All bent functions are \(x_1x_2\) plus
+an affine term, the design is empty, and its span and the dual code are zero.\QED
+
+\newpage
+\head{3\quad Which subdesigns come from extensions?}
+Write \(F\colon\F^n\to\F^s\) for a bent map. Put
+\(\lambda_j=2^{n-j-1}-1\). An extension by \(r\) coordinates is a bent map
+\(H=(F,g_1,\ldots,g_r)\), where \(1\le r\le n/2-s\).
+A surjective linear output projection onto \(F\) is equivalent to this
+form after a change of output basis. Such an extension gives a
+\(2\text{-}(N,4,\lambda_{s+r})\) subdesign of \(\VF(F)\), by retaining
+the blocks on which each additional coordinate has sum zero.
+
+\tagline{Criterion for a prescribed subdesign.}
+Let \(\D\subseteq\VF(F)\) have the stated parameters, on the same point
+set. Write \(W_{\D}\) for the binary span of its block indicators.
+There is an extension \(H\) with \(\VF(H)=\D\) if and only if
+\[
+ \dim W_{\D}=N-1-n-s-r
+ \quad\text{and}\quad
+ \{w\in W_{\D}:\operatorname{wt}(w)=4\}
+       =\{1_B:B\in\D\}.
+\]
+In that case the extending coordinates are unique up to invertible
+recombination and addition of words of \(C_F\).
+
+\textit{Proof.}
+Necessity follows from Theorem 1 and the description of dual words.
+Conversely \(C_F\subseteq W_{\D}^{\perp}\). The dimension condition lets us
+extend a basis of \(C_F\) to a basis of \(W_{\D}^{\perp}\) by \(r\) rows
+\(g_1,\ldots,g_r\). For the resulting \(H\), the code \(C_H^\perp\) equals
+\(W_{\D}\). Its weight-four words are precisely the prescribed blocks.
+The derivative count in Section 1 forces \(H\) to be bent. Any realization
+has the same code by Theorem 1, so the choices are exactly the lifts
+of ordered bases of \(W_{\D}^{\perp}/C_F\).\QED
+
+This test requires only elimination and at most \(\binom N4\) membership
+tests. It tests a given subdesign. Finding a suitable subdesign is a
+separate search problem.
+
+\head{4\quad A design with no smaller subdesign}
+For the first question of Problem 3.69, take \(n=4,\ s=r=1\). The
+existence of such a simple indecomposable design already follows from
+Guo and Shen [3]. Here is a direct example on
+\(\{\infty\}\cup\mathbb Z/15\mathbb Z\). Develop the following four
+blocks by the fifteen translations fixing \(\infty\):
+\[
+ \{\infty,0,1,3\},\quad\{0,2,5,9\},\quad
+ \{0,1,4,9\},\quad\{0,1,5,7\}.
+\]
+The finite pairs in the first block have cyclic distances \(1,2,3\).
+The other three blocks each use six distinct distances from \(1,\ldots,7\),
+omitting respectively \(1,2,3\). A finite pair of fixed distance has
+fifteen different translates. Uniqueness of each distance within a seed
+rules out a nontrivial stabilizer, and the distance sets distinguish
+the orbits. Every finite pair occurs three times, as does each pair at
+infinity. This gives a simple \(2\text{-}(16,4,3)\) design.
+
+A \(2\text{-}(16,4,1)\) subdesign would need five blocks at infinity
+whose finite triples partition the other points. Two translates of
+\(\{0,1,3\}\) meet whenever their starting points have cyclic distance
+\(1,2\) or \(3\). Five disjoint triples would require five consecutive
+cyclic gaps of at least four, impossible on a circle of length fifteen.\QED
+
+This answers the existence question for general designs. It makes no
+assertion that this particular design is itself a vanishing-flat design.
+
+\newpage
+\head{5\quad A subdesign that no extension can realize}
+Let \(n=2k\ge6\), \(x,y\in\F^k\). Form \(M\) from diagonal blocks
+\[
+ B=\begin{pmatrix}0&1\\1&1\end{pmatrix},\qquad
+ C=\begin{pmatrix}0&1&0\\1&1&1\\0&1&1\end{pmatrix}.
+\]
+For even \(k\) use copies of \(B\). For odd \(k\) use one \(C\) first and
+then copies of \(B\). Each of \(B,C,B+I,C+I\) has determinant one.
+Thus \(Q=x^Ty,\ R=x^TMy,\ Q+R\) are bent, since summing over \(x\) in
+each Walsh transform fixes \(y\) uniquely. In particular \(H=(Q,R)\)
+is a genuine bent extension of \(Q\).
+
+For a quadratic \(f\) write \(P_f(v,w)=f(v+w)+f(v)+f(w)+f(0)\).
+The sum of \(f\) on any translate of the plane \(\langle v,w\rangle\)
+is \(P_f(v,w)\). Thus \(\VF(H)\) contains every translate of each plane
+on which both polars vanish. Let \(U\) be the four-space on the first
+two coordinates of each half. The restrictions of \(Q,R\) use matrices
+\(I_2,B\). For \(0\ne v\in U\), put
+\[
+ K_v=\ker P_Q(v,\cdot)\cap\ker P_R(v,\cdot).
+\]
+All three nonzero combinations of the polars are nonsingular, both
+globally and on \(U\). Hence \(\dim K_v=n-2\) and
+\(\dim(K_v\cap U)=2\). In particular exactly one common isotropic plane
+in \(U\) contains \(v\). The five such planes partition \(U\setminus\{0\}\)
+after deleting zero from each.
+
+\tagline{The replacement.}
+Let \(e_i\) denote the standard coordinate vectors in either half. Set
+\(e=(e_1,0)\) and \(T(v)=v+P_Q(v,e)e\). This involution preserves
+\(P_Q\) by bilinearity and alternation, and maps \(U\) onto itself.
+Replace all translates in the whole space of the five planes above
+by all translates of their five images under \(T\), leaving all other
+directions unchanged. Call the result \(\D\). It lies inside \(\VF(Q)\).
+Each pair with nonzero difference in \(U\) loses one block and gains one,
+and all other pairs are unchanged. Thus \(\D\) has parameters
+\(2\text{-}(N,4,2^{n-3}-1)\).
+
+\tagline{Why the rank increases.}
+For a removed plane \(\langle v,w\rangle\), choose \(b\in K_v\setminus U\),
+possible since \(n-2>2\). The symmetric difference of the retained blocks
+\[
+ z+\langle v,b\rangle,\qquad z+b+\langle v,b+w\rangle
+\]
+is \(z+\langle v,w\rangle\). Thus the old span lies in the new one.
+The plane of \((0,e_1),(0,e_2)\) moves to one spanned by \((e_1,e_1),(0,e_2)\)
+on which \(P_R\) is one. Its indicator is outside the old span since
+the row \(R\) annihilates that span. Theorem 1 now gives
+\[
+ N-n-3=\rk\VF(H)<\rk\D\le\rk\VF(Q)=N-n-2.
+\]
+Consequently \(\rk\D=N-n-2\). Any two-output realization, even after
+relabeling, would be bent by Section 1 and have rank \(N-n-3\).
+This contradiction proves Theorem 2.\QED
+
+\newpage
+\head{6\quad The six-variable example}
+For \(k=3\), use the block \(C\) of Section 5. Encode a vector \((x,y)\)
+by the integer
+\[
+   x_1+2x_2+4x_3+8y_1+16y_2+32y_3.
+\]
+Vector addition is bitwise exclusive or. In this notation the replacement
+of the five directions is as follows. Each triple lists the nonzero points
+of a two-dimensional linear subspace. All its translates are included.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{c@{\qquad\qquad}c}
+\hline
+Original directions in \(U\)& Replacement directions in \(U\)\\\hline
+\(1,2,3\)&\(1,2,3\)\\
+\(8,16,24\)&\(9,16,25\)\\
+\(9,18,27\)&\(8,18,26\)\\
+\(10,19,25\)&\(11,19,24\)\\
+\(11,17,26\)&\(10,17,27\)\\\hline
+\end{tabular}
+\end{center}
+
+\tagline{A three-block certificate.}
+Even without the rank argument, the following blocks of \(\VF(Q)\)
+exclude a labeled realization by \((Q,g)\):
+\[
+ \{0,8,16,24\},\qquad \{0,6,8,14\},\qquad \{6,14,16,24\}.
+\]
+The first was removed. The other two have directions outside \(U\)
+and each has \(Q\)-sum zero and \(R\)-sum one by substitution. Thus
+all three are absent from \(\D\). The added bit \(g\) would have to
+sum to one on each. Every point occurs twice, giving \(0=1\) in \(\F\).
+
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Design & Blocks & Blocks per pair & Binary rank\\\hline
+\(\VF(Q)\) & 5,040 & 15 & 56\\
+\(\VF(Q,R)\) & 2,352 & 7 & 55\\
+\(\D\) & 2,352 & 7 & 56\\\hline
+\end{tabular}
+\end{center}
+The accompanying
+\href{https://github.com/FreemanSlaughter/Bent_Func/blob/main/Vanishing-flats/verify_switch.py}{\texttt{verify\_switch.py}}
+checks both finite examples, including all \(2{,}016\) pairs in the
+six-variable example. The proofs above do not require computation.
+
+\head{Sources and scope}
+[1] A. Polujan, \emph{Boolean and Vectorial Functions: A Design-Theoretic
+Point of View}, doctoral dissertation, Otto von Guericke University
+Magdeburg (2021). Theorem 3.28, p.~77, and Open Problems 3.65 and 3.69,
+pp.~100 and 102. See also Theorems 3.26 and 3.47.
+
+[2] W. Meidl, A. A. Polujan and A. Pott,
+\href{https://doi.org/10.1016/j.disc.2022.113157}{\emph{Linear codes and incidence structures of bent functions and their generalizations}},
+Discrete Mathematics \textbf{346} (2023), 113157.
+\href{https://arxiv.org/abs/2012.06866}{Preprint}, Theorem 3.5 and
+Section 6, Question 4.
+
+[3] H. Guo and H. Shen, Acta Mathematica Sinica, New Series \textbf{10},
+special issue (1994), 215--219. The existence result for simple
+indecomposable \(2\text{-}(v,4,3)\) designs is cited via
+\href{https://zbmath.org/0797.05009}{J. H. Dinitz's review, Zbl 0797.05009}.
+No claim of publication priority is made.
+\end{document}
