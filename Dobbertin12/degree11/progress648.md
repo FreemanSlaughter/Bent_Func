@@ -70,7 +70,7 @@ Run from this directory with GNU C++17, Python 3.10 or later, and NumPy 2 or lat
 |Rank-pair program|bash verify_r10lp.sh|2|agrees with [transcript](r10lp_checks.txt)|not yet|
 |Degree ten|bash ../degree10/verify_ranks10.sh|6|identical to [transcript](../degree10/ranks10_checks.txt)|not yet|
 
-The column Rerun records a second run of each script on a fresh machine after the notes were written.
+The column Rerun records a second run of each script on a fresh machine after the notes were written. All ten scripts were also run from a clean export of the commit that first recorded them, with no other files present, and each exits cleanly with the recorded output.
 
 **Second reader at 584 with varying radical.** An independent referee recomputed the three notes with separate code. The scan of all 53,743,987 four- and six-dimensional spaces and of all 697,004 flats on the seventeen cores was repeated with a different basis convention and agrees with every table entry. All 23,364 pairs of core and L of weight 584 fall into the three classes, and the same scanner reproduces the archive lists at 544 through 576. The count tables, triples, and closing cases of the balanced comparison were recomputed, and the certificate checkers reject every mutated certificate that was tried. The referee took the ten-bit classification through weight 284 and the cited proofs at 560 and 576 from the archive without refereeing them again. One paragraph of the [balanced note](balanced584v.md) stated a deduction before its justification and has been reordered. The generators of the two linear programs need SciPy and HiGHS. Their verifiers do not.
 
