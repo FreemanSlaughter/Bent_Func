@@ -1,5 +1,7 @@
 # A joint comparison of the eight sections at weight 656
 
+> **Historical calculation.** The endpoint list did not cover earlier, larger e allowances in groups of equal incidence floors. Its counts below describe the endpoint experiment only. The [complete comparison](finish656.md) opens all groups and excludes all 728 masks.
+
 Continue with the [phase calculations at 656](high656hi.md). They leave 728 phase records of the four disjoint-triples classes. We compare all eight parallel sections of a cut through their common fourth part.
 
 **Status.** Unfinished revision in progress. The helper and checker on disk already extend the candidate list to costs up to 611 and add a period test. The statements and counts in this note, and the recorded transcript, are those of the first version with costs up to 551. The list of remaining records may already be the shorter one of the extension.
@@ -62,6 +64,6 @@ Six records of t2 have two of these steps. All caps are above 551, where the lem
 * On six cuts of actual records with eight distinct divided squares the complete list of candidates and floors agrees with a direct enumeration in Python. Three of them have candidates within the cap and three have none.
 * The comparison leaves 140 steps, so it can fail.
 
-## Verification
+## Current verification
 
-Run with NumPy 2, GNU C++17, and assertions enabled. The script **bash verify_656hi.sh** runs this check after the classification and the phase calculations. The joint comparison alone takes about 40 seconds. The [recorded output](656hi_checks.txt) ends with the counts above.
+Run [verify_finish656.sh](verify_finish656.sh) for the replacement calculation. The previous joint program was left mid-revision without its certificate. Only its period routine and its C++ primitives are used in the current proof.

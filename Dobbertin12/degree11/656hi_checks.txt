@@ -47,11 +47,11 @@ Tests t3 cuts 55 cover 693091 after pairs 1662 high 108 direct 3755 certified 97
 Multipliers 102
 Records left by model {'b0': 0, 't0': 16, 't1': 6, 't2': 564, 't3': 142} budget pairs 1231
 The boundary class b0 is excluded
-controls: 200787 volumes, ranks, and known answers agree
-Joint t0 records 16 excluded 16 left 0 steps left 0
-Joint t1 records 6 excluded 6 left 0 steps left 0
-Joint t2 records 564 excluded 436 left 128 steps left 134
-Joint t3 records 142 excluded 136 left 6 steps left 6
-cuts compared with the direct enumeration: empty answer 3 nonempty answer 3
-Records left after the joint comparison {'t0': 0, 't1': 0, 't2': 128, 't3': 6} budget pairs 140
-The classes t0 and t1 are excluded
+t0 {'closed': 32, 'direct': 16, 'ends': 16, 'incidence': 49, 'masks': 16, 'steps': 81} rows 7 / 7
+t1 {'closed': 9, 'direct': 6, 'ends': 6, 'incidence': 33, 'masks': 6, 'steps': 42} rows 9 / 9
+t2 {'closed': 5181, 'direct': 431, 'ends': 1057, 'incidence': 2947, 'masks': 564, 'stationary': 133, 'steps': 8128} rows 113 / 113
+  all volumes 36292490493952 cut 13 cap 552
+  all volumes 36292624711680 cut 13 cap 552
+t3 {'closed': 412, 'direct': 136, 'ends': 152, 'incidence': 602, 'masks': 142, 'period': 4, 'stationary': 4, 'steps': 1018, 'volumes': 2} rows 39 / 39
+Total {'closed': 5634, 'direct': 589, 'ends': 1231, 'incidence': 3631, 'masks': 728, 'period': 4, 'stationary': 137, 'steps': 9269, 'volumes': 2}
+No phase mask remains in t0, t1, t2 or t3 at weight 656.

@@ -1,5 +1,7 @@
 # Fixed radical beyond 584: what is uniform in the weight
 
+> **Update.** The [fixed-radical exclusion](fixedrad_end.md) extends these results to every remaining weight.
+
 Let t=992 or 1056 and let J be constant on the radical. Keep the notation of [the exclusion at 584](biased584f.md): on ten core bits x and the radical bit z
 
     T=T(x),    J=B(x),    F=A(x)+zL(x),

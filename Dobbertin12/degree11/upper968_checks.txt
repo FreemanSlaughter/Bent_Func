@@ -1,0 +1,8 @@
+976 minimum defects 428 436 432 even ceilings on c, odd and p=512 88 92
+984 minimum defects 432 440 436 even ceilings on c, odd and p=512 84 88
+992 minimum defects 436 444 438 even ceilings on c, odd and p=512 78 86
+1000 minimum defects 440 446 442 even ceilings on c, odd and p=512 76 80
+1008 minimum defects 442 450 446 even ceilings on c, odd and p=512 72 76
+1016 minimum defects 446 454 450 even ceilings on c, odd and p=512 66 72
+All upper-bound comparisons passed.
+Rank-six certificate and strengthened type bounds passed.

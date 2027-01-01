@@ -1,5 +1,7 @@
 # Weight 648 in degree nine and the next weights in degree eleven
 
+> **Historical summary.** The 134 records counted below came from a preliminary endpoint comparison. See [the correction and the full test at 656](finish656.md) and [the updated results](progress664.md) for the current ranges and open cases.
+
 [Verification](#verification-and-scope) · [Previous guide](progress640.md)
 
 **Result.** In degree nine the residue weight 648 is impossible, the weight 656 is reduced to two classes with 134 phase records, and the upper end drops from 1016 to 1008. In degree eleven the fixed-radical weights 584 and 592 are excluded for both biases, the weights 580 and 584 with a varying radical are classified, and several of their cases are excluded. The unrestricted question remains open.

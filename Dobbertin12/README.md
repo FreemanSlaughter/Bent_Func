@@ -4,6 +4,16 @@
 
 Research notes and finite checks. The general existence question remains open in these notes. The arguments are drafts for mathematical review. The scripts verify the finite calculations only.
 
+## Current results
+
+[Two-page summary](Progress664.pdf) · [LaTeX](Progress664.tex) · [Proof guide](degree11/progress664.md) · [Reproduce the checks](degree11/verify_progress664.sh)
+
+* **Degree nine.** The residue weight is a multiple of eight from **672 through 952**. The [corrected comparison at 656](degree11/finish656.md) covers all 9,269 budget pairs. The [unique class at 664](degree11/nine664.md) fails the phase conditions. The [upper-bound proof](degree11/upper952.md) eliminates the last type at 960.
+* **Degree eleven.** The [fixed-radical branch is excluded at every weight](degree11/fixedrad_end.md). The [biased comparison at 580](degree11/b580.md) raises the minimum correction weight to **584** throughout. [Classes II and III](degree11/status584v.md) remain at 584.
+* **Degree ten.** Sixteen parity types remain open in the [rank framework](degree10/allranks10.md).
+
+The sections below record earlier stages. Statements of open cases in those sections refer to the stage in question.
+
 ## Weight 648 in degree nine and the next weights in degree eleven
 
 [Two-page summary](Progress648.pdf) · [LaTeX](Progress648.tex) · [Proof guide, open cases, and verification status](degree11/progress648.md) · [Run the calculations](degree11/verify_progress648.sh)

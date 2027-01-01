@@ -1,4 +1,7 @@
-"""Joint comparison of eight parallel sections through their common fourth part, applied to
+"""Historical endpoint experiment only. Use verify_finish656.sh for the complete test.
+The original joint656hi.json was absent from the working branch.
+
+Joint comparison of eight parallel sections through their common fourth part, applied to
 the phase records left by check_high656hi.py.  See joint656hi.md.  Needs NumPy 2+.
 Budget steps with a cap on e above 611 are kept, since the candidate list stops there.
 
@@ -390,6 +393,8 @@ def stage(V, VS, stored):
 
 
 if __name__ == '__main__':
+    if '--generate' not in sys.argv and not CERTS.exists():
+        raise SystemExit('Archived endpoint experiment. Run bash verify_finish656.sh for the complete check.')
     os.chdir(sys.argv[1])
     lib = ct.CDLL("./joint.so")
     assert lib.setup() == 200787
