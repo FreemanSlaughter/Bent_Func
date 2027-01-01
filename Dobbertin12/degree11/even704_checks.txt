@@ -1,0 +1,6 @@
+No seven-flat with at most 28 inactive points in 24 models
+polar rank 0 minimum 600
+polar rank 2 minimum 576
+polar rank 4 minimum 512
+zero third power 72 73 75 76 78 109
+remaining with P=512 44 45 46 47 48 49 50 51 52 53 54 55 56 57 74 77 79 98

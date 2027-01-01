@@ -26,7 +26,7 @@ U mono(int a,int b){
  }
  return m;
 }
-int kfreq[4][6]={};
+int kfreq[4][7]={};
 // Expand orbit representatives into masks in the eleven-bit coordinate order.
 void test(int k,const vector<int>&v,U g){
  ++countR;kfreq[k][v.size()]++;
@@ -121,6 +121,26 @@ void orbit(int k,vector<int>v,unordered_set<U>&done){
  auto image=[&](map0 p,U a){
   U z=0;for(;a;a&=a-1){int i=first(a);z^=mono(p[e[i]],p[h[i]]);}return red(z);
  };
+#ifdef CUBIC_ACTION
+ // A generator need only preserve the cubic part. Evaluate its quadratic
+ // offset on coordinate pairs before acting on the quotient.
+ auto offset = [&](map0 p){
+   U mask=0;
+   for(int i=0;i<dim;i++)for(int j=0;j<i;j++){
+      int q=0;
+      for(int a:cubic){
+         int u=1,v=1,w=1;
+         for(int k=a;k;k&=k-1){
+            int x=p[first(k)]>>i&1,y=p[first(k)]>>j&1;
+            u&=x;v&=y;w&=x^y;
+         }
+         q^=u^v^w;
+      }
+      if(q)mask^=1ULL<<(i*(i-1)/2+j);
+   }
+   return red(mask);
+ };
+#endif
  // Build a transformation on either projection or fiber by 9-bit chunks.
  auto make=[&](map0 p,int r,U src){
    lookup f{};
@@ -132,10 +152,17 @@ void orbit(int k,vector<int>v,unordered_set<U>&done){
      z[b]=z[b&(b-1)]^u;
     }
    }
+#ifdef CUBIC_ACTION
+   {
+    U a=image(p,src)^offset(p);if(r)assert(pack(a,0)==pack(src,0));
+    for(int& x:f.g[0])x^=pack(a,r);
+   }
+#else
    if(src){
     U a=image(p,src);assert(pack(a,0)==pack(src,0));
     for(int& x:f.g[0])x^=pack(a,1);
    }
+#endif
    return f;
  };
  auto S=choose(sym);vector<lookup> maps;
@@ -208,6 +235,10 @@ int main(int argc,char** argv){ flag=atoi(argv[1]);
  }
  cin>>n;assert(cin && n==0);
  for(int k=0;2*k<=11-dim;k++)for(int l=max(0,9-dim-2*k);l<=11-dim-2*k;l++){
+#ifdef INDEPENDENT704
+  assert(dim==9);
+  if(k || l!=2)continue;
+#endif
   if(argc==3){
    string mode=argv[2];
    assert((mode=="--unused"||mode=="--coupled")&&dim==10);
