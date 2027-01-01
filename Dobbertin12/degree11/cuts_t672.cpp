@@ -1,7 +1,7 @@
 // Inactive cuts for the models at 672, see high_t672.md. Copy of high640cuts.cpp with the weight changed.
 #include<bits/stdc++.h>
 using namespace std;
-int main(){
+int main(int argc,char**argv){
  int d,n,m,T[2048]={};
  cin>>d>>n;
  int N=1<<d;
@@ -14,7 +14,8 @@ int main(){
  for(int i=1;i<N;i*=2)for(int a=0;a<N;a++)if(!(a&i)){
   int s=H[a],t=H[a^i];H[a]=s+t;H[a^i]=s-t;
  }
- assert(H[0]*2048==672*N);
+ int weight=argc>1?atoi(argv[1]):672;
+ assert(H[0]*2048==weight*N);
  int cnt=0,k=0;
  for(int a=1;a<N;a++)for(int b=a+1;b<N;b++)if((a^b)>b)
  for(int c=b+1;c<N;c++)if(min({a^c,b^c,a^b^c})>c){

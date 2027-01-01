@@ -10,6 +10,7 @@ struct Cut {
         return s;
     }
 };
+int weight=672;
 int M[59049][48], w[48], n_w, nc, dim, inc, minD,minE;
 vector<Cut> all;
 struct Step {int b,e;};
@@ -63,7 +64,7 @@ int spec(U g,Step *s){
     fht<1>(q);
     int hist[129]={},l=0;
     for(int v:q){assert(v%16==0); hist[abs(v)/16]++;}
-    if(dim<11&&g<(1ULL<<45)&&hist[4]==1024&&hist[0]==1024){
+    if(weight==672&&dim<11&&g<(1ULL<<45)&&hist[4]==1024&&hist[0]==1024){
         for(int b=0;b<=280;b+=2){
             int e=min(740-3*b,(5608-30*b)/9);
             if(e<minE)break;
@@ -80,13 +81,16 @@ int spec(U g,Step *s){
         int e=h/2-128-4*d;
         assert(e<=1000);
         if(e<minE)break;
-        s[l++]={4*(d-295)/3,e};
+        s[l++]={(4*d-4-7*weight/4)/3,e};
     }
     assert(l<300);return l;
 }
+#ifndef SCREEN_LIBRARY
 int main(int argc,char** argv){
     ios::sync_with_stdio(false);cin.tie(nullptr);
+    if(argc==3){weight=atoi(argv[2]);assert(weight==664||weight==680||weight==696||weight==712);}
     initialize(argv[1]);
+    assert(weight==672||dim==11);
     int totals[5]={};
     Step s[360];vector<int> mult(59049);vector<int> ids,codes(nc),idx(nc);
     U g;
@@ -119,4 +123,6 @@ int main(int argc,char** argv){
         cout<<g<<' '<<hi<<' '<<lo<<'\n';
     }
     cerr<<"stages "<<totals[0]<<" "<<totals[1]<<" "<<totals[2]<<" "<<totals[3]<<endl;
+    return 0;
 }
+#endif
