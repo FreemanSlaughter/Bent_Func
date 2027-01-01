@@ -31,6 +31,8 @@ The phase enumeration visits 2,215,742 orbits for this case. The [independent fi
 
 ## Results covering several weights
 
+**The [cubic-part comparison](top680.md) also works after arbitrary changes to all terms of degree at most two.** For the four disjoint-triples forms and the four-pair form, it forces the weight to be at most 704. For the boundary form it gives 736. These ceilings apply only to the listed cubic parts and their linear images.
+
 * For every remaining weight congruent to eight modulo sixteen, each hyperplane section of T has weight from 256 through 768. The [disjoint-triples test](nine680.md) handles all nine affected weights from 680 through 808 with four phase lists. Its 20,459,026 representatives include the 680 calculation. This is a family exclusion at the other weights.
 * The [section and period argument](high680.md) gives m≤288 at 688. The [rank obstruction](boundary680.md) forces weight at least 696 for a nine-flat of weight 64 when m≥256 and the total weight is eight modulo sixteen.
 * Two lower bounds on the inactive correction are [sharp at 680](inactive680.md) and [sharp for the four-pair model at 696](net696inactive.md) under the polynomial conditions alone. The latter calculation supplies the extra constraint needed to eliminate that class.
@@ -49,4 +51,4 @@ Use GNU C++17, Bash, Python 3.11 or later and NumPy 2 on a 64-bit machine. Run f
 | `bash verify_boundary680.sh` | The 60,313,463 phase records at 696 and m=256 |
 | `bash verify_net696.sh` | The 4,472,472 phase records at 696 and m=288 |
 
-For the two full exclusions use the last three commands. The next unresolved degree-nine weight is 688. [Degree ten](../degree10/allranks10.md) and the [degree-eleven cases](status584v.md) also remain open.
+For the two full exclusions use the last three commands. The separate cubic-part bounds have a [full replay](verify_top680.sh) and a shorter check of all 783 recorded groups via `bash verify_top680.sh joint`. The next unresolved degree-nine weight is 688. [Degree ten](../degree10/allranks10.md) and the [degree-eleven cases](status584v.md) also remain open.

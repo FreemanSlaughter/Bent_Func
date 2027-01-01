@@ -28,8 +28,10 @@ def slopes(cross):
 
 
 def verify(cross):
+    # Relative polar mask -> ordinary monomial masks in 11 coordinates.
+    extra = {0: [], 2: [40], 12: [48, 72]}
     x = np.arange(2048)
-    terms = [25, 98, 388, 1537, 1538, 1540, 1536] + ([40] if cross else [])
+    terms = [25, 98, 388, 1537, 1538, 1540, 1536] + extra[cross]
     base = sum(((x & m) == m).astype(np.int64) for m in terms) % 2
     products = [((x & m) == m).astype(np.int64) for m in (3, 5, 6)]
     label_terms = [(i*products[0] ^ j*products[1] ^ k*products[2])
@@ -43,13 +45,14 @@ def verify(cross):
         for h in label_terms:
             w = abs(wh(1-2*(q ^ h)))
             caps.append(int(np.partition(w, 864)[864:].sum())//32 - 1408)
-    projection = (1 << 27) + 2*cross
+    projection = (1 << 27) + cross
     print('polar', projection, 'phases', len(caps), 'max e', max(caps))
-    assert (len(caps), max(caps)) == ((2048, 433) if cross else (488, 333))
-    assert max(caps) < (480 if cross else 384)
+    assert (len(caps), max(caps)) == {0: (488, 333), 2: (2048, 433), 12: (2048, 410)}[cross]
+    assert max(caps) < {0: 384, 2: 480, 12: 528}[cross]
 
 
 if __name__ == '__main__':
     assert __debug__
-    verify(False)
-    verify(True)
+    verify(0)
+    verify(2)
+    verify(12)
