@@ -2,15 +2,15 @@
 
 **Freeman Slaughter** · University of South Florida · [fslaughter@usf.edu](mailto:fslaughter@usf.edu)
 
-[Previous result](progress688.md) · [Joint census](census704_checks.txt) · [156 remaining models](remaining704.txt) · [Verification](#verification)
+[Previous result](progress688.md) · [Joint census](census704_checks.txt) · [29 remaining models](remaining704.txt) · [Verification](#verification)
 
 ## What is proved in this draft
 
 Suppose that a balanced Boolean function on twelve variables of algebraic degree nine has nonlinearity at least 2012. The [cubic reduction](../spectral/cubic.md) gives an auxiliary eleven-bit word T. Its first possible weight after the [688 exclusion](progress688.md) is 704. The original function would have weight 2048.
 
-**At 704 there are exactly 692 affine classes of cubic residues nonconstant on every hyperplane. Necessary conditions exclude 536.** Every remaining class uses at least ten essential coordinates. For a ten-coordinate residue, the odd phase must vary along the remaining period of T even after removal of affine terms.
+**At 704 there are exactly 692 affine classes of cubic residues nonconstant on every hyperplane. Necessary conditions exclude 663.** All 18 high models requiring P=512 and all 109 ten-coordinate boundary models from the [previous list](previous704.txt) are excluded. Each remaining cubic part has full support on eleven coordinates.
 
-Weight 704 stays open, as does Dobbertin’s conjecture in twelve variables. No witness has been found. The [known construction](../lower_bound.py) gives 2010. The counts below concern auxiliary residues, and surviving these tests does not establish realizability. The proofs use computer-assisted case analyses and await independent review.
+Weight 704 stays open, as does Dobbertin’s conjecture in twelve variables. A [constructive search](lift704.md) realizes every one of the 692 residues in a balanced degree-nine function. No example meets the Walsh peak target of 72. The [known construction](../lower_bound.py) gives 2010. The counts below concern auxiliary residues, and surviving these tests does not establish realizability. The proofs use computer-assisted case analyses and await independent review.
 
 ## Classification
 
@@ -27,13 +27,13 @@ For m≥288 the [high-section calculation](high704.md) gives 110 further classes
 |128|1|2|1|1|0|0|5|0|
 |192|2|11|17|20|23|22|95|0|
 |224|0|7|16|30|31|30|114|0|
-|256|2|10|67|135|96|25|335|121|
-|272|0|0|0|18|13|2|33|15|
-|288|0|0|16|61|23|1|101|19|
+|256|2|10|67|135|96|25|335|25|
+|272|0|0|0|18|13|2|33|2|
+|288|0|0|16|61|23|1|101|1|
 |296|0|0|0|0|0|1|1|1|
 |304|0|0|0|4|0|0|4|0|
 |320|0|0|0|3|1|0|4|0|
-|All|5|30|117|272|187|81|692|156|
+|All|5|30|117|272|187|81|692|29|
 
 ## Exclusions and reusable arguments
 
@@ -45,29 +45,40 @@ For m≥288 the [high-section calculation](high704.md) gives 110 further classes
 |Boundary and high, d=9, no vanishing seven-space for the cubic part|202|[Derivative ranks](rank704.md) and [three-level comparison](flat704.md)|
 |Boundary and high, d=9, a vanishing seven-space|19|[Exceptional cases](exceptional704.md) and [small cubic test](flat704.md)|
 |High, d=10, zero third divided power|6|[Common period and spectral bounds](common704.md), then [quadratic modifications](even704.md)|
-|**Total**|**536**||
+|High, d=10, P=512|18|[Transverse Walsh and spectral inequalities](dc704.md)|
+|Boundary, d=10|109|[Small derivatives](dc704.md), [hyperplane factors](factorbound704.md), [large derivatives](cross704.md)|
+|**Total**|**663**||
 
-Three exclusions apply at **every weight from 704 onward** under their stated hypotheses.
+The following four restrictions apply at **every weight from 704 onward** under their stated hypotheses.
 
 1. If T vanishes on a nine-flat and the three other label polars are nonzero with at least one of rank four or more, the [polar comparison](pencil704.md) applies without enumerating all phases. Four additional zero-polar cases at 704 have a separate argument.
 2. No ten-dimensional affine section can be a sum of two disjoint triple indicators. The [uniform proof](phase_tri704.md) covers 55 profiles, including the balanced opposite section at weight 736. It uses 119,132,362 phase masks in the 38 new comparisons. The section need not be lightest.
 3. If the cubic part has a nonzero contraction radical, the Walsh coefficients of the phase sign must be divisible by 32. The [odd-spectrum exclusion](common704.md#a-uniform-odd-spectrum-exclusion) allows arbitrary lower terms in T and uses the earlier [integer certificate](nineup.md) with a stronger defect count.
+4. If T uses exactly ten essential coordinates and the phase couples to its period, the lighter of ΔₜB and ΔₜB+T must have weight below 256 on the ten-bit quotient. The [proof](smallcross704.md) treats even the two smallest cubic section types. At 704 the [distance bound](dc704.md) already rules out those types.
 
 The derivative-rank test is also independent of the lower terms. It bounds the distance of a cubic from **all** quadratics by summing upper bounds on derivative correlations. Its use here combines this distance on a core and on each of its hyperplanes with the cost of large phase Walsh coefficients. The numerical cutoffs in the nine-coordinate application use weight 704.
 
+## The 127 new exclusions
+
+The starting point is the [common-period calculation](common704.md). Each residue in this step has a period t. Write the phase as p(x)+tλ(x) modulo affine terms. The previous proof excludes λ=0 and ensures divisibility by 32 of all Walsh coefficients of the phase sign. Let P count the odd quotients. Use the [defects and correction words](phase576.md) and write U for the lighter of ΔₜB and ΔₜB+T on the ten-bit quotient, V=ΔₜC. Then V=U+σp+Q for one of the two affine choices σ=λ+ε, with Q of degree at most two.
+
+**18 high models.** The [earlier comparison](even704.md) leaves only P=512. Exactly one of the two phase sections has 256 odd Walsh coefficients in units of 16, while the other section has none. Comparing the two sections separately gives the [bound](dc704.md) 56D+45c≤27776. The earlier floor c≥160 forces D≤366 and wt U≤252. A transverse correlation and the two stronger inequalities for the separate sections then exclude every possible U. The final rank-six comparison requires 3090≤3088.
+
+**109 boundary models.** The same [transverse comparison](dc704.md) excludes weights below 192. For weights 192, 224 and 240 the [factor argument](factorbound704.md) uses three words with the same cubic part to bound the Walsh sum on a phase section. The 111,507 directions give 130 distinct parameter lists after the odd directions are removed and duplicates are merged. Counting a quadratic pair as two extra coordinates is important. The [five-coordinate refinement](factorbound704.md#a-five-coordinate-refinement) deals with 18 comparisons that need a separate argument. They are parameter tests within the boundary family, distinct from the 18 high models.
+
+Finally, if both derivatives weigh at least 256, the [two-section argument](twovol704.md) forces V to vanish on at least one level. Switching the choice of derivative shows that every transverse quadratic difference of the other derivative must have rank at least six. Summing its cross-correlations bounds the product of the two section sign sums by 32768. The [consequences](cross704.md) contradict the verified distance of at least 96 from quadratics on every hyperplane. This completes the proof for all 109 models.
+
 ## What remains
 
-The [remaining list](remaining704.txt) partitions the 156 open cases. P counts the odd magnitudes after dividing the Walsh transform of the phase sign by 32, when integral.
+The [29 open cases](remaining704.txt) comprise 27 boundary models and two high models. In all 29 the map sending a vector to its contraction with the cubic part is injective, as verified by the [rank and construction checker](check_lift704.py). There is no common radical direction to which the preceding argument directly applies.
 
-* **18 high models** require a nonconstant coupling to the period and P=512. These have the narrowest phase conditions.
-* **109 boundary models** in ten coordinates require a nonconstant coupling and an even spectrum in units of 16. The [all-even comparison](even704.md) would need sharper costs for the lower hyperplane minima here.
-* **29 eleven-coordinate models** comprise 27 boundary and two high classes. No direction is a period of the full residue. The radical of the cubic part can still be tested separately.
+The [switch construction and counterexample searches](lift704.md) show that balance, degree, parity and the full affine class of the residue are jointly realizable in every case. The smallest peak in the 29 targeted switch searches was 104. These trials supply no further exclusions.
 
 The 32 remaining degree-nine weights are still 704,712,…,952. The count of open cases is relative to the proofs recorded here. None is asserted to pass all possible necessary tests.
 
 ## Verification
 
-Run in this directory with Bash, GNU C++17, Python 3.11 or later and NumPy 2, with assertions enabled. The faster phase drivers use x86-64 with BMI2. The following quick check compares identifiers, totals and stored records. It does not regenerate the searches.
+Run in this directory with Bash, GNU C++17, Python 3.11 or later and NumPy 2, with assertions enabled. The faster phase drivers use x86-64 with BMI2. The quick check compares identifiers, totals and stored records and reconstructs all 692 Boolean functions. It does not regenerate the searches.
 
     bash verify704.sh quick
 
@@ -82,6 +93,9 @@ For a full replay of the new calculations run `bash verify704.sh`. The large pha
 |At least three periods| `bash verify_period704.sh` |
 |Two periods| `bash verify_rank704.sh`, the [six-flat check](flat704.md), `bash verify_exceptional704.sh` |
 |One period and the all-weight odd-spectrum result| `bash verify_common704.sh`, `bash verify_even704.sh` |
-|All new disjoint-triples phase runs| `bash verify_tri704.sh` |
+|All 127 new exclusions, starting from the earlier lists and proofs| `bash verify_ten704.sh` |
+|Reconstruct and check the 692 functions| `bash verify_lift704.sh` |
+|Optional replay of both counterexample searches| `bash verify_lift704.sh search` |
+|All disjoint-triples phase runs| `bash verify_tri704.sh` |
 
 The calculations were checked in stages. The disjoint-triples phase jobs ran in batches. The transcript gives their aggregate counts. The scripts verify the finite comparisons, while the accompanying arguments explain why the comparisons cover the cases in question.

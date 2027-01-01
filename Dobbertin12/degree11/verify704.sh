@@ -5,6 +5,7 @@ cd "$(dirname "$0")"
 export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 unset PYTHONOPTIMIZE
 python3 check_coverage704.py
+bash verify_lift704.sh
 if [[ ${1:-} == quick ]]; then exit; fi
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -16,3 +17,4 @@ g++ -O3 -std=c++17 flat704.cpp -o "$tmp/flat"
 for step in exceptional common even tri; do
     bash "verify_${step}704.sh"
 done
+bash verify_ten704.sh

@@ -1,0 +1,5 @@
+All 25 pairs satisfy the three local inequalities.
+high 24 cores, 24552 slopes, minimum distance bound 136
+All high even slopes satisfy r >= 3 and mu + 4(1+r) >= 160.
+boundary 109 cores, 111507 slopes, minimum distance bound 96
+No boundary seven-flat has fewer than 24 inactive points.

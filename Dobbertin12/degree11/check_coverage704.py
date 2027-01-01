@@ -47,6 +47,12 @@ def report():
     assert status==dict(pencil=149,triples=65,period=95,nine=221,even=6,
                         P512=18,coupled=109,full=29)
     print(status)
+    assert left==rows('previous704.txt')
+    assert rows('dc704_checks.txt')[-2].startswith('boundary 109 cores, 111507 slopes,')
+    assert rows('factorbound704_checks.txt')[-1]=='No surviving aligned parameters.'
+    left=[left[0]]+[line for line in left[1:] if line.endswith(' full')]
+    assert len(left)==30 and len(labels)-len(left)+1==663
+    print('New exclusions: 18 high and 109 boundary.')
     print(len(labels)-len(left)+1,'excluded and',len(left)-1,'remaining')
     return left
 
