@@ -11,8 +11,6 @@ from check_high640 import rank,par,anf,wh
 
 X=np.arange(1024)
 Q=np.array([(X>>i&X>>j&1) for i in range(10) for j in range(i)],np.int16)
-M=ct.CDLL('./moment.so')
-M.moment_floor.argtypes=[ct.c_uint64]
 
 
 def labels(v):
@@ -156,6 +154,8 @@ def dist(q):
 
 
 def run(i):
+    M=ct.CDLL('./moment.so')
+    M.moment_floor.argtypes=[ct.c_uint64]
     d,n,*a=map(int,Path(f'genn{i}.in').read_text().split())
     assert d==10
     m=a[:n]

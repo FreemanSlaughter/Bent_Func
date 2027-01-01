@@ -43,4 +43,4 @@ On the first t coordinates stack the two polar matrices vertically. The stack ha
 
 For each section enumerate Walsh shifts of the required absolute magnitude and choose the constant to give positive sum. Translations of y can be independent at the three nonzero labels since they form an affine basis, and the initial section ignores y. The full peak must be at most 352, equivalent to m≥256. The [checker](check_boundary688.py) verifies that the nonzero Walsh support spans the displayed d coordinates. This checks essential dimension even in cases where a further period might have been possible. The [signed Walsh comparison](equiv672.cpp) reduces 2,130 distinct words to the 36 representatives above.
 
-Run `bash verify_boundary688.sh` with GNU C++17 and NumPy 2. This census precedes the odd phase tests.
+Run `bash verify_boundary688.sh` with GNU C++17 and NumPy 2. This census precedes the [odd phase tests](b688_phase.md).

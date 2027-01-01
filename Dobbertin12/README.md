@@ -6,9 +6,9 @@ Research notes and finite checks. The general existence question remains open in
 
 ## Current results
 
-[Current results and verification](degree11/progress680.md) · [Common phase comparison](degree11/nine680.md) · [Earlier two-page summary](Progress664.pdf)
+[Current results and verification](degree11/progress688.md) · [Classification at 688](degree11/class688.md) · [Earlier two-page summary](Progress664.pdf)
 
-* **Degree nine.** The remaining residue weights are **688** and the multiples of eight from **704 through 952**. All [six classes at 680 and 696](degree11/progress680.md) have been excluded. A [common comparison](degree11/nine680.md) rules out disjoint-triples sections at nine weights. The [cubic-part bounds](degree11/top680.md) allow arbitrary terms of degree at most two.
+* **Degree nine.** The remaining 32 residue weights are the multiples of eight from **704 through 952**. The [weight-688 proof](degree11/progress688.md) excludes all 89 affine classes, following the [six classes at 680 and 696](degree11/progress680.md). New bounds for [two cubic parts](degree11/b688_phase.md) and [fourteen ten-coordinate models](degree11/cap_h10_688.md) apply after arbitrary changes to the lower terms.
 * **Degree eleven.** The correction must [vary along the radical](degree11/fixedrad_end.md). The [balanced exclusion at 584](degree11/end584.md) raises the balanced minimum to **588**. The [biased cases](degree11/status584v.md) still require at least **584**.
 * **Degree ten.** Sixteen parity types remain open in the [rank framework](degree10/allranks10.md).
 
