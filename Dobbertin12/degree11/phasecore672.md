@@ -30,7 +30,7 @@ The [checker](check_phasecore672.py) restores every ordinary allowance between t
 
   Indeed each core point represents at most 2^(11−d) inactive ones. Numerical optimization was used to find the multipliers. The verification is integral.
 * **Stationary** and **volumes** use [the final tests at 656](finish656.md), at the largest cap still under consideration for that mask.
-* **Intersection** uses the arguments below. **Left** counts masks for which this calculation gives no exclusion. In b17 these are 9051196899729568 and 9051201194696864, both with the nine ordinary budget pairs for D=320,322,…,336 and e cap 1920−4D.
+* **Intersection** uses the arguments below. **Left** counts masks for which this calculation gives no exclusion. [The last two b17 masks](boundary17_672.md) are excluded by the stationary test combined with weighted incidences.
 
 ## Two final comparisons at 288
 

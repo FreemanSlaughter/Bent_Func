@@ -53,6 +53,22 @@ def highrank(A,x,r,steps):
     # 36 times each. Each core point occurs four times.
     assert 2*46+4*np.maximum(A[ix].sum(0)-2,0).sum()<4*36
 
+def boundary17(g,d,A,top,mk,x,r,steps):
+    assert steps==[(4*(D-295)//3,1920-4*D) for D in range(320,338,2)]
+    idx=[2,3,11,12,4,5,8,9,15,16,17,18]
+    m=A[idx].sum(0)
+    assert m.max()==6 and (m+A[idx[:4]].sum(0)).max()==8
+    assert 2*4*24+8*16>8*38 and 12*24>6*46 and 12*28>6*54
+    options=F.directions(d,g,top)
+    for j,i in enumerate(idx):
+        assert sorted(r[i])==[2]*2+[3]*6
+        mu,h=max(options[v] for v in mk[i] if v in options)
+        assert mu==128 and all((h&row).bit_count()%2==0 for z in x[i] for row in F.rows(int(z)))
+        t=np.ascontiguousarray(x[i],np.int32)
+        addr=ct.c_void_p(t.ctypes.data)
+        assert F.lib.smin(addr,h)==(672 if j<4 else 624)
+        assert F.lib.min24(addr,h)==(624 if j<4 else 648)
+
 def post(n):
  d,A,get,top=H.prepare(n)
  inc=A.sum(0).max()
@@ -105,8 +121,8 @@ def post(n):
         highrank(A,x,r,[(b,e) for b,e in steps if e in pending])
         stats['intersection']+=1
     elif n=='b17' and g in (9051196899729568,9051201194696864):
-        assert [(b,e) for b,e in steps if e in pending]==[(4*(D-295)//3,1920-4*D) for D in range(320,338,2)]
-        stats['left']+=1
+        boundary17(g,d,A,top,mk,x,r,[(b,e) for b,e in steps if e in pending])
+        stats['intersection']+=1
     else:
         stats[F.compare(g,x,r,d,top,mk,mu,max(pending))]+=1
  return stats

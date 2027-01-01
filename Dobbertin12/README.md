@@ -8,7 +8,7 @@ Research notes and finite checks. The general existence question remains open in
 
 [Current results and open cases](degree11/progress672.md) · [Reproduce the checks](degree11/verify_progress672.sh) · [Earlier two-page summary](Progress664.pdf)
 
-* **Degree nine.** The residue weight is a multiple of eight from **672 through 952**. At 672 there are [99 cubic classes](degree11/class672.md). The phase tests exclude 75, including all 24 disjoint-triples models and every class with minimum section weight 288.
+* **Degree nine.** The residue weight is a multiple of eight from **672 through 952**. At 672 there are [99 cubic classes](degree11/class672.md). The phase tests exclude 79. Every remaining class has at most one independent period.
 * **Degree eleven.** The correction must [vary along the radical](degree11/fixedrad_end.md). The [balanced exclusion at 584](degree11/end584.md) raises the balanced minimum to **588**. The [biased cases](degree11/status584v.md) still require at least **584**.
 * **Degree ten.** Sixteen parity types remain open in the [rank framework](degree10/allranks10.md).
 

@@ -101,7 +101,7 @@ This five-form is a volume with factor space precisely the span of n and the fou
 
 To strengthen the two searches over K, charge inactive B weight on each nonzero label using [the sixth part](nine640high.md). The product (1+gᵢ)Bᵢ has sixth part Zᵢ∧(K+Γ(Zᵢ)). When this is nonzero, add eight to the left side of the bound, by the nine-variable minimum for degree six. When the budget scan already gives b<48, the search starting at A≥48 can be omitted.
 
-These tests leave two P10 records. Their core quadratic masks and single coupling covectors in generator notation are (830736384,16) and (4320397312,17). In both records the obstruction occurs at A=32 with all four individual floors 48. These are candidates for further exclusion, without any claim of realizability.
+These tests leave two P10 records. Their core quadratic masks and single coupling covectors in generator notation are (830736384,16) and (4320397312,17). In both records the obstruction occurs at A=32 with all four individual floors 48. The [seventeen-flat comparison](cubic672.md) subsequently excludes both.
 
 ## Coverage
 

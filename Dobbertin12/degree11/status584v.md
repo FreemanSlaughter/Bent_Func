@@ -7,9 +7,9 @@ For biased T=q on ten bits put n=t/2, M=Δ_z F, m=wt M and u=wt(q+M). For classe
 | Class | t=992 | t=1024 | t=1056 |
 |---|---|---|---|
 | I | excluded | excluded | excluded |
-| II | u=448 or 512 | excluded | u=448 or 512 |
+| II | u=448 | excluded | u=448, or u=512 with m=384 or 512 |
 | III | u=448 | excluded | u=448, or u=512 with m=512 |
 
-Class I follows from the [biased](biased584v.md) and [balanced](balanced584v.md) comparisons. For II and III the earlier balanced reduction was followed by a [quartic and moment comparison](end584.md). In the biased case both [II at u=576](ii576.md) and [III at u=576](iii576.md) are excluded. Class III at u=512 is excluded when [M depends only on the four labels](iii512_labels.md) and when [M has a slope and n=496](iii512_switch.md).
+Class I follows from the [biased](biased584v.md) and [balanced](balanced584v.md) comparisons. For II and III the earlier balanced reduction was followed by a [quartic and moment comparison](end584.md). In the biased case both [II at u=576](ii576.md) and [III at u=576](iii576.md) are excluded. At u=512 [class II excludes n=496 and m=640](ii512.md). Class III at u=512 is excluded when [M depends only on the four labels](iii512_labels.md) and when [M has a slope and n=496](iii512_switch.md).
 
 See the [verification guide](progress672.md) for the new calculations. The preceding stage is reproduced by `bash verify_584v.sh` and recorded in [the earlier transcript](quartic584v_checks.txt).

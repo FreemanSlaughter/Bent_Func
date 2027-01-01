@@ -13,6 +13,7 @@ if [[ ${1:-all} == 584 || ${1:-all} == all ]]; then
     python3 check_ii576.py
     python3 check_iii576.py
     python3 check_iii512_labels.py
+    python3 check_ii512.py
 fi
 if [[ ${1:-all} == classification || ${1:-all} == all ]]; then
     python3 pencil672.py
