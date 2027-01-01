@@ -55,21 +55,23 @@ The [framework for every parity rank and type](../degree10/allranks10.md) gives 
 
 ## Verification and scope
 
-Run from this directory with GNU C++17, Python 3.10 or later, and NumPy 2 or later. Leave assertions enabled.
+Run from this directory with GNU C++17, Python 3.10 or later, and NumPy 2 or later. Leave assertions enabled. The command `bash verify_progress648.sh` runs every row of the table in turn, in about half an hour on one core.
 
 | Piece | Command | Seconds | Rerun | Second reader |
 |---|---|---:|---|---|
 |648|bash verify_nine648.sh|2|identical to [transcript](nine648_checks.txt)|proof checked by hand|
 |656, m≤192|bash verify_656lo.sh|693|identical to [transcript](656lo_checks.txt)|not yet|
 |656, m≥224|bash verify_656hi.sh|312|identical to [transcript](656hi_checks.txt)|not yet|
-|Upper end in degree nine|bash nineup_verify.sh|2|identical to [transcript](nineup_checks.txt)|not yet|
+|Upper end in degree nine|bash nineup_verify.sh|2|identical to [transcript](nineup_checks.txt)|the two new rows and the checker read by hand|
 |Fixed radical 292, 584|bash verify_584f.sh|110|identical to [transcript](fixed584f_checks.txt)|not yet|
 |Fixed radical 296, uniform test|bash verify_fixedrad.sh|185|identical to [transcript](fixedrad_checks.txt) up to one reworded label|not yet|
 |Varying radical 580|bash verify_580.sh|213|identical to [transcript](quartic580_checks.txt) up to blank lines|not yet|
-|Varying radical 584|bash verify_584v.sh|132|identical to [transcript](quartic584v_checks.txt)|in progress|
+|Varying radical 584|bash verify_584v.sh|132|identical to [transcript](quartic584v_checks.txt)|confirmed, see below|
 |Rank-pair program|bash verify_r10lp.sh|2|agrees with [transcript](r10lp_checks.txt)|not yet|
 |Degree ten|bash ../degree10/verify_ranks10.sh|6|identical to [transcript](../degree10/ranks10_checks.txt)|not yet|
 
-The column Rerun records a second run of each script on a fresh machine after the notes were written. The generators of the two linear programs need SciPy and HiGHS. Their verifiers do not.
+The column Rerun records a second run of each script on a fresh machine after the notes were written.
+
+**Second reader at 584 with varying radical.** An independent referee recomputed the three notes with separate code. The scan of all 53,743,987 four- and six-dimensional spaces and of all 697,004 flats on the seventeen cores was repeated with a different basis convention and agrees with every table entry. All 23,364 pairs of core and L of weight 584 fall into the three classes, and the same scanner reproduces the archive lists at 544 through 576. The count tables, triples, and closing cases of the balanced comparison were recomputed, and the certificate checkers reject every mutated certificate that was tried. The referee took the ten-bit classification through weight 284 and the cited proofs at 560 and 576 from the archive without refereeing them again. One paragraph of the [balanced note](balanced584v.md) stated a deduction before its justification and has been reordered. The generators of the two linear programs need SciPy and HiGHS. Their verifiers do not.
 
 The ranges above are necessary conditions. They do not assert existence at any endpoint. The classifications concern the auxiliary words only, and the exclusions are computer-assisted case analyses whose finite checks are the listed programs.
