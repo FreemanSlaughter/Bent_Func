@@ -1,0 +1,41 @@
+Minimum 192, two sections of weight 192
+U0 5155 5099 5073 0 0 0
+U1 64114 54007 51219 599 236 0
+U2 239071 218846 215470 1490 119 0
+U3 220620 181294 174918 2653 972 0
+U4 22696 17187 16429 395 176 0
+U5 28369 23286 22104 592 168 0
+U6 82622 59305 57276 1639 539 18
+U7 26054 17940 17907 262 153 0
+U8 88700 64237 63596 1441 659 18
+U9 10151 6558 6518 155 46 20
+U10 5656 3683 3660 239 68 24
+U11 25866 17894 17624 1355 298 141
+U12 4577 2977 2977 19 4 1
+U13 14533 9783 9768 735 222 89
+U5b 1280670 937824 905986 20774 3334 49
+U11b 62048 43342 43342 1100 620 5
+U12b 538 312 311 25 11 11
+Model, cuts and exclusions 6 283 Counter({'pair': 9, 'weighted': 8, 'extra': 1})
+Model, cuts and exclusions 8 263 Counter({'weighted': 12, 'extra': 3, 'pair': 3})
+Model, cuts and exclusions 9 381 Counter({'weighted': 20})
+Model, cuts and exclusions 10 377 Counter({'weighted': 24})
+Model, cuts and exclusions 11 321 Counter({'weighted': 130, 'pair': 6, 'extra': 5})
+Model, cuts and exclusions 11b 267 Counter({'weighted': 5})
+Model, cuts and exclusions 12 437 Counter({'extra': 1})
+Model, cuts and exclusions 12b 558 Counter({'weighted': 11})
+Model, cuts and exclusions 13 325 Counter({'weighted': 82, 'extra': 4, 'pair': 3})
+Model, cuts and exclusions 5b 391 Counter({'weighted': 49})
+Minimum 192, two sections of weight 224
+stationary lower bound 1 0 320
+stationary lower bound 1 1 304
+stationary lower bound 2 0 304
+stationary lower bound 2 1 288
+stationary lower bound 3 0 320
+stationary lower bound 3 1 304
+0 (118088, 113587, 358, 348, 0, 0)
+1 (2147694, 2026318, 5103, 3774, 0, 38)
+2 (2803509, 2109826, 11275, 11048, 4, 60)
+3 (523872, 440012, 2610, 2586, 0, 0)
+4 (546575, 396950, 3297, 3297, 0, 0)
+5 (537414, 390598, 2056, 2056, 0, 0)

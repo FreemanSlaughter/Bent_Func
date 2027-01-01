@@ -1,0 +1,79 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research draft $\cdot$ Twelve variables}
+{\LARGE\bfseries\color{ink} Two exclusions for balanced nonlinearity\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+A balanced Boolean function on twelve bits with nonlinearity at least $2012$ would have absolute Walsh peak at most $72$. The construction in these notes attains $2010$. We exclude two further auxiliary weights by computer-assisted arguments. The unrestricted problem remains open.
+
+\head{Degree nine \enspace$\cdot$\enspace All 65 cubic classes at weight 640}
+Split $Y=W_f/8$ by parity into $Y_0,Y_1$ on eleven bits. The binary words
+\[
+ T=Y_0/2\bmod 2,\qquad q=(Y_1-1)/2\bmod 2
+\]
+share a nonzero cubic part. Each level of $T$ meets every affine hyperplane by the earlier reductions. Under this condition there are exactly 65 affine classes of $T$ at weight $640$. None satisfies the further Walsh conditions. Together with the earlier bounds this gives
+\[
+ \boxed{\quad\wt T\in\{648,656,\ldots,1016\}.\quad}
+\]
+Let $m$ be the minimum weight of a hyperplane section. The four cases have different geometric descriptions.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{crl}
+$m$ & Classes & Description\\\hline
+128 & 19 & A product of three affine forms on the light section\\
+192 & 23 & A zero nine-flat and two types of quadratic sections\\
+224 & 12 & Two disjoint triple indicators on the light section\\
+256 & 11 & A second cut reaching weight 64 on nine bits
+\end{tabular}
+\end{center}
+
+The last line is a new boundary case. At earlier weights a variance inequality and a second hyperplane cut forced $m<256$. At $640$ equality occurs. The two cuts then give four parallel nine-dimensional sections of weights $64,192,192,192$. The three differences from the light section have degree at most two. Their polars sum to zero, which makes an exhaustive classification possible.
+
+\head{How the Walsh conditions exclude the classes}
+For each class we cover the quadratic corrections $q+T$ up to symmetries. On parallel sections the fourth-degree terms of two binary correction words are linked by the phase polars. Comparing their weights across intersecting sections gives integer inequalities. For two of the boundary classes we also count both corrections on the same eight-point fibres. This uses the common coefficients of their highest terms in three free coordinates.
+\newpage
+\topline{Degree eleven $\cdot$ Rank ten}
+{\LARGE\bfseries\color{ink} Seventeen quartic classes at weight 576\par}
+\medskip
+In degree eleven use the normalized signed halves $X,Z$ of $W_f/4$. The notation $T$ now refers to the quadratic word
+\[
+ T=X/2\bmod 2,\qquad J=\frac{Z-(-1)^T}{4}\bmod 2,\qquad
+ t=\wt T,\quad w=\wt J.
+\]
+The weight $w$ counts original Walsh coefficients with absolute value $12,20,44$ or $52$. The preceding reductions force the polar $Q$ of $T$ to have rank ten. Its radical is one-dimensional. The fourth part of $J$ is the divided square $\Gamma(Q)$, the sum of pairwise products of the five coordinate pairs in a symplectic basis.
+
+\head{Fixed radical \enspace$\cdot$\enspace Sixteen classes}
+If $J$ is constant on the radical cosets, it descends to a ten-bit quartic of weight $288$. Every such quartic with the prescribed fourth part has a restriction of weight at most $62$ to an eight-flat on which the polar is nonsingular. Enumeration from these restrictions gives exactly sixteen affine classes. Both biases fail the even-channel conditions for every class. The balanced fixed-radical case had already been excluded.
+
+\head{Varying radical \enspace$\cdot$\enspace One class}
+If $J$ varies along the radical, there is exactly one affine class. For ten coordinates $x$ and the radical coordinate $z$, let $\sigma_i$ denote the elementary symmetric polynomial of degree $i$ in $x$. A representative is
+\[
+ \boxed{\ J(x,z)=1+\sigma_3(x)+\sigma_4(x)+z x_1(1+x_2+\cdots+x_7).\ }
+\]
+Its two sections have weights $232$ and $344$. The balanced comparison and the two biased comparisons each exclude this representative.
+
+\head{Remaining degree-eleven ranges}
+The exclusions at $576$ raise the lower bound to $580$. The fixed-radical weights are multiples of eight, so their next possible value is $584$.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{ccc}
+$t$ & $w$ in steps of four & Fixed radical in steps of eight\\\hline
+992 & $580$--$948$ & $584$--$648$\\
+1024 & $580$--$800$ & none\\
+1056 & $580$--$984$ & $584$--$680$
+\end{tabular}
+\end{center}
+These are necessary ranges. Existence at the endpoints is unknown. The degree-ten cases are unchanged. The \href{https://github.com/FreemanSlaughter/Bent_Func/blob/main/Dobbertin12/degree11/progress640.md}{\textcolor{ink}{\underline{proof guide and verification files}}} give the reductions and reproducible finite checks for independent review.
+\end{document}

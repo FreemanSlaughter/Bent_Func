@@ -86,6 +86,8 @@ These AI-assisted research drafts have not been peer reviewed. They make no clai
 
 **Two sharp results for Dobbertin’s conjecture in twelve variables.** The maximum balanced nonlinearity is **2008** at degree at most eight and **2010** for changes to a quadratic bent function confined to a nine-dimensional affine flat. The unrestricted case remains open in these notes.
 
+**Further exclusions for Dobbertin’s conjecture.** At the target nonlinearity of at least 2012, all 65 cubic residue classes at weight 640 in degree nine and all 17 quartic correction classes at weight 576 in degree eleven fail necessary Walsh conditions. The [two-page summary](Dobbertin12/Progress640.pdf) gives the new bounds. The [proof guide](Dobbertin12/degree11/progress640.md) links the classifications, calculations, and remaining cases. See the [research archive](Dobbertin12/) for prior reductions and the corrected balanced calculation at weight 532.
+
 For $RM(1,11)$, the notes bound the number of zeros by 88 when the Walsh peak is at most 48 and the even values of $W/16$ form an eight-flat. For the Stănică–Maitra conjecture, the notes cover all power-of-two dimensions in the completed Maiorana–McFarland class and exclude odd degrees in additional families of dimensions.
 
 [Six proofs (PDF)](Balanced-nonlinearity/followup.pdf) · [Results and source](Balanced-nonlinearity/) · [Python checks](Balanced-nonlinearity/check.py) · [Expected output](Balanced-nonlinearity/checks.txt)

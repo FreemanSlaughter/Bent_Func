@@ -1,0 +1,158 @@
+Fixed radical, weight 576
+Split 0, candidates 12535
+Split 1, candidates 11584
+Covered 21891 parameter sets by 16 section scans
+Class 1, records 7739
+Class 2, records 13143
+Class 3, records 12858
+Class 4, records 1386
+Class 5, records 2417
+Class 6, records 10248
+Class 7, records 7399
+Class 8, records 10680
+Class 9, records 8751
+Class 10, records 1168
+Class 11, records 950
+Class 12, records 4885
+Class 13, records 5203
+Class 14, records 107
+Class 15, records 335
+Class 16, records 363
+model 1, core weight 496, L=0 count 6, least cost 75648 > 66176, affine count 2, hyperplanes 2046, least excess 3904
+model 1, core weight 528, L=0 count 30, least cost 77776 > 70528, affine count 0, hyperplanes 0
+model 2, core weight 496, L=0 count 8, least cost 74656 > 66176, affine count 2, hyperplanes 2046, least excess 3904
+model 2, core weight 528, L=0 count 24, least cost 78576 > 70528, affine count 0, hyperplanes 0
+model 3, core weight 496, L=0 count 8, least cost 75168 > 66176, affine count 0, hyperplanes 0
+model 3, core weight 528, L=0 count 12, least cost 79392 > 70528, affine count 0, hyperplanes 0
+model 4, core weight 496, L=0 count 8, least cost 74592 > 66176, affine count 2, hyperplanes 2046, least excess 3136
+model 4, core weight 528, L=0 count 52, least cost 81408 > 70528, affine count 0, hyperplanes 0
+model 5, core weight 496, L=0 count 2, least cost 76064 > 66176, affine count 0, hyperplanes 0
+model 5, core weight 528, L=0 count 32, least cost 79536 > 70528, affine count 0, hyperplanes 0
+model 6, core weight 496, L=0 count 2, least cost 75232 > 66176, affine count 0, hyperplanes 0
+model 6, core weight 528, L=0 count 12, least cost 80112 > 70528, affine count 0, hyperplanes 0
+model 7, core weight 496, L=0 count 4, least cost 76080 > 66176, affine count 0, hyperplanes 0
+model 7, core weight 528, L=0 count 4, least cost 80304 > 70528, affine count 0, hyperplanes 0
+model 8, core weight 496, L=0 count 8, least cost 75424 > 66176, affine count 0, hyperplanes 0
+model 8, core weight 528, L=0 count 12, least cost 80816 > 70528, affine count 0, hyperplanes 0
+model 9, core weight 496, L=0 count 4, least cost 75264 > 66176, affine count 0, hyperplanes 0
+model 9, core weight 528, L=0 count 20, least cost 78224 > 70528, affine count 0, hyperplanes 0
+model 10, core weight 496, L=0 count 2, least cost 75392 > 66176, affine count 0, hyperplanes 0
+model 10, core weight 528, L=0 count 14, least cost 78496 > 70528, affine count 0, hyperplanes 0
+model 11, core weight 496, L=0 count 6, least cost 76448 > 66176, affine count 0, hyperplanes 0
+model 11, core weight 528, L=0 count 12, least cost 79264 > 70528, affine count 0, hyperplanes 0
+model 12, core weight 496, L=0 count 8, least cost 76016 > 66176, affine count 0, hyperplanes 0
+model 12, core weight 528, L=0 count 12, least cost 77184 > 70528, affine count 0, hyperplanes 0
+model 13, core weight 496, L=0 count 4, least cost 75248 > 66176, affine count 0, hyperplanes 0
+model 13, core weight 528, L=0 count 12, least cost 78560 > 70528, affine count 0, hyperplanes 0
+model 14, core weight 496, L=0 count 6, least cost 73488 > 66176, affine count 6, hyperplanes 6138, least excess 832
+model 14, core weight 528, L=0 count 182, least cost 75840 > 70528, affine count 0, hyperplanes 0
+model 15, core weight 496, L=0 count 0, affine count 0, hyperplanes 0
+model 15, core weight 528, L=0 count 32, least cost 76864 > 70528, affine count 0, hyperplanes 0
+model 16, core weight 496, L=0 count 2, least cost 75040 > 66176, affine count 2, hyperplanes 2046, least excess 4224
+model 16, core weight 528, L=0 count 12, least cost 79536 > 70528, affine count 0, hyperplanes 0
+model 232, core weight 496, affine count 2, hyperplanes 2046, least excess 5248
+model 232, core weight 528, affine count 0, hyperplanes 0
+Varying radical, weight 576
+Rank eight, candidates by weight of L and three vector weights [((136, (4, 4, 4)), 420), ((136, (4, 5, 5)), 840)]
+Weight 232 model 1 rank two before peak and spaces checked at ranks four and six 13860 2 3
+Weight 260 model 1 rank two before peak and spaces checked at ranks four and six 42 127 302
+Weight 264 model 1 rank two before peak and spaces checked at ranks four and six 30 47 262
+Weight 268 model 1 rank two before peak and spaces checked at ranks four and six 0 75 232
+Weight 272 model 1 rank two before peak and spaces checked at ranks four and six 0 43 56
+Weight 272 model 2 rank two before peak and spaces checked at ranks four and six 0 63 51
+Weight 272 model 3 rank two before peak and spaces checked at ranks four and six 0 11 47
+Weight 276 model 1 rank two before peak and spaces checked at ranks four and six 4 1 68
+Weight 276 model 2 rank two before peak and spaces checked at ranks four and six 0 0 49
+Weight 280 model 1 rank two before peak and spaces checked at ranks four and six 1 0 0
+Weight 280 model 2 rank two before peak and spaces checked at ranks four and six 2 0 0
+Weight 280 model 3 rank two before peak and spaces checked at ranks four and six 0 0 0
+P <= 108
+N <= 59
+outside H <= 119
+outside N1 <= 47
+(64, 64, 0) E <= 24
+(64, 64, 0) -D <= -234
+(64, 64, 0) D <= 542
+(78, 31, 3) energy <= 1045879
+(78, 49, 1) E <= 15
+(78, 49, 1) -D <= -268
+(78, 49, 1) D <= 482
+(80, 48, 0) E <= 14
+(80, 48, 0) -D <= -296
+(80, 48, 0) D <= 482
+(82, 29, 1) energy <= 1044311
+(88, 36, 4) energy <= 1045607
+(90, 35, 3) energy <= 1044823
+(92, 34, 2) energy <= 1044039
+(94, 33, 1) energy <= 1043255
+(96, 32, 0) energy <= 1042460
+(102, 39, 3) energy <= 1043767
+(104, 20, 4) energy <= 1046633
+(106, 19, 3) energy <= 1045849
+(106, 37, 1) energy <= 1042199
+(120, 4, 4) energy <= 1038569
+B label counts [44 48 72 68] Gram rank four and 43180 flat bounds verified
+light 496 0 496 64 8 16256 22784
+light 496 1 528 50 0 13184 -1
+light 496 126 496 64 20 16256 23424
+light 496 127 496 64 4 16256 20736
+light 528 0 528 72 0 18048 -1
+light 528 1 496 85 2072 21120 23104
+light 528 126 528 72 280 18048 27712
+light 528 127 528 72 40 18048 26320
+0 496 4 cap 113 total 2 late 1104 gap 1600 hist 66:2
+128 496 4 cap 113 total 6 late 0 gap -2368 hist 86:2 94:4
+384 496 4 cap 113 total 8 late 0 gap -4288 hist 94:2 106:6
+896 496 4 cap 113 total 6 late 0 gap -2368 hist 86:2 94:4
+2 496 4 cap 113 total 6 late 0 gap -3232 hist 90:4 98:2
+130 496 4 cap 113 total 8 late 0 gap -5440 hist 98:2 102:2 110:4
+386 496 4 cap 113 total 6 late 0 gap -6240 hist 102:2 106:4
+898 496 4 cap 113 total 8 late 0 gap -5440 hist 98:2 102:2 110:4
+6 496 4 cap 113 total 4 late 0 gap -4416 hist 98:2 102:2
+134 496 4 cap 113 total 8 late 0 gap -5840 hist 102:2 106:2 110:4
+390 496 4 cap 113 total 8 late 0 gap -6624 hist 106:6 110:2
+902 496 4 cap 113 total 8 late 0 gap -5840 hist 102:2 106:2 110:4
+14 496 4 cap 113 total 6 late 0 gap -5344 hist 102:2 106:4
+142 496 4 cap 113 total 8 late 0 gap -6560 hist 106:6 110:2
+398 496 4 cap 113 total 8 late 0 gap -6112 hist 106:6 110:2
+910 496 4 cap 113 total 8 late 0 gap -6560 hist 106:6 110:2
+0 528 4 cap 110 total 1584 late 0 gap 0 hist 110:1584
+128 528 4 cap 110 total 2 late 0 gap -6144 hist 90:2
+384 528 4 cap 110 total 12 late 0 gap 0 hist 110:12
+896 528 4 cap 110 total 2 late 0 gap -6144 hist 90:2
+2 528 4 cap 110 total 2 late 0 gap -5504 hist 86:2
+130 528 4 cap 110 total 10 late 0 gap 0 hist 106:2 110:8
+386 528 4 cap 110 total 6 late 0 gap 0 hist 102:2 110:4
+898 528 4 cap 110 total 10 late 0 gap 0 hist 106:2 110:8
+6 528 4 cap 110 total 16 late 0 gap 0 hist 110:16
+134 528 4 cap 110 total 4 late 0 gap 0 hist 106:4
+390 528 4 cap 110 total 12 late 0 gap 0 hist 110:12
+902 528 4 cap 110 total 4 late 0 gap 0 hist 106:4
+14 528 4 cap 110 total 8 late 0 gap 0 hist 110:8
+142 528 4 cap 110 total 12 late 0 gap 0 hist 110:12
+398 528 4 cap 110 total 12 late 0 gap 0 hist 110:12
+910 528 4 cap 110 total 12 late 0 gap 0 hist 110:12
+528 2 0 weightP 256 min 44 counts 1196 88432 best 19808
+528 6 0 weightP 256 min 38 counts 560 88592 best 19584
+528 31 0 weightP 256 min 38 counts 588 82840 best 20256
+528 62 0 weightP 256 min 30 counts 5756 122776 best 19872
+528 128 0 weightP 256 min 44 counts 1196 88432 best 19808
+528 131 0 weightP 256 min 24 counts 2396 108964 best 19520
+528 142 0 weightP 256 min 32 counts 1418 35866 best 19328
+528 158 0 weightP 256 min 30 counts 2066 39500 best 19616
+528 191 0 weightP 256 min 38 counts 1136 78412 best 19872
+528 384 0 weightP 256 min 46 counts 202 123328 best 20608
+528 391 0 weightP 256 min 30 counts 1482 46364 best 19456
+528 398 0 weightP 256 min 30 counts 1748 34020 best 19328
+528 7 1 weightP 256 min 24 counts 1400 96704 best 19200
+528 14 1 weightP 256 min 32 counts 1784 42172 best 19584
+528 30 1 weightP 256 min 40 counts 552 57112 best 20224
+528 130 1 weightP 256 min 36 counts 1146 76428 best 19456
+528 134 1 weightP 256 min 32 counts 1556 38844 best 19392
+528 143 1 weightP 256 min 30 counts 1592 37780 best 19360
+528 190 1 weightP 256 min 38 counts 1136 78412 best 19872
+528 254 1 weightP 256 min 30 counts 5756 122776 best 19872
+528 385 1 weightP 256 min 32 counts 610 122216 best 20480
+528 386 1 weightP 256 min 32 counts 1736 45048 best 19552
+528 390 1 weightP 256 min 32 counts 1332 24626 best 19392
+Certificates 112 minimum scaled excess 20276
