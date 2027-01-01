@@ -1,5 +1,6 @@
 """Joint comparison of eight parallel sections through their common fourth part, applied to
 the phase records left by check_high656hi.py.  See joint656hi.md.  Needs NumPy 2+.
+Budget steps with a cap on e above 611 are kept, since the candidate list stops there.
 
     python3 check_joint656hi.py WORKDIR [--generate]
 
@@ -7,7 +8,7 @@ WORKDIR must contain joint.so (from joint656hi.cpp) and the files gen*.in and c*
 there by check_high656hi.py.  With --generate the list of remaining records is written next
 to this file.  Without it the stored list is compared with the recomputed one.
 """
-import sys, os, itertools, random
+import sys, os, itertools, random, json
 import ctypes as ct
 from pathlib import Path
 from collections import Counter
@@ -17,7 +18,9 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 IN = HERE / 'high656hi_survivors.txt'
 OUT = HERE / 'joint656hi_survivors.txt'
-CAP = 551                         # the candidate set is complete for costs up to this value
+CERTS = HERE / 'joint656hi.json'
+CAP = 551                         # costs up to which two light sections suffice
+CAPMAX = 611                      # the candidate set of the helper is complete up to this cost
 
 FOUR = [m for m in range(256) if m.bit_count() == 4]
 NUM = {m: i for i, m in enumerate(FOUR)}
@@ -162,10 +165,57 @@ def joint_slow(p, cap, V, VS):
 
 def joint(p, cap=CAP):
     p = np.ascontiguousarray(p, np.int32)
-    assert p.shape == (8,)
+    assert p.shape == (8,) and cap <= CAPMAX
     n = lib.joint(ct.c_void_p(p.ctypes.data), cap, buf, MAXOUT)
     assert n >= 0
     return {tuple(buf[10 * i:10 * i + 10]) for i in range(n)}
+
+
+def jointforms(forms, cap):
+    """The same for eight fourth forms in place of divided squares, all of half-rank three."""
+    f = (ct.c_ulonglong * 16)(*sum([[v & (2 ** 64 - 1), v >> 64] for v in forms], []))
+    n = lib.jointforms(f, cap, buf, MAXOUT)
+    assert n >= 0
+    return {tuple(buf[10 * i:10 * i + 10]) for i in range(n)}
+
+
+def product(*forms):
+    """The product of four linear forms, given by their coefficient masks."""
+    c = Counter()
+    for q in itertools.product(*[[i for i in range(8) if f >> i & 1] for f in forms]):
+        if len(set(q)) == 4:
+            c[sum(1 << a for a in q)] += 1
+    return pack([s for s, k in c.items() if k % 2])
+
+
+def planted(rng):
+    """Cuts built around a known K.  The helper must find K in each of the three families
+    that need sections of weight 24."""
+    def basis():
+        while True:
+            l = [rng.randrange(1, 256) for _ in range(8)]
+            if rank(l) == 8:
+                return l
+    def low(kind):
+        l = basis()
+        if kind == 16:
+            return product(*l[:4])
+        f = product(*l[:4]) ^ product(l[0], l[1], l[4], l[5])
+        if kind == 24:
+            return f
+        if kind == '28a':
+            return f ^ product(l[0], l[1], l[6], l[7])
+        return product(*l[:4]) ^ product(l[0], l[4], l[5], l[6])            # 28b
+    cases = [(575, [16] + [24] * 7, 552), (580, [24] * 8, 576), (590, ['28a'] + [24] * 7, 588),
+             (590, [24, '28b'] + [24] * 6, 588), (605, ['28b', '28a'] + [24] * 6, 600)]
+    for cap, kinds, total in cases:
+        for _ in range(3):
+            K = rng.getrandbits(70)
+            F = [low(k) for k in kinds]
+            floors = tuple(floor_weight(*ranks(f)) for f in F)
+            assert floors == tuple(28 if isinstance(k, str) else k for k in kinds)
+            want = (floor_weight(*ranks(K)),) + floors + (total,)
+            assert want in jointforms([K ^ f for f in F], cap), (cap, kinds)
 
 
 def helper_int(fn, *args):
@@ -212,47 +262,131 @@ def controls():
     # eight equal polars of rank four: K is the volume, or K is zero
     S = joint([polar((1, 2), (3, 4))] * 8)
     assert (16,) + (0,) * 9 in S and (0,) + (16,) * 8 + (384,) in S
-    print("controls: 200787 volumes, ranks, and known answers agree", flush=True)
+    planted(rng)
+    print("controls: 200787 volumes, ranks, known answers, and 15 planted cuts agree", flush=True)
     return V, VS
 
 
-def stage(V, VS):
+def least_even(H, sig, hr, e):
+    """Least inactive even weight compatible with a signature at the cap e.  The even word
+    has fourth part K, so its weight is at least the rank floor sig[0], and it is zero or at
+    least 32 if K=0.  Every odd section must pass the individual comparison with it."""
+    sj = H.sj
+    for a in sj.weights:
+        if a < sig[0] or (sig[0] == 0 and 0 < a < 32):
+            continue
+        total = 0
+        for h, f in zip(hr, sig[1:9]):
+            total += min([cost(h, d) for d in sj.weights if d >= f and sj.possible(h, a, d)] + [10 ** 6])
+        if total <= e:
+            return a
+    return 999
+
+
+def period(n, g, x, r, cap):
+    """A budget step with b below 16 and this cap on e.  Then a=0 and K=0 on every cut, so a
+    section of rank six costs at least 96 and one of rank four at least 48.  On a cut where
+    this leaves less than 36, every section of rank six has weight below 44 and is invariant
+    along its radical.  Returns True if the joined identifications give a period t of the odd
+    word for which the derivative of R has degree at least four, as in check_high640."""
+    import check_high640 as h640
+    six = (r == 3).sum(1)
+    t0 = 96 * six + 48 * (r == 2).sum(1)
+    plain = r.max(1) <= 3
+    if (t0[plain] > cap).any():
+        return True                                   # the cost of some cut exceeds the cap
+    need = plain & (six > 0) & (cap - t0 < 36)
+    if not need.any():
+        return False
+    P, first, edges = h640.join(n, r, x, need)
+    X = np.arange(2048)
+    d, k, *a = map(int, Path('gen' + n + '.in').read_text().split())
+    M = set(a[:k])
+    M ^= {int((1 << int(i)) | (1 << int(j))) for z, (i, j) in enumerate(zip(*np.tril_indices(11, -1))) if g >> z & 1}
+    R = sum(((X & (u | v)) == (u | v)).astype(int) for u, v in itertools.combinations(M, 2)) % 2
+    for t in range(1, 2048):
+        if np.all(P == P[X ^ t]) and max([i.bit_count() for i in h640.anf(R ^ R[X ^ t])] + [0]) >= 4:
+            return True
+    return False
+
+
+def stage(V, VS, stored):
     import check_high656hi as H
     recs = {}
     for line in IN.read_text().splitlines():
         n, g, *steps = line.split()
         recs.setdefault(n, []).append((int(g), [tuple(map(int, s.split(':'))) for s in steps]))
     left = []
+    certs = {}
     slow = [0, 0]                 # cuts compared with an empty and a nonempty answer
+    wide = 0                      # cuts on which the plane test was compared with its omission
+    cnt = Counter()
     for n in sorted(recs):
         d, A, get, top = H.prepare(n)
+        MK = H.masks(n, d)
+        inc = A.sum(0).max()
+        pool = H.Pool(A, stored.get(n, []))
         dead = 0
         stepsleft = 0
-        for number, (g, steps) in enumerate(recs[n]):
+        for g, steps in recs[n]:
             x = get(g)
             r = H.sj.ranks(x)
-            low = [e for b, e in steps if e <= CAP]
+            low = [e for b, e in steps if e <= CAPMAX]
             floor = 0
+            sigs = {}
             if low:
+                E = max(low)      # the candidate list must be complete up to the largest cap
                 for j in np.argsort(-(r == 3).sum(1), kind='stable'):
-                    S = joint(x[j])
-                    if slow[bool(S)] < 3 and len({divsq(int(v)) for v in x[j]}) == 8:
-                        assert S == joint_slow(x[j], CAP, V, VS)      # independent enumeration
-                        slow[bool(S)] += 1
-                    floor = max(floor, min([s[-1] for s in S] + [CAP + 1]))
-                    if floor > max(low):
+                    if min(slow) < 3 and len({divsq(int(v)) for v in x[j]}) == 8:
+                        S = joint(x[j], CAP)
+                        if slow[bool(S)] < 3:
+                            assert S == joint_slow(x[j], CAP, V, VS)      # independent enumeration
+                            slow[bool(S)] += 1
+                    if E >= 576 and wide < 2:
+                        p = np.ascontiguousarray(x[j], np.int32)
+                        lib.unfiltered(ct.c_void_p(p.ctypes.data), 6, 64)   # aborts on a mismatch
+                        wide += 1
+                    sigs[j] = joint(x[j], E)
+                    floor = max(floor, min([s[-1] for s in sigs[j]] + [E + 1]))
+                    if floor > E:
                         break
-            rest = [(b, e) for b, e in steps if e >= floor]
+            cnt['floor'] += sum(e < floor for b, e in steps)
+            rest = []
+            for b, e in steps:
+                if e < floor:
+                    continue
+                if b < 16 and period(n, g, x, r, e):
+                    cnt['period'] += 1
+                    continue
+                if e <= CAPMAX:
+                    # all cuts were visited: combine the floors of the joint comparison
+                    # with those of the earlier tests
+                    assert len(sigs) == len(A)
+                    hr = [tuple(map(int, row)) for row in r]
+                    y = np.array([min([least_even(H, s, hr[j], e) for s in sigs[j] if s[-1] <= e] + [999])
+                                  for j in range(len(A))])
+                    y = np.maximum(y, H.floors(x, r, np.array([e]), H.slopes(d, g, top, MK))[:, 0])
+                    if y.max() > b or y.sum() > b * inc:
+                        cnt['direct'] += 1
+                        continue
+                    if pool.certified(b, y) or (building and pool.solve(b, y)):
+                        cnt['certified'] += 1
+                        continue
+                rest.append((b, e))
             if rest:
                 left.append("%s %d %s" % (n, g, " ".join("%d:%d" % be for be in rest)))
                 stepsleft += len(rest)
             else:
                 dead += 1
+        certs[n] = pool.rows()
         print("Joint", n, "records", len(recs[n]), "excluded", dead, "left", len(recs[n]) - dead,
               "steps left", stepsleft, flush=True)
-    assert slow == [3, 3]
+    assert slow == [3, 3] and wide == 2
     print("cuts compared with the direct enumeration: empty answer", slow[0], "nonempty answer", slow[1])
-    return left
+    print("cuts compared without the plane test", wide)
+    print("steps excluded by the joint floor", cnt['floor'], "by a period", cnt['period'],
+          "by the incidence tests", cnt['direct'], "by a multiplier", cnt['certified'])
+    return left, certs
 
 
 if __name__ == '__main__':
@@ -262,14 +396,17 @@ if __name__ == '__main__':
     MAXOUT = 100000
     buf = (ct.c_int * (10 * MAXOUT))()
     V, VS = controls()
-    left = stage(V, VS)
-    if '--generate' in sys.argv:
+    building = '--generate' in sys.argv
+    stored = {} if building else json.loads(CERTS.read_text())
+    left, certs = stage(V, VS, stored)
+    if building:
         OUT.write_text("".join(s + "\n" for s in left))
+        CERTS.write_text(json.dumps(certs, separators=(',', ':')))
     else:
         assert left == OUT.read_text().splitlines()
+        assert certs == stored                                          # no idle multiplier
     per = Counter(s.split()[0] for s in left)
     print("Records left after the joint comparison", {n: per[n] for n in ('t0', 't1', 't2', 't3')},
           "budget pairs", sum(len(s.split()) - 2 for s in left))
-    for n in ('t0', 't1'):
-        assert per[n] == 0
-    print("The classes t0 and t1 are excluded")
+    if not left:
+        print("The classes t0, t1, t2, and t3 are excluded")

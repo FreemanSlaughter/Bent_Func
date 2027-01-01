@@ -5,6 +5,8 @@
 // and prints representatives in the format of that file.
 // The total CAP292 and the model file can be replaced, see check_form296.cpp.
 // With -DOMIT292=k class k is left out of the list, and the scan must abort.
+// With -DDISCOVER -DCOMPARE292 the classes found without the list are compared with
+// the list at the end: each listed word must be equivalent to exactly one class found.
 // Compile with g++ -std=c++17 -O3 beside sections292.cpp. Keep assertions enabled.
 #ifndef SECTION_LIGHT
 #define SECTION_LIGHT 62
@@ -29,7 +31,7 @@ inline int gamma10(int x){return (__builtin_popcount(x&(x>>1)&341)>>1)&1;}
 #define CAP292 292
 #endif
 const int CAP=CAP292;
-#ifndef DISCOVER
+#if !defined(DISCOVER)||defined(COMPARE292)
 #ifndef MODEL_HEADER292
 #define MODEL_HEADER292 "model292.hpp"
 #endif
@@ -343,7 +345,8 @@ vector<Action> preserves(int sp,int d,int b,Hit W){
   }
   return out;
 }
-long records=0;
+long records=0,streamed=0;
+const int STORE_CUT=100;
 void classify(int split,int d,int b){
  const int sp=AMASK[split];
  static int last=-1;
@@ -366,8 +369,14 @@ void classify(int split,int d,int b){
  if(section_cache::matched(bsign(sp,b,v.front())))return;
  fullscans[split]++;
  cerr<<"full scan "<<section_cache::computed<<": split "<<split<<" d "<<d<<" b "<<b<<" lightest "<<v[0].w<<endl;
- auto W=scan(sp,b,(CAP-2*v[0].w)/2);
- vector<Arr> saved(min(size_t(50000),W.size()));
+ // Sections through weight STORE_CUT are kept in memory. Heavier ones can only be third
+ // sections. They are visited by a second pass of the scan and are not stored.
+ const int full=(CAP-2*v[0].w)/2,stored=min(full,STORE_CUT);
+ auto W=scan(sp,b,stored);
+ assert(stored==full||3*(stored+1)+W[0].w>CAP);       // second sections are stored
+ size_t seconds=0;
+ while(seconds<W.size()&&W[0].w+3*W[seconds].w<=CAP)seconds++;
+ vector<Arr> saved(max(seconds,min(size_t(50000),W.size())));
  Arr large;
  vector<bool> done(W.size());
  auto get=[&](int i)->const Arr&{
@@ -400,21 +409,20 @@ void classify(int split,int d,int b){
      assert(W[t].w==W[j].w);
      if(!donej[t]){donej[t]=1;orb.push_back(z);}
    }
-   for(int k=0;k<(int)W.size()&&W[i].w+W[j].w+2*W[k].w<=CAP;k++){
-    if(W[k].w<W[j].w)continue;
-    mask yz=encode(W[k])^x;
+   auto& X=W[i];auto& Y=W[j];
+   assert(j<(int)saved.size());
+   // Third section Z, with index k in the stored list or k=-1 when it is not stored.
+   auto third=[&](const Hit& Z,int k){
+    mask yz=encode(Z)^x;
     // For the third section, prune only on a strictly smaller image.
-    bool skip=false;
-    for(auto g:Stab)if((*g)(yz)<yz){skip=true;break;}
-    if(skip)continue;
+    for(auto g:Stab)if((*g)(yz)<yz)return;
     kk++;
-    assert(j<(int)saved.size());
-    auto& X=W[i];auto& Y=W[j];auto& Z=W[k];
     int low=Z.w,high=CAP-X.w-Y.w-Z.w;
     int p=(q6|(1<<27))^X.polar()^Y.polar()^Z.polar();
     int u=p&32767, v=u^b, w=u^sp, r=v^sp^q6;
     int a=p>>15&63,c=p>>21&63,h=p>>27;
-    if(mx[u]+mx[v]+mx[w]+mx[r]<256-2*high)continue;
+    if(mx[u]+mx[v]+mx[w]+mx[r]<256-2*high)return;
+    Arr local;const Arr* zs=nullptr;
     for(int l=0;l<64;l++){
      int y=H[u][l],z=H[v][l^a],e=H[w][l^c],f=(h?-1:1)*H[r][l^a^c];
      int z0=0;
@@ -425,7 +433,11 @@ void classify(int split,int d,int b){
         int s=CAP-high+t;
         if(s==CAP){
           int sign=(h?8:0)^(z0&1?10:0)^(z0&2?12:0)^(flip?15:0);
-          candidate(get(i),get(j),get(k),bsign(sp,b,{t,u,l,l^a,l^c,sign}));
+          if(!zs){
+           if(k>=0&&k<(int)saved.size())zs=&get(k);
+           else{local=bsign(sp,b,Z);zs=&local;}
+          }
+          candidate(get(i),get(j),*zs,bsign(sp,b,{t,u,l,l^a,l^c,sign}));
           records++;
         }
        }
@@ -433,9 +445,17 @@ void classify(int split,int d,int b){
        z0++;
      }
     }
+   };
+   for(int k=0;k<(int)W.size()&&X.w+Y.w+2*W[k].w<=CAP;k++){
+    if(W[k].w<Y.w)continue;
+    third(W[k],k);
+   }
+   if(stored<full&&X.w+Y.w+2*(stored+1)<=CAP){
+    streamed++;
+    scanEach(sp,b,(CAP-X.w-Y.w)/2,[&](const Hit& Z){if(Z.w>stored)third(Z,-1);});
    }
   }
-  cerr<<"progress "<<nreps<<" wt "<<W[i].w<<" gens "<<G.size()<<" j "<<jj<<" k "<<kk<<" records "<<records<<endl;
+  cerr<<"progress "<<nreps<<" wt "<<W[i].w<<" gens "<<G.size()<<" j "<<jj<<" k "<<kk<<" records "<<records<<" streamed "<<streamed<<endl;
  }
 }
 void totals(){
@@ -479,7 +499,28 @@ void totals(){
   }
   cout<<(first?"":",")<<"-1},"<<endl;
  }
+#ifdef COMPARE292
+ {
+  assert((int)models.size()-1==NCL292);
+  vector<int> hit(models.size());
+  for(int id=1;id<=NCL292;id++){
+   Word B;
+   for(int x=0;x<1024;x++)B[x]=B292(id,x);
+   Word t=signedTransform(B);
+   int found=0;
+   for(int m:pk[moment(t)]){
+    MatchTen u{t,models[m],{},{},{}};
+    if(u.run()){hit[m]++;found++;}
+   }
+   assert(found==1);
+  }
+  for(int m=1;m<(int)models.size();m++)assert(hit[m]==1);
+  cout<<"The "<<NCL292<<" classes found without the list are the listed ones"<<endl;
+ }
+#endif
 #else
  assert(nreps==EXPECTED_SETS292&&section_cache::computed==EXPECTED_SCANS292);
+ // Every listed class occurs among the records.
+ for(int m=1;m<(int)models.size();m++)assert(tally[m]>0);
 #endif
 }

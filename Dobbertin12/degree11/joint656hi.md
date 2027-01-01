@@ -2,6 +2,8 @@
 
 Continue with the [phase calculations at 656](high656hi.md). They leave 728 phase records of the four disjoint-triples classes. We compare all eight parallel sections of a cut through their common fourth part.
 
+**Status.** Unfinished revision in progress. The helper and checker on disk already extend the candidate list to costs up to 611 and add a period test. The statements and counts in this note, and the recorded transcript, are those of the first version with costs up to 551. The list of remaining records may already be the shorter one of the extension.
+
 **Result.** The classes t0 and t1 are excluded. For t3 six records remain and for t2 there are 128. They are [listed](joint656hi_survivors.txt) and are not excluded here.
 
 | Model | Records | Excluded | Left | Steps left |

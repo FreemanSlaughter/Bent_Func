@@ -259,8 +259,8 @@ void prep(int d){
 }
 // All quadratic corrections of weight at most cut. Here sp is the mask of A,
 // and the four sections ab=00,10,01,11 have pure quadratic parts u, u+b, u+sp, u+b+sp+q6.
-vector<Hit> scan(int sp,int b,int cut){
- vector<Hit> hits;
+// scanEach visits them one at a time and stores nothing.
+template<class Visit> void scanEach(int sp,int b,int cut,Visit visit){
  int best=256-2*cut;
  for(int u=0;u<32768;u++){
    int v=u^b,w=u^sp,r=v^sp^q6;
@@ -272,9 +272,13 @@ vector<Hit> scan(int sp,int b,int cut){
        if(abs(t[0])+abs(t[1])+abs(t[2])+abs(t[3])<best)continue;
        for(int k=0;k<16;k++){
         int z=0;for(int i=0;i<4;i++)z+=k>>i&1?-t[i]:t[i];
-        if(z>=best)hits.push_back({(256-z)/2,u,a,c,e,k});
+        if(z>=best)visit(Hit{(256-z)/2,u,a,c,e,k});
        }
      }
  }
+}
+vector<Hit> scan(int sp,int b,int cut){
+ vector<Hit> hits;
+ scanEach(sp,b,cut,[&](const Hit& h){hits.push_back(h);});
  sort(hits.begin(),hits.end(),[](Hit a,Hit b){return a.w<b.w;});return hits;
 }

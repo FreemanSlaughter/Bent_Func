@@ -53,6 +53,13 @@ At w=580 only the two biased cases of classes A and B remain. At w=584 the fixed
 
 The [framework for every parity rank and type](../degree10/allranks10.md) gives the digit structure, both Parseval defect identities, the complete Fourier bound for the budget, and cost floors in all seventeen cases. It excludes no case beyond the known hyperbolic rank two, and it shows why: in every case some first digit passes all first-digit tests. The [first results for hyperbolic rank four](../degree10/rank4.md) exclude T₀=0 and every first digit of degree at most two on the radical cosets with at most two polar forms.
 
+## Work in progress
+
+The files of two pieces are ahead of the verified statements above. They are recorded as partial results and have not been rerun or read by a second person.
+
+* **Fixed radical at 600.** A [classification at ten-bit weight 300](form300.md) lists 135 classes, and the [uniform test](fixedrad_uniform.md) is being extended to them. If it holds, w=600 is impossible for both biases and the fixed-radical intervals start at 608. Its [script](verify_600f.sh) exists, but the combined transcript is still a placeholder.
+* **Weight 656 in degree nine.** The [joint comparison](joint656hi.md) is being extended to cuts of cost up to 611 with a further test. The statements in that note are those of the first version. The list of remaining records on disk may already be the shorter one.
+
 ## Verification and scope
 
 Run from this directory with GNU C++17, Python 3.10 or later, and NumPy 2 or later. Leave assertions enabled. The command `bash verify_progress648.sh` runs every row of the table in turn, in about half an hour on one core.

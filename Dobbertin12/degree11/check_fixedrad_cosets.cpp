@@ -4,7 +4,9 @@
 // margins. A positive margin excludes the coset at every w>=584, see fixedrad_uniform.md.
 // Compile with g++ -std=c++17 -O3 beside check_aff528.cpp and the model headers.
 // With -DWITH296 the classes of weight 296 in model296.hpp are included,
-// and with -DWITH300 also those of weight 300 in model300.hpp.
+// with -DWITH300 also those of weight 300 in model300.hpp,
+// and with -DWITH304 also those of weight 304 in model304.hpp.
+// The last function checks the arithmetic of the transform bound in fixedrad_uniform.md.
 // Keep assertions enabled.
 #define AFF528_LIBRARY
 #include "check_aff528.cpp" // Scan, basis, wh, f, and the model of weight 264 as ::q, ::B
@@ -14,6 +16,10 @@
 #include "model284.hpp"
 #include "model288.hpp"
 #include "model292.hpp"
+#ifdef WITH304
+#define WITH300
+#include "model304.hpp"
+#endif
 #ifdef WITH300
 #define WITH296
 #include "model300.hpp"
@@ -47,6 +53,9 @@ int q(int x){
 #ifdef WITH300
   case 300:return q300(x);
 #endif
+#ifdef WITH304
+  case 304:return q304(x);
+#endif
  }
  abort();
 }
@@ -67,6 +76,9 @@ int B(int x){
 #endif
 #ifdef WITH300
   case 300:return B300(M.id,x);
+#endif
+#ifdef WITH304
+  case 304:return B304(M.id,x);
 #endif
  }
  abort();
@@ -199,7 +211,8 @@ void run(int weight,int id){
   need=max(need,max(threshold(r.zeroMargin),threshold(r.affMargin)));
   if(np==496){
    // A correction K with h=66 occurs only when K+T*lambda has weight 232 for some affine
-   // lambda. That word is the minimum model, and the coset is a translate of its coset.
+   // lambda. That word lies in a translate of the coset, so the coset itself contains a
+   // word of weight 232, which is the minimum model.
    minimum=r.light>0;
    assert(minimum||weight!=232);
    if(minimum){
@@ -214,7 +227,7 @@ void run(int weight,int id){
    if(minimum)assert(r.aff==0&&r.minh==110);
   }
  }
- if(minimum&&weight!=232)cout<<"coset "<<weight<<"."<<id<<" is a translate of the minimum coset"<<endl;
+ if(minimum&&weight!=232)cout<<"coset "<<weight<<"."<<id<<" contains a word of weight 232"<<endl;
  cout<<"coset "<<weight<<"."<<id<<" is excluded for every core weight from "<<need<<endl;
  // A class of weight beta is excluded at its own weight when the threshold is at most beta.
  if(weight>=292)assert(need<=weight);
@@ -251,6 +264,22 @@ void uniform(){
      <<ceiling(496)<<" at w=584"<<endl;
  assert(cost232<=old&&cost232>ceiling(496));
 }
+// Transform bound: with mu the least weight in the coset, every transform value satisfies
+// |W| <= n'+2h-2mu on a level of n' points, where n' is the weight of the quadratic.
+// Values are 4 modulo 8, so a bound below 28 contradicts Parseval.
+void transformBound(){
+ for(int np:{496,528}){
+  assert(20*20<np&&28*28>np);
+  int hmax292=(ceiling(np)-80*np-1024)/224;      // cap on h at beta=292, L=0
+  for(int mu=304;mu<=340;mu+=4)for(int beta=mu;beta<=340;beta+=4){
+   int cap=hmax292-(beta-292);
+   int floorh=mu+14-np/2;                        // from n'+2h-2mu >= 28
+   bool feasible=floorh<=cap;
+   assert(feasible==(mu+beta<=(np==496?635:659)));
+  }
+ }
+ cout<<"transform bound: L=0 needs mu+beta<=635 for n=496 and mu+beta<=659 for n=528"<<endl;
+}
 int main(){
  int p=0;
  for(int i=1;i<64;i++)if(wt(i)==2){
@@ -274,8 +303,12 @@ int main(){
 #ifdef WITH300
  for(int i=1;i<=NCL300;i++)run(300,i);
 #endif
+#ifdef WITH304
+ for(int i=1;i<=NCL304;i++)run(304,i);
+#endif
  uniform();
- cout<<"classes with a correction of level weight 66, all in translates of the minimum coset:";
+ transformBound();
+ cout<<"classes with a correction of level weight 66, all in the minimum coset:";
  for(auto& t:minimal)cout<<" "<<t<<";";
  cout<<endl<<"classes with threshold above 292:";
  for(auto& t:late)cout<<" "<<t<<";";

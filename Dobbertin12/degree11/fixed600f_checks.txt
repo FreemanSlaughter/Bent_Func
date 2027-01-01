@@ -1,0 +1,5 @@
+Placeholder, 2027-01-01 16:40 UTC. The combined transcript of verify_600f.sh is being recorded
+and will replace this file. So far the certified run at weight 300 (status 0, 135 classes,
+3834579 records, peak memory 805 MB) and the independent Python check have passed with the
+present programs. The regression at 296 and the negative control passed with the versions of
+the programs before the change that stopped storing sections heavier than 100.

@@ -216,6 +216,38 @@ def pool_controls():
 countcached = cache(counts)
 
 
+def slopes(d, g, top, MK):
+    """The projected derivative bound of every cut, zero for a cut that is not coupled."""
+    m = sorted(set(fac(g, d)))
+    # every coupled free direction has a nonzero projected derivative
+    for v in m:
+        ctr = Counter(a | 1 << i for a in top for i in range(d) if v >> i & 1 and not a >> i & 1)
+        assert any(u % 2 for u in ctr.values())
+    Z = {v: rk3(top, d, v) for v in m}
+    M = {v: 112 if a == 6 and t == 0 else 128 if a >= 7 and t == 0 else 96 if a >= 5 else 64
+         for v, (a, t) in Z.items()}
+    return [max([0] + [M[u] for u in row if u in M]) for row in MK]
+
+
+def floors(x, r, e, mu):
+    """Floors for the inactive weight of every cut at the caps e, all below 768."""
+    assert e.max() < 768
+    Y = np.array([E.J(int(t))[e - 144] for t in (9 ** r).sum(1)])
+    for j in np.flatnonzero(np.all(r == 3, 1)):
+        a, h = countcached(tuple(map(int, x[j])))
+        if mu[j]:
+            l = min(24 * k + max(32 * (8 - k), mu[j]) for k in range(h + 1))
+            f = min(224, min(16 * (a - k) + 28 * (8 - a - i) + max(32 * k + 40 * i, mu[j])
+                             for k in range(a + 1) for i in range(9 - a)))
+            Y[j] = np.maximum(Y[j], np.select([e >= 3 * l, e >= 3 * f, e >= 576], [16, 24, 28], default=32))
+        Y[j] = np.maximum(Y[j], np.select([e >= 3 * (256 - 8 * h), e >= 3 * (224 - 12 * a), e >= 576], [16, 24, 28], default=32))
+    for j in np.flatnonzero(np.array(mu) > 0):
+        assert r[j].max() <= 3
+        zc = zero_cost(tuple(sorted(map(int, r[j]))), mu[j])
+        Y[j] = np.maximum(Y[j], np.where(e < 3 * zc, 16, 0))
+    return Y
+
+
 def prove(n, rows):
     d, A, get, top, out, gs = one(n)
     pool = Pool(A, rows)
@@ -230,37 +262,17 @@ def prove(n, rows):
         ok = (e >= lo) & (e <= hi)
         b, e = b[ok], e[ok]
         assert np.all(np.diff(b) >= 0) and np.all(np.diff(e) <= 0)
-        Y = np.array([E.J(int(t))[e - 144] for t in (9 ** r).sum(1)])
         all6 = np.all(r == 3, 1)
-        m = sorted(set(fac(g, d)))
-        # every coupled free direction has a nonzero projected derivative
-        for v in m:
-            ctr = Counter(a | 1 << i for a in top for i in range(d) if v >> i & 1 and not a >> i & 1)
-            assert any(u % 2 for u in ctr.values())
-        Z = {v: rk3(top, d, v) for v in m}
-        M = {v: 112 if a == 6 and t == 0 else 128 if a >= 7 and t == 0 else 96 if a >= 5 else 64
-             for v, (a, t) in Z.items()}
-        mu = [max([0] + [M[u] for u in row if u in M]) for row in MK]
+        mu = slopes(d, g, top, MK)
         coupled = np.array(mu) > 0
         if e.max() >= 768:
             # no inactive point, eight rigid words, and a coupled direction
             assert b[e >= 768].max() < 16 and e.max() < 804 and (coupled & all6).any(), (n, g)
             cnt['high'] += 1
-            b, Y, e = b[e < 768], Y[:, e < 768], e[e < 768]
+            b, e = b[e < 768], e[e < 768]
             if not len(e):
                 continue
-        for j in np.flatnonzero(all6):
-            a, h = countcached(tuple(map(int, x[j])))
-            if mu[j]:
-                l = min(24 * k + max(32 * (8 - k), mu[j]) for k in range(h + 1))
-                f = min(224, min(16 * (a - k) + 28 * (8 - a - i) + max(32 * k + 40 * i, mu[j])
-                                 for k in range(a + 1) for i in range(9 - a)))
-                Y[j] = np.maximum(Y[j], np.select([e >= 3 * l, e >= 3 * f, e >= 576], [16, 24, 28], default=32))
-            Y[j] = np.maximum(Y[j], np.select([e >= 3 * (256 - 8 * h), e >= 3 * (224 - 12 * a), e >= 576], [16, 24, 28], default=32))
-        for j in np.flatnonzero(coupled):
-            assert r[j].max() <= 3
-            zc = zero_cost(tuple(sorted(map(int, r[j]))), mu[j])
-            Y[j] = np.maximum(Y[j], np.where(e < 3 * zc, 16, 0))
+        Y = floors(x, r, e, mu)
         for i in range(len(e)):
             if i + 1 < len(e) and np.array_equal(Y[:, i], Y[:, i + 1]):
                 continue                    # the larger b with the same floors is tested

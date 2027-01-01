@@ -22,73 +22,73 @@ The lighter half R of P cut by b weighs 56. It lies in the lighter hyperplane of
 
 ## Enumeration and certification
 
-With total 296 the first three sections in nondecreasing weight order satisfy w₁≤62, w₁+3w₂≤296 and w₁+w₂+2w₃≤296. The three normal forms give the same 25051 light parameter sets and 16 full scans as at 292, since these do not depend on the total. The scans produce 575173 records including repetitions.
+With total 296 the first three sections in nondecreasing weight order satisfy w₁≤62, w₁+3w₂≤296 and w₁+w₂+2w₃≤296. The three normal forms give the same 25051 light parameter sets and 16 full scans as at 292, since these do not depend on the total. The scans produce 575829 records including repetitions.
 
 The [checker](check_form296.cpp) is [the program at 292](check_form292.cpp) compiled with total 296 and the new list. It asserts that the sixty-one values of Σ(D⁴+D³) are pairwise distinct, and matches every record to a representative by an affine isometry of the dual space verified on all 1024 signed values. By [signed inversion](form10.md) and [the recovery of Q](form276.md) this gives exactly sixty-one classes under arbitrary affine maps.
 
 | Class | Σ(D⁴+D³) | Minimum D | Maximum D | Lightest eight-flat | Records |
 |---:|---:|---:|---:|---:|---:|
-|1|672264192|−100|84|46|2920|
-|2|628125696|−92|68|46|9911|
-|3|500527104|−84|68|46|5786|
-|4|484847616|−76|68|46|16702|
-|5|478064640|−76|68|46|8816|
-|6|584454144|−84|60|46|1875|
-|7|419598336|−76|60|46|9901|
-|8|444542976|−76|68|46|23142|
-|9|448155648|−76|60|46|15114|
-|10|413356032|−76|52|46|26092|
-|11|381898752|−76|60|46|25114|
-|12|421072896|−68|68|46|9110|
-|13|398266368|−68|60|46|7968|
-|14|559091712|−100|60|46|2093|
-|15|372609024|−76|52|46|23256|
-|16|353882112|−68|52|46|45600|
+|1|672264192|−100|84|46|2924|
+|2|628125696|−92|68|46|9880|
+|3|500527104|−84|68|46|5778|
+|4|484847616|−76|68|46|16704|
+|5|478064640|−76|68|46|8830|
+|6|584454144|−84|60|46|1867|
+|7|419598336|−76|60|46|9908|
+|8|444542976|−76|68|46|23156|
+|9|448155648|−76|60|46|15129|
+|10|413356032|−76|52|46|26081|
+|11|381898752|−76|60|46|25092|
+|12|421072896|−68|68|46|9104|
+|13|398266368|−68|60|46|7965|
+|14|559091712|−100|60|46|2097|
+|15|372609024|−76|52|46|23237|
+|16|353882112|−68|52|46|45569|
 |17|328765440|−68|44|46|5008|
 |18|291016704|−60|44|46|6400|
-|19|740315136|−84|76|46|2717|
-|20|605614080|−76|92|46|2871|
-|21|466735104|−76|76|46|15143|
-|22|354865152|−68|76|46|9101|
-|23|380841984|−76|68|46|8064|
-|24|613773312|−84|84|46|5501|
-|25|445771776|−68|84|46|13265|
-|26|636923904|−76|92|46|11718|
-|27|769314816|−84|92|46|6364|
-|28|641249280|−76|100|46|7953|
-|29|497553408|−84|76|46|5937|
-|30|728838144|−76|108|46|2623|
-|31|608735232|−76|92|46|4004|
-|32|297799680|−60|68|46|10897|
-|33|456830976|−76|52|46|10173|
-|34|326258688|−68|68|46|19289|
-|35|344838144|−68|68|46|6885|
-|36|438325248|−76|52|46|9578|
-|37|463638528|−76|52|46|3448|
-|38|637022208|−76|92|46|7084|
-|39|525324288|−68|92|46|2527|
-|40|422252544|−68|44|46|1367|
-|41|675704832|−76|100|46|34861|
-|42|524881920|−68|92|46|6592|
-|43|498143232|−84|76|46|3133|
-|44|608759808|−76|84|46|12723|
-|45|601288704|−84|84|46|3277|
-|46|473370624|−68|76|46|4949|
-|47|867815424|−84|100|46|4427|
-|48|435621888|−68|44|46|2683|
-|49|372903936|−68|60|46|6499|
-|50|718393344|−68|100|46|4467|
-|51|726921216|−76|100|46|18507|
-|52|643411968|−76|92|46|5642|
-|53|893030400|−76|108|46|2706|
-|54|364204032|−68|76|46|16182|
-|55|505417728|−68|92|46|10900|
-|56|508047360|−76|84|46|5882|
-|57|535695360|−84|76|46|1318|
-|58|493154304|−68|84|46|4411|
-|59|363712512|−76|68|46|1422|
-|60|313479168|−68|68|46|7223|
-|61|528003072|−68|92|46|6052|
+|19|740315136|−84|76|46|2710|
+|20|605614080|−76|92|46|2868|
+|21|466735104|−76|76|46|15204|
+|22|354865152|−68|76|46|9116|
+|23|380841984|−76|68|46|8118|
+|24|613773312|−84|84|46|5528|
+|25|445771776|−68|84|46|13290|
+|26|636923904|−76|92|46|11702|
+|27|769314816|−84|92|46|6367|
+|28|641249280|−76|100|46|7986|
+|29|497553408|−84|76|46|5948|
+|30|728838144|−76|108|46|2609|
+|31|608735232|−76|92|46|4014|
+|32|297799680|−60|68|46|10902|
+|33|456830976|−76|52|46|10264|
+|34|326258688|−68|68|46|19284|
+|35|344838144|−68|68|46|6906|
+|36|438325248|−76|52|46|9635|
+|37|463638528|−76|52|46|3467|
+|38|637022208|−76|92|46|7089|
+|39|525324288|−68|92|46|2529|
+|40|422252544|−68|44|46|1374|
+|41|675704832|−76|100|46|34937|
+|42|524881920|−68|92|46|6621|
+|43|498143232|−84|76|46|3160|
+|44|608759808|−76|84|46|12828|
+|45|601288704|−84|84|46|3286|
+|46|473370624|−68|76|46|4977|
+|47|867815424|−84|100|46|4428|
+|48|435621888|−68|44|46|2712|
+|49|372903936|−68|60|46|6496|
+|50|718393344|−68|100|46|4482|
+|51|726921216|−76|100|46|18530|
+|52|643411968|−76|92|46|5650|
+|53|893030400|−76|108|46|2694|
+|54|364204032|−68|76|46|16163|
+|55|505417728|−68|92|46|10934|
+|56|508047360|−76|84|46|5890|
+|57|535695360|−84|76|46|1319|
+|58|493154304|−68|84|46|4413|
+|59|363712512|−76|68|46|1414|
+|60|313479168|−68|68|46|7214|
+|61|528003072|−68|92|46|6042|
 
 The fifth column is the least weight of a nonsingular eight-flat, from the independent check.
 
@@ -100,4 +100,8 @@ From the degree11 directory, with GNU C++17 and assertions enabled:
     python3 check_models292.py model296.hpp 296
     g++ -O3 -march=native -std=c++17 -DOMIT292=61 check_form296.cpp -o /tmp/control296 && /tmp/control296
 
-The first command takes about one minute. The second takes about ten seconds and rebuilds the sixty-one words from the monomial lists, checking the weight, the fourth part, the invariants, the three facts, and a nonsingular eight-flat of weight at most 62. The third is a negative control. It leaves class 61 out of the list and must abort with an unknown invariant. The list was produced by the same program compiled with -DDISCOVER. [The combined script](verify_fixedrad.sh) runs these, with [recorded output](fixedrad_checks.txt).
+The first command takes about one minute and 0.8 GB of memory. It also asserts that every listed class occurs among the records. The second takes about ten seconds and rebuilds the sixty-one words from the monomial lists, checking the weight, the fourth part, the invariants, the three facts, and a nonsingular eight-flat of weight at most 62. The third is a negative control. It leaves class 61 out of the list and must abort with an unknown invariant.
+
+The list was produced by the same program compiled with -DDISCOVER, which reads no model file. Compiled with -DDISCOVER -DCOMPARE292 it searches without the list and then checks that each listed word is equivalent to exactly one class found. [The combined script](verify_fixedrad.sh) runs all of these, with [recorded output](fixedrad_checks.txt).
+
+In the coset of least weight 46 there are 155874097 sections of weight at most 102. The program stores sections through weight 100 only. Heavier ones occur only as third sections beside two copies of the lightest word, and are visited by a second pass of the scan. The order of the search, and with it the record counts and the representatives found by discovery, depends on this choice. The classes do not.

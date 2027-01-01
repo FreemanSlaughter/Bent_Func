@@ -5,67 +5,67 @@ Split 2, candidates 3614
 Parameter sets with a section through 62: 11971 9920 3160
 Covered 25051 parameter sets by 16 section scans
 Section scans started in the three normal forms: 16 0 0
-Class 1, records 2920
-Class 2, records 9911
-Class 3, records 5786
-Class 4, records 16702
-Class 5, records 8816
-Class 6, records 1875
-Class 7, records 9901
-Class 8, records 23142
-Class 9, records 15114
-Class 10, records 26092
-Class 11, records 25114
-Class 12, records 9110
-Class 13, records 7968
-Class 14, records 2093
-Class 15, records 23256
-Class 16, records 45600
+Class 1, records 2924
+Class 2, records 9880
+Class 3, records 5778
+Class 4, records 16704
+Class 5, records 8830
+Class 6, records 1867
+Class 7, records 9908
+Class 8, records 23156
+Class 9, records 15129
+Class 10, records 26081
+Class 11, records 25092
+Class 12, records 9104
+Class 13, records 7965
+Class 14, records 2097
+Class 15, records 23237
+Class 16, records 45569
 Class 17, records 5008
 Class 18, records 6400
-Class 19, records 2717
-Class 20, records 2871
-Class 21, records 15143
-Class 22, records 9101
-Class 23, records 8064
-Class 24, records 5501
-Class 25, records 13265
-Class 26, records 11718
-Class 27, records 6364
-Class 28, records 7953
-Class 29, records 5937
-Class 30, records 2623
-Class 31, records 4004
-Class 32, records 10897
-Class 33, records 10173
-Class 34, records 19289
-Class 35, records 6885
-Class 36, records 9578
-Class 37, records 3448
-Class 38, records 7084
-Class 39, records 2527
-Class 40, records 1367
-Class 41, records 34861
-Class 42, records 6592
-Class 43, records 3133
-Class 44, records 12723
-Class 45, records 3277
-Class 46, records 4949
-Class 47, records 4427
-Class 48, records 2683
-Class 49, records 6499
-Class 50, records 4467
-Class 51, records 18507
-Class 52, records 5642
-Class 53, records 2706
-Class 54, records 16182
-Class 55, records 10900
-Class 56, records 5882
-Class 57, records 1318
-Class 58, records 4411
-Class 59, records 1422
-Class 60, records 7223
-Class 61, records 6052
+Class 19, records 2710
+Class 20, records 2868
+Class 21, records 15204
+Class 22, records 9116
+Class 23, records 8118
+Class 24, records 5528
+Class 25, records 13290
+Class 26, records 11702
+Class 27, records 6367
+Class 28, records 7986
+Class 29, records 5948
+Class 30, records 2609
+Class 31, records 4014
+Class 32, records 10902
+Class 33, records 10264
+Class 34, records 19284
+Class 35, records 6906
+Class 36, records 9635
+Class 37, records 3467
+Class 38, records 7089
+Class 39, records 2529
+Class 40, records 1374
+Class 41, records 34937
+Class 42, records 6621
+Class 43, records 3160
+Class 44, records 12828
+Class 45, records 3286
+Class 46, records 4977
+Class 47, records 4428
+Class 48, records 2712
+Class 49, records 6496
+Class 50, records 4482
+Class 51, records 18530
+Class 52, records 5650
+Class 53, records 2694
+Class 54, records 16163
+Class 55, records 10934
+Class 56, records 5890
+Class 57, records 1319
+Class 58, records 4413
+Class 59, records 1414
+Class 60, records 7214
+Class 61, records 6042
 Independent check of the representatives
 class 1: weight 296, monomials 29, invariant 672264192, D range [-100,84], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
 class 2: weight 296, monomials 29, invariant 628125696, D range [-92,68], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
@@ -129,373 +129,787 @@ class 59: weight 296, monomials 37, invariant 363712512, D range [-76,68], light
 class 60: weight 296, monomials 38, invariant 313479168, D range [-68,68], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
 class 61: weight 296, monomials 45, invariant 528003072, D range [-68,92], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
 61 representatives verified, invariants pairwise distinct
-Discovery without a model file
-Discovery at 296 reproduces the 61 listed representatives
+Discovery without a model file, compared with the list afterwards
+Split 0, candidates 12535
+Split 1, candidates 11584
+Split 2, candidates 3614
+Parameter sets with a section through 62: 11971 9920 3160
+Covered 25051 parameter sets by 16 section scans
+Section scans started in the three normal forms: 16 0 0
+The 61 classes found without the list are the listed ones
 Negative control: the list at 296 without class 61
 Unknown invariant 528003072
-Uniform tests on the cosets of all classes through 296
-coset 232.1, level of weight 496: corrections 2, least h 66, L=0 margin 3264, within the affine limit 2, hyperplanes 4092, affine margin -768
-coset 232.1, level of weight 528: corrections 1584, least h 110, L=0 margin 12624, within the affine limit 0, hyperplanes 0
+Uniform tests on the cosets of all classes through 300
+coset 232.1, quadratic of weight 496: corrections 2, least h 66, L=0 margin 3264, within the affine limit 2, hyperplanes 4092, affine margin -768
+coset 232.1, quadratic of weight 528: corrections 1584, least h 110, L=0 margin 12624, within the affine limit 0, hyperplanes 0
 coset 232.1 is excluded for every core weight from 296
-coset 260.1, level of weight 496: corrections 6, least h 86, L=0 margin 8208, within the affine limit 6, hyperplanes 6138, affine margin 1728
-coset 260.1, level of weight 528: corrections 2, least h 90, L=0 margin 6208, within the affine limit 0, hyperplanes 0
+coset 260.1, quadratic of weight 496: corrections 6, least h 86, L=0 margin 8208, within the affine limit 6, hyperplanes 6138, affine margin 1728
+coset 260.1, quadratic of weight 528: corrections 2, least h 90, L=0 margin 6208, within the affine limit 0, hyperplanes 0
 coset 260.1 is excluded for every core weight from 292
-coset 264.1, level of weight 496: corrections 6, least h 90, L=0 margin 7840, within the affine limit 6, hyperplanes 6138, affine margin 2496
-coset 264.1, level of weight 528: corrections 2, least h 86, L=0 margin 6944, within the affine limit 0, hyperplanes 0
+coset 264.1, quadratic of weight 496: corrections 6, least h 90, L=0 margin 7840, within the affine limit 6, hyperplanes 6138, affine margin 2496
+coset 264.1, quadratic of weight 528: corrections 2, least h 86, L=0 margin 6944, within the affine limit 0, hyperplanes 0
 coset 264.1 is excluded for every core weight from 292
-coset 268.1, level of weight 496: corrections 6, least h 90, L=0 margin 7840, within the affine limit 6, hyperplanes 6138, affine margin 2496
-coset 268.1, level of weight 528: corrections 2, least h 86, L=0 margin 6944, within the affine limit 0, hyperplanes 0
+coset 268.1, quadratic of weight 496: corrections 6, least h 90, L=0 margin 7840, within the affine limit 6, hyperplanes 6138, affine margin 2496
+coset 268.1, quadratic of weight 528: corrections 2, least h 86, L=0 margin 6944, within the affine limit 0, hyperplanes 0
 coset 268.1 is excluded for every core weight from 292
-coset 272.1, level of weight 496: corrections 6, least h 86, L=0 margin 8208, within the affine limit 6, hyperplanes 6138, affine margin 1728
-coset 272.1, level of weight 528: corrections 2, least h 90, L=0 margin 6208, within the affine limit 0, hyperplanes 0
+coset 272.1, quadratic of weight 496: corrections 6, least h 86, L=0 margin 8208, within the affine limit 6, hyperplanes 6138, affine margin 1728
+coset 272.1, quadratic of weight 528: corrections 2, least h 90, L=0 margin 6208, within the affine limit 0, hyperplanes 0
 coset 272.1 is excluded for every core weight from 292
-coset 272.2, level of weight 496: corrections 8, least h 94, L=0 margin 9312, within the affine limit 2, hyperplanes 2046, affine margin 4032
-coset 272.2, level of weight 528: corrections 12, least h 110, L=0 margin 11776, within the affine limit 0, hyperplanes 0
+coset 272.2, quadratic of weight 496: corrections 8, least h 94, L=0 margin 9312, within the affine limit 2, hyperplanes 2046, affine margin 4032
+coset 272.2, quadratic of weight 528: corrections 12, least h 110, L=0 margin 11776, within the affine limit 0, hyperplanes 0
 coset 272.2 is excluded for every core weight from 292
-coset 272.3, level of weight 496: corrections 6, least h 94, L=0 margin 8464, within the affine limit 6, hyperplanes 6138, affine margin 4320
-coset 272.3, level of weight 528: corrections 2, least h 82, L=0 margin 6272, within the affine limit 2, hyperplanes 2046, affine margin 5824
+coset 272.3, quadratic of weight 496: corrections 6, least h 94, L=0 margin 8464, within the affine limit 6, hyperplanes 6138, affine margin 4320
+coset 272.3, quadratic of weight 528: corrections 2, least h 82, L=0 margin 6272, within the affine limit 2, hyperplanes 2046, affine margin 5824
 coset 272.3 is excluded for every core weight from 292
-coset 276.1, level of weight 496: corrections 4, least h 98, L=0 margin 9744, within the affine limit 2, hyperplanes 2046, affine margin 4352
-coset 276.1, level of weight 528: corrections 18, least h 106, L=0 margin 11216, within the affine limit 0, hyperplanes 0
+coset 276.1, quadratic of weight 496: corrections 4, least h 98, L=0 margin 9744, within the affine limit 2, hyperplanes 2046, affine margin 4352
+coset 276.1, quadratic of weight 528: corrections 18, least h 106, L=0 margin 11216, within the affine limit 0, hyperplanes 0
 coset 276.1 is excluded for every core weight from 292
-coset 276.2, level of weight 496: corrections 6, least h 94, L=0 margin 8464, within the affine limit 6, hyperplanes 6138, affine margin 4320
-coset 276.2, level of weight 528: corrections 2, least h 82, L=0 margin 6272, within the affine limit 2, hyperplanes 2046, affine margin 5824
+coset 276.2, quadratic of weight 496: corrections 6, least h 94, L=0 margin 8464, within the affine limit 6, hyperplanes 6138, affine margin 4320
+coset 276.2, quadratic of weight 528: corrections 2, least h 82, L=0 margin 6272, within the affine limit 2, hyperplanes 2046, affine margin 5824
 coset 276.2 is excluded for every core weight from 292
-coset 280.1, level of weight 496: corrections 6, least h 102, L=0 margin 9664, within the affine limit 0, hyperplanes 0
-coset 280.1, level of weight 528: corrections 8, least h 110, L=0 margin 10496, within the affine limit 0, hyperplanes 0
+coset 280.1, quadratic of weight 496: corrections 6, least h 102, L=0 margin 9664, within the affine limit 0, hyperplanes 0
+coset 280.1, quadratic of weight 528: corrections 8, least h 110, L=0 margin 10496, within the affine limit 0, hyperplanes 0
 coset 280.1 is excluded for every core weight from 292
-coset 280.2, level of weight 496: corrections 4, least h 98, L=0 margin 7872, within the affine limit 2, hyperplanes 2046, affine margin 4352
-coset 280.2, level of weight 528: corrections 16, least h 110, L=0 margin 11456, within the affine limit 0, hyperplanes 0
+coset 280.2, quadratic of weight 496: corrections 4, least h 98, L=0 margin 7872, within the affine limit 2, hyperplanes 2046, affine margin 4352
+coset 280.2, quadratic of weight 528: corrections 16, least h 110, L=0 margin 11456, within the affine limit 0, hyperplanes 0
 coset 280.2 is excluded for every core weight from 292
-coset 280.3, level of weight 496: corrections 6, least h 90, L=0 margin 7840, within the affine limit 6, hyperplanes 6138, affine margin 2496
-coset 280.3, level of weight 528: corrections 2, least h 86, L=0 margin 6944, within the affine limit 0, hyperplanes 0
+coset 280.3, quadratic of weight 496: corrections 6, least h 90, L=0 margin 7840, within the affine limit 6, hyperplanes 6138, affine margin 2496
+coset 280.3, quadratic of weight 528: corrections 2, least h 86, L=0 margin 6944, within the affine limit 0, hyperplanes 0
 coset 280.3 is excluded for every core weight from 292
-coset 284.1, level of weight 496: corrections 6, least h 102, L=0 margin 10368, within the affine limit 0, hyperplanes 0
-coset 284.1, level of weight 528: corrections 8, least h 102, L=0 margin 8144, within the affine limit 0, hyperplanes 0
+coset 284.1, quadratic of weight 496: corrections 6, least h 102, L=0 margin 10368, within the affine limit 0, hyperplanes 0
+coset 284.1, quadratic of weight 528: corrections 8, least h 102, L=0 margin 8144, within the affine limit 0, hyperplanes 0
 coset 284.1 is excluded for every core weight from 292
-coset 284.2, level of weight 496: corrections 4, least h 102, L=0 margin 9376, within the affine limit 0, hyperplanes 0
-coset 284.2, level of weight 528: corrections 12, least h 106, L=0 margin 8944, within the affine limit 0, hyperplanes 0
+coset 284.2, quadratic of weight 496: corrections 4, least h 102, L=0 margin 9376, within the affine limit 0, hyperplanes 0
+coset 284.2, quadratic of weight 528: corrections 12, least h 106, L=0 margin 8944, within the affine limit 0, hyperplanes 0
 coset 284.2 is excluded for every core weight from 292
-coset 284.3, level of weight 496: corrections 4, least h 98, L=0 margin 9744, within the affine limit 2, hyperplanes 2046, affine margin 4352
-coset 284.3, level of weight 528: corrections 18, least h 106, L=0 margin 11216, within the affine limit 0, hyperplanes 0
+coset 284.3, quadratic of weight 496: corrections 4, least h 98, L=0 margin 9744, within the affine limit 2, hyperplanes 2046, affine margin 4352
+coset 284.3, quadratic of weight 528: corrections 18, least h 106, L=0 margin 11216, within the affine limit 0, hyperplanes 0
 coset 284.3 is excluded for every core weight from 292
-coset 284.4, level of weight 496: corrections 6, least h 106, L=0 margin 10784, within the affine limit 0, hyperplanes 0
-coset 284.4, level of weight 528: corrections 12, least h 110, L=0 margin 11168, within the affine limit 0, hyperplanes 0
+coset 284.4, quadratic of weight 496: corrections 6, least h 106, L=0 margin 10784, within the affine limit 0, hyperplanes 0
+coset 284.4, quadratic of weight 528: corrections 12, least h 110, L=0 margin 11168, within the affine limit 0, hyperplanes 0
 coset 284.4 is excluded for every core weight from 292
-coset 284.5, level of weight 496: corrections 2, least h 106, L=0 margin 10592, within the affine limit 0, hyperplanes 0
-coset 284.5, level of weight 528: corrections 10, least h 106, L=0 margin 10160, within the affine limit 0, hyperplanes 0
+coset 284.5, quadratic of weight 496: corrections 2, least h 106, L=0 margin 10592, within the affine limit 0, hyperplanes 0
+coset 284.5, quadratic of weight 528: corrections 10, least h 106, L=0 margin 10160, within the affine limit 0, hyperplanes 0
 coset 284.5 is excluded for every core weight from 292
-coset 288.1, level of weight 496: corrections 6, least h 102, L=0 margin 10368, within the affine limit 0, hyperplanes 0
-coset 288.1, level of weight 528: corrections 8, least h 102, L=0 margin 8144, within the affine limit 0, hyperplanes 0
+coset 288.1, quadratic of weight 496: corrections 6, least h 102, L=0 margin 10368, within the affine limit 0, hyperplanes 0
+coset 288.1, quadratic of weight 528: corrections 8, least h 102, L=0 margin 8144, within the affine limit 0, hyperplanes 0
 coset 288.1 is excluded for every core weight from 292
-coset 288.2, level of weight 496: corrections 4, least h 102, L=0 margin 9376, within the affine limit 0, hyperplanes 0
-coset 288.2, level of weight 528: corrections 12, least h 106, L=0 margin 8944, within the affine limit 0, hyperplanes 0
+coset 288.2, quadratic of weight 496: corrections 4, least h 102, L=0 margin 9376, within the affine limit 0, hyperplanes 0
+coset 288.2, quadratic of weight 528: corrections 12, least h 106, L=0 margin 8944, within the affine limit 0, hyperplanes 0
 coset 288.2 is excluded for every core weight from 292
-coset 288.3, level of weight 496: corrections 6, least h 106, L=0 margin 9888, within the affine limit 0, hyperplanes 0
-coset 288.3, level of weight 528: corrections 12, least h 110, L=0 margin 9760, within the affine limit 0, hyperplanes 0
+coset 288.3, quadratic of weight 496: corrections 6, least h 106, L=0 margin 9888, within the affine limit 0, hyperplanes 0
+coset 288.3, quadratic of weight 528: corrections 12, least h 110, L=0 margin 9760, within the affine limit 0, hyperplanes 0
 coset 288.3 is excluded for every core weight from 292
-coset 288.4, level of weight 496: corrections 8, least h 94, L=0 margin 9312, within the affine limit 2, hyperplanes 2046, affine margin 4032
-coset 288.4, level of weight 528: corrections 12, least h 110, L=0 margin 11776, within the affine limit 0, hyperplanes 0
+coset 288.4, quadratic of weight 496: corrections 8, least h 94, L=0 margin 9312, within the affine limit 2, hyperplanes 2046, affine margin 4032
+coset 288.4, quadratic of weight 528: corrections 12, least h 110, L=0 margin 11776, within the affine limit 0, hyperplanes 0
 coset 288.4 is excluded for every core weight from 292
-coset 288.5, level of weight 496: corrections 2, least h 106, L=0 margin 10784, within the affine limit 0, hyperplanes 0
-coset 288.5, level of weight 528: corrections 2, least h 106, L=0 margin 9904, within the affine limit 0, hyperplanes 0
+coset 288.5, quadratic of weight 496: corrections 2, least h 106, L=0 margin 10784, within the affine limit 0, hyperplanes 0
+coset 288.5, quadratic of weight 528: corrections 2, least h 106, L=0 margin 9904, within the affine limit 0, hyperplanes 0
 coset 288.5 is excluded for every core weight from 292
-coset 288.6, level of weight 496: corrections 2, least h 106, L=0 margin 9952, within the affine limit 0, hyperplanes 0
-coset 288.6, level of weight 528: corrections 4, least h 114, L=0 margin 10480, within the affine limit 0, hyperplanes 0
+coset 288.6, quadratic of weight 496: corrections 2, least h 106, L=0 margin 9952, within the affine limit 0, hyperplanes 0
+coset 288.6, quadratic of weight 528: corrections 4, least h 114, L=0 margin 10480, within the affine limit 0, hyperplanes 0
 coset 288.6 is excluded for every core weight from 292
-coset 288.7, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 288.7, level of weight 528: corrections 2, least h 114, L=0 margin 10672, within the affine limit 0, hyperplanes 0
+coset 288.7, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 288.7, quadratic of weight 528: corrections 2, least h 114, L=0 margin 10672, within the affine limit 0, hyperplanes 0
 coset 288.7 is excluded for every core weight from 292
-coset 288.8, level of weight 496: corrections 6, least h 106, L=0 margin 10144, within the affine limit 0, hyperplanes 0
-coset 288.8, level of weight 528: corrections 12, least h 110, L=0 margin 11184, within the affine limit 0, hyperplanes 0
+coset 288.8, quadratic of weight 496: corrections 6, least h 106, L=0 margin 10144, within the affine limit 0, hyperplanes 0
+coset 288.8, quadratic of weight 528: corrections 12, least h 110, L=0 margin 11184, within the affine limit 0, hyperplanes 0
 coset 288.8 is excluded for every core weight from 292
-coset 288.9, level of weight 496: corrections 2, least h 106, L=0 margin 9984, within the affine limit 0, hyperplanes 0
-coset 288.9, level of weight 528: corrections 8, least h 102, L=0 margin 8592, within the affine limit 0, hyperplanes 0
+coset 288.9, quadratic of weight 496: corrections 2, least h 106, L=0 margin 9984, within the affine limit 0, hyperplanes 0
+coset 288.9, quadratic of weight 528: corrections 8, least h 102, L=0 margin 8592, within the affine limit 0, hyperplanes 0
 coset 288.9 is excluded for every core weight from 292
-coset 288.10, level of weight 496: corrections 2, least h 106, L=0 margin 10112, within the affine limit 0, hyperplanes 0
-coset 288.10, level of weight 528: corrections 10, least h 98, L=0 margin 8864, within the affine limit 0, hyperplanes 0
+coset 288.10, quadratic of weight 496: corrections 2, least h 106, L=0 margin 10112, within the affine limit 0, hyperplanes 0
+coset 288.10, quadratic of weight 528: corrections 10, least h 98, L=0 margin 8864, within the affine limit 0, hyperplanes 0
 coset 288.10 is excluded for every core weight from 292
-coset 288.11, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 288.11, level of weight 528: corrections 12, least h 102, L=0 margin 9632, within the affine limit 0, hyperplanes 0
+coset 288.11, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 288.11, quadratic of weight 528: corrections 12, least h 102, L=0 margin 9632, within the affine limit 0, hyperplanes 0
 coset 288.11 is excluded for every core weight from 292
-coset 288.12, level of weight 496: corrections 2, least h 106, L=0 margin 10864, within the affine limit 0, hyperplanes 0
-coset 288.12, level of weight 528: corrections 10, least h 98, L=0 margin 7552, within the affine limit 0, hyperplanes 0
+coset 288.12, quadratic of weight 496: corrections 2, least h 106, L=0 margin 10864, within the affine limit 0, hyperplanes 0
+coset 288.12, quadratic of weight 528: corrections 10, least h 98, L=0 margin 7552, within the affine limit 0, hyperplanes 0
 coset 288.12 is excluded for every core weight from 292
-coset 288.13, level of weight 496: corrections 2, least h 106, L=0 margin 9968, within the affine limit 0, hyperplanes 0
-coset 288.13, level of weight 528: corrections 10, least h 102, L=0 margin 8928, within the affine limit 0, hyperplanes 0
+coset 288.13, quadratic of weight 496: corrections 2, least h 106, L=0 margin 9968, within the affine limit 0, hyperplanes 0
+coset 288.13, quadratic of weight 528: corrections 10, least h 102, L=0 margin 8928, within the affine limit 0, hyperplanes 0
 coset 288.13 is excluded for every core weight from 292
-coset 288.14, level of weight 496: corrections 6, least h 86, L=0 margin 8208, within the affine limit 6, hyperplanes 6138, affine margin 1728
-coset 288.14, level of weight 528: corrections 2, least h 90, L=0 margin 6208, within the affine limit 0, hyperplanes 0
+coset 288.14, quadratic of weight 496: corrections 6, least h 86, L=0 margin 8208, within the affine limit 6, hyperplanes 6138, affine margin 1728
+coset 288.14, quadratic of weight 528: corrections 2, least h 90, L=0 margin 6208, within the affine limit 0, hyperplanes 0
 coset 288.14 is excluded for every core weight from 292
-coset 288.15, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 288.15, level of weight 528: corrections 2, least h 90, L=0 margin 7232, within the affine limit 0, hyperplanes 0
+coset 288.15, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 288.15, quadratic of weight 528: corrections 2, least h 90, L=0 margin 7232, within the affine limit 0, hyperplanes 0
 coset 288.15 is excluded for every core weight from 292
-coset 288.16, level of weight 496: corrections 2, least h 102, L=0 margin 9760, within the affine limit 0, hyperplanes 0
-coset 288.16, level of weight 528: corrections 4, least h 102, L=0 margin 9904, within the affine limit 0, hyperplanes 0
+coset 288.16, quadratic of weight 496: corrections 2, least h 102, L=0 margin 9760, within the affine limit 0, hyperplanes 0
+coset 288.16, quadratic of weight 528: corrections 4, least h 102, L=0 margin 9904, within the affine limit 0, hyperplanes 0
 coset 288.16 is excluded for every core weight from 292
-coset 292.1, level of weight 496: corrections 6, least h 102, L=0 margin 9664, within the affine limit 0, hyperplanes 0
-coset 292.1, level of weight 528: corrections 8, least h 110, L=0 margin 10496, within the affine limit 0, hyperplanes 0
+coset 292.1, quadratic of weight 496: corrections 6, least h 102, L=0 margin 9664, within the affine limit 0, hyperplanes 0
+coset 292.1, quadratic of weight 528: corrections 8, least h 110, L=0 margin 10496, within the affine limit 0, hyperplanes 0
 coset 292.1 is excluded for every core weight from 292
-coset 292.2, level of weight 496: corrections 6, least h 106, L=0 margin 9888, within the affine limit 0, hyperplanes 0
-coset 292.2, level of weight 528: corrections 12, least h 110, L=0 margin 9760, within the affine limit 0, hyperplanes 0
+coset 292.2, quadratic of weight 496: corrections 6, least h 106, L=0 margin 9888, within the affine limit 0, hyperplanes 0
+coset 292.2, quadratic of weight 528: corrections 12, least h 110, L=0 margin 9760, within the affine limit 0, hyperplanes 0
 coset 292.2 is excluded for every core weight from 292
-coset 292.3, level of weight 496: corrections 4, least h 102, L=0 margin 9376, within the affine limit 0, hyperplanes 0
-coset 292.3, level of weight 528: corrections 12, least h 106, L=0 margin 8944, within the affine limit 0, hyperplanes 0
+coset 292.3, quadratic of weight 496: corrections 4, least h 102, L=0 margin 9376, within the affine limit 0, hyperplanes 0
+coset 292.3, quadratic of weight 528: corrections 12, least h 106, L=0 margin 8944, within the affine limit 0, hyperplanes 0
 coset 292.3 is excluded for every core weight from 292
-coset 292.4, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 292.4, level of weight 528: corrections 2, least h 114, L=0 margin 9696, within the affine limit 0, hyperplanes 0
+coset 292.4, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 292.4, quadratic of weight 528: corrections 2, least h 114, L=0 margin 9696, within the affine limit 0, hyperplanes 0
 coset 292.4 is excluded for every core weight from 292
-coset 292.5, level of weight 496: corrections 2, least h 106, L=0 margin 9552, within the affine limit 0, hyperplanes 0
-coset 292.5, level of weight 528: corrections 2, least h 114, L=0 margin 9808, within the affine limit 0, hyperplanes 0
+coset 292.5, quadratic of weight 496: corrections 2, least h 106, L=0 margin 9552, within the affine limit 0, hyperplanes 0
+coset 292.5, quadratic of weight 528: corrections 2, least h 114, L=0 margin 9808, within the affine limit 0, hyperplanes 0
 coset 292.5 is excluded for every core weight from 292
-coset 292.6, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 292.6, level of weight 528: corrections 4, least h 110, L=0 margin 7744, within the affine limit 0, hyperplanes 0
+coset 292.6, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 292.6, quadratic of weight 528: corrections 4, least h 110, L=0 margin 7744, within the affine limit 0, hyperplanes 0
 coset 292.6 is excluded for every core weight from 292
-coset 292.7, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 292.7, level of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 292.7, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 292.7, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
 coset 292.7 is excluded for every core weight from 292
-coset 292.8, level of weight 496: corrections 6, least h 106, L=0 margin 10784, within the affine limit 0, hyperplanes 0
-coset 292.8, level of weight 528: corrections 12, least h 110, L=0 margin 11168, within the affine limit 0, hyperplanes 0
+coset 292.8, quadratic of weight 496: corrections 6, least h 106, L=0 margin 10784, within the affine limit 0, hyperplanes 0
+coset 292.8, quadratic of weight 528: corrections 12, least h 110, L=0 margin 11168, within the affine limit 0, hyperplanes 0
 coset 292.8 is excluded for every core weight from 292
-coset 292.9, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 292.9, level of weight 528: corrections 8, least h 110, L=0 margin 9792, within the affine limit 0, hyperplanes 0
+coset 292.9, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 292.9, quadratic of weight 528: corrections 8, least h 110, L=0 margin 9792, within the affine limit 0, hyperplanes 0
 coset 292.9 is excluded for every core weight from 292
-coset 292.10, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 292.10, level of weight 528: corrections 4, least h 114, L=0 margin 10960, within the affine limit 0, hyperplanes 0
+coset 292.10, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 292.10, quadratic of weight 528: corrections 4, least h 114, L=0 margin 10960, within the affine limit 0, hyperplanes 0
 coset 292.10 is excluded for every core weight from 292
-coset 292.11, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 292.11, level of weight 528: corrections 12, least h 102, L=0 margin 8560, within the affine limit 0, hyperplanes 0
+coset 292.11, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 292.11, quadratic of weight 528: corrections 12, least h 102, L=0 margin 8560, within the affine limit 0, hyperplanes 0
 coset 292.11 is excluded for every core weight from 292
-coset 292.12, level of weight 496: corrections 2, least h 106, L=0 margin 9920, within the affine limit 0, hyperplanes 0
-coset 292.12, level of weight 528: corrections 8, least h 102, L=0 margin 9120, within the affine limit 0, hyperplanes 0
+coset 292.12, quadratic of weight 496: corrections 2, least h 106, L=0 margin 9920, within the affine limit 0, hyperplanes 0
+coset 292.12, quadratic of weight 528: corrections 8, least h 102, L=0 margin 9120, within the affine limit 0, hyperplanes 0
 coset 292.12 is excluded for every core weight from 292
-coset 292.13, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 292.13, level of weight 528: corrections 12, least h 98, L=0 margin 7616, within the affine limit 0, hyperplanes 0
+coset 292.13, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 292.13, quadratic of weight 528: corrections 12, least h 98, L=0 margin 7616, within the affine limit 0, hyperplanes 0
 coset 292.13 is excluded for every core weight from 292
-coset 292.14, level of weight 496: corrections 2, least h 106, L=0 margin 9472, within the affine limit 0, hyperplanes 0
-coset 292.14, level of weight 528: corrections 8, least h 98, L=0 margin 9088, within the affine limit 0, hyperplanes 0
+coset 292.14, quadratic of weight 496: corrections 2, least h 106, L=0 margin 9472, within the affine limit 0, hyperplanes 0
+coset 292.14, quadratic of weight 528: corrections 8, least h 98, L=0 margin 9088, within the affine limit 0, hyperplanes 0
 coset 292.14 is excluded for every core weight from 292
-coset 292.15, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 292.15, level of weight 528: corrections 12, least h 106, L=0 margin 9376, within the affine limit 0, hyperplanes 0
+coset 292.15, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 292.15, quadratic of weight 528: corrections 12, least h 106, L=0 margin 9376, within the affine limit 0, hyperplanes 0
 coset 292.15 is excluded for every core weight from 292
-coset 292.16, level of weight 496: corrections 2, least h 106, L=0 margin 10864, within the affine limit 0, hyperplanes 0
-coset 292.16, level of weight 528: corrections 10, least h 98, L=0 margin 7552, within the affine limit 0, hyperplanes 0
+coset 292.16, quadratic of weight 496: corrections 2, least h 106, L=0 margin 10864, within the affine limit 0, hyperplanes 0
+coset 292.16, quadratic of weight 528: corrections 10, least h 98, L=0 margin 7552, within the affine limit 0, hyperplanes 0
 coset 292.16 is excluded for every core weight from 292
-coset 292.17, level of weight 496: corrections 2, least h 106, L=0 margin 9968, within the affine limit 0, hyperplanes 0
-coset 292.17, level of weight 528: corrections 10, least h 102, L=0 margin 8928, within the affine limit 0, hyperplanes 0
+coset 292.17, quadratic of weight 496: corrections 2, least h 106, L=0 margin 9968, within the affine limit 0, hyperplanes 0
+coset 292.17, quadratic of weight 528: corrections 10, least h 102, L=0 margin 8928, within the affine limit 0, hyperplanes 0
 coset 292.17 is excluded for every core weight from 292
-coset 292.18, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 292.18, level of weight 528: corrections 10, least h 94, L=0 margin 6560, within the affine limit 0, hyperplanes 0
+coset 292.18, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 292.18, quadratic of weight 528: corrections 10, least h 94, L=0 margin 6560, within the affine limit 0, hyperplanes 0
 coset 292.18 is excluded for every core weight from 292
-coset 292.19, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 292.19, level of weight 528: corrections 12, least h 102, L=0 margin 9632, within the affine limit 0, hyperplanes 0
+coset 292.19, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 292.19, quadratic of weight 528: corrections 12, least h 102, L=0 margin 9632, within the affine limit 0, hyperplanes 0
 coset 292.19 is excluded for every core weight from 292
-coset 292.20, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 292.20, level of weight 528: corrections 10, least h 94, L=0 margin 8272, within the affine limit 0, hyperplanes 0
+coset 292.20, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 292.20, quadratic of weight 528: corrections 10, least h 94, L=0 margin 8272, within the affine limit 0, hyperplanes 0
 coset 292.20 is excluded for every core weight from 292
-coset 292.21, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 292.21, level of weight 528: corrections 10, least h 94, L=0 margin 8272, within the affine limit 0, hyperplanes 0
+coset 292.21, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 292.21, quadratic of weight 528: corrections 10, least h 94, L=0 margin 8272, within the affine limit 0, hyperplanes 0
 coset 292.21 is excluded for every core weight from 292
-coset 292.22, level of weight 496: corrections 2, least h 106, L=0 margin 10608, within the affine limit 0, hyperplanes 0
-coset 292.22, level of weight 528: corrections 8, least h 98, L=0 margin 8848, within the affine limit 0, hyperplanes 0
+coset 292.22, quadratic of weight 496: corrections 2, least h 106, L=0 margin 10608, within the affine limit 0, hyperplanes 0
+coset 292.22, quadratic of weight 528: corrections 8, least h 98, L=0 margin 8848, within the affine limit 0, hyperplanes 0
 coset 292.22 is excluded for every core weight from 292
-coset 292.23, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 292.23, level of weight 528: corrections 8, least h 94, L=0 margin 7104, within the affine limit 0, hyperplanes 0
+coset 292.23, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 292.23, quadratic of weight 528: corrections 8, least h 94, L=0 margin 7104, within the affine limit 0, hyperplanes 0
 coset 292.23 is excluded for every core weight from 292
-coset 292.24, level of weight 496: corrections 2, least h 102, L=0 margin 9760, within the affine limit 0, hyperplanes 0
-coset 292.24, level of weight 528: corrections 4, least h 102, L=0 margin 9904, within the affine limit 0, hyperplanes 0
+coset 292.24, quadratic of weight 496: corrections 2, least h 102, L=0 margin 9760, within the affine limit 0, hyperplanes 0
+coset 292.24, quadratic of weight 528: corrections 4, least h 102, L=0 margin 9904, within the affine limit 0, hyperplanes 0
 coset 292.24 is excluded for every core weight from 292
-coset 292.25, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 292.25, level of weight 528: corrections 6, least h 114, L=0 margin 10144, within the affine limit 0, hyperplanes 0
+coset 292.25, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 292.25, quadratic of weight 528: corrections 6, least h 114, L=0 margin 10144, within the affine limit 0, hyperplanes 0
 coset 292.25 is excluded for every core weight from 292
-coset 292.26, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 292.26, level of weight 528: corrections 2, least h 90, L=0 margin 7120, within the affine limit 0, hyperplanes 0
+coset 292.26, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 292.26, quadratic of weight 528: corrections 2, least h 90, L=0 margin 7120, within the affine limit 0, hyperplanes 0
 coset 292.26 is excluded for every core weight from 292
-coset 296.1, level of weight 496: corrections 4, least h 98, L=0 margin 9744, within the affine limit 2, hyperplanes 2046, affine margin 4352
-coset 296.1, level of weight 528: corrections 18, least h 106, L=0 margin 11216, within the affine limit 0, hyperplanes 0
+coset 296.1, quadratic of weight 496: corrections 4, least h 98, L=0 margin 9744, within the affine limit 2, hyperplanes 2046, affine margin 4352
+coset 296.1, quadratic of weight 528: corrections 18, least h 106, L=0 margin 11216, within the affine limit 0, hyperplanes 0
 coset 296.1 is excluded for every core weight from 292
-coset 296.2, level of weight 496: corrections 4, least h 102, L=0 margin 9376, within the affine limit 0, hyperplanes 0
-coset 296.2, level of weight 528: corrections 12, least h 106, L=0 margin 8944, within the affine limit 0, hyperplanes 0
+coset 296.2, quadratic of weight 496: corrections 4, least h 102, L=0 margin 9376, within the affine limit 0, hyperplanes 0
+coset 296.2, quadratic of weight 528: corrections 12, least h 106, L=0 margin 8944, within the affine limit 0, hyperplanes 0
 coset 296.2 is excluded for every core weight from 292
-coset 296.3, level of weight 496: corrections 2, least h 106, L=0 margin 9552, within the affine limit 0, hyperplanes 0
-coset 296.3, level of weight 528: corrections 2, least h 114, L=0 margin 9808, within the affine limit 0, hyperplanes 0
+coset 296.3, quadratic of weight 496: corrections 2, least h 106, L=0 margin 9552, within the affine limit 0, hyperplanes 0
+coset 296.3, quadratic of weight 528: corrections 2, least h 114, L=0 margin 9808, within the affine limit 0, hyperplanes 0
 coset 296.3 is excluded for every core weight from 292
-coset 296.4, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.4, level of weight 528: corrections 2, least h 114, L=0 margin 9696, within the affine limit 0, hyperplanes 0
+coset 296.4, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.4, quadratic of weight 528: corrections 2, least h 114, L=0 margin 9696, within the affine limit 0, hyperplanes 0
 coset 296.4 is excluded for every core weight from 292
-coset 296.5, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.5, level of weight 528: corrections 4, least h 110, L=0 margin 7744, within the affine limit 0, hyperplanes 0
+coset 296.5, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.5, quadratic of weight 528: corrections 4, least h 110, L=0 margin 7744, within the affine limit 0, hyperplanes 0
 coset 296.5 is excluded for every core weight from 292
-coset 296.6, level of weight 496: corrections 6, least h 102, L=0 margin 9664, within the affine limit 0, hyperplanes 0
-coset 296.6, level of weight 528: corrections 8, least h 110, L=0 margin 10496, within the affine limit 0, hyperplanes 0
+coset 296.6, quadratic of weight 496: corrections 6, least h 102, L=0 margin 9664, within the affine limit 0, hyperplanes 0
+coset 296.6, quadratic of weight 528: corrections 8, least h 110, L=0 margin 10496, within the affine limit 0, hyperplanes 0
 coset 296.6 is excluded for every core weight from 292
-coset 296.7, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.7, level of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.7, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.7, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
 coset 296.7 is excluded for every core weight from 292
-coset 296.8, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.8, level of weight 528: corrections 2, least h 114, L=0 margin 8640, within the affine limit 0, hyperplanes 0
+coset 296.8, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.8, quadratic of weight 528: corrections 2, least h 114, L=0 margin 8640, within the affine limit 0, hyperplanes 0
 coset 296.8 is excluded for every core weight from 292
-coset 296.9, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.9, level of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.9, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.9, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
 coset 296.9 is excluded for every core weight from 292
-coset 296.10, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.10, level of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.10, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.10, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
 coset 296.10 is excluded for every core weight from 292
-coset 296.11, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.11, level of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.11, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.11, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
 coset 296.11 is excluded for every core weight from 292
-coset 296.12, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.12, level of weight 528: corrections 2, least h 114, L=0 margin 8896, within the affine limit 0, hyperplanes 0
+coset 296.12, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.12, quadratic of weight 528: corrections 2, least h 114, L=0 margin 8896, within the affine limit 0, hyperplanes 0
 coset 296.12 is excluded for every core weight from 292
-coset 296.13, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.13, level of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.13, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.13, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
 coset 296.13 is excluded for every core weight from 292
-coset 296.14, level of weight 496: corrections 4, least h 98, L=0 margin 7872, within the affine limit 2, hyperplanes 2046, affine margin 4352
-coset 296.14, level of weight 528: corrections 16, least h 110, L=0 margin 11456, within the affine limit 0, hyperplanes 0
+coset 296.14, quadratic of weight 496: corrections 4, least h 98, L=0 margin 7872, within the affine limit 2, hyperplanes 2046, affine margin 4352
+coset 296.14, quadratic of weight 528: corrections 16, least h 110, L=0 margin 11456, within the affine limit 0, hyperplanes 0
 coset 296.14 is excluded for every core weight from 292
-coset 296.15, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.15, level of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.15, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.15, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
 coset 296.15 is excluded for every core weight from 292
-coset 296.16, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.16, level of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.16, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.16, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
 coset 296.16 is excluded for every core weight from 292
-coset 296.17, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.17, level of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.17, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.17, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
 coset 296.17 is excluded for every core weight from 292
-coset 296.18, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.18, level of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.18, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.18, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
 coset 296.18 is excluded for every core weight from 292
-coset 296.19, level of weight 496: corrections 6, least h 106, L=0 margin 10144, within the affine limit 0, hyperplanes 0
-coset 296.19, level of weight 528: corrections 12, least h 110, L=0 margin 11184, within the affine limit 0, hyperplanes 0
+coset 296.19, quadratic of weight 496: corrections 6, least h 106, L=0 margin 10144, within the affine limit 0, hyperplanes 0
+coset 296.19, quadratic of weight 528: corrections 12, least h 110, L=0 margin 11184, within the affine limit 0, hyperplanes 0
 coset 296.19 is excluded for every core weight from 292
-coset 296.20, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.20, level of weight 528: corrections 8, least h 102, L=0 margin 9104, within the affine limit 0, hyperplanes 0
+coset 296.20, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.20, quadratic of weight 528: corrections 8, least h 102, L=0 margin 9104, within the affine limit 0, hyperplanes 0
 coset 296.20 is excluded for every core weight from 292
-coset 296.21, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.21, level of weight 528: corrections 8, least h 110, L=0 margin 10336, within the affine limit 0, hyperplanes 0
+coset 296.21, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.21, quadratic of weight 528: corrections 8, least h 110, L=0 margin 10336, within the affine limit 0, hyperplanes 0
 coset 296.21 is excluded for every core weight from 292
-coset 296.22, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.22, level of weight 528: corrections 2, least h 110, L=0 margin 9968, within the affine limit 0, hyperplanes 0
+coset 296.22, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.22, quadratic of weight 528: corrections 2, least h 110, L=0 margin 9968, within the affine limit 0, hyperplanes 0
 coset 296.22 is excluded for every core weight from 292
-coset 296.23, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.23, level of weight 528: corrections 4, least h 110, L=0 margin 9360, within the affine limit 0, hyperplanes 0
+coset 296.23, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.23, quadratic of weight 528: corrections 4, least h 110, L=0 margin 9360, within the affine limit 0, hyperplanes 0
 coset 296.23 is excluded for every core weight from 292
-coset 296.24, level of weight 496: corrections 2, least h 106, L=0 margin 10864, within the affine limit 0, hyperplanes 0
-coset 296.24, level of weight 528: corrections 10, least h 98, L=0 margin 7552, within the affine limit 0, hyperplanes 0
+coset 296.24, quadratic of weight 496: corrections 2, least h 106, L=0 margin 10864, within the affine limit 0, hyperplanes 0
+coset 296.24, quadratic of weight 528: corrections 10, least h 98, L=0 margin 7552, within the affine limit 0, hyperplanes 0
 coset 296.24 is excluded for every core weight from 292
-coset 296.25, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.25, level of weight 528: corrections 4, least h 106, L=0 margin 8464, within the affine limit 0, hyperplanes 0
+coset 296.25, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.25, quadratic of weight 528: corrections 4, least h 106, L=0 margin 8464, within the affine limit 0, hyperplanes 0
 coset 296.25 is excluded for every core weight from 292
-coset 296.26, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.26, level of weight 528: corrections 12, least h 102, L=0 margin 8560, within the affine limit 0, hyperplanes 0
+coset 296.26, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.26, quadratic of weight 528: corrections 12, least h 102, L=0 margin 8560, within the affine limit 0, hyperplanes 0
 coset 296.26 is excluded for every core weight from 292
-coset 296.27, level of weight 496: corrections 2, least h 106, L=0 margin 9984, within the affine limit 0, hyperplanes 0
-coset 296.27, level of weight 528: corrections 8, least h 102, L=0 margin 8592, within the affine limit 0, hyperplanes 0
+coset 296.27, quadratic of weight 496: corrections 2, least h 106, L=0 margin 9984, within the affine limit 0, hyperplanes 0
+coset 296.27, quadratic of weight 528: corrections 8, least h 102, L=0 margin 8592, within the affine limit 0, hyperplanes 0
 coset 296.27 is excluded for every core weight from 292
-coset 296.28, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.28, level of weight 528: corrections 12, least h 98, L=0 margin 7616, within the affine limit 0, hyperplanes 0
+coset 296.28, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.28, quadratic of weight 528: corrections 12, least h 98, L=0 margin 7616, within the affine limit 0, hyperplanes 0
 coset 296.28 is excluded for every core weight from 292
-coset 296.29, level of weight 496: corrections 2, least h 106, L=0 margin 9472, within the affine limit 0, hyperplanes 0
-coset 296.29, level of weight 528: corrections 8, least h 98, L=0 margin 9088, within the affine limit 0, hyperplanes 0
+coset 296.29, quadratic of weight 496: corrections 2, least h 106, L=0 margin 9472, within the affine limit 0, hyperplanes 0
+coset 296.29, quadratic of weight 528: corrections 8, least h 98, L=0 margin 9088, within the affine limit 0, hyperplanes 0
 coset 296.29 is excluded for every core weight from 292
-coset 296.30, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.30, level of weight 528: corrections 10, least h 94, L=0 margin 8272, within the affine limit 0, hyperplanes 0
+coset 296.30, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.30, quadratic of weight 528: corrections 10, least h 94, L=0 margin 8272, within the affine limit 0, hyperplanes 0
 coset 296.30 is excluded for every core weight from 292
-coset 296.31, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.31, level of weight 528: corrections 2, least h 102, L=0 margin 9024, within the affine limit 0, hyperplanes 0
+coset 296.31, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.31, quadratic of weight 528: corrections 2, least h 102, L=0 margin 9024, within the affine limit 0, hyperplanes 0
 coset 296.31 is excluded for every core weight from 292
-coset 296.32, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.32, level of weight 528: corrections 2, least h 114, L=0 margin 11088, within the affine limit 0, hyperplanes 0
+coset 296.32, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.32, quadratic of weight 528: corrections 2, least h 114, L=0 margin 11088, within the affine limit 0, hyperplanes 0
 coset 296.32 is excluded for every core weight from 292
-coset 296.33, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.33, level of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.33, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.33, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
 coset 296.33 is excluded for every core weight from 292
-coset 296.34, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.34, level of weight 528: corrections 2, least h 114, L=0 margin 10688, within the affine limit 0, hyperplanes 0
+coset 296.34, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.34, quadratic of weight 528: corrections 2, least h 114, L=0 margin 10688, within the affine limit 0, hyperplanes 0
 coset 296.34 is excluded for every core weight from 292
-coset 296.35, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.35, level of weight 528: corrections 2, least h 114, L=0 margin 12160, within the affine limit 0, hyperplanes 0
+coset 296.35, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.35, quadratic of weight 528: corrections 2, least h 114, L=0 margin 12160, within the affine limit 0, hyperplanes 0
 coset 296.35 is excluded for every core weight from 292
-coset 296.36, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.36, level of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.36, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.36, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
 coset 296.36 is excluded for every core weight from 292
-coset 296.37, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.37, level of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.37, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.37, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
 coset 296.37 is excluded for every core weight from 292
-coset 296.38, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.38, level of weight 528: corrections 12, least h 102, L=0 margin 9760, within the affine limit 0, hyperplanes 0
+coset 296.38, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.38, quadratic of weight 528: corrections 12, least h 102, L=0 margin 9760, within the affine limit 0, hyperplanes 0
 coset 296.38 is excluded for every core weight from 292
-coset 296.39, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.39, level of weight 528: corrections 12, least h 102, L=0 margin 8512, within the affine limit 0, hyperplanes 0
+coset 296.39, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.39, quadratic of weight 528: corrections 12, least h 102, L=0 margin 8512, within the affine limit 0, hyperplanes 0
 coset 296.39 is excluded for every core weight from 292
-coset 296.40, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.40, level of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.40, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.40, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
 coset 296.40 is excluded for every core weight from 292
-coset 296.41, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.41, level of weight 528: corrections 12, least h 98, L=0 margin 7600, within the affine limit 0, hyperplanes 0
+coset 296.41, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.41, quadratic of weight 528: corrections 12, least h 98, L=0 margin 7600, within the affine limit 0, hyperplanes 0
 coset 296.41 is excluded for every core weight from 292
-coset 296.42, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.42, level of weight 528: corrections 12, least h 102, L=0 margin 8320, within the affine limit 0, hyperplanes 0
+coset 296.42, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.42, quadratic of weight 528: corrections 12, least h 102, L=0 margin 8320, within the affine limit 0, hyperplanes 0
 coset 296.42 is excluded for every core weight from 292
-coset 296.43, level of weight 496: corrections 2, least h 106, L=0 margin 9920, within the affine limit 0, hyperplanes 0
-coset 296.43, level of weight 528: corrections 8, least h 102, L=0 margin 9120, within the affine limit 0, hyperplanes 0
+coset 296.43, quadratic of weight 496: corrections 2, least h 106, L=0 margin 9920, within the affine limit 0, hyperplanes 0
+coset 296.43, quadratic of weight 528: corrections 8, least h 102, L=0 margin 9120, within the affine limit 0, hyperplanes 0
 coset 296.43 is excluded for every core weight from 292
-coset 296.44, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.44, level of weight 528: corrections 12, least h 106, L=0 margin 9376, within the affine limit 0, hyperplanes 0
+coset 296.44, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.44, quadratic of weight 528: corrections 12, least h 106, L=0 margin 9376, within the affine limit 0, hyperplanes 0
 coset 296.44 is excluded for every core weight from 292
-coset 296.45, level of weight 496: corrections 2, least h 106, L=0 margin 10592, within the affine limit 0, hyperplanes 0
-coset 296.45, level of weight 528: corrections 10, least h 106, L=0 margin 10160, within the affine limit 0, hyperplanes 0
+coset 296.45, quadratic of weight 496: corrections 2, least h 106, L=0 margin 10592, within the affine limit 0, hyperplanes 0
+coset 296.45, quadratic of weight 528: corrections 10, least h 106, L=0 margin 10160, within the affine limit 0, hyperplanes 0
 coset 296.45 is excluded for every core weight from 292
-coset 296.46, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.46, level of weight 528: corrections 12, least h 102, L=0 margin 8960, within the affine limit 0, hyperplanes 0
+coset 296.46, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.46, quadratic of weight 528: corrections 12, least h 102, L=0 margin 8960, within the affine limit 0, hyperplanes 0
 coset 296.46 is excluded for every core weight from 292
-coset 296.47, level of weight 496: corrections 2, least h 106, L=0 margin 9472, within the affine limit 0, hyperplanes 0
-coset 296.47, level of weight 528: corrections 8, least h 98, L=0 margin 9088, within the affine limit 0, hyperplanes 0
+coset 296.47, quadratic of weight 496: corrections 2, least h 106, L=0 margin 9472, within the affine limit 0, hyperplanes 0
+coset 296.47, quadratic of weight 528: corrections 8, least h 98, L=0 margin 9088, within the affine limit 0, hyperplanes 0
 coset 296.47 is excluded for every core weight from 292
-coset 296.48, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.48, level of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.48, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.48, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
 coset 296.48 is excluded for every core weight from 292
-coset 296.49, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.49, level of weight 528: corrections 4, least h 110, L=0 margin 9888, within the affine limit 0, hyperplanes 0
+coset 296.49, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.49, quadratic of weight 528: corrections 4, least h 110, L=0 margin 9888, within the affine limit 0, hyperplanes 0
 coset 296.49 is excluded for every core weight from 292
-coset 296.50, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.50, level of weight 528: corrections 2, least h 98, L=0 margin 7840, within the affine limit 0, hyperplanes 0
+coset 296.50, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.50, quadratic of weight 528: corrections 2, least h 98, L=0 margin 7840, within the affine limit 0, hyperplanes 0
 coset 296.50 is excluded for every core weight from 292
-coset 296.51, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.51, level of weight 528: corrections 12, least h 98, L=0 margin 7600, within the affine limit 0, hyperplanes 0
+coset 296.51, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.51, quadratic of weight 528: corrections 12, least h 98, L=0 margin 7600, within the affine limit 0, hyperplanes 0
 coset 296.51 is excluded for every core weight from 292
-coset 296.52, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.52, level of weight 528: corrections 12, least h 102, L=0 margin 9632, within the affine limit 0, hyperplanes 0
+coset 296.52, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.52, quadratic of weight 528: corrections 12, least h 102, L=0 margin 9632, within the affine limit 0, hyperplanes 0
 coset 296.52 is excluded for every core weight from 292
-coset 296.53, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.53, level of weight 528: corrections 10, least h 94, L=0 margin 6560, within the affine limit 0, hyperplanes 0
+coset 296.53, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.53, quadratic of weight 528: corrections 10, least h 94, L=0 margin 6560, within the affine limit 0, hyperplanes 0
 coset 296.53 is excluded for every core weight from 292
-coset 296.54, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.54, level of weight 528: corrections 2, least h 110, L=0 margin 9856, within the affine limit 0, hyperplanes 0
+coset 296.54, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.54, quadratic of weight 528: corrections 2, least h 110, L=0 margin 9856, within the affine limit 0, hyperplanes 0
 coset 296.54 is excluded for every core weight from 292
-coset 296.55, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.55, level of weight 528: corrections 12, least h 102, L=0 margin 8688, within the affine limit 0, hyperplanes 0
+coset 296.55, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.55, quadratic of weight 528: corrections 12, least h 102, L=0 margin 8688, within the affine limit 0, hyperplanes 0
 coset 296.55 is excluded for every core weight from 292
-coset 296.56, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.56, level of weight 528: corrections 8, least h 106, L=0 margin 9600, within the affine limit 0, hyperplanes 0
+coset 296.56, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.56, quadratic of weight 528: corrections 8, least h 106, L=0 margin 9600, within the affine limit 0, hyperplanes 0
 coset 296.56 is excluded for every core weight from 292
-coset 296.57, level of weight 496: corrections 2, least h 106, L=0 margin 10608, within the affine limit 0, hyperplanes 0
-coset 296.57, level of weight 528: corrections 8, least h 98, L=0 margin 8848, within the affine limit 0, hyperplanes 0
+coset 296.57, quadratic of weight 496: corrections 2, least h 106, L=0 margin 10608, within the affine limit 0, hyperplanes 0
+coset 296.57, quadratic of weight 528: corrections 8, least h 98, L=0 margin 8848, within the affine limit 0, hyperplanes 0
 coset 296.57 is excluded for every core weight from 292
-coset 296.58, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.58, level of weight 528: corrections 8, least h 106, L=0 margin 8656, within the affine limit 0, hyperplanes 0
+coset 296.58, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.58, quadratic of weight 528: corrections 8, least h 106, L=0 margin 8656, within the affine limit 0, hyperplanes 0
 coset 296.58 is excluded for every core weight from 292
-coset 296.59, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.59, level of weight 528: corrections 4, least h 114, L=0 margin 10960, within the affine limit 0, hyperplanes 0
+coset 296.59, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.59, quadratic of weight 528: corrections 4, least h 114, L=0 margin 10960, within the affine limit 0, hyperplanes 0
 coset 296.59 is excluded for every core weight from 292
-coset 296.60, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.60, level of weight 528: corrections 2, least h 114, L=0 margin 11280, within the affine limit 0, hyperplanes 0
+coset 296.60, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.60, quadratic of weight 528: corrections 2, least h 114, L=0 margin 11280, within the affine limit 0, hyperplanes 0
 coset 296.60 is excluded for every core weight from 292
-coset 296.61, level of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
-coset 296.61, level of weight 528: corrections 4, least h 102, L=0 margin 8448, within the affine limit 0, hyperplanes 0
+coset 296.61, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 296.61, quadratic of weight 528: corrections 4, least h 102, L=0 margin 8448, within the affine limit 0, hyperplanes 0
 coset 296.61 is excluded for every core weight from 292
+coset 300.1, quadratic of weight 496: corrections 2, least h 66, L=0 margin 3264, within the affine limit 2, hyperplanes 4092, affine margin -768
+coset 300.1, quadratic of weight 528: corrections 1584, least h 110, L=0 margin 12624, within the affine limit 0, hyperplanes 0
+coset 300.1 contains a word of weight 232
+coset 300.1 is excluded for every core weight from 296
+coset 300.2, quadratic of weight 496: corrections 8, least h 94, L=0 margin 9312, within the affine limit 2, hyperplanes 2046, affine margin 4032
+coset 300.2, quadratic of weight 528: corrections 12, least h 110, L=0 margin 11776, within the affine limit 0, hyperplanes 0
+coset 300.2 is excluded for every core weight from 292
+coset 300.3, quadratic of weight 496: corrections 6, least h 86, L=0 margin 8208, within the affine limit 6, hyperplanes 6138, affine margin 1728
+coset 300.3, quadratic of weight 528: corrections 2, least h 90, L=0 margin 6208, within the affine limit 0, hyperplanes 0
+coset 300.3 is excluded for every core weight from 292
+coset 300.4, quadratic of weight 496: corrections 4, least h 98, L=0 margin 7872, within the affine limit 2, hyperplanes 2046, affine margin 4352
+coset 300.4, quadratic of weight 528: corrections 16, least h 110, L=0 margin 11456, within the affine limit 0, hyperplanes 0
+coset 300.4 is excluded for every core weight from 292
+coset 300.5, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.5, quadratic of weight 528: corrections 2, least h 114, L=0 margin 10672, within the affine limit 0, hyperplanes 0
+coset 300.5 is excluded for every core weight from 292
+coset 300.6, quadratic of weight 496: corrections 2, least h 106, L=0 margin 9952, within the affine limit 0, hyperplanes 0
+coset 300.6, quadratic of weight 528: corrections 4, least h 114, L=0 margin 10480, within the affine limit 0, hyperplanes 0
+coset 300.6 is excluded for every core weight from 292
+coset 300.7, quadratic of weight 496: corrections 2, least h 106, L=0 margin 10784, within the affine limit 0, hyperplanes 0
+coset 300.7, quadratic of weight 528: corrections 2, least h 106, L=0 margin 9904, within the affine limit 0, hyperplanes 0
+coset 300.7 is excluded for every core weight from 292
+coset 300.8, quadratic of weight 496: corrections 6, least h 102, L=0 margin 10368, within the affine limit 0, hyperplanes 0
+coset 300.8, quadratic of weight 528: corrections 8, least h 102, L=0 margin 8144, within the affine limit 0, hyperplanes 0
+coset 300.8 is excluded for every core weight from 292
+coset 300.9, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.9, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.9 is excluded for every core weight from 292
+coset 300.10, quadratic of weight 496: corrections 2, least h 106, L=0 margin 9552, within the affine limit 0, hyperplanes 0
+coset 300.10, quadratic of weight 528: corrections 2, least h 114, L=0 margin 9808, within the affine limit 0, hyperplanes 0
+coset 300.10 is excluded for every core weight from 292
+coset 300.11, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.11, quadratic of weight 528: corrections 2, least h 114, L=0 margin 8640, within the affine limit 0, hyperplanes 0
+coset 300.11 is excluded for every core weight from 292
+coset 300.12, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.12, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.12 is excluded for every core weight from 292
+coset 300.13, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.13, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.13 is excluded for every core weight from 292
+coset 300.14, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.14, quadratic of weight 528: corrections 2, least h 114, L=0 margin 9696, within the affine limit 0, hyperplanes 0
+coset 300.14 is excluded for every core weight from 292
+coset 300.15, quadratic of weight 496: corrections 4, least h 98, L=0 margin 9744, within the affine limit 2, hyperplanes 2046, affine margin 4352
+coset 300.15, quadratic of weight 528: corrections 18, least h 106, L=0 margin 11216, within the affine limit 0, hyperplanes 0
+coset 300.15 is excluded for every core weight from 292
+coset 300.16, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.16, quadratic of weight 528: corrections 2, least h 114, L=0 margin 8896, within the affine limit 0, hyperplanes 0
+coset 300.16 is excluded for every core weight from 292
+coset 300.17, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.17, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.17 is excluded for every core weight from 292
+coset 300.18, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.18, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.18 is excluded for every core weight from 292
+coset 300.19, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.19, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.19 is excluded for every core weight from 292
+coset 300.20, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.20, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.20 is excluded for every core weight from 292
+coset 300.21, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.21, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.21 is excluded for every core weight from 292
+coset 300.22, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.22, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.22 is excluded for every core weight from 292
+coset 300.23, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.23, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.23 is excluded for every core weight from 292
+coset 300.24, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.24, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.24 is excluded for every core weight from 292
+coset 300.25, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.25, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.25 is excluded for every core weight from 292
+coset 300.26, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.26, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.26 is excluded for every core weight from 292
+coset 300.27, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.27, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.27 is excluded for every core weight from 292
+coset 300.28, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.28, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.28 is excluded for every core weight from 292
+coset 300.29, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.29, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.29 is excluded for every core weight from 292
+coset 300.30, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.30, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.30 is excluded for every core weight from 292
+coset 300.31, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.31, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.31 is excluded for every core weight from 292
+coset 300.32, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.32, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.32 is excluded for every core weight from 292
+coset 300.33, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.33, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.33 is excluded for every core weight from 292
+coset 300.34, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.34, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.34 is excluded for every core weight from 292
+coset 300.35, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.35, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.35 is excluded for every core weight from 292
+coset 300.36, quadratic of weight 496: corrections 6, least h 102, L=0 margin 10368, within the affine limit 0, hyperplanes 0
+coset 300.36, quadratic of weight 528: corrections 8, least h 102, L=0 margin 8144, within the affine limit 0, hyperplanes 0
+coset 300.36 is excluded for every core weight from 292
+coset 300.37, quadratic of weight 496: corrections 6, least h 102, L=0 margin 9664, within the affine limit 0, hyperplanes 0
+coset 300.37, quadratic of weight 528: corrections 8, least h 110, L=0 margin 10496, within the affine limit 0, hyperplanes 0
+coset 300.37 is excluded for every core weight from 292
+coset 300.38, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.38, quadratic of weight 528: corrections 2, least h 110, L=0 margin 10112, within the affine limit 0, hyperplanes 0
+coset 300.38 is excluded for every core weight from 292
+coset 300.39, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.39, quadratic of weight 528: corrections 2, least h 110, L=0 margin 9488, within the affine limit 0, hyperplanes 0
+coset 300.39 is excluded for every core weight from 292
+coset 300.40, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.40, quadratic of weight 528: corrections 4, least h 114, L=0 margin 11232, within the affine limit 0, hyperplanes 0
+coset 300.40 is excluded for every core weight from 292
+coset 300.41, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.41, quadratic of weight 528: corrections 6, least h 110, L=0 margin 10704, within the affine limit 0, hyperplanes 0
+coset 300.41 is excluded for every core weight from 292
+coset 300.42, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.42, quadratic of weight 528: corrections 2, least h 90, L=0 margin 7232, within the affine limit 0, hyperplanes 0
+coset 300.42 is excluded for every core weight from 292
+coset 300.43, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.43, quadratic of weight 528: corrections 4, least h 114, L=0 margin 10144, within the affine limit 0, hyperplanes 0
+coset 300.43 is excluded for every core weight from 292
+coset 300.44, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.44, quadratic of weight 528: corrections 6, least h 110, L=0 margin 10000, within the affine limit 0, hyperplanes 0
+coset 300.44 is excluded for every core weight from 292
+coset 300.45, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.45, quadratic of weight 528: corrections 2, least h 106, L=0 margin 9040, within the affine limit 0, hyperplanes 0
+coset 300.45 is excluded for every core weight from 292
+coset 300.46, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.46, quadratic of weight 528: corrections 2, least h 110, L=0 margin 9872, within the affine limit 0, hyperplanes 0
+coset 300.46 is excluded for every core weight from 292
+coset 300.47, quadratic of weight 496: corrections 2, least h 106, L=0 margin 10112, within the affine limit 0, hyperplanes 0
+coset 300.47, quadratic of weight 528: corrections 10, least h 98, L=0 margin 8864, within the affine limit 0, hyperplanes 0
+coset 300.47 is excluded for every core weight from 292
+coset 300.48, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.48, quadratic of weight 528: corrections 8, least h 110, L=0 margin 9952, within the affine limit 0, hyperplanes 0
+coset 300.48 is excluded for every core weight from 292
+coset 300.49, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.49, quadratic of weight 528: corrections 4, least h 114, L=0 margin 10112, within the affine limit 0, hyperplanes 0
+coset 300.49 is excluded for every core weight from 292
+coset 300.50, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.50, quadratic of weight 528: corrections 4, least h 106, L=0 margin 8960, within the affine limit 0, hyperplanes 0
+coset 300.50 is excluded for every core weight from 292
+coset 300.51, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.51, quadratic of weight 528: corrections 2, least h 106, L=0 margin 8704, within the affine limit 0, hyperplanes 0
+coset 300.51 is excluded for every core weight from 292
+coset 300.52, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.52, quadratic of weight 528: corrections 12, least h 110, L=0 margin 10096, within the affine limit 0, hyperplanes 0
+coset 300.52 is excluded for every core weight from 292
+coset 300.53, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.53, quadratic of weight 528: corrections 10, least h 94, L=0 margin 6560, within the affine limit 0, hyperplanes 0
+coset 300.53 is excluded for every core weight from 292
+coset 300.54, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.54, quadratic of weight 528: corrections 4, least h 110, L=0 margin 9920, within the affine limit 0, hyperplanes 0
+coset 300.54 is excluded for every core weight from 292
+coset 300.55, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.55, quadratic of weight 528: corrections 4, least h 110, L=0 margin 10528, within the affine limit 0, hyperplanes 0
+coset 300.55 is excluded for every core weight from 292
+coset 300.56, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.56, quadratic of weight 528: corrections 2, least h 106, L=0 margin 9312, within the affine limit 0, hyperplanes 0
+coset 300.56 is excluded for every core weight from 292
+coset 300.57, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.57, quadratic of weight 528: corrections 8, least h 110, L=0 margin 9952, within the affine limit 0, hyperplanes 0
+coset 300.57 is excluded for every core weight from 292
+coset 300.58, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.58, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.58 is excluded for every core weight from 292
+coset 300.59, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.59, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.59 is excluded for every core weight from 292
+coset 300.60, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.60, quadratic of weight 528: corrections 2, least h 114, L=0 margin 10080, within the affine limit 0, hyperplanes 0
+coset 300.60 is excluded for every core weight from 292
+coset 300.61, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.61, quadratic of weight 528: corrections 4, least h 110, L=0 margin 10176, within the affine limit 0, hyperplanes 0
+coset 300.61 is excluded for every core weight from 292
+coset 300.62, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.62, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.62 is excluded for every core weight from 292
+coset 300.63, quadratic of weight 496: corrections 2, least h 106, L=0 margin 9984, within the affine limit 0, hyperplanes 0
+coset 300.63, quadratic of weight 528: corrections 8, least h 102, L=0 margin 8592, within the affine limit 0, hyperplanes 0
+coset 300.63 is excluded for every core weight from 292
+coset 300.64, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.64, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.64 is excluded for every core weight from 292
+coset 300.65, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.65, quadratic of weight 528: corrections 2, least h 110, L=0 margin 10720, within the affine limit 0, hyperplanes 0
+coset 300.65 is excluded for every core weight from 292
+coset 300.66, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.66, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.66 is excluded for every core weight from 292
+coset 300.67, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.67, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.67 is excluded for every core weight from 292
+coset 300.68, quadratic of weight 496: corrections 2, least h 106, L=0 margin 10592, within the affine limit 0, hyperplanes 0
+coset 300.68, quadratic of weight 528: corrections 10, least h 106, L=0 margin 10160, within the affine limit 0, hyperplanes 0
+coset 300.68 is excluded for every core weight from 292
+coset 300.69, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.69, quadratic of weight 528: corrections 12, least h 102, L=0 margin 9632, within the affine limit 0, hyperplanes 0
+coset 300.69 is excluded for every core weight from 292
+coset 300.70, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.70, quadratic of weight 528: corrections 2, least h 114, L=0 margin 10352, within the affine limit 0, hyperplanes 0
+coset 300.70 is excluded for every core weight from 292
+coset 300.71, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.71, quadratic of weight 528: corrections 2, least h 114, L=0 margin 11024, within the affine limit 0, hyperplanes 0
+coset 300.71 is excluded for every core weight from 292
+coset 300.72, quadratic of weight 496: corrections 2, least h 106, L=0 margin 9968, within the affine limit 0, hyperplanes 0
+coset 300.72, quadratic of weight 528: corrections 10, least h 102, L=0 margin 8928, within the affine limit 0, hyperplanes 0
+coset 300.72 is excluded for every core weight from 292
+coset 300.73, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.73, quadratic of weight 528: corrections 2, least h 114, L=0 margin 10208, within the affine limit 0, hyperplanes 0
+coset 300.73 is excluded for every core weight from 292
+coset 300.74, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.74, quadratic of weight 528: corrections 2, least h 114, L=0 margin 10480, within the affine limit 0, hyperplanes 0
+coset 300.74 is excluded for every core weight from 292
+coset 300.75, quadratic of weight 496: corrections 2, least h 106, L=0 margin 9984, within the affine limit 0, hyperplanes 0
+coset 300.75, quadratic of weight 528: corrections 8, least h 102, L=0 margin 8592, within the affine limit 0, hyperplanes 0
+coset 300.75 is excluded for every core weight from 292
+coset 300.76, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.76, quadratic of weight 528: corrections 4, least h 110, L=0 margin 9728, within the affine limit 0, hyperplanes 0
+coset 300.76 is excluded for every core weight from 292
+coset 300.77, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.77, quadratic of weight 528: corrections 4, least h 110, L=0 margin 9136, within the affine limit 0, hyperplanes 0
+coset 300.77 is excluded for every core weight from 292
+coset 300.78, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.78, quadratic of weight 528: corrections 12, least h 102, L=0 margin 8512, within the affine limit 0, hyperplanes 0
+coset 300.78 is excluded for every core weight from 292
+coset 300.79, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.79, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.79 is excluded for every core weight from 292
+coset 300.80, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.80, quadratic of weight 528: corrections 12, least h 102, L=0 margin 8256, within the affine limit 0, hyperplanes 0
+coset 300.80 is excluded for every core weight from 292
+coset 300.81, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.81, quadratic of weight 528: corrections 4, least h 110, L=0 margin 9040, within the affine limit 0, hyperplanes 0
+coset 300.81 is excluded for every core weight from 292
+coset 300.82, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.82, quadratic of weight 528: corrections 12, least h 102, L=0 margin 8336, within the affine limit 0, hyperplanes 0
+coset 300.82 is excluded for every core weight from 292
+coset 300.83, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.83, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.83 is excluded for every core weight from 292
+coset 300.84, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.84, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.84 is excluded for every core weight from 292
+coset 300.85, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.85, quadratic of weight 528: corrections 2, least h 110, L=0 margin 9552, within the affine limit 0, hyperplanes 0
+coset 300.85 is excluded for every core weight from 292
+coset 300.86, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.86, quadratic of weight 528: corrections 2, least h 106, L=0 margin 8304, within the affine limit 0, hyperplanes 0
+coset 300.86 is excluded for every core weight from 292
+coset 300.87, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.87, quadratic of weight 528: corrections 12, least h 102, L=0 margin 8960, within the affine limit 0, hyperplanes 0
+coset 300.87 is excluded for every core weight from 292
+coset 300.88, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.88, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.88 is excluded for every core weight from 292
+coset 300.89, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.89, quadratic of weight 528: corrections 12, least h 102, L=0 margin 8320, within the affine limit 0, hyperplanes 0
+coset 300.89 is excluded for every core weight from 292
+coset 300.90, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.90, quadratic of weight 528: corrections 12, least h 106, L=0 margin 9376, within the affine limit 0, hyperplanes 0
+coset 300.90 is excluded for every core weight from 292
+coset 300.91, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.91, quadratic of weight 528: corrections 2, least h 106, L=0 margin 8672, within the affine limit 0, hyperplanes 0
+coset 300.91 is excluded for every core weight from 292
+coset 300.92, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.92, quadratic of weight 528: corrections 4, least h 110, L=0 margin 9280, within the affine limit 0, hyperplanes 0
+coset 300.92 is excluded for every core weight from 292
+coset 300.93, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.93, quadratic of weight 528: corrections 12, least h 98, L=0 margin 7616, within the affine limit 0, hyperplanes 0
+coset 300.93 is excluded for every core weight from 292
+coset 300.94, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.94, quadratic of weight 528: corrections 12, least h 102, L=0 margin 9632, within the affine limit 0, hyperplanes 0
+coset 300.94 is excluded for every core weight from 292
+coset 300.95, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.95, quadratic of weight 528: corrections 2, least h 102, L=0 margin 7888, within the affine limit 0, hyperplanes 0
+coset 300.95 is excluded for every core weight from 292
+coset 300.96, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.96, quadratic of weight 528: corrections 12, least h 98, L=0 margin 7600, within the affine limit 0, hyperplanes 0
+coset 300.96 is excluded for every core weight from 292
+coset 300.97, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.97, quadratic of weight 528: corrections 4, least h 110, L=0 margin 10224, within the affine limit 0, hyperplanes 0
+coset 300.97 is excluded for every core weight from 292
+coset 300.98, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.98, quadratic of weight 528: corrections 4, least h 106, L=0 margin 9360, within the affine limit 0, hyperplanes 0
+coset 300.98 is excluded for every core weight from 292
+coset 300.99, quadratic of weight 496: corrections 2, least h 106, L=0 margin 9472, within the affine limit 0, hyperplanes 0
+coset 300.99, quadratic of weight 528: corrections 8, least h 98, L=0 margin 9088, within the affine limit 0, hyperplanes 0
+coset 300.99 is excluded for every core weight from 292
+coset 300.100, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.100, quadratic of weight 528: corrections 4, least h 114, L=0 margin 10896, within the affine limit 0, hyperplanes 0
+coset 300.100 is excluded for every core weight from 292
+coset 300.101, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.101, quadratic of weight 528: corrections 4, least h 102, L=0 margin 7968, within the affine limit 0, hyperplanes 0
+coset 300.101 is excluded for every core weight from 292
+coset 300.102, quadratic of weight 496: corrections 2, least h 106, L=0 margin 9920, within the affine limit 0, hyperplanes 0
+coset 300.102, quadratic of weight 528: corrections 8, least h 102, L=0 margin 9120, within the affine limit 0, hyperplanes 0
+coset 300.102 is excluded for every core weight from 292
+coset 300.103, quadratic of weight 496: corrections 2, least h 106, L=0 margin 10864, within the affine limit 0, hyperplanes 0
+coset 300.103, quadratic of weight 528: corrections 10, least h 98, L=0 margin 7552, within the affine limit 0, hyperplanes 0
+coset 300.103 is excluded for every core weight from 292
+coset 300.104, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.104, quadratic of weight 528: corrections 12, least h 102, L=0 margin 8688, within the affine limit 0, hyperplanes 0
+coset 300.104 is excluded for every core weight from 292
+coset 300.105, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.105, quadratic of weight 528: corrections 4, least h 114, L=0 margin 10480, within the affine limit 0, hyperplanes 0
+coset 300.105 is excluded for every core weight from 292
+coset 300.106, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.106, quadratic of weight 528: corrections 2, least h 110, L=0 margin 9760, within the affine limit 0, hyperplanes 0
+coset 300.106 is excluded for every core weight from 292
+coset 300.107, quadratic of weight 496: corrections 2, least h 106, L=0 margin 10608, within the affine limit 0, hyperplanes 0
+coset 300.107, quadratic of weight 528: corrections 8, least h 98, L=0 margin 8848, within the affine limit 0, hyperplanes 0
+coset 300.107 is excluded for every core weight from 292
+coset 300.108, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.108, quadratic of weight 528: corrections 12, least h 102, L=0 margin 8688, within the affine limit 0, hyperplanes 0
+coset 300.108 is excluded for every core weight from 292
+coset 300.109, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.109, quadratic of weight 528: corrections 12, least h 102, L=0 margin 8560, within the affine limit 0, hyperplanes 0
+coset 300.109 is excluded for every core weight from 292
+coset 300.110, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.110, quadratic of weight 528: corrections 12, least h 102, L=0 margin 8336, within the affine limit 0, hyperplanes 0
+coset 300.110 is excluded for every core weight from 292
+coset 300.111, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.111, quadratic of weight 528: corrections 8, least h 94, L=0 margin 7104, within the affine limit 0, hyperplanes 0
+coset 300.111 is excluded for every core weight from 292
+coset 300.112, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.112, quadratic of weight 528: corrections 4, least h 114, L=0 margin 10368, within the affine limit 0, hyperplanes 0
+coset 300.112 is excluded for every core weight from 292
+coset 300.113, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.113, quadratic of weight 528: corrections 8, least h 106, L=0 margin 7888, within the affine limit 0, hyperplanes 0
+coset 300.113 is excluded for every core weight from 292
+coset 300.114, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.114, quadratic of weight 528: corrections 4, least h 98, L=0 margin 7280, within the affine limit 0, hyperplanes 0
+coset 300.114 is excluded for every core weight from 292
+coset 300.115, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.115, quadratic of weight 528: corrections 2, least h 114, L=0 margin 10352, within the affine limit 0, hyperplanes 0
+coset 300.115 is excluded for every core weight from 292
+coset 300.116, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.116, quadratic of weight 528: corrections 2, least h 114, L=0 margin 9072, within the affine limit 0, hyperplanes 0
+coset 300.116 is excluded for every core weight from 292
+coset 300.117, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.117, quadratic of weight 528: corrections 2, least h 110, L=0 margin 10608, within the affine limit 0, hyperplanes 0
+coset 300.117 is excluded for every core weight from 292
+coset 300.118, quadratic of weight 496: corrections 2, least h 106, L=0 margin 9968, within the affine limit 0, hyperplanes 0
+coset 300.118, quadratic of weight 528: corrections 10, least h 102, L=0 margin 8928, within the affine limit 0, hyperplanes 0
+coset 300.118 is excluded for every core weight from 292
+coset 300.119, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.119, quadratic of weight 528: corrections 2, least h 114, L=0 margin 11216, within the affine limit 0, hyperplanes 0
+coset 300.119 is excluded for every core weight from 292
+coset 300.120, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.120, quadratic of weight 528: corrections 4, least h 106, L=0 margin 9440, within the affine limit 0, hyperplanes 0
+coset 300.120 is excluded for every core weight from 292
+coset 300.121, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.121, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.121 is excluded for every core weight from 292
+coset 300.122, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.122, quadratic of weight 528: corrections 2, least h 114, L=0 margin 11040, within the affine limit 0, hyperplanes 0
+coset 300.122 is excluded for every core weight from 292
+coset 300.123, quadratic of weight 496: corrections 2, least h 106, L=0 margin 10112, within the affine limit 0, hyperplanes 0
+coset 300.123, quadratic of weight 528: corrections 10, least h 98, L=0 margin 8864, within the affine limit 0, hyperplanes 0
+coset 300.123 is excluded for every core weight from 292
+coset 300.124, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.124, quadratic of weight 528: corrections 2, least h 114, L=0 margin 10352, within the affine limit 0, hyperplanes 0
+coset 300.124 is excluded for every core weight from 292
+coset 300.125, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.125, quadratic of weight 528: corrections 4, least h 106, L=0 margin 10096, within the affine limit 0, hyperplanes 0
+coset 300.125 is excluded for every core weight from 292
+coset 300.126, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.126, quadratic of weight 528: corrections 4, least h 102, L=0 margin 8080, within the affine limit 0, hyperplanes 0
+coset 300.126 is excluded for every core weight from 292
+coset 300.127, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.127, quadratic of weight 528: corrections 12, least h 102, L=0 margin 9760, within the affine limit 0, hyperplanes 0
+coset 300.127 is excluded for every core weight from 292
+coset 300.128, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.128, quadratic of weight 528: corrections 4, least h 102, L=0 margin 9136, within the affine limit 0, hyperplanes 0
+coset 300.128 is excluded for every core weight from 292
+coset 300.129, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.129, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.129 is excluded for every core weight from 292
+coset 300.130, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.130, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.130 is excluded for every core weight from 292
+coset 300.131, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.131, quadratic of weight 528: corrections 4, least h 114, L=0 margin 9936, within the affine limit 0, hyperplanes 0
+coset 300.131 is excluded for every core weight from 292
+coset 300.132, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.132, quadratic of weight 528: corrections 12, least h 102, L=0 margin 8928, within the affine limit 0, hyperplanes 0
+coset 300.132 is excluded for every core weight from 292
+coset 300.133, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.133, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.133 is excluded for every core weight from 292
+coset 300.134, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.134, quadratic of weight 528: corrections 2, least h 110, L=0 margin 10144, within the affine limit 0, hyperplanes 0
+coset 300.134 is excluded for every core weight from 292
+coset 300.135, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.135, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
+coset 300.135 is excluded for every core weight from 292
 D' nonzero at core weight 292: least excess 5760
 D' nonzero at core weight 296: least excess 6272
 control: minimum coset, L=0, least cost 68544 against 78720 at w=464 and 65280 at w=584
-cosets with threshold above 292: 232.1 from 296;
+transform bound: L=0 needs mu+beta<=635 for n=496 and mu+beta<=659 for n=528
+classes with a correction of level weight 66, all in the minimum coset: 232.1; 300.1;
+classes with threshold above 292: 232.1 from 296; 300.1 from 296;
 largest threshold 296
