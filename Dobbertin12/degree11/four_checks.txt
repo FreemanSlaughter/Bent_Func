@@ -1,0 +1,124 @@
+Checking distinct
+Rank four 1280, distinct two-triple images. Cell weights and allowances verified.
+Checking ellfact
+All cell data and coarse filters verified.
+mixed 1 0 0/0:48 0/A:304 0/D:208 0/V:112
+mixed 2 0 0A/0A:128 0A/DV:48 0V/AD:144
+mixed 3 0 0VVV/ADDD:96
+both zero 0 0 0/0:592 0/A:1456 0/B:880 0/D:1104 0/E:544 0/V:976 A/A:560 A/D:208 A/V:80 V/A:560 V/D:208 V/V:80
+both zero 0 1 0/B:112 0/C:336 0/G:0 A/C:208
+both zero 1 0 0A/0A:752 0A/AB:752 0A/DE:432 0A/DV:784 0B/0B:48 0B/AA:560 0B/DD:208 0B/EV:0 0E/AD:80 0V/0V:464 0V/AD:976 0V/BE:320 0V/DD:656 0V/EE:96 0V/VV:528 AA/0B:48 AA/AA:560 AA/DD:208 AA/EV:0 AV/0D:272 AV/AE:192 AV/AV:368 AV/BD:208 AV/DV:336 BV/AD:80 VV/0V:16 VV/AD:528 VV/DD:208 VV/VV:80
+both zero 1 1 0A/BC:272 AA/AC:144 AA/CC:208
+both zero 2 0 0AAB/0AAB:480 0AAB/AABB:304 0AAB/DDEV:296 0ADV/0ADV:240 0ADV/ABDE:32 0ADV/DDVV:112 0BBB/AAAA:112 0BEV/AADD:80 0VVV/0VVV:400 0VVV/ADDD:736 0VVV/BEEE:40 AAAA/0BBB:224 AAAA/AAAA:560 AAAA/DDDD:208 AABB/0AAB:32 AAEV/0BDD:0 ADVV/ADVV:48
+both zero 2 1 0AAB/ABBC:0 0AAB/BBCC:16 AAAA/0BBB:80 AAAA/AACC:144
+both zero 3 0 0AAAABBB/0AAAABBB:304 0AAAABBB/DDDDEEEV:40 0ADDDVVV/0ADDDVVV:160
+Checking layers
+V labels (0, 0, 0, 0, 1, 1) counts Counter({'initial': 1882, 'zero': 128})
+V labels (0, 0, 1, 1, 1, 1) counts Counter({'initial': 698, 'zero': 6})
+V labels (2, 2, 2, 2, 1, 1) counts Counter({'initial': 1477})
+Checking constant
+Affine maps Counter({'tested': 190366}) D comparisons 8
+Plane case Counter({'tested': 555840})
+Checking elliptic_index
+0 0 1024 4 400.0
+0 1 15360 2 1040.0
+0 2 35840 3 1216.0
+0 3 15360 1 1736.0
+0 4 1024 1 1800.0
+1 0 1024 4 1392.0
+1 1 15360 2 1664.0
+1 2 35840 3 1344.0
+1 3 15360 1 1544.0
+1 4 1024 1 688.0
+2 0 1024 4 1296.0
+2 1 15360 2 1484.0
+2 2 35840 3 28.0
+2 3 15360 1 712.0
+3 0 1024 4 32.0
+3 1 15360 2 484.0
+Checking elliptic_variation
+d = 3 nonempty high sets with K = 0 [(3, 0, 8, 48), (3, 0, 8, 176), (3, 4, 4, 16), (3, 4, 4, 48), (3, 4, 4, 368), (3, 4, 4, 432), (3, 4, 4, 496), (3, 6, 6, 48), (3, 6, 6, 112), (3, 6, 6, 176)]
+d = 3 star dimension check passed
+d = 4 nonempty high sets with K = 0 [(4, 4, 4, 48)]
+d = 4 star dimension check passed
+Checking elliptic_two
+K nonzero: False
+J,F,A = (4, 8, 4) (3, 2, 1) (1, 6, 3) j,i = 0 2 allowance = 848 shifted = 5008
+J,F,A = (4, 8, 4) (3, 2, 1) (1, 6, 3) j,i = 1 1 allowance = 848 shifted = 5008
+J,F,A = (4, 12, 0) (0, 6, 0) (0, 10, 0) j,i = 0 2 allowance = 1136 shifted = 5168
+K nonzero: True
+J,F,A = (4, 8, 4) (0, 3, 3) (0, 1, 9) j,i = 0 2 allowance = 448 shifted = 5648
+J,F,A = (4, 12, 0) (0, 0, 6) (0, 0, 10) j,i = 0 2 allowance = 720 shifted = 5792
+Checking elliptic_constant
+Low profiles [(4, 4, 10, 0), (4, 5, 10, 0)]
+Plane [10, 11, 12, 13] tested 54894
+Plane [10, 11, 14, 15] tested 55296
+Plane [12, 13, 14, 15] tested 54894
+Plane [6, 7, 10, 11] tested 55296
+Checking elliptic_last
+K, half-ranks, first inactive count, cases 0 0 1 2 134524
+K, half-ranks, first inactive count, cases 0 0 1 4 127130
+K, half-ranks, first inactive count, cases 0 1 1 2 189888
+K, half-ranks, first inactive count, cases 0 1 1 4 189888
+K, half-ranks, first inactive count, cases 0 1 2 2 155706
+K, half-ranks, first inactive count, cases 0 1 2 4 156770
+K, half-ranks, first inactive count, cases 0 2 2 2 189888
+K, half-ranks, first inactive count, cases 0 2 2 4 189888
+K, half-ranks, first inactive count, cases 1 1 2 2 155706
+K, half-ranks, first inactive count, cases 1 1 2 4 156770
+K, half-ranks, first inactive count, cases 1 2 2 2 143924
+K, half-ranks, first inactive count, cases 1 2 2 4 143924
+Checking triple
+Single-triple preliminary table: {(0, 0, 4): 2432, (0, 1, 4): 1664, (0, 2, 3): 2560, (0, 2, 4): 2016, (0, 3, 2): 2560, (0, 3, 3): 2512, (0, 3, 4): 2352, (1, 0, 4): 2240, (1, 1, 4): 2576}
+Checking triple_extra
+Single-triple plane check passed, residual paired patterns 14
+Checking mixed
+2 4 0 0 8 0 2 -272 32
+2 4 0 4 0 3 0 144 -352
+2 4 4 4 4 2 0 48 -240
+2 4 4 4 4 3 1 80 -272
+3 2 0 0 8 0 1 -208 160
+3 2 0 0 8 0 2 -272 32
+3 2 0 2 0 2 0 80 -272
+Mixed matrix checks complete. See mixed.md for the seven rows.
+Checking triple_one
+Single-triple, two-class pure-zero checks passed.
+Checking triple_low
+Affine linear labels on a half, minimum F charges {(0, 2): 1504, (0, 4): 1824, (1, 2): 1232, (1, 4): 1632}
+Checking tripmix
+0 [(16, 1), (48, 7), (64, 120)]
+1 [(32, 2), (48, 8), (64, 118)]
+2 [(48, 16), (64, 112)]
+3 [(56, 64), (64, 64)]
+4 [(40, 4), (56, 28), (64, 96)]
+5 [(48, 8), (56, 32), (64, 88)]
+6 [(56, 64), (64, 64)]
+7 [(52, 16), (60, 112)]
+Coarse survivors [(1, 0, 1, 0, 880), (1, 1, 1, 0, 432), (1, 1, 1, 1, 656), (2, 0, 1, 0, 432), (2, 1, 1, 1, 400), (2, 2, 1, 1, 144), (3, 0, 1, 0, 208), (3, 1, 1, 1, 432), (4, 0, 0, 1, 96), (4, 0, 1, 0, 96), (4, 1, 1, 1, 208)]
+e=1 2 [1840, 1824] 2016
+e=1 3 [1568, 1808, 1824, 1824] 1792
+e=1 4 [1792, 1680, 1792, 1680, 1808, 1936, 1968, 1936] 1792
+Affine halves [(1504, 1824), (640, 1248), (672, 1344), (784, 1568), (896, 1344), (1008, 1568), (1120, 1792), (1232, 1792)]
+Class of nonzero J half 1
+(4, 4) 432 432
+(4, 5) 320 320
+(5, 4) 208 208
+(5, 5) 96 96
+Class of nonzero J half 4
+(0, 4) 288 -384
+(1, 4) 288 192
+(1, 5) 176 80
+(2, 4) 96 96
+(4, 1) 32 32
+(4, 2) 320 320
+(4, 4) 96 96
+(5, 2) 96 96
+F nonzero low class 1
+4 (400, (3, 1, 1, 1)) [(3, 1, 1, 1)]
+5 (288, (3, 1, 1, 1)) [(3, 1, 1, 1)]
+F nonzero low class 2
+4 (384, (3, 1, 1, 1)) [(3, 1, 1, 1)]
+5 (272, (3, 1, 1, 1)) [(3, 1, 1, 1)]
+F nonzero low class 3
+4 (328, (3, 1, 1, 1)) [(3, 1, 1, 1)]
+5 (216, (3, 1, 1, 1)) []

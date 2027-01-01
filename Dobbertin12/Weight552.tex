@@ -1,0 +1,72 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research draft $\cdot$ Twelve variables}
+{\LARGE\bfseries\color{ink} Two quartic classes at weight 552\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+A balanced Boolean function on twelve variables has nonlinearity at least $2012$ exactly when its Walsh peak is at most $72$. We study this possibility in degree eleven. The previous lower bound on the auxiliary weight was $552$. We exclude both $552$ and $556$ and classify the quartics that vary along the radical at $560$.
+
+\head{A necessary condition}
+Let $f$ satisfy these assumptions and have degree eleven. In the degree-eleven normalization, the parity of $W_f/4$ is a nonzero linear form. Write $X,Z$ for the even and odd halves of $W_f/4$ after the common sign adjustment. On eleven variables put
+\[
+ T=\frac X2\bmod 2,\qquad F=\frac{X-2T}{4}\bmod 2,\qquad
+ J=\frac{Z-(-1)^T}{4}\bmod 2 .
+\]
+Write $t=\wt T$ and $w=\wt J$. Combining the earlier reductions with the computer-assisted exclusions below gives
+\[
+ \boxed{\quad w=\#\{a: |W_f(a)|\in\{12,20,44,52\}\}\ \ge 560.\quad}
+\]
+The polar $Q$ of $T$ has rank ten. Choose ten core coordinates $x$ and one radical coordinate $z$. The fourth part of $J$ is the divided square $\Gamma(Q)$, the sum of products of two distinct whole pairs in paired coordinates. Thus $J=B(x)+zL(x)$ with $\deg L\le 2$.
+
+\head{The two classes at 552}
+Every such quartic of weight $552$ has $L=0$, so $\wt B=276$. Split $x$ into blocks $u,v,r,s$ of lengths $4,2,2,2$ in that order. Set $p(a)=\lceil\wt(a)/2\rceil$ and $c=p(v)+p(r)+p(s)$. The two representatives have
+\[
+ B=[(m\bmod 4)\in\{0,3\}]+P,\qquad Q=\operatorname{pol}(m\bmod 2).
+\]
+\begin{center}
+\begin{tabular}{cllc}
+\hline
+Model & $m$ & $P$ & Section records\\ \hline
+1 & $c-p(u)$ & $[v=00](x_7+x_{10})$ & $11\,949\,188$\\
+2 & $c+p(u)-2$ & $0$ & $557\,220$\\ \hline
+\end{tabular}
+\end{center}
+A symplectic splitting into eight and two coordinates gives four sections. Some splitting has a section of weight at most $62$. Otherwise every affine hyperplane has weight between $132$ and $144$. This would bound the nonconstant Walsh magnitudes of the sign of $B$ by $24$, contradicting $4\cdot276\cdot748>1023\cdot24^2$ by Parseval. The enumeration matches every record, including repetitions, by checking a basis isometry and all $1024$ signed transform values. The maxima are $64$ and $112$. The fourth part determines $Q$ by double contraction, so the models remain distinct under arbitrary affine input changes.
+
+\newpage
+\topline{Weight 552 $\cdot$ Exclusion and next cases}
+{\LARGE\bfseries\color{ink} Why neither class can occur\par}
+\head{Biased parity, $t=992$ or $1056$}
+The difference of $F$ in the radical direction is affine. Constant differences fail the earlier constant-one bound or the discrete Fourier test. For a nonconstant difference, a lower bound of $66$ on a quadratic level forces one cubic correction to vanish on the zero hyperplane of the difference. The remaining comparison runs over quadratic additions on ten bits. The $26\,598$ hyperplane tests that pass the initial cost bound all fail after the Fourier term is included. The least excess is $736$.
+
+\head{Balanced parity, $t=1024$}
+On sixteen parallel six-dimensional sections, a quartic correction shifts the binary moments through degree two by the same vector. Minimizing the section weights over this common shift excludes model 1 and every nonzero correction in model 2. With zero correction in model 2, five projections and a Gram rank test leave four candidates. Their required parity weights are $20,24,24,24$, whereas integer certificates give upper bounds $15,14,14,14$.
+
+\head{The varying radical and weight 556}
+If $L\ne0$, choose $B$ of minimum weight $b$ over sections $z=\ell(x)$ with $\ell$ affine. The transform of $L(-1)^B$ has peak $w-2b$ and mean square $\wt L$. At $552$ only $b=232,260,264,268$ remain. The rank-two case fails the sum test on affine eight-flats. At ranks four and six, the required signed sums on the dual subspaces are impossible. The same comparisons, with adjusted thresholds, exclude $556$. A fixed radical at $556$ would require a ten-bit weight of $278$, contrary to divisibility by four.
+
+\head{What remains at 560}
+For $L\ne0$ there are exactly two affine classes at $560$. With $\sigma_j$ elementary symmetric, they are
+\begin{align*}
+ J_2 &=1+\sigma_3(x)+\sigma_4(x)+z x_1(1+x_2+x_3), && x\in\F^{10},\\
+ J_8 &=1+\sigma_3(x)+\sigma_4(x)+(z+y_1y_2)\sigma_2(x), && x\in\F^8,\ y\in\F^2 .
+\end{align*}
+The subscripts give the polar ranks of $L$. Both have section weights $232$ and $328$. Compatibility with the Walsh conditions is open. For $L=0$ the next core weight is $280$. Higher weights and the remaining degrees also require further work.
+
+\medskip
+\hrule
+\smallskip
+{\small\color{ink}Research draft. The guide is \texttt{degree11/weight552.md}. Run \texttt{bash degree11/verify\_552.sh} to reproduce the new finite checks. The guide links to the earlier reductions. The twelve-variable conjecture remains open.}
+\end{document}

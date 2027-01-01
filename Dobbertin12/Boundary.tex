@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research draft $\cdot$ Twelve variables}
+{\LARGE\bfseries\color{ink} Two exclusions for Dobbertin's conjecture\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+For a balanced Boolean function on twelve bits with Walsh transform $W$, the
+target $\NL(f)\ge 2012$ is equivalent to $\max_\xi |W(\xi)|\le 72$.
+We exclude all 266 remaining profiles at cubic residue weight $384$ in
+degree nine, and both biased rank-ten cases at auxiliary weight $532$
+in degree eleven. The two weights measure different words. The general
+existence question remains open.
+
+\head{Degree nine. A single cubic type below 512}
+Write $Y=W/8$ and split along its linear parity into even and odd halves
+$Y_0,Y_1$. Set $T=Y_0/2\bmod 2$ and $q=(Y_1-1)/2\bmod 2$.
+The earlier reductions force a common cubic part. If $\wt T<512$, the
+only remaining possibility, up to affine change of variables, is
+\[
+     T=x_1x_2x_3+x_4x_5x_6,\qquad \wt T=448.
+\]
+This follows from the low-weight classification of Kasami and Tokura,
+the previous exclusions at $256,480,496$ and the factored type at $448$,
+and the following new exclusion.
+
+\head{Why weight 384 fails}
+Here $T=zR$ with $R=u_1u_2+u_3u_4$. The two $z$ sections of $q$ are
+quadratics of rank eight with disjoint Walsh supports. Let $s$ be the
+dimension of the intersection of their polar radicals. Put
+$B=(Y_0-2T)/4\bmod 2$, $a=\wt(B|_{z=0})$ and let $b$ count the ones
+of $B$ where $z=1,R=0$.
+\begin{center}
+\begin{tabular}{lrl}
+\hline
+Condition & Profiles & Main constraint\\
+\hline
+$s=2$ & 30 & A common radical direction and pair moments\\
+$s=1,\ a\le64$ & 2 & Parseval on six active sections\\
+$s=1,\ a>64$ & 234 & Quartic restrictions and plane incidences\\
+\hline
+\end{tabular}
+\end{center}
+For the last 234 profiles the upper bound on $b$ is below $16$ in 170
+cases, between $16$ and $31$ in 58, and between $32$ and $36$ in six.
+When $b<32$, at most one inactive $u$ layer can carry a nonzero
+quadratic part in the six free variables. On suitable eight-spaces
+the fourth part of the odd correction then has the form
+$\Gamma(U)+\alpha P$, with $U$ nonsingular, $\Gamma$ its divided
+square and $\alpha$ a rank-two form. Evaluation Gram matrices give
+a weight bound of $40$ for an isotropic pair, and $38$ for a
+nonisotropic pair with one exceptional restriction. Varying the
+eight-space rules out the exception. For $32\le b\le36$ the proof
+uses the 15 isotropic plane directions of $R$ and the low-weight
+classification of the odd corrections.
+
+\newpage
+\topline{Polar rank ten $\cdot$ Degree eleven}
+{\LARGE\bfseries\color{ink} The first possible biased weight rises to 536\par}
+\medskip
+In degree eleven split along $W/4\bmod 2$. On the even half put
+$T=W/8\bmod 2$, $t=\wt T$. The previous reductions leave polar rank ten.
+Let $w$ count the coefficients of absolute value $12,20,44$ or $52$.
+This is the weight of the auxiliary quartic $J$ on the odd half.
+Let $z$ be the radical coordinate of $T$.
+
+\head{Necessary weights after the exclusion}
+\begin{center}
+\begin{tabular}{rcc}
+\hline
+$t$ & $w$ in steps of four & $w$ if $\Delta_zJ=0$, in steps of eight\\
+\hline
+992 & $536$ or $544$--$948$ & $536$--$648$\\
+1024 & $544$--$800$ & $544$--$576$\\
+1056 & $536$ or $544$--$984$ & $536$--$680$\\
+\hline
+\end{tabular}
+\end{center}
+At $w=532$ the single model for $J$ has $\Delta_zJ=L=e_1e_2$.
+The balanced case $t=1024$ was excluded earlier. For both biased
+weights write $F=(W/4-2T)/4\bmod 2$ on the sign-normalized even half.
+Its difference $M=\Delta_zF$ is $L$ plus an affine function of the
+two label bits $e$ and eight remaining bits $y$.
+
+\head{How the two biased cases are excluded}
+If $M$ uses only $e$, its weight on the ten-bit space is $256$ or $768$.
+Four sections of eight bits reduce the problem to quadratic corrections
+with a shared polar. The proof combines exact integer inequalities,
+weighted correlations and a comparison of the two spectra for the four
+sparse cases.
+
+Otherwise $M=L+\beta(e)+v\cdot y$ with $v\ne0$. Two cubic corrections
+$D,H$ have quadratic sum. We split according to whether $D$ vanishes
+on $M=0$ and whether $\wt H$ is $0$, $128$ or at least $192$.
+At $128$ the support is an affine seven-flat. When all labels occur
+and $v$ is constant on each fiber, only one label can carry a nonzero
+restriction of $D$ to $M=0$. Of 24,410 comparisons, 254 still satisfy
+the bound on the pair sums. Translating $D+H$ between the two levels
+of $M$ recovers the signs for a weighted pair-difference test up to an
+affine term. This excludes all 254.
+
+\head{What remains}
+At $w=536$ the word $J$ ignores $z$, leaving one ten-variable quartic
+class of weight $268$ at $t=992,1056$. In degree nine the disjoint
+products at weight $448$ and weights from $512$ upward still require
+work. The outstanding degree-ten cases are unchanged.
+
+{\small\raggedright\textbf{Verification.} The proof guide is
+\texttt{degree11/boundary.md}. Run \texttt{bash degree11/verify\_boundary.sh}
+for the new finite checks. The analytic reductions require independent
+review. The low-weight theorem used here is due to T.~Kasami and
+N.~Tokura, On the weight structure of Reed--Muller codes,
+\emph{IEEE Trans. Inform. Theory} 16 (1970), 752--759.\par}
+\end{document}

@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research notes $\cdot$ December 2026}
+{\LARGE\bfseries\color{ink} Twelve variables and the three remaining degrees\par}
+\vspace{3pt}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+\textbf{Status.} Dobbertin's recursion predicts a maximum balanced nonlinearity of
+$2010$ in twelve variables. The usual iteration attains it. The question is whether
+$2012$ is possible. The degree bound in \texttt{DegreeBound.pdf} leaves degrees
+$9,10,11$. We obtain necessary conditions in each degree. All three remain open.
+
+Write $W(u)=\sum_x(-1)^{f(x)+u\cdot x}$. Assume $W(0)=0$ and
+$|W|\le72$, equivalently balance and $\NL(f)\ge2012$. Ranks below are ranks of polar forms over $\F$. All weights count points.
+
+\head{Degree 9}
+The parity of $Y=W/8$ is a nonzero linear form. Use frequency coordinates
+$(a,i)\in\F^{11}\times\F$ in which it is $i$. Set $Y_i(a)=Y(a,i)$ and define
+\[
+ T=Y_0/2\pmod2,\qquad q=(Y_1-1)/2\pmod2,\qquad
+ H=(Y_1-(-1)^q)/4\pmod2 .
+\]
+The two polynomials $T,q$ have degree at most three and the same cubic terms.
+\begin{itemize}\setlength\itemsep{3pt}
+\item If $\deg q\le2$, its rank is ten and $T=0$. Thus $32\mid W(a,0)$ for every $a$.
+On the other half there are between $256$ and $536$ positions with $|W(a,1)|\in\{24,40\}$, counted together. This count equals $\wt(H)$.
+\item If $\deg q=3$, then $256\le\wt(T)\le1016$ and $\wt(H)\ge48$.
+At the lower endpoint $\wt(T)=256$, the sign $(-1)^q$ has Walsh magnitudes only $0$ and $64$.
+\end{itemize}
+
+\head{Degree 10}
+The parity $Q=Y\bmod2$ of $Y=W/8$ is quadratic of positive rank. It cannot have weight
+$1024$. Equivalently it cannot be a product of two independent linear forms.
+If $Q=x+y+xy$, consider the three odd slices obtained by fixing $x,y$. Their
+ten-variable phases $(Y_i-1)/2\bmod2$ cannot all be quadratic of rank at most four.
+Balanced quadratic parity and higher ranks still require analysis.
+
+\head{Degree 11}
+Let $K$ be the kernel of the nonzero linear form $(W/4)\bmod2$.
+On this eleven-space put $T_{11}=(W/8)\bmod2$. Then
+\[
+\boxed{\ \operatorname{rank}(T_{11})\ge4\quad\text{or}\quad
+\operatorname{rank}(T_{11})=2\ \text{ and }\ \wt(T_{11})=1536.\ }
+\]
+This excludes all affine $T_{11}$ and two of the three rank-two weights.
+At weight $1536$, write $T_{11}=x+y+xy$ and normalize $X=W(a,0)/4$ as in the proof notes. The next residue $F=(X-2T_{11})/4\bmod2$ must have degree exactly three. In this branch the other half, where $W/4$ is odd, contains between $256$ and $976$ coefficients of magnitude $12,20,44$ or $52$ in total.
+\newpage
+\topline{Proof outline $\cdot$ Degree 9}
+{\Large\bfseries\color{ink} Why the even half must vanish modulo 32\par}
+Assume $\deg q\le2$. We finish the reduction using the estimates
+in \texttt{spectral/coupled.md} and \texttt{spectral/degree9.md}. Those estimates force
+$q$ to have rank ten. They leave $T=0$ or $T$ of rank two and weight $512$.
+Suppose the latter holds. Its support is an affine nine-flat. Write $r=(-1)^q$ and
+\[
+ d_0=\sum_a\left(1-\frac{Y_0^2}{64}\right),\quad
+ d_1=\sum_a\left(1-\frac{(Y_1-r)^2}{64}\right),\quad H_0=(Y_0-2T)/4\pmod2 .
+\]
+Let $b=\wt(H_0|_{T=0})$ and $c=\wt(H)$. Use paired coordinates for $q$, absorbing its affine terms by multiplying the two spectra by a common signed character. Let $v$ be the half-difference of the two input signs, so $Y_1=\widehat v/4$. The transform of $r$ is supported on a ten-flat where its values are $64s$ for a sign $s$. On this flat write $v_0$ for the restriction of $v$, $\delta=1-sv_0$, and $e=\sum\delta$.
+
+\head{A lower bound by averaging translations}
+The origin costs one unit of $d_0$. Each point with $T=1$ costs at least $7/16$ and each point counted by $b,c$ costs $3/4$. Parseval gives
+\[
+ 225+3(b+c)/4\le d_0+d_1=(2\sum rY_1-2048)/64=480-e/2 .
+\]
+For every $t$, the quartic part of $H_0(a)+H(a+t)$ is the divided square of the polar form of $q$. Indeed the order-four coefficients of $Y_0$ and translated $Y_1$ agree modulo eight, and the rank-two form of $T$ has zero divided square. Each pair of the three parallel nine-flats forming $T=0$ gives a ten-flat of polar rank at least eight. On its four nondegenerate eight-dimensional slices the quartic weight bound is $46$ per slice (see \texttt{spectral/rank2.md}). Counting twice and averaging over $t$ gives
+\[
+ b(1-c/1024)+3c/4 \ge 3\cdot4\cdot46/2=276.
+\]
+If $c=0$, the earlier moment bound $d_1\ge88$ contradicts $225+3b/4+d_1\le480$.
+Otherwise $c\ge128$ by minimum distance. With $m=b+c\le340$, the left side is convex in $c\in[128,m]$, and at $m$ it is at most $255$. Evaluating at $128$ gives $m\ge2336/7$, so $e\le68/7$.
+
+\head{A conflicting second moment}
+Over each ten-bit frequency let $L$ be the sum of the two values of $(9-rY_1)/4$ along the radical. If $A$ is the ten-bit Walsh matrix, then
+\[
+ L=(4+K\delta)/8,\qquad K=\operatorname{diag}(r)A\operatorname{diag}(s).
+\]
+Here $r$ is viewed on the quotient. The columns of $K$ sum to $32$ and $K^t K=1024I$. Thus $\sum L=512+4e$ and $\sum L^2=256+4e+16\sum\delta^2$.
+At most $c$ values of $L$ are odd. Summing $L^2\ge2L-1_{L\text{ odd}}$ and using $\delta^2\le2\delta$ gives $28e\ge768-c\ge428$, a contradiction. This proves $T=0$.
+\newpage
+\topline{Proof outline $\cdot$ Scope and verification}
+{\Large\bfseries\color{ink} Where the degree split comes from\par}
+For each nonempty index set $I$, the integer multilinear coefficient of $W$ is
+\[
+ (-2)^{|I|}\sum_{x\, :\, x_i=1\ (i\in I)} (-1)^{f(x)}.
+\]
+A degree-$d$ function has even weight on every flat of dimension above $d$.
+Consequently $W/4\bmod2$ is linear and vanishes for $d\le10$. For $d=11$ a top monomial missing coordinate $i$ forces odd weight on the slice $x_i=0$ and hence on $x_i=1$ by balance. This makes the linear form nonzero.
+For $d\le10$ the next parity $W/8\bmod2$ is quadratic. In degree ten choose a top monomial missing $i,j$. Its restriction to $x_i=x_j=1$ still has the full ten-variable monomial, so the quadratic coefficient at $i,j$ is nonzero. In degree nine all such coefficients vanish. Zero parity everywhere would force $|W|\le64$, contradicting Parseval at balance.
+
+\head{The upper endpoint in the quadratic case}
+Keep the notation of page 2, now with $T=0$. Write $z=\#\{a:Y_1(a)=r(a)\}$.
+If $c>536$, then $c\ge540$ by quartic weight divisibility. The relations
+\[
+ d_0+3c/4+z=480-e/2,\qquad 28e\ge768-c
+\]
+give $d_0\le75$. Thus $H_0=0$ by minimum distance. The zeros of $Y_0$ have indicator $1+Y_0/8\bmod2$ of degree at most five, nonzero at the origin. Its weight is $d_0$, necessarily $64$ by the Reed--Muller weight gap. Hence $c\le548$ and $e\le22$.
+
+In fact $4\mid e$. On the physical ten-flat, the half-sum of the input signs has transform twice the sum of the two corresponding $Y_0$ values, divisible by $16$. Its support $\{\delta=1\}$ therefore meets each flat of codimension at most two in an even number of points, by character expansion. The negative entries of each row of $K$ form the support of a quadratic, so $K\delta\equiv e\pmod4$. Now use $8L=4+K\delta$.
+
+If $e<20$, then $L\le2$, giving $512+4e=c+2z$ and hence $c=640-10e$, impossible. Thus $e=20$, $c=540$, $z=1$. Among the individual summands of $L$, exactly $(512+4e-c-2z)/2=25$ equal three. Thus $L=3$ at $25$ or $26$ positions. But $L=3$ requires all signs of the row of $K$ over $\operatorname{supp}\delta$ to agree positively. Agreement alone is a system of affine equations and negative agreement would give $L<0$. The count must be a power of two, a contradiction.
+
+\head{How to check the remaining statements}
+The archive's \texttt{README.md} maps the statements on page 1 to detailed proofs in
+\texttt{spectral/}, \texttt{degree10/} and \texttt{degree11/}. Run \texttt{bash verify.sh} to repeat the finite checks. These include the pointwise inequalities in degree eleven and arithmetic comparisons in degree nine. The analytic arguments require separate mathematical review.
+\end{document}

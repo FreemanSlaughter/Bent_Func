@@ -1,0 +1,80 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research draft $\cdot$ Twelve variables}
+{\LARGE\bfseries\color{ink} Two exclusions for Dobbertin's conjecture\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+The known construction attains nonlinearity $2010$ for a balanced Boolean function on twelve variables. Dobbertin's conjecture predicts that this is optimal. A counterexample would have
+\[
+ \NL(f)=2048-\tfrac12\max_a|W_f(a)|\ge2012,
+ \qquad \max_a|W_f(a)|\le72.
+\]
+Here $W_f$ is the unnormalized Walsh transform. Earlier reductions leave degrees nine, ten and eleven. We give two computer-assisted exclusions. The conjecture remains open in twelve variables.
+
+\head{Degree eleven \enspace$\cdot$\enspace Balanced auxiliary word}
+Normalize the two parity halves of $W_f/4$ to $X,Z$ as in the accompanying notes. On eleven bits let
+\[
+ T=X/2\bmod 2,\qquad J=(Z-(-1)^T)/4\bmod 2.
+\]
+Write $t=\wt T$ and $w=\wt J$. Equivalently, $w$ counts Walsh magnitudes $12,20,44,52$. For $t=1024$ the earlier lower bound was $560$. We obtain
+\[
+ \boxed{\quad t=1024\quad\Longrightarrow\quad 564\le w\le800,\qquad 4\mid w.\quad}
+\]
+At $560$ only one model for $J$ remained. Write $x\in\F^8$, $y\in\F^2$, $z\in\F$, and let $\sigma_j$ denote the elementary symmetric polynomials in $x$. The excluded model is
+\[
+ J=1+\sigma_3+\sigma_4+(z+y_1y_2)\sigma_2.
+\]
+Its two sections have weights $232$ and $328$. The rank eight here refers to the polar of their difference. The polar of $T$ has rank ten.
+
+\head{Why the model fails}
+A sparse approximation to $Z$ gives a quartic correction $V$ on eleven bits with $\wt V\le249$. The low-weight theorem of Kasami and Tokura splits the argument into weights $0$, $128$ and at least $192$. At $128$ the support is an affine seven-flat. In the last range a second correction on ten bits vanishes or is itself a seven-flat indicator.
+
+Permuting a ten-point affine circuit and four section labels reduces the nonzero core flats to $207$ types. Sharp transform bounds exclude the allowed sections. In the last comparison one must retain all eight translates of the flat. Only a word of weight $268$ meets the required interval, and its transform gives a contradiction. The minimum case with $V=0$ uses a separate check of $628$ records.
+
+The condition $t=1024$ concerns the auxiliary word. Both biased values $t=992,1056$ still allow $w=560$ in the current bounds.
+\newpage
+\topline{Cubic residues $\cdot$ Verification}
+\head{Degree nine \enspace$\cdot$\enspace All ten affine classes at weight 576}
+Here the normalization changes. Put $Y=W_f/8$ and denote the even and odd halves by $Y_0,Y_1$. On eleven bits let
+\[
+ T=Y_0/2\bmod2,\qquad q=(Y_1-1)/2\bmod2.
+\]
+These words have the same nonzero cubic part. Earlier work gave $\wt T\ge576$. Excluding all ten affine classes at equality gives
+\[
+ \boxed{\quad\wt T\in\{592,608,624\}\cup\{640,648,\ldots,1016\}.\quad}
+\]
+
+For classes A through I, a covering list of $126\,829$ phase records leaves $89\,100$ after the first spectral test. These counts include repetitions. The argument compares the correction words
+\[
+ B=(Y_0-2T)/4\bmod 2,\qquad C=(Y_1-(-1)^q)/4\bmod 2.
+\]
+On parallel sections where the phases are quadratic, their polars determine the differences between the fourth-degree parts of the corrections. Each section then requires a minimum number of ones. Intersecting several such sections makes these requirements simultaneous.
+
+\head{The exclusions}
+\textbf{A--F.} Counting how often each point occurs in the inactive sections excludes F. Derivative bounds and comparisons between opposite sections exclude A through E. Seven exceptional records in C reduce to one phase. Two directions then force incompatible translations of a support of size $96$ in the last case.
+
+\textbf{G--I.} Joint counts on eight- and nine-dimensional sections constrain the same correction. In I only $20$ of $5\,794$ records need the final derivative argument. In H the last $18$ records require comparing two different choices of the section coordinates.
+
+\textbf{J.} A separate list of $1\,153$ records and $525$ choices of section directions leaves $23$ records with $\wt C\le152$. Pairing the eight sections forces $\wt C\ge4(16+24)=160$.
+
+\head{Next cases and verification}
+At $592$ the two possible residues, up to affine equivalence, are
+\[
+ zab+u(cd+ef+gh),\qquad \delta(x)+\delta(y)+uab,
+\]
+where $\delta$ indicates zero on a triple. Neither has been shown to lift to a balanced function. Higher weights and the remaining degree-ten and degree-eleven cases also require proof.
+
+The accompanying notes in \texttt{degree11/progress576.md} give the reductions and links to the proof drafts. Run \texttt{bash degree11/verify\_progress576.sh} for the finite steps. The analytic arguments and their dependencies remain subject to mathematical review.
+\end{document}

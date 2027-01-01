@@ -1,0 +1,140 @@
+Checking u640.cpp
+v=0 offset=1 n=496 m=576 cap=6592 kmax=14 polars=0 signs=0 spectra=0 before masks=0
+v=0 offset=0 n=528 m=448 cap=13504 kmax=44 polars=1094 signs=12866 spectra=411712 minimum=12544 before masks=64 least weighted penalty=11072
+v=1 offset=1 n=496 m=512 cap=7616 kmax=18 polars=2 signs=16 spectra=512 minimum=13696 before masks=0
+v=1 offset=0 n=528 m=512 cap=12480 kmax=40 polars=1794 signs=46160 spectra=1477120 minimum=14272 before masks=0
+v=3 offset=1 n=528 m=512 cap=12480 kmax=40 polars=1794 signs=46160 spectra=1477120 minimum=14272 before masks=0
+v=3 offset=0 n=496 m=512 cap=7616 kmax=18 polars=2 signs=16 spectra=512 minimum=13696 before masks=0
+Checking label548.py
+Six-bit minima and quadratic restrictions verified
+Four-bit optimum pairs 32
+Checking label576.cpp
+Quadratics 112 comparisons 42336 even pass 21168 odd pass 0
+Checking label448_548.py
+Six-bit minima and quadratic restrictions verified
+Four-bit optimum pairs 32
+Slope floor 746
+Integer tests 36 minimum margin 217312617
+Checking outer548.cpp
+Class 0 comparisons 63 minimum delta 8704
+Class 1 comparisons 10584 minimum delta 7152
+Class 2 comparisons 93856 minimum delta 6816
+Checking switchzero548.cpp
+64 516096 258048 0 848
+Checking bal548.py
+Upper bound 202 threshold 203 masks 0
+Upper bound 231 threshold 232 masks 0
+Upper bound 59 threshold 60 masks 0
+Upper bound 116 threshold 117 masks 0
+Upper bound 55 threshold 56 masks 0
+Upper bound 9 threshold 10 masks 0
+Upper bound -328 threshold -176 masks 0
+Upper bound 342 threshold 848 masks 0
+Upper bound 8 threshold 10 masks 0
+Upper bound -452 threshold -176 masks 0
+Upper bound 453 threshold 848 masks 0
+Upper bound 9 threshold 10 masks 0
+Upper bound -441 threshold -176 masks 0
+Upper bound 452 threshold 848 masks 0
+Upper bound 8 threshold 10 masks 9
+Upper bound -249 threshold -176 masks 0
+Upper bound 433 threshold 848 masks 0
+Upper bound 9 threshold 10 masks 0
+Upper bound -409 threshold -176 masks 0
+Upper bound 420 threshold 848 masks 0
+Upper bound 9 threshold 10 masks 0
+Upper bound -409 threshold -176 masks 0
+Upper bound 420 threshold 848 masks 0
+Upper bound 28 threshold 29 masks 0
+Upper bound 1 threshold 8 masks 28
+Upper bound 1 threshold 8 masks 20
+Upper bound 1 threshold 8 masks 29
+Upper bound 1 threshold 8 masks 28
+Upper bound 114 threshold 115 masks 0
+Upper bound 34 threshold 35 masks 0
+Checking close548.cpp
+0 best 0 nm 99 nr 715 E 33451 k 703168 S 220544 final 2262
+1 best 0 nm 47203 nr 101899 E 198547 k 776104 S 749480 final 20638
+3 best 0 nm 75875 nr 177355 E 327507 k 812904 S 1262440 final 37894
+11 best 0 nm 95331 nr 239947 E 454771 k 848008 S 1773704 final 57350
+12 best 1 nm 95332 nr 239983 E 454777 k 848014 S 1773800 final 57350
+13 best 1 nm 95333 nr 240019 E 454782 k 848019 S 1773880 final 57350
+63 best 1 nm 95334 nr 240055 E 454788 k 848025 S 1773976 final 57350
+507 best 0 nm 96358 nr 276919 E 581764 k 882841 S 2284952 final 76806
+32767 best 0 nm 96359 nr 276955 E 581884 k 882961 S 2286872 final 76806
+Checking close548.py
+Ordinary, Fourier, sparse 38782 37991 33
+Checking flat548.py
+Affine seven-flats 50781720 orbits 2724
+Minimum zeros 46 orbits at minimum 6
+Checking label384.py
+Nonzero polar profiles 0 [((5, 1, 72), 112), ((7, 1, 64), 420)]
+Mixed minimum penalty 6208
+Nonzero polar profiles 1 [((3, 3, 72), 1120)]
+Checking mix384.py
+6 964 0 None
+4 1116 114 1134
+Outer cubic restriction rank 35
+Checking joint384.cpp
+Case 496 512 cap 1006
+54 representatives
+0: 1002 1002 422 0 2326 200 1170 0 56 0 336
+1: 3272 2590 424 0 424 0 288 0 12 0 72
+2: 0 0 0 0 0 0 0 0 0 0 0
+3: 0 0 0 0 0 0 0 0 0 0 0
+Case 528 512 cap 1158
+54 representatives
+0: 3552 3552 1160 0 4276 200 3048 0 956 0 5736
+1: 43808 27818 6192 0 6324 0 4328 0 272 0 1632
+2: 14168 14168 112 0 0 0 0 0 0 0 0
+3: 0 0 0 0 0 0 0 0 0 0 0
+Case 496 448 cap 1038
+54 representatives
+0: 50 50 20 0 20 20 20 0 10 0 60
+1: 388 388 104 0 104 0 48 0 0 0 0
+2: 0 0 0 0 0 0 0 0 0 0 0
+3: 0 0 0 0 0 0 0 0 0 0 0
+Case 528 576 cap 1126
+54 representatives
+0: 404 404 404 0 1564 140 1064 0 68 0 408
+1: 43648 43648 10772 0 21803 0 10901 0 668 0 4008
+2: 192027 150496 17664 0 17085 0 7825 0 0 0 0
+3: 90880 33014 104 0 0 0 0 0 0 0 0
+Least positive certificate slack (units of 1/16384) 129865
+Checking plane548.py
+Nine-flats 2792108 above 164 9297 {188: 35, 172: 1190, 168: 5880, 196: 120, 200: 224, 176: 1848}
+Heavy-mask tests 364 {188: 20, 196: 120, 200: 224}
+Checking zeroj548.cpp
+Rank-two descriptions 336, tables 2688, least E 426
+3136 1568 3168
+Checking free384.cpp
+Case 496 448 cap 97
+54 representatives
+0: 280 98 150 28 24 0
+1: 2603 2381 70 152 0 0
+2: 175 175 0 0 0 0
+3: 0 0 0 0 0 0
+Case 528 576 cap 100
+54 representatives
+0: 9154 3580 2120 3242 1272 0
+1: 315632 134930 95592 84566 3264 0
+2: 1068236 677956 185921 203201 6948 0
+3: 303218 266344 11013 25611 1500 0
+Case 496 512 cap 93
+54 representatives
+0: 8922 6302 1252 1368 0 0
+1: 74592 68996 4076 1520 0 0
+2: 994 994 0 0 0 0
+3: 0 0 0 0 0 0
+Case 528 512 cap 114
+54 representatives
+0: 204666 170986 13192 20386 612 0
+1: 3777438 3634284 42284 100544 1956 0
+2: 12939702 12784252 5694 149204 3312 0
+3: 4547840 4544602 0 3238 0 0
+Case 496 448 cap 25
+54 representatives
+0: 2 0 0 0 12 0
+1: 0 0 0 0 0 0
+2: 0 0 0 0 0 0
+3: 0 0 0 0 0 0

@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\title{A degree obstruction for Dobbertin's conjecture\\in twelve variables}
+\author{Freeman Slaughter\\\small University of South Florida\\\small\texttt{fslaughter@usf.edu}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We show that a balanced Boolean function on twelve variables of nonlinearity at least \(2012\) has algebraic degree at least nine. Thus any counterexample to the twelve-variable case of Dobbertin's recursion must have degree \(9\), \(10\), or \(11\). The argument uses no assumption on how the function is constructed.
+\end{abstract}
+
+Let \(B_n\) denote the maximum nonlinearity of a balanced Boolean function on \(n\) variables. Dobbertin's conjectured recursion \cite{dob,lou} gives \(B_{12}=2^{11}-2^6+B_6=2010\). The construction in \cite{dob} and the upper bound reported in \cite{shi} leave \(2010\) and \(2012\) as the two possibilities. We give a degree restriction on the latter. The proof is independent of the upper bound in \cite{shi}. It uses the separation of the two Walsh residue classes and the shifted spectral estimate considered in \cite{spectral}.
+
+\begin{theorem}
+If \(f:\F^{12}\to\F\) is balanced and \(\deg f\le8\), then \(\NL(f)\le2010\).
+\end{theorem}
+\begin{proof}
+Let \(W(u)=\sum_x(-1)^{f(x)+u\cdot x}\). Suppose \(\NL(f)\ge2012\), so that \(|W|\le72\). Balance gives \(W(0)=0\).
+In the integer multilinear expansion of \(W\), the coefficient of \(\prod_{i\in I}u_i\) is
+\[
+(-2)^{|I|}\sum_{x\,:\ x_i=1\ (i\in I)}(-1)^{f(x)}.
+\]
+For \(1\le |I|\le3\) the inner sum is divisible by four, since a polynomial of degree at most eight has even weight on every flat of dimension at least nine. For \(4\le |I|\le11\) the sum is even. These facts hold in any linear frequency coordinates by the dual change of input coordinates.
+
+Put \(Y=W/8\). It is integral, and its coefficients of degrees \(2,3,4,5,\ge6\) are divisible by \(2,4,4,8,16\), respectively. Hence \(Y\bmod2\) is linear. If it vanished identically, all \(|W|\) would be at most \(64\), contrary to Parseval and \(W(0)=0\).
+
+Choose coordinates \((a,c)\in\F^{11}\times\F\) with \(Y(a,c)\equiv c\pmod2\), and write \(Y_i(a)=Y(a,i)\). Define
+\[
+T=(Y_0/2)\bmod2,\qquad q=((Y_1-1)/2)\bmod2,\qquad r=(-1)^q.
+\]
+Both \(T\) and \(q\) have degree at most two. They have the same quadratic terms, since the difference of the corresponding degree-two coefficients of \(Y_1\) and \(Y_0\) is a degree-three coefficient of \(Y\), divisible by four. Denote their common polar rank by \(2j\), where \(0\le j\le5\).
+
+Put
+\[
+ d_0=\sum_a\left(1-\frac{Y_0(a)^2}{64}\right),\qquad
+ d_1=\sum_a\left(1-\frac{(Y_1(a)-r(a))^2}{64}\right).
+\]
+Both sums have nonnegative terms. Indeed \(|Y_0|\le8\) and \(rY_1\in\{-7,-3,1,5,9\}\) since \(Y_1\equiv r\pmod4\). By Parseval,
+\[
+ d_0+d_1=\frac{2\sum_a r(a)Y_1(a)-2048}{64}\le16\cdot2^j-32.
+\]
+To see the inequality, \(Y_1\) is one fourth the Walsh transform of the half-difference of the two input sign slices, which has absolute value at most one. The transform of \(r\) has absolute sum \(2048\cdot2^j\), as follows by putting its quadratic part into \(j\) hyperbolic pairs.
+
+Since \(d_0\ge1\), we have \(j\ge2\). Thus \(T\) is nonzero and has weight at least \(512\). On its support \(|Y_0|\le6\). Since \(T(0)=Y_0(0)=0\), we get \(d_0\ge1+512\cdot7/16=225\), excluding \(j\le4\). For \(j=5\), a quadratic of rank ten on eleven bits has Walsh magnitudes \(0,64\), so \(\wt(T)\ge992\). Consequently
+\[
+ d_0\ge 1+992\cdot7/16=435,\qquad d_1\le45.
+\]
+
+The Boolean function \(H=((Y_1-r)/4)\bmod2\) has degree at most four. Indeed, modulo eight the polynomial \(Y_1\) has degree at most four, as does \(r\) by expanding its quadratic sign as a product of factors \(1-2m\) over the monomials \(m\) of \(q\). Division is coefficientwise valid by finite differences. If \(H\ne0\), the minimum distance of \(\mathrm{RM}(4,11)\) gives \(\wt(H)\ge128\), and each such position contributes \(3/4\) to \(d_1\). This is impossible.
+
+Hence \(Z=(Y_1-r)/8\) takes only \(0,\pm1\), and the Boolean function \(P=(1+Z)\bmod2\) has weight \(d_1\). Choose coordinates with \(q=\sum_{i=1}^5 x_i y_i\) up to affine terms. Modulo \(16\) the terms of \(Y_1\) of degree at least six vanish. The degree-six terms of \(r\) come from choosing three quadratic factors. Thus \(P\) has degree six with top part
+\[
+ \sum_{1\le i<j<k\le5}x_i y_i x_j y_j x_k y_k.
+\]
+Fix the last pair and the eleventh coordinate. On the remaining eight coordinates let \(S\) be the support of the restriction of \(P\). Over \(\F\), the matrix \(\sum_{u\in S} uu^{\mathsf T}\) has diagonal zero and its off-diagonal entries are precisely the coefficients of the complementary degree-six monomials. Indeed, summing a Boolean polynomial over the cube extracts its full-degree coefficient. This matrix therefore exchanges the two coordinates of each of the four pairs. It has rank eight, giving \(|S|\ge8\). The eight disjoint slices imply \(d_1\ge64\), a contradiction.
+
+Finally, balancedness makes every Walsh coefficient divisible by four, so a peak exceeding \(72\) is at least \(76\). This proves the theorem.
+\end{proof}
+
+\begin{thebibliography}{4}\small
+\bibitem{dob} H. Dobbertin, Construction of bent functions and balanced Boolean functions with high nonlinearity, \emph{Fast Software Encryption}, LNCS 1008, 61--74 (1995).
+\bibitem{lou} Y. Lou, Y. Xu and Q. Wang, The maximum nonlinearity of 8-variable balanced Boolean functions is 116, \href{https://arxiv.org/abs/2610.17897}{arXiv:2610.17897} (2026).
+\bibitem{shi} D. A. Shittu, A sharper upper bound on the nonlinearity of balanced Boolean functions in even dimension, \href{https://doi.org/10.5281/zenodo.24546078}{Zenodo 24546078} (2026).
+\bibitem{spectral} cipher-loom and L. Lopin, Unrestricted 2-adic spectral barriers for balanced Boolean functions in dimension \(2n\ge12\), \href{https://isitsolved.com/journal/2611.00524/unrestricted-2-adic-spectral-barriers-for-balanced-boolean}{iis:2611.00524} (2026).
+\end{thebibliography}
+\end{document}
+

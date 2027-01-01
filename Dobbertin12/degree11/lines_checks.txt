@@ -1,0 +1,98 @@
+d, r, h, J, F: 1 3 1 0 0 assignments 165519 active [64, 72] limit 3264
+Remaining counts by polar dimension: [2, 27, 214, 157]
+J offset 0 initial 400 projected 27 detailed 70 outside the old list 0
+d, r, h, J, F: 1 3 1 1 0 assignments 165519 active [64, 72] limit 3264
+Remaining counts by polar dimension: [0, 4, 116, 153]
+J offset 1 initial 273 projected 24 detailed 27 outside the old list 0
+offset W proof profiles ordered
+0 03 line03one 3 9
+0 03 line03 9 33
+0 03 line03tail 3 3
+0 21 line21 1 1
+0 30 line30 8 17
+0 30 linerad1088 3 7
+1 03 linerad1088 1 1
+1 21 line21 6 7
+1 30 linerad1088 17 19
+51 projections, 97 ordered rows, each assigned once
+F mixed transfer, active lifted squares 128
+J triangle identities, lifted cubes 2048
+Discrete frequency bounds multiplied by 32 4096 5184 5136 7056 6288
+22 22 30, involves z False F 180 J 24 total 204 allowance 200
+22 22 30, involves z True F 172 J 40 total 212 allowance 200
+Checking line03one
+Weight-four graph errors, half-rank pairs [((1, 2), 336), ((2, 1), 336)]
+03 h1 64 03.0.0 21.16.48 21.16.48 paired 03.0.0 full 04 f 1266 J 1876 room 122
+03 h1 64 03.28.36 30.0.64 30.28.28 paired 03.0.0 full 04 f 1144 J 1960 room 160
+03 h1 64 03.28.36 30.28.28 30.0.64 paired 03.0.0 full 04 f 1144 J 1960 room 160
+03 h1 64 03.0.0 30.0.64 30.0.64 paired 03.56.72 full 04 f 912 J 1960 room 392
+03 h1 64 03.0.0 30.0.64 30.0.64 paired 03.56.72 full 14 f 912 J 2128 room 224
+03 h1 64 03.0.0 30.0.64 30.0.64 paired 03.24.40 full 14 f 891 J 2128 room 245
+03 h1 64 03.0.0 30.0.64 30.0.64 paired 03.0.0 full 04 f 978 J 1960 room 326
+03 h1 72 03.28.36 30.0.72 30.28.36 paired 03.0.0 full 04 f 1160 J 1960 room 144
+03 h1 72 03.28.36 30.28.36 30.0.72 paired 03.0.0 full 04 f 1160 J 1960 room 144
+03 h1 72 03.24.40 30.0.72 30.24.32 paired 03.0.0 full 04 f 1104 J 1960 room 200
+03 h1 72 03.24.40 30.24.32 30.0.72 paired 03.0.0 full 04 f 1104 J 1960 room 200
+03 h1 72 03.0.0 30.0.72 30.0.72 paired 03.0.0 full 04 f 1068 J 1960 room 236
+Checking line03
+detailed rows 33 mixed choices 33
+64 (12, 12, 21) [(0, 24), (12, 56)]
+64 (12, 21, 30) [(0, 104), (0, 216), (0, 328)]
+64 (21, 21, 21) [(4, 88)]
+72 (12, 12, 21) [(2, 24), (2, 40), (10, 120), (14, 72), (18, 8)]
+72 (12, 12, 22) [(10, 24)]
+72 (12, 21, 30) [(0, 144), (0, 256), (0, 368)]
+72 (12, 21, 31) [(0, 160)]
+72 (21, 21, 21) [(2, 152), (6, 104)]
+72 (21, 21, 22) [(2, 104)]
+(72, (12, 12, 21), 8) affine-half gain >= 84
+(72, (12, 12, 21), 24) affine-half gain >= 28
+(72, (12, 12, 21), 40) affine-half gain >= 12
+(72, (12, 12, 21), 72) affine-half gain >= 112
+(72, (12, 12, 21), 120) affine-half gain >= 84
+(72, (12, 21, 30), 256) affine-half gain >= 112
+(72, (12, 21, 30), 368) affine-half gain >= 187
+Checking line03tail
+Type 22 involving z, checked 40320 forms
+03 h2 64 13.12.20 30.0.64 31.12.44 f 949 J 2128 room 187
+03 h2 72 13.8.24 30.0.72 31.8.48 f 936 J 2128 room 200
+03 h2 72 22.12.36 22.12.36 30.0.72 f 936 J 2128 room 200
+Checking line21
+Type 21, offset 0, active 64, rows 1
+Type 21, offset 1, active 64, rows 4
+Type 21, offset 0, active 72, rows 0
+Type 21, offset 1, active 72, rows 3
+Type 21, extensions 2+9
+Checking line30
+count, n0, W, U, U+W, global W type, f, gain, J
+1 64 30.0.64 03.0.0 30.0.64 40 722 330 2296
+3 64 30.0.64 03.28.36 30.28.28 40 815 31 2296
+1 64 30.0.64 12.16.16 21.16.48 40 768 152 2352
+1 64 30.0.64 12.24.40 21.24.24 40 798 70 2352
+1 64 30.0.64 13.12.20 31.12.44 40 670 110 2380
+1 64 30.0.64 22.16.32 22.16.32 40 616 0 2436
+3 64 30.28.28 03.28.36 30.0.64 31 784 0 2156
+1 72 30.0.72 12.12.20 21.12.52 40 788 172 2352
+1 72 30.0.72 13.8.24 31.8.48 40 690 130 2380
+1 72 30.0.72 22.12.36 22.12.36 40 628 12 2436
+3 72 30.24.32 03.24.40 30.0.72 41 784 0 2156
+Checking linerad1088
+span3 64 S 3 sum 21 p 4 E floor 0 cap 69 gain 31
+span3 64 S 3 sum 21 p 4 E floor 0 cap 69 gain 31
+span3 64 S 3 sum 21 p 4 E floor 0 cap 69 gain 31
+0 0 24 14
+tail 64 P 3 R 12 F 768 J 2380 cap 116 q0 0 q1 12
+tail 64 P 3 R 13 F 670 J 2436 cap 158 q0 0 q1 16
+tail 64 P 3 R 22 F 616 J 2380 cap 268 q0 0 q1 20
+tail 64 P 22 R 3 F 616 J 2464 cap 184 q0 0 q1 0
+0 1 89 14
+span3 72 S 3 sum 21 p 6 E floor 0 cap 97 gain 31
+span3 72 S 3 sum 21 p 6 E floor 0 cap 97 gain 31
+span3 72 S 3 sum 21 p 6 E floor 0 cap 97 gain 31
+span3 72 S 3 sum 22 p 2 E floor 8 cap 128 gain 0
+1 0 28 10
+tail 72 P 3 R 22 F 628 J 2380 cap 256 q0 0 q1 20
+tail 72 P 22 R 3 F 628 J 2464 cap 172 q0 0 q1 0
+1 1 105 13
+Offset 0 span-three extensions 7 mixed cases 7
+Offset 1 extensions by W: 03 1, 21 9, 30 19; tails 6

@@ -1,0 +1,85 @@
+Checking form268.cpp
+Split 0, candidates 12535
+Split 1, candidates 11584
+Weight 268 signed comparisons 799724 all equivalent
+Checking b536proj.cpp
+six-flat maximum 50 attained 25 times
+six-flat test survivors 0
+2 6 through 30 15 low 20:2 24:1 28:2 30:10 32:20 34:86 36:162 38:327 40:528 42:853
+rank 42
+0 0 0 3442 10 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4
+remain 4
+pass 536 0 0 h 268 rk 24
+pass 536 17592422514688 1008 h 280 rk 20
+pass 536 17592186044479 783 h 280 rk 20
+pass 536 17592186044416 1792 h 264 rk 28
+survivors 4
+Checking cells532.cpp
+Integer bound 28
+Integer bound 19
+Integer bound 0
+Four-section tuples 192934 after joint bounds 18990
+532 refined bounds passed, remaining V=0, H0=Q
+532 V=0 and H0=Q 1378 assignments, 382 after decoding
+weights 184 4 upper bounds 63 80
+weights 264 28 upper bounds 55 30
+weights 280 20 upper bounds 48 52
+weights 296 12 upper bounds 63 73
+weights 360 36 upper bounds 39 3
+weights 376 36 upper bounds 42 5
+weights 392 28 upper bounds 50 44
+norm gaps [((184, 4, 0), 1), ((264, 28, 0), 1), ((280, 20, 0), 47), ((296, 12, 0), 1), ((360, 36, 0), 1), ((376, 36, 0), 320), ((376, 36, 1024), 10), ((392, 28, 0), 1)]
+Checking b536.py
+weight upper bound 31 required below 32
+weight upper bound 12 required below 14
+weight upper bound 10 required below 12
+weight upper bound 10 required below 12
+polar 0 affine 0 D weight 268 parity weight 24
+weight upper bound 19 required below 24
+polar 17592422514688 affine 1008 D weight 280 parity weight 20
+weight upper bound 19 required below 20
+polar 17592186044479 affine 783 D weight 280 parity weight 20
+weight upper bound 19 required below 20
+polar 17592186044416 affine 1792 D weight 264 parity weight 28
+weight upper bound 18 required below 28
+Checking gap540.py
+Level weight floors for rank 8 and 10 40 50
+Transverse weight 232 flats checked 697004 surviving 0
+Transverse weight 260 flats checked 697004 surviving 0
+Checking r10b54end.py
+Six integer inequalities passed for all 27 normal forms.
+Shortened quartic dimension 1. Inside counts for five outside errors [10, 36]
+Checking cubicplanes.py
+Eight-bit split rank 162 distinct syndromes 22156
+Ten-bit split pairs [(0, 232), (64, 212), (64, 228), (64, 232)]
+c 112 maximum b 376 a,d minima 232 184 slack 24
+c 116 maximum b 372 a,d minima 232 184 slack 8
+c 368 maximum b 120 a,d minima 116 0 slack 16
+c 424 maximum b 64 a,d minima 64 0 slack 0
+c 464 maximum b 24 a,d minima 0 0 slack 96
+Checking cubicflat.py
+Nonempty overlaps of size at most seven [(16, 40), (16, 44), (28, 32)]
+Nonzero b [(96, 21), (100, 11), (104, 7), (108, 3), (112, 1), (116, 1), (128, 988), (160, 2), (164, 1), (224, 5), (256, 3), (320, 78), (336, 9), (344, 2), (348, 1), (352, 1), (368, 5), (400, 1)] total 1140
+Checking cubicfactor.py
+Weight, intersection flag, common radical dimension [((384, 0, 1), 410), ((384, 0, 2), 30), ((448, 0, 1), 19)]
+Checking cosets.py
+Weight, intersection flag, common radical dimension [((384, 0, 1), 410), ((384, 0, 2), 30), ((448, 0, 1), 19)]
+Rows after projection [((384, 1), 236), ((384, 2), 30)]
+Checking elliptic_one.py
+3 none [1, 6]
+3 1235 [1, 6]
+3 1234 [1, 4]
+4 none [1, 8, 28]
+4 1357 [1, 8, 28]
+4 1235 [1, 8, 28]
+4 1234 [1, 8, 22]
+5 none [1, 10, 45, 120]
+5 1357 [1, 10, 45, 120]
+5 1235 [1, 10, 45, 120]
+5 1234 [1, 10, 45, 100]
+Checking sparse16
+upper bound 48 required below 64
+upper bound 17 required below 18
+upper bound 536 required below 537
+upper bound -24256 required below -20752
+survivors before final correlation [(12, 232, 14816), (16, 288, 16416), (16, 348, 20752)]

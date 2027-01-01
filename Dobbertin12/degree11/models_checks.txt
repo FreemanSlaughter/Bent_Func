@@ -1,0 +1,124 @@
+Checking typeii512.py
+Type II phases, spectral survivors, profiles (9917, 7881, 83)
+Group of 7 phases (((6, (3, 3, 3, 3)), 16), ((8, (3, 3, 3, 3)), 6)) c range 48 338 maximum b 260
+Group of 42 phases (((6, (3, 3, 3, 3)), 8), ((6, (4, 4, 4, 4)), 8), ((8, (3, 3, 3, 3)), 6)) c range 256 264 maximum b 84
+Pair moment ranges (min c, max c, max b) [(48, 100, 208), (128, 168, 165), (192, 214, 107), (256, 310, 49)]
+Maximum remaining allowance by quadratic weight [-1064, -210, -328]
+Checking typei512.cpp and typei512.py
+Cover and spectrum filter 231072 170464 201
+First section bounds 32 11727
+Uniform rank six, by number of couplings [(3, 45), (4, 9)]
+Mixed central ranks 102 phases 330 weight rows
+Asymmetric groups 300 phases 644 weight rows
+Checking elliptic862.py
+S masks [5] bound 144
+S masks [3, 65] bound 160
+S masks [5, 65] bound 144
+S masks [65] bound 112
+Volume mask 15 bounds 96 152
+Volume mask 23 bounds 128 144
+Volume mask 71 bounds 128 128
+Volume mask 85 bounds 128 120
+Volume mask 195 bounds 152 96
+Volume mask 197 bounds 152 112
+Factor plane isotropic [(160, 16384), (184, 16384)]
+Factor plane nonsingular [(128, 1), (152, 651), (160, 336), (168, 17892), (176, 6912), (184, 6976)]
+Six-bit circuits 2304 with volume differences 70
+Projection comparison 169 8 tuples 199
+Projection comparison 192 6 tuples 88
+Checking close544.cpp and close544.py
+Polar orbits 54, initial sections 217, distance filter 23478, decoded 576
+Upper bound 191 required below 192
+Upper bound 44 required below 45
+Upper bound 31 required below 32
+Upper bound 8 required below 9
+Upper bound -441 required below -440
+Upper bound 81 required below 82
+Upper bound 41 required below 42
+Upper bound 100 required below 101
+Fourier exclusions 523 sparse norm exclusions 53
+Checking class0.py and class0.cpp
+No outside coordinate, possible fourth parts before rigidity 5 after 0
+One outside coordinate, lower bound and relation lists 77 remaining 0
+Two outside coordinates, records 5262622, entering rank comparison 33513, remaining 0
+Three outside coordinates, records 3398934, entering full Gram test 1301, remaining 0
+Checking labels_next.cpp
+a=2 b=112
+496 26000 0 4048 18784 0 0
+margin 3418631
+528 2944 192 5184 19536 256 12288
+Checking pure512.py
+case 1 v hits 6 minimum 60 passed local bound 220 survivors 0
+case 1 v hits 2 minimum 60 passed local bound 220 survivors 0
+case 1 v hits 4 minimum 96 passed local bound 48 survivors 0
+case 2 v hits 6 minimum 188 passed local bound 330 survivors 0
+case 2 v hits 2 minimum 188 passed local bound 330 survivors 0
+case 2 v hits 4 minimum 208 passed local bound 100 survivors 0
+Checking switch512.py
+Section model and quadratic words on L verified
+Section minima [(3, 112), (5, 3024), (7, 23542), (9, 6090)]
+Minimum even penalties, no flip and one flip on each level [7808, 7184, 7152]
+Paired section minima [((1, 7), 2), ((5, 3), 112), ((7, 7), 980), ((9, 5), 1680), ((9, 7), 5040), ((9, 9), 210), ((11, 5), 1344), ((11, 7), 11760), ((11, 9), 5880), ((13, 7), 5760)]
+Varying restricted polar lower bound 26368
+Changing polar, two exceptional slopes, minimum deficit 6480
+n, polar, single flip 496 0 5360
+Arbitrary signs, split 4720 5184
+n, polar, single flip 496 1 5056
+n, polar, single flip 496 35 5056
+n, polar, single flip 528 0 6144
+Arbitrary signs, split 5344 6032
+n, polar, single flip 528 1 6016
+n, polar, single flip 528 35 6016
+Checking labels_ten.cpp
+n=496 exceptional 0 common 3968 surviving Delta 0 even 0 lifts 0
+n=528 exceptional 8640 common 422080 surviving Delta 256 even 128 lifts 1536
+Checking pure448.py, volume448.py and label448.py
+case 1 v hits 6 minimum 48 passed local bound 70 survivors 0
+tested 0
+case 1 v hits 2 minimum 48 passed local bound 70 survivors 0
+tested 0
+case 1 v hits 4 minimum 52 passed local bound 88 survivors 0
+tested 0
+case 2 v hits 6 minimum 76 passed local bound 30 survivors 0
+tested 720
+case 2 v hits 2 minimum 76 passed local bound 30 survivors 0
+tested 720
+case 2 v hits 4 minimum 136 passed local bound 4 survivors 0
+tested 96
+v hits 6 minimum 88 passed local bound 32 tested at g=0 16 survivors 0
+v hits 2 minimum 88 passed local bound 32 tested at g=0 16 survivors 0
+v hits 4 minimum 76 passed local bound 32 tested at g=0 16 survivors 0
+Section model and quadratic words on L verified
+Section minima [(3, 112), (5, 3024), (7, 23542), (9, 6090)]
+Minimum even penalties, no flip and one flip on each level [7808, 7184, 7152]
+Plane normals [1, 2, 4] before overlap 16 remaining [0, 32767]
+Plane normals [3, 5, 9] before overlap 16 remaining [0, 32767]
+Ten-label pure cubic, final penalty 7296
+Checking six448.cpp and six448.py
+Section model and quadratic words on L verified
+Section minima [(3, 112), (5, 3024), (7, 23542), (9, 6090)]
+Minimum even penalties, no flip and one flip on each level [7808, 7184, 7152]
+Normals [1, 2, 4] min W 48 polars 16 changing labels 920 constant records 24
+Normals [1, 2, 12] min W 62 polars 0 changing labels precluded constant records 0
+Normals [1, 6, 10] min W 62 polars 0 changing labels precluded constant records 0
+Normals [1, 6, 24] min W 72 polars 0 changing labels precluded constant records 0
+Normals [1, 6, 26] min W 76 polars 0 changing labels precluded constant records 0
+Normals [3, 5, 9] min W 48 polars 16 changing labels 920 constant records 24
+Normals [3, 5, 24] min W 62 polars 0 changing labels precluded constant records 0
+Normals [3, 12, 21] min W 76 polars 0 changing labels precluded constant records 0
+Normals [7, 25, 42] min W 82 polars 0 changing labels precluded constant records 0
+Counts [24, 0, 0, 0, 0, 24, 0, 0, 0]
+Polar, local bound, odd penalty, total 0 1 6651 30331
+Polar, local bound, odd penalty, total 1 11 10766 35086
+Polar, local bound, odd penalty, total 2 11 10766 35086
+Polar, local bound, odd penalty, total 3 13 5374 30078
+Polar, local bound, odd penalty, total 32 11 10766 35086
+Polar, local bound, odd penalty, total 33 13 5374 30078
+Polar, local bound, odd penalty, total 34 13 5374 30078
+Polar, local bound, odd penalty, total 35 11 10766 35086
+Polar, local bound, odd penalty, total 69 11 10766 35086
+Polar, local bound, odd penalty, total 102 13 5374 30078
+Polar, local bound, odd penalty, total 518 11 10766 35086
+Polar, local bound, odd penalty, total 549 13 5374 30078
+Polar, local bound, odd penalty, total 579 13 5374 30078
+Polar, local bound, odd penalty, total 608 11 10766 35086

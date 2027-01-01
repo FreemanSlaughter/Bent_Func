@@ -1,0 +1,105 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research draft $\cdot$ December 2026}
+{\LARGE\bfseries\color{ink} Excluding polar rank six in Dobbertin's\\[2pt] twelve-variable problem\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+Let $f\colon\F^{12}\to\F$ be balanced, with unnormalized Walsh transform
+\[
+ W(a)=\sum_x(-1)^{f(x)+a\cdot x}.
+\]
+Dobbertin's construction attains nonlinearity $2010$ in twelve variables. The next possible value is $2012$, since the Walsh coefficients are multiples of four. A function reaching or exceeding $2012$ would satisfy $W(0)=0$ and $\max_a|W(a)|\le 72$.
+
+\head{A necessary condition in degree eleven}
+When $\deg f=11$, the parity of $W/4$ is a nonzero linear form. On its kernel $K$, define $T=W/8\bmod 2$. This is a quadratic on eleven variables. Write $B_T(a,b)=T(a+b)+T(a)+T(b)+T(0)$.
+
+\medskip
+\colorbox{ink!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}
+\textbf{Proposed theorem.} If $f$ is balanced, $\deg f=11$ and $\mathrm{NL}(f)\ge2012$, then $\operatorname{rank} B_T\in\{8,10\}$. No symmetry or specific construction is assumed.\vspace{4pt}}}
+
+\medskip
+The new step excludes rank six at both outstanding weights of $T$, namely $1024$ and $1152$. The third possible weight, $896$, was excluded earlier in this project, along with ranks zero, two and four. Since $B_T$ is alternating on an eleven-dimensional space, its rank is even and at most ten.
+
+\head{What remains}
+Let $w$ be the number of positions outside $K$ where $|W|$ is $12$, $20$, $44$ or $52$. The earlier bounds leave the following necessary ranges in the order of the listed weights.
+\begin{center}
+\begin{tabular}{cll}
+\hline
+Rank & $\wt(T)$ & Corresponding ranges of $w$\\ \hline
+8 & $960,\ 1024,\ 1088$ & $368$--$772,\quad368$--$812,\quad368$--$852$\\
+10 & $992,\ 1024,\ 1056$ & $464$--$976,\quad464$--$992,\quad464$--$1008$\\ \hline
+\end{tabular}
+\end{center}
+The degree-nine and degree-ten questions also remain open in this project. The reduction gives no existence assertion for any entry in the table.
+
+\head{Status}
+This is a computer-assisted proof draft. The guide, \texttt{degree11/guide6.md}, links the full case analyses and finite checks. Both the reductions and coverage of the cases require independent review.
+\newpage
+\topline{Rank six $\cdot$ Method}
+{\Large\bfseries\color{ink} Two Walsh halves and a common quartic\par}
+\medskip
+Normalize the two halves $X,Z$ of $W/4$ by a common signed character as in \texttt{degree11/linear11.md}, with $X$ on $K$. Their normalized Fourier coefficient pairs are $(\pm1/2,0)$ or $(0,\pm1/2)$. Put
+\[
+ r=(-1)^T,\qquad F=(X-2T)/4\bmod2,\qquad J=(Z-r)/4\bmod2.
+\]
+Write $q=x_1x_2+x_3x_4+x_5x_6$. Integer character expansion gives $\deg(F+J)\le2$, with common quartic part
+\[
+ C=x_1x_2x_3x_4+x_1x_2x_5x_6+x_3x_4x_5x_6.
+\]
+A six-variable polynomial with this top has weight at least eight. Indeed, on its support the Gram matrix over $\F$ of the six coordinate evaluations exchanges each paired set of coordinates, by summing against all products $x_i x_j$. The support has even size and vector sum zero. Thus it spans affinely and has at least eight points. The restriction to every affine hyperplane still has a nonzero quartic, since the polar form of $q$ restricts to rank four.
+
+\head{A quantitative constraint}
+Call $T=1$ active. Put $j=\wt(J)/32$, $h=\wt((1+T)F)/32$ and $\rho=\mathbb E[rZ]\le4$. Parseval, retaining the contribution from $X(0)=0$, gives
+\[
+ j+h+\frac{\sum_{T=1}(324-X^2)}{3584}+\frac47(8-2\rho)
+ \ \le\ \begin{cases}
+ 327/14 & \wt(T)=1024,\\
+ 361/14 & \wt(T)=1152.
+ \end{cases}
+\]
+On active points define $g=(-1)^F$ and $P=(X-2g)/8\bmod2$. The five possible values of $gX$ give both
+\[
+ 324-X^2\ge224P,\qquad 324-X^2\ge192P+4(18-gX).
+\]
+The second inequality lets us use the parity of $P$ and repeated Fourier peaks together. For example, at weight $1152$ fix an internal frequency on a set of $n$ active cells. If the corresponding magnitudes of the normalized internal coefficients of $g$ are $\beta_i$, the last term adds at least $(18\sum_i\beta_i-32\sqrt n)/28$ to the left side in place of its share of the active sum. At frequency zero, using the loss in $\rho$ improves $32\sqrt n$ to $2n$.
+
+\head{Weight 1024}
+Here $T=q+z$. Fixing $x,z$ leaves four free bits $w$. A nonzero common cubic on $w$ reduces to a single triple. Otherwise the cubic on $(z,w)$ is $zR(w)$ with polar rank of $R$ equal to four, two or zero. The two nonzero ranks give a pair of matrices differing by the polar of $R$. In the zero case the matrices vary affinely in $x$ alone. These four cases are treated in the balanced part of the guide.
+\newpage
+\topline{Rank six $\cdot$ Weight 1152}
+{\Large\bfseries\color{ink} The last mixed matrices\par}
+\medskip
+Now $T=q+x_1+x_2$. Fixing $x$ gives $36$ active and $28$ inactive cells, each containing $32$ points. A volume form on the five remaining coordinates identifies alternating three-forms with bivectors. Their three possible ranks give the cubic types
+\[
+ 0,\qquad v_1v_2v_3,\qquad z(w_1w_2+w_3w_4).
+\]
+The first and third reduce to affine families of alternating matrices, using two layers in the third case. In the middle case translate the three variables $v$ to absorb their quadratic terms. Each of $F,J$ then has the form
+\[
+ [v=0]+v^{\mathsf T}N(x)u+\gamma(x)u_1u_2
+   +L(x)\cdot v+H(x)\cdot u+B(x).
+\]
+Here $u$ comprises two bits. The maps $(N,\gamma)$ are affine with the same linear part. Corresponding labels $L,H$ differ by affine terms, and $B$ retains top $C$.
+
+\head{One of the final contradictions}
+Consider the case $\gamma=0$ with both mixed terms $(a_1v_1+a_2v_2)u_1$. Each $a$ consists of two independent affine bits, with a possible constant shift between the maps. Scale the bound by $56$, so the limit is $1444$. Comparing the residual polar forms of the labels on the four classes of $a$ leaves six rows. In every row the $F$ contribution, including the active estimates, is at least $480$, and the $J$ contribution is at least $952$.
+
+Only $12$ units remain. In the coordinates of \texttt{rightboth6.md}, the minimum on both $a=00$ and $a=10$ for $J$ requires $B=L_1$. A wrong constant costs at least $14$. Thus $B+L_1$ vanishes on $a_2=0$, a five-flat where its quartic part is nonzero. This contradiction excludes all six rows. The companion arguments treat the other mixed matrices, including opposite alignments of the two classes in dimension one.
+
+\head{Reproduction}
+From the extracted project directory run
+\begin{center}
+\texttt{bash degree11/verify\_six.sh}
+\end{center}
+with Python 3.10 or newer and a C++17 compiler. The file \texttt{degree11/six\_checks.txt} gives the saved output. The programs check finite comparisons. Cases that survive an intermediate table require the corresponding mathematical argument in the guide. Earlier weights and ranks have separate verification instructions in \texttt{README.md}.
+\end{document}

@@ -1,0 +1,163 @@
+Checking planes448.py
+050010 rows 7 min and max c 368 368
+051000 rows 116 min and max c 32 368
+041101 rows 1157 min and max c 32 368
+041101 maximum support allowance 216
+131111 rows 7 min and max c 368 368
+132101 rows 7 min and max c 368 368
+71 shapes, 44 after spectral bound, 5 after plane comparison
+Checking last448.py
+c 128 b at most 206 forced high section 80 odd weights 32
+c 320 b at most 57 forced high section 32 odd weights 80
+Intermediate c: smallest high section at least 56 largest individual odd section on a zero low plane at most 84
+Last disjoint-triple comparisons passed
+Checking factor512.py
+Factored T at weight at least 512 [(4, 4, 0, 160, 64, 64, 30), (4, 4, 0, 184, 0, 64, 55)]
+Coset inequality 1008 below 1416
+Checking split512.py
+Half-ranks and support intersection flag [(4, 4, 0)]
+Common radical dimension 1 minimum c and maximum b (256, 84)
+Common radical dimension 2 minimum c and maximum b (256, 49)
+Checking types512.py
+Weight 512, essential dimension 7 linear factors 0, minimum hyperplane weight 128
+Weight 512, essential dimension 6 linear factors 0, minimum hyperplane weight 128
+Checking elliptic844.py
+p 0 Gram bounds by q [144, 144, 136, 112]
+p 1 Gram bounds by q [144, 144, 136, 120]
+p 2 Gram bounds by q [136, 136, 136]
+Two weight-96 corrections, pair masks 3 48 ranks (1, 8, 16) bound 136
+Two weight-96 corrections, pair masks 3 80 ranks (1, 8, 20) bound 152
+Two weight-96 corrections, pair masks 5 48 ranks (1, 8, 20) bound 152
+Two weight-96 corrections, pair masks 5 80 ranks (1, 8, 20) bound 152
+Checking elliptic66.py
+(6, (6, 2, 96), (6, 0, 128)) 12
+(6, (6, 2, 96), (6, 2, 96)) 12
+(7, (7, 0, 128), (7, 0, 128)) 24
+(7, (7, 1, 112), (7, 0, 128)) 28
+(8, (8, 0, 144), (8, 0, 152)) 28
+Checking balanced_one.py
+One large phase (1, 2, 2, 3) (3, 0, 0, 1) zero 101 96
+One large phase (2, 2, 2, 3) (1, 1, 1, 0) volume 119 92
+One large phase (2, 2, 2, 3) (1, 1, 1, 0) other 119 116
+Two large phases and one small rank below four (1, 2, 3, 3) (1, 1, 1, 1) other 95 76
+Two large phases and one small rank below four (1, 2, 3, 3) (2, 0, 1, 1) zero 123 120
+Two large phases and one small rank below four (1, 2, 3, 3) (2, 0, 1, 1) volume 123 120
+Two large phases and one small rank below four (1, 2, 3, 3) (2, 0, 1, 1) other 123 112
+Two large phases and one small rank below four (1, 2, 3, 3) (2, 1, 0, 0) zero 179 120
+Two large phases and one small rank below four (1, 2, 3, 3) (2, 1, 0, 0) volume 179 144
+Two large phases and one small rank below four (1, 2, 3, 3) (2, 1, 0, 0) other 179 148
+Two large phases and one small rank below four (1, 2, 3, 3) (2, 1, 0, 1) zero 123 120
+Two large phases and one small rank below four (1, 2, 3, 3) (2, 1, 0, 1) volume 123 120
+Two large phases and one small rank below four (1, 2, 3, 3) (2, 1, 0, 1) other 123 112
+Checking biased536.cpp
+Nine-bit restrictions 33 quadratic corrections 55572 margins for 256,272 2368 4480
+T+L weight 496 cap 133 min 90 corrections 576 best 73120 ceiling 70656
+Affine difference, cap 123 corrections 66 hyperplanes 73656 odd tests 3932 unresolved 0
+T+L weight 528 cap 141 min 86 corrections 10022 best 76576 ceiling 75008
+Affine difference, cap 109 corrections 2 hyperplanes 4092 odd tests 0 unresolved 0
+Checking form272.cpp
+Split 0, candidates 12535
+Split 1, candidates 11584
+Class 1: 797512 equivalent records
+Class 2: 3136608 equivalent records
+Class 3: 1899852 equivalent records
+Checking biased544.cpp
+Class 1 weight 272 active 496
+Nine-bit restrictions 45 quadratic corrections 34316 margins for 256,272 1216 4992
+T+L weight 496 cap 129 min 86 corrections 192 best 73488 ceiling 69760
+Affine difference, cap 119 corrections 24 hyperplanes 30690 odd tests 2014 unresolved 0
+T+L weight 528 cap 137 min 90 corrections 6328 best 75840 ceiling 74112
+Affine difference, cap 105 corrections 2 hyperplanes 2046 odd tests 0 unresolved 0
+Class 2 weight 272 active 496
+Nine-bit restrictions 249 quadratic corrections 123788 margins for 256,272 1728 3840
+T+L weight 496 cap 129 min 94 corrections 86 best 74592 ceiling 69760
+Affine difference, cap 119 corrections 32 hyperplanes 34782 odd tests 256 unresolved 0
+T+L weight 528 cap 137 min 110 corrections 3472 best 81408 ceiling 74112
+Affine difference, cap 105 corrections 0 hyperplanes 0 odd tests 0 unresolved 0
+Class 3 weight 272 active 528
+Nine-bit restrictions 51 quadratic corrections 35094 margins for 256,272 1216 4736
+T+L weight 496 cap 129 min 94 corrections 62 best 73744 ceiling 69760
+Affine difference, cap 119 corrections 6 hyperplanes 12276 odd tests 18 unresolved 0
+T+L weight 528 cap 137 min 82 corrections 6604 best 75904 ceiling 74112
+Affine difference, cap 105 corrections 2 hyperplanes 4092 odd tests 0 unresolved 0
+Checking fixed544.cpp
+Class 1 six-flat maximum at most 52
+Class 2 six-flat maximum at most 52
+Class 3 six-flat maximum at most 52
+Common shifts requiring comparison 376 none through 22
+1 3 through 28 8 low 16:1 24:2 28:5 30:29 32:76 34:123 36:176 38:246 40:502 42:733
+rank 37
+0 0 0 7488 880 72 4 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 4
+remain 4
+pass 1 0 0 h 272 rk 24
+pass 1 134217728 1216 h 260 rk 28
+pass 1 134250495 1279 h 288 rk 16
+pass 1 17592320262144 960 h 272 rk 24
+survivors 4
+3 12 through 28 6 low 20:1 24:3 28:2 30:18 32:82 34:124 36:166 38:275 40:513 42:721
+rank 34
+0 0 0 12032 0 240 0 0 8 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8
+remain 8
+pass 3 0 0 h 272 rk 24
+pass 3 17592320262144 960 h 272 rk 24
+pass 3 17592186060800 816 h 272 rk 24
+pass 3 17592186044479 783 h 276 rk 20
+survivors 4
+Checking label544.cpp
+4032 5248 115472 0
+Checking fixed544.py
+Class 1 d absolute sum 7168 E weight 24
+D candidate 1 0 0 weight 272 pi weight 24
+D candidate 1 134217728 1216 weight 260 pi weight 28
+D candidate 1 134250495 1279 weight 288 pi weight 16
+D candidate 1 17592320262144 960 weight 272 pi weight 24
+Class 2 d absolute sum 8192 E weight 44
+Class 3 d absolute sum 7168 E weight 24
+D candidate 3 0 0 weight 272 pi weight 24
+D candidate 3 17592320262144 960 weight 272 pi weight 24
+D candidate 3 17592186060800 816 weight 272 pi weight 24
+D candidate 3 17592186044479 783 weight 276 pi weight 20
+Upper bound 29 required below 30
+Upper bound 7 required below 12
+Upper bound 9 required below 12
+Upper bound 17 required below 24
+Upper bound 16 required below 28
+Upper bound 10 required below 16
+Upper bound 17 required below 24
+Upper bound 18 required below 24
+Upper bound 15 required below 24
+Upper bound 22 required below 24
+Upper bound 29 required below 30
+Upper bound 7 required below 12
+Upper bound 9 required below 12
+Upper bound 17 required below 24
+Upper bound 17 required below 24
+Upper bound 17 required below 24
+Upper bound 17 required below 20
+Checking vary544.py
+Product floors [32, 42, 42, 40, 50]
+B weight 232 flat choices 697004 matching 0
+B weight 260 flat choices 697004 matching 0
+B weight 264 flat choices 697004 matching 0
+Rank 4 absolute sum caps by projection [636, 596, 580, 476, 500]
+Rank 6 absolute sum caps by projection [1636, 1412, 1372, 1292, 1596]
+Model at 544, absolute differences [0, 16, 80] [640, 336, 48]
+Checking bal544.py
+Upper bound 175 required below 176
+Upper bound 99 required below 100
+Upper bound 47 required below 48
+Upper bound 93 required below 94
+Upper bound 15 required below 16
+Upper bound 8 required below 9
+Upper bound -466 required below -465
+Upper bound 529 required below 530
+Upper bound -112 required below -111
+Upper bound 60 required below 61
+Upper bound 76 required below 77
+Upper bound 53 required below 54
+Upper bound 69 required below 70
+Zeros by dual rank and section weight [((0, 8), 1), ((0, 16), 56), ((0, 24), 280), ((2, 20), 672), ((2, 24), 2730), ((2, 28), 3360), ((2, 32), 2520), ((2, 40), 105)]
+Checking switch544.py
+Section model and quadratic words on L verified
+Section minima [(3, 112), (5, 3024), (7, 23542), (9, 6090)]
+Minimum even penalties, no flip and one flip on each level [7808, 7184, 7152]

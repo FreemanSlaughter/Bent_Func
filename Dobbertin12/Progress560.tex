@@ -1,0 +1,85 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research draft $\cdot$ Twelve variables}
+{\LARGE\bfseries\color{ink} Three remaining degrees in twelve variables\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+Dobbertin's recursion predicts that the maximum nonlinearity of a balanced Boolean function on twelve variables is $2010$. The known construction attains it. To prove optimality one must exclude a balanced function $f$ with
+\[
+ \NL(f)=2048-\tfrac12\max_a |W_f(a)|\ge 2012.
+\]
+Here $W_f$ denotes the unnormalized Walsh transform. Balance excludes degree twelve and our earlier degree bound excludes degrees at most eight. We give further computer-assisted necessary conditions in all three remaining degrees. The existence question stays open.
+
+\head{Degree nine. The first possible residue weight rises to 576}
+Write $Y=W_f/8$. Its parity is linear. On the even half put $T=Y/2\bmod 2$, and on the odd half put $q=(Y-1)/2\bmod 2$. Earlier results force the same nonzero cubic part for $T$ and $q$. We obtain
+\[
+ \boxed{\wt T\in\{576,592,608,624\}\cup\{640,648,\ldots,1016\}.}
+\]
+Previously the lower bound was $520$. At $576$ there are exactly ten affine classes of eleven-variable cubics satisfying the condition of taking both values on every affine hyperplane. At $592$ two forms suffice, with $\delta$ indicating zero on a triple and all displayed variables independent within each expression,
+\[
+ zab+u(cd+ef+gh),\qquad \delta(x)+\delta(y)+uab.
+\]
+These are candidates for the residue $T$. To realize one requires a compatible odd phase and two full Walsh halves.
+
+\head{How the weight gap is obtained}
+For a cubic on $N$ points of weight $s$, let $m$ be the smallest intersection of its support with an affine hyperplane. Write $M=(N-2s)^2/N$, $A=N/8$, $B=N/4$. Comparing the autocorrelation variance with its Fourier expression gives
+\[
+ (M-A)(B-M)+\frac{(N-A)(N-B)}{N}
+ \le (2s-4m)^2(1-M/N).
+\]
+Quadratic derivatives have no sign sum strictly between $A$ and $B$. Applying this inequality also to a light section and using the Kasami--Tokura classification forces divisibility of $s$ by sixteen from $592$ through $632$.
+
+Below $576$ the earlier bounds and first section comparison leave only $544$, with $T=\delta(x)+u(y_1y_2+y_3y_4)$. Among $899$ phase records, the spectral and section comparisons leave six. Derivative constraints exclude five. The last requires exterior multiplication rank at most $20$, whereas all $1152$ final tests give $23$.
+
+\newpage
+\topline{Dobbertin's recursion $\cdot$ Degrees ten and eleven}
+\head{Degree ten. At least three large polar ranks in one branch}
+Let $Q$ be the parity of $W_f/8$. At polar rank two the hyperbolic parity $Q=ab$ was excluded earlier. For $Q=ab+c$, the four odd slices have phases $(Y_i-1)/2\bmod 2$ on nine variables, where $Y_i$ is the corresponding slice of $W_f/8$.
+
+If the four phases have degree at most two, at least three of their polar ranks belong to $\{6,8\}$. If one phase is affine, the only remaining rank patterns, up to simultaneous permutation, are
+\[
+\begin{array}{c|c}
+\text{odd ranks}&\text{even ranks}\\ \hline
+(0,6,6,6)&(6,0,0,0)\\
+(0,8,8,8)&(8,0,0,0).
+\end{array}
+\]
+Here the even phases are $Y_i/2\bmod 2$. The surviving quadratic tuples for this parity and for $Q=a+b+ab$, common cubic phases, and parity ranks at least four remain open.
+
+\head{Degree eleven. Balanced parity forces radical variation}
+Let $X,Z$ be the even and odd halves of $W_f/4$ after the common sign adjustment in the degree-eleven normalization. On eleven bits put
+\[
+ T=X/2\bmod 2,\qquad J=(Z-(-1)^T)/4\bmod 2,\qquad
+ t=\wt T,\quad w=\wt J.
+\]
+The weight $w$ counts the original Walsh magnitudes in $\{12,20,44,52\}$. Only polar rank ten for $T$ remains. With radical coordinate $z$, write $J=B(x)+zL(x)$, where $L$ has degree at most two. The table gives outer bounds, in steps of four in the second column and eight in the third.
+\[
+\begin{array}{r|c|c|c}
+t&w& w\text{ if } L=0 &\text{possible polar ranks of }L\text{ at }w=560\\ \hline
+992&560\text{--}948&568\text{--}648&2,8\\
+1024&560\text{--}800&\text{none}&8\\
+1056&560\text{--}984&568\text{--}680&2,8
+\end{array}
+\]
+For $L=0$ at $560$, classifying the core quartics of weight $280$ gives three affine classes. All fail. At $t=1024$ the only further weights with $L=0$ were $568$ and $576$. Reconstruction of sparse supports and a correlation bound exclude both. For the varying rank-two model at $560$ with $t=1024$, averaging over seven coordinates gives a total energy at most $2{,}081{,}360$ against a required $2{,}097{,}152$.
+
+Thus the only remaining $J$ at $(t,w)=(1024,560)$, up to affine equivalence, is
+\[
+ 1+\sigma_3(x)+\sigma_4(x)+(z+y_1y_2)\sigma_2(x),
+\]
+where $\sigma_i$ is elementary symmetric on eight bits. Compatibility is open.
+
+\small\textbf{Scope.} The accompanying proof guide and verification files give the reductions and finite checks. These draft results depend on earlier lemmas in the collection. They address the twelve-variable problem only.
+\end{document}

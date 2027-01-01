@@ -1,0 +1,82 @@
+Degree nine, weight 608
+Quadratic sections [((128, 192, 288), (1, 2, 3)), ((128, 224, 256), (1, 3, 2)), ((128, 224, 256), (1, 3, 3)), ((128, 224, 256), (1, 3, 4)), ((128, 240, 240), (1, 4, 4)), ((192, 192, 224), (2, 2, 3))]
+A 128 ((0, 1792), (64, 211), (192, 36), (320, 6), (448, 1), (704, 1))
+B 128 ((0, 1728), (64, 240), (128, 64), (192, 7), (320, 7), (704, 1))
+C 128 ((0, 1536), (64, 496), (192, 7), (320, 7), (704, 1))
+D 128 ((0, 1528), (64, 504), (192, 3), (256, 8), (320, 3), (704, 1))
+E 128 ((0, 756), (32, 1024), (64, 252), (192, 1), (256, 12), (320, 1), (704, 1))
+F 192 ((0, 1792), (64, 198), (192, 51), (320, 4), (448, 2))
+G 192 ((0, 1728), (64, 226), (128, 64), (192, 25), (320, 2), (448, 2))
+H 224 ((0, 1792), (64, 216), (192, 21), (320, 18))
+I 224 ((0, 1792), (64, 192), (192, 57), (320, 6))
+A 2187 1553 14 108
+B 5882 4571 20 108
+C 19293 15297 306 108
+D 28740 25990 33 108
+E 2995 2929 0 0
+stationary lower bound 1 0 304
+stationary lower bound 1 1 288
+stationary lower bound 2 0 304
+stationary lower bound 2 1 288
+stationary lower bound 3 0 320
+stationary lower bound 3 1 304
+F 54224 40933 1018 456 168 288 none left
+G 50567 42282 1286 328 106 222 none left
+all cases 7644 5766
+Defect, incidence, distinct tops 5695 914 104
+Small cap, unused, full, middle test 87 2 15 0
+all cases 252618 188445
+Defect, incidence, distinct tops 187488 84547 1597
+Small cap, unused, full, middle test 1544 2 51 27
+Degree eleven, weights 564 and 568
+Product floors [32, 42, 42, 40, 50] at rank eight, complementary rank two
+B weight 232 affine eight-flats 697004 matches 0
+Weight 232 rank 4 target 440 one clique, no match
+Weight 232 rank 6 target 1160 one clique, no match
+B weight 260 affine eight-flats 697004 matches 0
+Weight 260 rank 4 target 580 projection pairs {0: 1, 1: 42, 2: 42} spaces {0: 1, 1: 42, 2: 42} no match
+Weight 260 rank 6 target 1412 projection pairs {2: 21, 3: 210, 6: 1} spaces {2: 21, 3: 210, 6: 1} no match
+B weight 264 affine eight-flats 697004 matches 0
+Weight 264 rank 4 target 600 projection pairs {0: 1, 1: 25, 4: 1} spaces {0: 1, 1: 25, 4: 1} no match
+Weight 264 rank 6 target 1448 projection pairs {0: 1, 4: 26} spaces {0: 1, 4: 1} no match
+B weight 268 affine eight-flats 697004 matches 0
+Weight 268 rank 4 target 620 projection pairs {0: 10, 2: 10} spaces {0: 10, 2: 10} no match
+Weight 268 rank 6 target 1484 projection pairs {0: 1, 1: 50, 3: 50, 4: 1} spaces {0: 1, 1: 50, 3: 50, 4: 1} no match
+Complementary rank two at product weight 44
+Weight 232 model 1 affine flats 697004, sign spaces 1 1 no matches
+Weight 260 model 1 affine flats 697004, sign spaces 85 232 no matches
+Weight 264 model 1 affine flats 697004, sign spaces 47 132 no matches
+Weight 268 model 1 affine flats 697004, sign spaces 45 132 no matches
+Weight 272 model 1 affine flats 697004, sign spaces 43 21 no matches
+Weight 272 model 2 affine flats 697004, sign spaces 9 51 no matches
+Weight 272 model 3 affine flats 697004, sign spaces 2 2 no matches
+Weight 276 model 1 affine flats 697004, sign spaces 0 0 no matches
+Weight 276 model 2 affine flats 697004, sign spaces 0 0 no matches
+Split 0, candidates 12535
+Split 1, candidates 11584
+Covered 21891 parameter sets by 16 section scans
+Class 1, records 1721791
+Class 2, records 5316786
+Class 3, records 868415
+Class 4, records 1150383
+Class 5, records 396123
+model 1, core weight 496, L=0 count 12, least cost 75648 > 67072, affine count 6, hyperplanes 6138, least excess 3008, odd tests 0, failed 0
+model 1, core weight 528, L=0 count 46, least cost 77776 > 71424, affine count 0, hyperplanes 0, odd tests 0, failed 0
+model 2, core weight 496, L=0 count 8, least cost 74656 > 67072, affine count 4, hyperplanes 4092, least excess 3008, odd tests 0, failed 0
+model 2, core weight 528, L=0 count 46, least cost 78576 > 71424, affine count 0, hyperplanes 0, odd tests 0, failed 0
+model 3, core weight 496, L=0 count 16, least cost 75024 > 67072, affine count 4, hyperplanes 4092, least excess 2560, odd tests 0, failed 0
+model 3, core weight 528, L=0 count 104, least cost 80848 > 71424, affine count 0, hyperplanes 0, odd tests 0, failed 0
+model 4, core weight 496, L=0 count 8, least cost 76064 > 67072, affine count 6, hyperplanes 6138, least excess 4576, odd tests 0, failed 0
+model 4, core weight 528, L=0 count 48, least cost 80800 > 71424, affine count 0, hyperplanes 0, odd tests 0, failed 0
+model 5, core weight 496, L=0 count 10, least cost 75872 > 67072, affine count 2, hyperplanes 2046, least excess 4032, odd tests 0, failed 0
+model 5, core weight 528, L=0 count 20, least cost 79792 > 71424, affine count 0, hyperplanes 0, odd tests 0, failed 0
+model 232, core weight 496, affine count 2, hyperplanes 2046, least excess 4736, odd tests 0, failed 0
+model 232, core weight 528, affine count 0, hyperplanes 0, odd tests 0, failed 0
+Unpruned sign test 232 4 1 spaces, no match
+Unpruned sign test 260 4 85 spaces, no match
+Unpruned sign test 264 4 27 spaces, no match
+Unpruned sign test 268 4 20 spaces, no match
+Unpruned sign test 232 6 1 spaces, no match
+Unpruned sign test 260 6 232 spaces, no match
+Unpruned sign test 264 6 2 spaces, no match
+Unpruned sign test 268 6 102 spaces, no match

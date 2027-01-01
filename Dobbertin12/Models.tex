@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research draft $\cdot$ Twelve variables}
+{\LARGE\bfseries\color{ink} Three restrictions on balanced Boolean functions\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+Can a balanced Boolean function $f\colon\F^{12}\to\F$ have nonlinearity at least $2012$? Equivalently, for
+\[
+ W(a)=\sum_{x\in\F^{12}}(-1)^{f(x)+a\cdot x},
+ \qquad\text{can we have}\qquad \max_a |W(a)|\le 72\,?
+\]
+We obtain the following necessary conditions. The existence question remains open.
+Weights below count ones of auxiliary binary words.
+
+\head{Degree nine. Both residue words at weight 512 are excluded}
+
+Write $Y=W/8$ and split along its linear parity into even and odd halves $Y_0,Y_1$. Put $T=Y_0/2\bmod 2$. Our bounds are
+\[
+ \boxed{\quad 520\le\wt T\le1016,\qquad 8\mid\wt T.\quad}
+\]
+In addition, $T$ takes both values on every affine hyperplane. The lower bound follows by eliminating both affine types left at $512$. The odd phase $(Y_1-1)/2\bmod 2$ has the same cubic part as $T$.
+
+\textbf{Seven essential variables.} For $T=zab+ucd+zue$, thirteen choices of parallel sections reduce $231{,}072$ phase records to groups of sizes $102$, $300$ and $54$. The first two fail restrictions on their fourth-degree parts. In the last group all thirteen cuts have polar rank six. A free direction excludes $45$ records. For the remaining nine we compare seven directional derivatives and bound support sizes using multiplication in the exterior algebra.
+
+\textbf{Six essential variables.} For $T=zab+u(ac+bd)$, the spectrum bound leaves $83$ profiles. The surviving section patterns violate a moment inequality for paired entries. The two arguments exhaust the earlier classification at $512$.
+
+\head{Degree ten. One further elliptic triple is excluded}
+
+Suppose the parity of $W/8$ is elliptic of polar rank two. There are three odd slices. If their phases are quadratic or lower, the ranks of their polars cannot be
+\[
+ \boxed{(8,6,2)\text{ in any order}.}
+\]
+The argument first forces the even residue to vanish. It then separates the cases in which the common fourth part is zero, lies in the eight polar coordinates, or involves an extra coordinate. The low-weight analysis includes the products of two factors with a rank-six or rank-eight form. Other rank triples and higher parity ranks remain open.
+
+\newpage
+\topline{Degree eleven $\cdot$ Polar rank ten}
+{\LARGE\bfseries\color{ink} What remains at weight 544\par}
+\smallskip
+Use the linear parity of $W/4$ to split it into even and odd halves $X,Z$, with the usual common sign normalization. Put
+\[
+ T=X/2\bmod 2,\quad F=(X-2T)/4\bmod 2,\quad J=(Z-(-1)^T)/4\bmod 2.
+\]
+Let $t=\wt T$ and $w=\wt J$. The latter counts odd-half Walsh magnitudes in $\{12,20,44,52\}$. The remaining bounds are
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ccc}
+$t$ & Range of $w$ & If $J$ ignores the radical\\\hline
+992 & $544$--$948$ & $552$--$648$\\
+1024 & $\mathbf{548}$--$800$ & $552$--$576$\\
+1056 & $544$--$984$ & $552$--$680$
+\end{tabular}
+\end{center}
+The step is four in the middle column and eight on the right. For balanced $T$ at $w=544$, Fourier tests exclude $523$ of $576$ records. On the last $53$ a pair of sparse lifts allows at most $60$ zero differences. A nonzero indicator of degree at most five requires at least $64$.
+
+\head{The two biased parities}
+At $w=544$ write the variables as $(e,y,z)$ of dimensions $4,6,1$, with $z$ the radical coordinate. Write $T=q(e,y)$, $M=\Delta_z F$, $n=t/2$ and $u=\wt(q+M)$. In the surviving model
+\[
+ M=L+\beta(e)+v\cdot y,\qquad L=[\wt e\in\{0,3,4\}],
+\]
+with $\beta$ affine. The polar rank of $q+M$ is six. Earlier work excluded $u=576$. We exclude $u=512$ for every $v$, leaving only $\boxed{u=448}$.
+
+In the normalized coordinates $q+M=\lceil\wt y/2\rceil\bmod 2$. Let $C$ denote the pure $y$ cubic in the $z$ difference of the binary correction to the odd lift, as defined in the proof guide.
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{cccl}
+$n$ & $v$ & $\wt M$ & Necessary condition\\\hline
+496 & zero & 384 & $C=0$\\
+496 & nonzero & 512 & $C=0$\\
+528 & zero & 640 & $C=0$\\
+528 & nonzero & 512 & $C=0$ or decomposable
+\end{tabular}
+\end{center}
+Decomposable means the top part of a product of three independent linear forms. In the last row a nonzero $C$ also forces both correction weights to lie in $\{128,192\}$. All four rows still admit the possibility $C=0$ in these tests.
+
+\vfill
+{\small\color{ink}See \texttt{degree11/models.md} for the proof guide. Run \par\noindent \texttt{bash degree11/verify\_models.sh} for the finite comparisons.\par\noindent The mathematical reductions require independent review.}
+\end{document}

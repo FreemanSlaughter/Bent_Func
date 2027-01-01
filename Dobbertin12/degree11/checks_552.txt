@@ -1,0 +1,104 @@
+Checking form276.cpp
+A 0 orbits 18
+Split 0, candidates 12535
+A 1 orbits 484
+Split 1, candidates 11584
+Class 1: 11949188 equivalent records
+Class 2: 557220 equivalent records
+Checking biased552.cpp
+model 1, core weight 496, L=0 count 46, least cost 75024 > 68864, affine count 16, hyperplanes 16368, least excess 768
+model 1, core weight 528, L=0 count 1342, least cost 80848 > 73216, affine count 0, hyperplanes 0
+model 2, core weight 496, L=0 count 8, least cost 73744 > 68864, affine count 6, hyperplanes 6138, least excess 736
+model 2, core weight 528, L=0 count 5350, least cost 75904 > 73216, affine count 2, hyperplanes 2046, least excess 2240
+model 232, core weight 496, affine count 2, hyperplanes 2046, least excess 3712
+model 232, core weight 528, affine count 0, hyperplanes 0
+model 260, core weight 496, affine count 0, hyperplanes 0
+model 260, core weight 528, affine count 0, hyperplanes 0
+Checking bal552.cpp
+Class 1 six-flat maximum at most 56
+Class 1 cap 22 tested 1998 none survive
+Class 2 cap 16 tested 18 none survive
+2 through 26 4 low 18:1 20:1 24:2 28:4 30:13 32:45 34:150 36:310 38:535 40:667
+rank 36
+Elimination counts 0 0 0 3040 28 4
+remain 4
+pass 2 0 0 h 276 rk 20
+pass 2 17592186044479 783 h 272 rk 24
+pass 2 16447 63 h 272 rk 24
+pass 2 134217791 207 h 272 rk 24
+survivors 4
+Checking bal552.py
+Bound on weight sum for initial parities 209
+Class 1 lift absolute sum 8192 weight E 44
+Class 2 lift absolute sum 7168 weight E 20
+Decoded 0 0 D 276 pi 20
+Decoded 17592186044479 783 D 272 pi 24
+Decoded 16447 63 D 272 pi 24
+Decoded 134217791 207 D 272 pi 24
+Upper bound 16 threshold 18
+Upper bound 22 threshold 24
+Upper bound 12 threshold 14
+Upper bound 26 threshold 28
+Upper bound 16 threshold 18
+Upper bound 4 threshold 6
+Upper bound 15 threshold 20
+Upper bound 14 threshold 24
+Upper bound 14 threshold 24
+Upper bound 14 threshold 24
+Checking vary552.py
+B weight 232 affine eight-flats 697004 matches 0
+B weight 260 affine eight-flats 697004 matches 0
+B weight 264 affine eight-flats 697004 matches 0
+B weight 268 affine eight-flats 697004 matches 0
+B weight 260 rank 4 needed 628 caps [636, 596, 580, 476, 500] retained projections 1
+B weight 260 rank 6 needed 1508 caps [1636, 1412, 1372, 1292, 1596] retained projections 22
+B weight 264 rank 4 needed 648 caps [680, 600, 584, 520, 680] retained projections 2
+B weight 264 rank 6 needed 1544 caps [1640, 1432, 1384, 1432, 1640] retained projections 2
+Sign and coset comparisons verified
+Checking gap556.py
+B weight 232 affine eight-flats 697004 matches 0
+B weight 260 affine eight-flats 697004 matches 0
+B weight 264 affine eight-flats 697004 matches 0
+B weight 260 rank 4 needed 612 caps [636, 596, 580, 476, 500] retained projections 1
+B weight 260 rank 6 needed 1476 caps [1636, 1412, 1372, 1292, 1596] retained projections 22
+B weight 264 rank 4 needed 632 caps [680, 600, 584, 520, 680] retained projections 2
+B weight 264 rank 6 needed 1512 caps [1640, 1432, 1384, 1432, 1640] retained projections 2
+Sign and coset comparisons verified
+Checking signs552.py
+Rank 4 weight 232 spaces 1 signs per space 1024 matches 0 at (552, 556)
+Rank 4 weight 260 spaces 1 signs per space 1024 matches 0 at (552, 556)
+Rank 4 weight 264 spaces 2 signs per space 1024 matches 0 at (552, 556)
+Rank 6 weight 232 spaces 1 signs per space 2097152 matches 0 at (552, 556)
+Rank 6 weight 260 spaces 22 signs per space 2097152 matches 0 at (552, 556)
+Rank 6 weight 264 spaces 2 signs per space 2097152 matches 0 at (552, 556)
+Checking start560.py
+Rank two, core 232 model 1 weight matches 1485 minimal sections 1485
+Rank two, core 260 model 1 weight matches 9 minimal sections 0
+Rank two, core 264 model 1 weight matches 0 minimal sections 0
+Rank two, core 268 model 1 weight matches 0 minimal sections 0
+Rank two, core 272 model 1 weight matches 0 minimal sections 0
+Rank two, core 272 model 2 weight matches 3 minimal sections 0
+Rank two, core 272 model 3 weight matches 0 minimal sections 0
+Model at 560, section weights 232 and 328
+B weight 264 rank 4 needed 616 caps [680, 600, 584, 520, 680] retained projections 2
+B weight 264 rank 6 needed 1480 caps [1640, 1432, 1384, 1432, 1640] retained projections 2
+Rank 4 weight 232 spaces 1 signs per space 1024 matches 0 at (560,)
+Rank 4 weight 264 spaces 2 signs per space 1024 matches 0 at (560,)
+Rank 6 weight 232 spaces 1 signs per space 2097152 matches 0 at (560,)
+Rank 6 weight 264 spaces 2 signs per space 2097152 matches 0 at (560,)
+Checking 560b260.py
+d 4 a 0 cap 636 qualifying pairs 1
+d 4 a 1 cap 596 qualifying pairs 42
+d 4 a 2 cap 580 qualifying pairs 0
+d 4 a 3 cap 476 qualifying pairs 0
+d 4 a 4 cap 500 qualifying pairs 0
+d 6 a 2 cap 1636 qualifying pairs 21
+d 6 a 3 cap 1412 qualifying pairs 0
+d 6 a 4 cap 1372 qualifying pairs 0
+d 6 a 5 cap 1292 qualifying pairs 0
+d 6 a 6 cap 1596 qualifying pairs 1
+Checking vary560_268.py
+b 268 rank 4 required 636 caps [620, 604, 620, 524, 580] qualifying pairs [0, 0, 0, 0, 0]
+b 268 rank 6 required 1516 caps [1892, 1516, 1420, 1516, 1892] qualifying pairs [1, 50, 0, 50, 1]
+Checking rank8_560.py
+Rank of complementary polar 2. Cubic kernel 9. Section weights [232, 328]

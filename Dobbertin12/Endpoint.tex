@@ -1,0 +1,87 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research draft $\cdot$ Twelve variables}
+{\LARGE\bfseries\color{ink} The degree-eleven obstruction at weight 544\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+Can a balanced Boolean function on twelve bits have nonlinearity at least $2012$? This would require all Walsh coefficients to have magnitude at most $72$. We give a new necessary condition in algebraic degree eleven. The existence question remains open.
+
+\head{The bound}
+Suppose $f$ has these properties and degree eleven. The parity of its Walsh transform divided by four is a nonzero linear form. Denote the even and odd halves of this scaled transform by $X,Z$, with the common sign normalization of the degree-eleven reduction. Put
+\[
+ T=X/2\bmod 2,\qquad F=(X-2T)/4\bmod 2,\qquad
+ J=(Z-(-1)^T)/4\bmod 2.
+\]
+Write $t=\wt T$ and $w=\wt J$. Thus $w$ counts odd-half Walsh coefficients of magnitude $12,20,44$ or $52$ before scaling. Combining the previous rank reductions with the new exclusion gives
+\[
+ \boxed{\operatorname{rank}(\operatorname{pol}T)=10,\qquad w\ge548.}
+\]
+The lower bound now holds uniformly. The necessary ranges are
+\[
+\begin{array}{c|c|c}
+ t & w\text{ in steps of four} & w\text{ if }J\text{ ignores the radical, in steps of eight}\\ \hline
+ 992&548\text{--}948&552\text{--}648\\
+ 1024&548\text{--}800&552\text{--}576\\
+ 1056&548\text{--}984&552\text{--}680
+\end{array}
+\]
+\head{The last cases at 544}
+At $w=544$ earlier reductions exclude $t=1024$ and force a unique quartic model. In coordinates $(e,y,z)$ of dimensions $(4,6,1)$, write $T=q(e,y)$, $n=t/2$, and
+\[
+\begin{aligned}
+ L&=[\wt e\in\{0,3,4\}],& A&=[\wt y\in\{0,5,6\}],&
+ Q&=\lceil\wt y/2\rceil\bmod 2,\\
+ J&=A+LQ+[e=1111]+zL, & M&=\Delta_zF=L+\beta(e)+v\cdot y,&
+ u&=\wt(q+M).
+\end{aligned}
+\]
+Here $\beta$ is affine. Only $u=448$ remained. We exclude all four cases.
+\[
+\begin{array}{c|c|c|l}
+ n& v&\wt M&\text{Final reduction}\\ \hline
+ 496 &0&384&\text{Ten ordinary labels and a lift modulo sixteen}\\
+ 528 &0&640&\text{Six circuit labels and paired lifts}\\
+ 496 &\ne0&512&\text{Affine families of section polars}\\
+ 528 &\ne0&512&\text{The same families and the decomposable cubic}
+\end{array}
+\]
+\newpage
+\topline{Proof outline $\cdot$ What remains}
+{\LARGE\bfseries\color{ink} Section polars and the next weight\par}
+
+\head{How the affine families are excluded}
+At $u=448$ one can take $q+M=Q$. In the cases $v\ne0$, set $s=v\cdot y$. On each label $e$, the equation $M=0$ fixes $s$ and leaves five free bits. Write $X_i$ for the slice at $z=i$. The two binary words
+\[
+ D=(X_1-X_0-4M)/8\bmod 2,\qquad K=F_0+M+D+LQ
+\]
+have a common pure cubic part in $y$ after removing $A$ from $K$.
+
+When this cubic vanishes, the polars of $K+A$ and of $D$ restricted to $M=0$ vary affinely in $e$. A nonconstant restricted family must vanish on eight labels and have one nonzero value on the others. The full polar must also vary in just one direction. Minimizing the section costs for all $32\,736$ polars nonzero on $\ker v$, then imposing slope compatibility and a Walsh bound, costs at least $31\,872$ at $n=528$. The allowance is $31\,360$. The smaller weight fails already at the local comparison.
+
+The constant restrictions require separate arguments. In the last case with a nonzero slope, $117$ records reduce to a slope supported on six labels. A pair of integer lifts would need at least $96$ entries of magnitude at least six. Each of the six labels contributes at most twelve away from $y=0$ by the rank of $Q$ on a four-flat. At $y=0$ there are at most sixteen more, giving $88$.
+
+\head{The decomposable cubic}
+At $n=528$ the surviving nonzero cubic is a product of three independent linear forms in top degree. If its restriction to $\ker v$ is nonzero, minimum sections are parallel affine planes. Otherwise the cubic is $s$ times a rank-two polar on five bits. The latter calculation covers nine cases, including zero excess above the minimum section weights and a slope difference varying affinely with the label. Neither type survives.
+
+\head{The unique quartic at 548}
+Let $x$ have ten bits and let $\sigma_i$ denote elementary symmetric functions. If $w=548$, an affine choice of coordinates preserving the extended polar gives
+\[
+ \boxed{J(x,z)=1+\sigma_3(x)+\sigma_4(x)+z\bigl(1+\sigma_2(x_1,\ldots,x_6)\bigr).}
+\]
+Here $\wt(\Delta_z J)=448$. Its polar has rank six. Adding the ten-bit polar of $T$ gives rank four. For $t=992,1056$ this forces $u\in\{384,512,640\}$. Whether this $J$ can occur in a full Walsh spectrum remains open.
+
+\medskip
+{\small\color{ink}Proof guide and exact checks in \texttt{degree11/endpoint.md} and \texttt{degree11/verify\_endpoint.sh}. The finite checks accompany a mathematical argument subject to independent review.}
+\end{document}

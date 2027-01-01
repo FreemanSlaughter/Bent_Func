@@ -1,0 +1,270 @@
+P P+Q  t992 t1024 t1056  (upper bounds on w)
+0 5 652 640 692
+1 4 712 656 748
+1 5 652 656 692
+2 3 764 640 804
+2 4 696 640 740
+2 5 636 636 680
+3 2 812 644 852
+3 3 756 648 800
+3 4 688 648 728
+3 5 628 644 672
+4 1 876 720 912
+4 2 764 724 808
+4 3 712 728 752
+4 4 680 724 724
+4 5 excluded 672 664
+5 0 948 748 984
+5 1 828 768 872
+5 2 720 800 764
+5 3 648 756 708
+5 4 excluded 676 644
+5 5 excluded excluded excluded
+Maxima 948 800 984
+Checking form10
+Split 0, candidates 12535
+Split 1, candidates 11584
+Weight 260 signed comparisons 545988 all equivalent
+Weight 264 signed comparisons 906120 all equivalent
+Checking tenzero
+weight 464 active 496 inactive minimum 66 polars 250240 passed 5584 tested 51334 before clipping 2 after 2 best 76800 ceiling 78720
+weight 464 active 528 inactive minimum 110 polars 250240 passed 60292 tested 1948666 before clipping 94 after 0 best 83216 ceiling 83072
+weight 520 active 496 inactive minimum 86 polars 15808 passed 94 tested 594 before clipping 0 after 0 best 73488 ceiling 72448
+weight 520 active 528 inactive minimum 90 polars 15808 passed 338 tested 2458 before clipping 2 after 0 best 82000 ceiling 76800
+weight 528 active 528 inactive minimum 86 polars 17692 passed 182 tested 824 before clipping 0 after 0 best 76576 ceiling 75904
+weight 528 active 496 inactive minimum 90 polars 17692 passed 41 tested 146 before clipping 0 after 0 best 73120 ceiling 71552
+Checking aff528
+Nine-bit restrictions 33 quadratic corrections 238924 margins for 256,272 1856 3968
+T+L weight 496 cap 127 min 90 corrections 166 hyperplanes 175956 odd tests 3992 unresolved 0
+T+L weight 528 cap 113 min 86 corrections 2 hyperplanes 4092 odd tests 50 unresolved 0
+Checking aff520
+Nine-bit restrictions 33 quadratic corrections 417392 margins for 256,272 64 3840
+Using ten-bit weight 232
+T+L weight 496 cap 88 min 66 corrections 2 hyperplanes 4092 odd tests 0 unresolved 0
+T+L weight 528 cap 74 min none corrections 0 hyperplanes 0 odd tests 0 unresolved 0
+Using ten-bit weight 260
+T+L weight 496 cap 131 min 86 corrections 514 hyperplanes 531960 odd tests 5718 unresolved 0
+T+L weight 528 cap 117 min 90 corrections 2 hyperplanes 4092 odd tests 0 unresolved 0
+Checking six10
+four-dimensional direction spaces 53743987
+464 max intersection 42 number 792
+520 max intersection 56 number 1
+528 max intersection 50 number 20
+520 outside 8 number 1
+520 outside 16 number 42
+520 outside 18 number 42
+520 outside 22 number 560
+528 outside 14 number 20
+528 outside 16 number 25
+Checking xor10
+464 xor max 60 tested 66 ambient sections of 224
+520 xor max 74 tested 831 ambient sections of 7916
+528 xor max 76 tested 1108 ambient sections of 11764
+Checking bal10
+2 6 through 32 35 low 20:2 24:1 28:2 30:10 32:20 34:86 36:162 38:327 40:528 42:853
+rank 42
+0 0 0 45462 75 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 7
+remain 7
+pass 528 0 0 h 264 rk 28
+pass 528 63 1039 h 280 rk 20
+pass 528 236470272 1264 h 280 rk 20
+pass 528 17592186044416 1792 h 268 rk 24
+survivors 4
+1 14 through 34 223 low 16:1 24:2 26:2 28:9 30:20 32:77 34:112 36:165 38:291 40:434
+rank 42
+0 0 0 11261781 70876 9802 96 21 13 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 35
+remain 35
+pass 520 0 0 h 260 rk 28
+pass 520 32767 63 h 288 rk 16
+pass 520 134217728 1216 h 272 rk 24
+pass 520 17592186044416 1792 h 272 rk 24
+survivors 4
+520 16 21 0
+520 22 70 0
+520 22 126 0
+520 18 21 0
+520 16 21 0
+528 14 10 0
+520 22 70 0
+528 16 25 0
+528 14 10 0
+520 22 126 0
+520 18 21 0
+520 22 21 0
+520 22 63 0
+520 22 21 0
+520 22 63 0
+520 8 1 13 0
+Checking tenaff
+T+L weight 496 tested 17064 hyperplanes 18084594 before final refinements 292474 unresolved 0
+T+L weight 528 tested 4330 hyperplanes 4626006 before final refinements 95222 unresolved 0
+Checking tennine
+special normals 1122 minimum margin 864
+normal 2 level 0 flip 0 active 256 min 46 cases 190976 margins 1536 2688 768
+normal 2 level 0 flip 1 active 256 min 46 cases 190976 margins 1536 2688 768
+normal 2 level 1 flip 0 active 240 min 20 cases 494 margins 4928 4928 2048
+normal 2 level 1 flip 1 active 272 min 40 cases 8052 margins 3648 3968 2048
+normal 4 level 0 flip 0 active 240 min 34 cases 324 margins 5376 6336 3264
+normal 4 level 0 flip 1 active 272 min 50 cases 2672 margins 4000 5088 4704
+normal 4 level 1 flip 0 active 256 min 32 cases 31542 margins 2880 2816 3776
+normal 4 level 1 flip 1 active 256 min 32 cases 31542 margins 2880 2816 3776
+normal 6 level 0 flip 0 active 256 min 30 cases 62032 margins 3808 2240 1984
+normal 6 level 0 flip 1 active 256 min 30 cases 62032 margins 3808 2240 1984
+normal 6 level 1 flip 0 active 240 min 36 cases 84 margins 3776 5312 4928
+normal 6 level 1 flip 1 active 272 min 52 cases 1920 margins 4736 5504 5120
+Checking r10moment464
+Generated 63719907
+Pair screen 2202645
+Relabeled 194369
+tiny 0 0 12
+tiny 0 1024 12
+decoded 0 0 12 h 232
+decoded 68992106495 127 60 h 384
+decoded 68992106495 1023 60 h 368
+decoded 1026733654068 496 52 h 400
+decoded 1026733654068 526 60 h 392
+decoded 2250697080832 1568 60 h 392
+decoded 4346372685823 1023 32 h 316
+decoded 9865304997887 895 56 h 380
+decoded 17523196001204 1022 56 h 396
+decoded 17592058245921 60 60 h 376
+decoded 17592058245921 195 60 h 376
+decoded 17592186044352 2032 60 h 384
+decoded 17592186044415 255 28 h 328
+decoded 17592186044416 0 40 h 300
+decoded 18627238559743 1039 56 h 380
+decoded 27381194453780 1538 60 h 376
+decoded 30837999403008 1984 36 h 312
+decoded 30837999428096 1024 56 h 388
+decoded 33130904779552 1538 60 h 376
+decoded 34149521440820 14 60 h 384
+decoded 34149521440820 1008 52 h 408
+decoded 34149521440831 0 56 h 396
+decoded 34149521440831 2047 56 h 396
+decoded 34770431829583 6 56 h 396
+decoded 34770431829583 1016 56 h 396
+decoded 34770431829583 1019 56 h 396
+decoded 34770431829583 1021 56 h 396
+decoded 35184372088831 0 56 h 396
+decoded 35184372088831 511 56 h 396
+decoded 35184372088831 767 56 h 396
+decoded 35184372088831 895 56 h 396
+decoded 35184372088831 959 56 h 396
+decoded 35184372088831 991 56 h 396
+decoded 35184372088831 1007 56 h 396
+decoded 35184372088831 1015 56 h 396
+decoded 35184372088831 1019 56 h 396
+decoded 35184372088831 1021 56 h 396
+decoded 35184372088831 1022 56 h 396
+decoded 35184372088831 2047 56 h 396
+Done
+w 464 E weight 12 affine Gram rank 10
+w 520 E weight 28 affine Gram rank 10
+w 528 E weight 28 affine Gram rank 10
+combined upper floor 209 required below 256
+464-zero upper floor 60 required below 62
+464-flat-22 upper floor 23 required below 24
+464-96 upper floor 9 required below 12
+464-112 upper floor 7 required below 12
+464-larger upper floor 8 required below 12
+520-zero upper floor 35 required below 36
+520-flat-8 upper floor 23 required below 24
+520-flat-16 upper floor 16 required below 18
+520-flat-18 upper floor 14 required below 16
+520-flat-22 upper floor 11 required below 14
+520-flat-24 upper floor 9 required below 12
+520-96 upper floor 10 required below 12
+520-larger upper floor 9 required below 12
+528-zero upper floor 33 required below 34
+528-flat-14 upper floor 14 required below 16
+528-flat-16 upper floor 12 required below 14
+528-flat-20 upper floor 9 required below 12
+528-96 upper floor 6 required below 12
+528-larger upper floor 7 required below 12
+464-0-0 h 232 parity 12 orbit contradiction
+464-68992106495-127 h 384 parity 60 upper floor 37
+464-68992106495-1023 h 368 parity 60 upper floor 46
+464-1026733654068-496 h 400 parity 52 upper floor -231740
+464-1026733654068-526 h 392 parity 60 upper floor -1712
+464-2250697080832-1568 h 392 parity 60 upper floor 15
+464-4346372685823-1023 h 316 parity 32 orbit contradiction
+464-9865304997887-895 h 380 parity 56 upper floor 52
+464-17523196001204-1022 h 396 parity 56 upper floor 48
+464-17592058245921-60 h 376 parity 60 upper floor 48
+464-17592058245921-195 h 376 parity 60 upper floor 48
+464-17592186044352-2032 h 384 parity 60 upper floor 40
+464-17592186044415-255 h 328 parity 28 orbit contradiction
+464-17592186044416-0 h 300 parity 40 orbit contradiction
+464-18627238559743-1039 h 380 parity 56 upper floor 52
+464-27381194453780-1538 h 376 parity 60 upper floor 51
+464-30837999403008-1984 h 312 parity 36 orbit contradiction
+464-30837999428096-1024 h 388 parity 56 upper floor 47
+464-33130904779552-1538 h 376 parity 60 upper floor 51
+464-34149521440820-14 h 384 parity 60 upper floor 15
+464-34149521440820-1008 h 408 parity 52 upper floor -679677
+464-34149521440831-0 h 396 parity 56 upper floor 44
+464-34149521440831-2047 h 396 parity 56 upper floor 44
+464-34770431829583-6 h 396 parity 56 upper floor 38
+464-34770431829583-1016 h 396 parity 56 upper floor 38
+464-34770431829583-1019 h 396 parity 56 upper floor 38
+464-34770431829583-1021 h 396 parity 56 upper floor 38
+464-35184372088831-0 h 396 parity 56 upper floor -761238
+464-35184372088831-511 h 396 parity 56 upper floor -761238
+464-35184372088831-767 h 396 parity 56 upper floor -761238
+464-35184372088831-895 h 396 parity 56 upper floor -761238
+464-35184372088831-959 h 396 parity 56 upper floor -761238
+464-35184372088831-991 h 396 parity 56 upper floor -761238
+464-35184372088831-1007 h 396 parity 56 upper floor -761238
+464-35184372088831-1015 h 396 parity 56 upper floor -761238
+464-35184372088831-1019 h 396 parity 56 upper floor -761238
+464-35184372088831-1021 h 396 parity 56 upper floor -761238
+464-35184372088831-1022 h 396 parity 56 upper floor -761238
+464-35184372088831-2047 h 396 parity 56 upper floor -761238
+520-0-0 h 260 parity 28 upper floor 23
+520-32767-63 h 288 parity 16 orbit contradiction
+520-134217728-1216 h 272 parity 24 upper floor 23
+520-17592186044416-1792 h 272 parity 24 upper floor 23
+528-0-0 h 264 parity 28 upper floor 21
+528-63-1039 h 280 parity 20 orbit contradiction
+528-236470272-1264 h 280 parity 20 orbit contradiction
+528-17592186044416-1792 h 268 parity 24 upper floor 21
+All 47 balanced cases rejected
+Checking bal532
+532 normal form 0 inequality 0 upper floor 151
+532 normal form 0 inequality 1 upper floor 23
+532 normal form 0 inequality 2 upper floor 124
+532 normal form 0 inequality 3 upper floor 23
+532 normal form 0 inequality 4 upper floor 87
+532 normal form 0 inequality 5 upper floor 28
+532 normal form 0 inequality 6 upper floor 45
+532 normal form 0 inequality 7 upper floor 78
+532 normal form 0 inequality 8 upper floor 94
+532 normal form 0 inequality 9 upper floor 20
+532 normal form 1 inequality 0 upper floor 151
+532 normal form 1 inequality 1 upper floor 23
+532 normal form 1 inequality 2 upper floor 124
+532 normal form 1 inequality 3 upper floor 23
+532 normal form 1 inequality 4 upper floor 87
+532 normal form 1 inequality 5 upper floor 28
+532 normal form 1 inequality 6 upper floor 45
+532 normal form 1 inequality 7 upper floor 78
+532 normal form 1 inequality 8 upper floor 94
+532 normal form 1 inequality 9 upper floor 20
+Checking r10joint
+5 4 27 -6144 882688 632832
+4 5 27 32896 893056 643200
+Checking r10last
+Counter({2: 10, 0: 9, 1: 8})
+Checking r10b45
+All balanced (4,5) cost bounds passed.
+Checking r10b54
+Balanced (5,4) bounds passed over all 27 records.
+Checking genone
+536 55 moment records
+excluded in order 24 18 11 2
+544 0 moment records
+552 0 moment records
+560 0 moment records
+568 0 moment records
+576 0 moment records
+All rank-ten finite checks passed

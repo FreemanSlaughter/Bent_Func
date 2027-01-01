@@ -1,0 +1,91 @@
+Checking m384.cpp
+mu 1 kind 0 cnt 242 remaining 242 min 10880
+mu 1 kind 1 cnt 45990 remaining 840 min 27872
+mu 1 kind 2 cnt 3066 remaining 0 min 29696
+mu 5 kind 0 cnt 112 remaining 112 min 26656
+mu 5 kind 1 cnt 5040 remaining 0 min 34000
+mu 5 kind 2 cnt 336 remaining 0 min 34720
+mu 7 kind 0 cnt 980 remaining 0 min 33024
+Checking polar640.cpp
+Odd raw 0 fixed 6519 all 4661
+Odd raw 1 fixed 6630 all 6503
+Odd raw 2 fixed 6630 all 6503
+Directions 651 assignments 6 minimum Delta 3584
+Checking constant640.cpp
+Directions 7 assignments 6 exact masks 8
+Checking affine640.cpp
+112 980 margin 51
+Small budget profiles 1
+Three slopes 23808
+Checking constant448.py
+v hits 6 minimum 76
+v hits 2 minimum 76
+v hits 4 minimum 108
+Checking switch5.cpp
+1 496 28896
+1 528 29376
+3 496 28896
+3 528 29376
+7 496 29264
+7 528 29648
+Lifts 10752, counts by number of sign choices: 288 2592 2880 2752 1760 480
+Checking family448.py
+mask 1 overlap 4 zero / nonzero slope 916 1060 even penalty 4352
+mask 1 overlap 2 zero / nonzero slope 922 1056 even penalty 4352
+mask 3 overlap 4 zero / nonzero slope 916 1060 even penalty 4352
+mask 3 overlap 2 zero / nonzero slope 922 1056 even penalty 4352
+mask 7 overlap 4 zero / nonzero slope 936 1048 even penalty 3328
+mask 7 overlap 6 zero / nonzero slope 892 1044 even penalty 3328
+Checking slopes448.cpp
+varying mask 1 n 496 slopes 248000 signs 24 even survivors 0 final 0
+constant mask 1 n 496 local 310 even 0 affine 0 reduced to slope448 0
+varying mask 1 n 528 slopes 248000 signs 2194 even survivors 24 final 0
+constant mask 1 n 528 local 2744 even 723 affine 328 reduced to slope448 37
+varying mask 3 n 496 slopes 248000 signs 24 even survivors 0 final 0
+constant mask 3 n 496 local 310 even 0 affine 0 reduced to slope448 0
+varying mask 3 n 528 slopes 248000 signs 2194 even survivors 24 final 0
+constant mask 3 n 528 local 2744 even 723 affine 328 reduced to slope448 37
+varying mask 7 n 496 slopes 248000 signs 0 even survivors 0 final 0
+constant mask 7 n 496 local 310 even 0 affine 0 reduced to slope448 0
+varying mask 7 n 528 slopes 248000 signs 448 even survivors 0 final 0
+constant mask 7 n 528 local 2014 even 834 affine 346 reduced to slope448 43
+Checking sparse448.py
+([1, 17, 69], 52)
+Checking decomp448.py
+v hits 6 case 1 [(70, 70, 560), (45, 0, 0)]
+case 2 (128, 6, 1, 0, 164) (150, 600, None, None)
+case 2 (128, 6, 1, 1, 260) (3360, 9360, None, None)
+case 2 (128, 10, 1, 1, 68) (150, 0, None, None)
+case 2 (192, 10, 0, -1, 72) (15, 0, None, None)
+case 2 (192, 6, 2, -1, 72) (0, 0, None, None)
+case 2 (192, 6, 1, -1, 168) (240, 960, 40, 44)
+case 2 (192, 6, 0, -1, 264) (560, 960, 51, None)
+case 2 (192, 6, 2, 1, 168) (225, 1800, None, 44)
+case 2 (192, 6, 4, -1, 72) (0, 0, None, None)
+v hits 2 case 1 [(70, 70, 560), (45, 0, 0)]
+case 2 (128, 6, 1, 0, 164) (150, 600, None, None)
+case 2 (128, 6, 1, 1, 260) (3360, 9360, None, None)
+case 2 (128, 10, 1, 1, 68) (150, 0, None, None)
+case 2 (192, 10, 0, -1, 72) (15, 0, None, None)
+case 2 (192, 6, 2, -1, 72) (0, 0, None, None)
+case 2 (192, 6, 1, -1, 168) (240, 960, 40, 44)
+case 2 (192, 6, 0, -1, 264) (560, 960, 51, None)
+case 2 (192, 6, 2, 1, 168) (225, 1800, None, 44)
+case 2 (192, 6, 4, -1, 72) (0, 0, None, None)
+v hits 4 case 1 [(88, 88, 704), (24, 0, 0)]
+case 2 (128, 6, 1, 0, 164) (20, 80, None, None)
+case 2 (128, 6, 1, 1, 260) (4962, 1758, None, None)
+case 2 (128, 10, 1, 1, 68) (0, 0, None, None)
+case 2 (192, 10, 0, -1, 72) (0, 0, None, None)
+case 2 (192, 6, 2, -1, 72) (0, 0, None, None)
+case 2 (192, 6, 1, -1, 168) (32, 128, 54, 47)
+case 2 (192, 6, 0, -1, 264) (827, 128, 54, None)
+case 2 (192, 6, 2, 1, 168) (30, 240, None, 47)
+case 2 (192, 6, 4, -1, 72) (0, 0, None, None)
+Checking model548.py
+Rank 4 absolute sum caps by projection [636, 596, 580, 476, 500]
+Rank 6 absolute sum caps by projection [1636, 1412, 1372, 1292, 1596]
+B weight 232 rank-two flats tested 697004 matches 0
+B weight 232 rank six, transverse value at zero and peak 84 84
+B weight 260 rank-two flats tested 697004 matches 0
+B weight 260 rank six, transverse value at zero and peak 28 84

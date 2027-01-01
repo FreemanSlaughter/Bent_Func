@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research draft $\cdot$ December 2026}
+{\LARGE\bfseries\color{ink} Excluding weight 1024 at polar rank eight\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+
+Can a balanced Boolean function on twelve variables have nonlinearity at least
+2012? This is equivalent to asking for a Walsh transform of peak magnitude
+at most 72. The following partial result concerns candidates of degree eleven.
+
+\head{A restriction on the Walsh transform}
+Write $W(a)=\sum_x(-1)^{f(x)+a\cdot x}$. In degree eleven, $W/4$ modulo
+two is a nonzero linear form. On its eleven-dimensional kernel define
+$T=W/8\bmod 2$. This is a quadratic Boolean function. All weights and
+polar ranks below refer to $T$ unless indicated otherwise.
+
+\medskip
+\begingroup\color{ink}
+\textbf{Proposed theorem.} If $f$ is balanced, has degree eleven, and
+$\max_a|W(a)|\le 72$, then polar rank eight forces $\wt T=1088$.
+The two internal matrices must vary along a line, and the matrix of $F$
+must attain zero.
+\endgroup
+
+\head{The 21 remaining representatives}
+At weight 1024 write $T=q(x)+z$ on eight index bits $x$ and three radical
+bits $u,v,z$, with $q$ nonsingular. Let $X,Z$ be the two halves of $W/4$
+after the common sign normalization, with $X$ on the kernel. Use the residues
+\[
+ F=(X-2T)/4\bmod 2,\qquad J=(Z-(-1)^T)/4\bmod 2.
+\]
+The coefficients of $zu,zv,uv$ form the three entries of an alternating
+matrix. In both residues these entries vary affinely in $x$ with the same
+linear part. Earlier arguments leave only the case where its rank is three.
+Fixing the three entries leaves five residual coordinates. The polar $Q$ of
+$q$ restricted to them has rank two or four.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.23}
+\begin{tabular}{@{}clrl@{}}
+\hline
+Rank of $Q$ & Rows & Count & Decisive comparison \\ \hline
+4 & 18--21 & 4 & Lower bound on $\wt(J)/8$ \\
+2 & 1, 4--6, 9 & 5 & Lower bound on $\wt(J)/8$ \\
+2 & 2--3 & 2 & Cubic terms of the discrepancies \\
+2 & 7--8 & 2 & Projected slopes of the labels \\
+2 & 10--16 & 7 & Slopes shared by both residues \\
+2 & 17 & 1 & Affine restriction on a six-flat \\ \hline
+\end{tabular}
+\end{center}
+
+At residual rank four a change of basis on the radical for $J$ alone gives
+$\wt(J)/8\ge74$ in all four rows. This suffices in the earlier comparison.
+At rank two the key additional constraint is that corresponding labels
+in $F,J$ have the same changes of slope between parallel classes.
+
+\newpage
+\topline{Proof outline $\cdot$ Computer-assisted reductions}
+{\LARGE\bfseries\color{ink} Why the last representative fails\par}
+\head{A discrepancy forced to vanish}
+In class coordinates $b,c,t$ the first residue takes the form
+\[
+ F=tuv+z(bu+cv)+Vv+Uu+Mz+A_0.
+\]
+The labels $V,U,M$ are quadratic or lower. The joint calculation leaves 64
+slope assignments in row 17. In units of $1/504$ the ceiling is 56304.
+The costs of $J$, the $t=0$ half of $F$ and the baseline at $t=1$ leave
+\[
+ 56304-38808-8496-8064=936.
+\]
+Work on $t=1$ with residual variables $A,Y,B,C,D$. Put $P=bB+cC$.
+Then $q=AY+P+D'$ with $D'+D\in\langle B,C\rangle$. Completing the pair
+$u,v$ gives a radical bit $\lambda=M+bV+cU+bc$ and an inactive discrepancy
+$E=A_0+UV+q\lambda$. In every surviving assignment,
+\[
+ \lambda=AP+AD+b\ell+cm+rbc+\text{affine},
+\]
+for residual linear forms $\ell,m$ and a bit $r$. Since $P^2=P$, the degree
+of $E$ is at most four. A nonzero word of degree at most four on seven
+bits weighs at least eight. Its cost would be at least $126\cdot8=1008$.
+Thus $E=0$.
+
+\head{A single affine sign}
+The slope equations give a bit $\tau$ for which the fourth part of $E$ is
+\[
+ AP(D'+D)+AY\big[b(\ell+\tau B)+c(m+\tau C)\big]
+ +bc\big[\eta AC+\xi AB+Bm+C\ell+rAY\big],
+\]
+with $\eta,\xi$ bits. Comparing the terms in $b$ and $c$ separately
+forces $D'=D$ and $\ell=\tau B$, $m=\tau C$ modulo $A,Y$. The $bc$ terms
+then eliminate both $Y$ coefficients and $r$. Hence $\lambda$ is affine
+on $t=1,\ A=\tau$. A truth-table check of all 524288 choices of the
+relevant coefficients confirms this for all 64 quartic cancellations.
+
+On these 64 indices the active $u,v$ mean of $18(-1)^F$ equals
+$9(-1)^\lambda$. The sign extended by zero has normalized Fourier absolute
+sum one. The paired estimate allows 128 at $z$ frequency zero and
+$2\cdot64$ at frequency one after the correlation adjustment. It costs
+at least $7(9\cdot64-128-2\cdot64)=2240$, exceeding the allowance of 936.
+
+\head{What remains}
+At rank eight, 51 projected profiles remain at weight 1088. Rank ten still
+allows weights 992, 1024 and 1056. Degrees nine and ten remain open here.
+The proof draft and its earlier reductions require independent review.
+
+{\small\color{ink}See \texttt{degree11/fullvariation.md} for the arguments and
+\texttt{verify\_full.sh} for the finite checks.}
+\end{document}

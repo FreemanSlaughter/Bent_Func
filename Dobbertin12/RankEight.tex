@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research draft $\cdot$ December 2026}
+{\LARGE\bfseries\color{ink} Polar rank eight in Dobbertin's\\[2pt] twelve-variable problem\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+Dobbertin's construction attains nonlinearity $2010$ in twelve variables. Can a balanced Boolean function reach $2012$? With $W(a)=\sum_x(-1)^{f(x)+a\cdot x}$, this asks for $W(0)=0$ and $\max_a |W(a)|\le 72$. The following reduction concerns degree eleven.
+
+In this degree $W/4$ modulo two is a nonzero linear form. Write $K$ for its kernel. The function $T=W/8\bmod 2$ on $K$ is quadratic. Its polar form is
+\[
+ B_T(a,b)=T(a+b)+T(a)+T(b)+T(0).
+\]
+\colorbox{ink!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}
+\textbf{Proposed theorem.} Let $f$ be balanced on twelve bits with $\deg f=11$ and $\NL(f)\ge2012$. If $B_T$ has rank eight, then
+\[
+             \wt(T)\in\{1024,1088\}.
+\]
+The common radical cubic vanishes. At either surviving weight, the alternating matrices of the two restrictions to the radical vary with the eight complementary coordinates. Their common linear part is nonzero.\vspace{2pt}}}
+
+\head{Impact on the search}
+Together with the earlier proposed exclusions through rank six, the result would leave five possible combinations of rank and weight in degree eleven. The table gives the corresponding bounds for $w$, the number of positions outside $K$ with $|W|\in\{12,20,44,52\}$.
+\begin{center}
+\begin{tabular}{cll}
+\hline
+Rank & $\wt(T)$ & Corresponding ranges of $w$\\ \hline
+8 & $1024,\ 1088$ & $368$--$812,\quad368$--$852$\\
+10 & $992,\ 1024,\ 1056$ & $464$--$976,\quad464$--$992,\quad464$--$1008$\\ \hline
+\end{tabular}
+\end{center}
+The bounds are necessary conditions. No example is known from these calculations. The degree-nine and degree-ten questions also remain open in this project.
+
+\head{Proof status}
+This note summarizes a computer-assisted argument. The companion guide, \texttt{degree11/guide8.md}, links the proofs and finite comparisons. The case reductions and their coverage require independent review.
+\newpage
+\topline{Rank eight $\cdot$ Weight 960}
+{\Large\bfseries\color{ink} Reducing to three radical coordinates\par}
+\medskip
+Multiply the two halves $X,Z$ of $W/4$ by a common signed character as in \texttt{degree11/linear11.md}, with $X$ on $K$. The normalized Fourier coefficient pairs are $(\pm 1/2,0)$ or $(0,\pm 1/2)$. Set
+\[
+ r=(-1)^T,\qquad F=(X-2T)/4\bmod 2,\qquad J=(Z-r)/4\bmod 2.
+\]
+At weight $960$ write $T=q=\sum_{i=1}^4 p_i$ on eight coordinates $x$, with $p_i=x_{2i-1}x_{2i}$. There are three radical coordinates $v$. Integer character expansion shows that $F+J$ has degree at most two and that $F,J$ have the same quartic part $C=\sum_{i<j}p_i p_j$.
+
+\head{A common inequality}
+Call $T=1$ active. Put $j=\wt(J)/8$, $h=\wt((1+T)F)/8$ and $\rho=\mathbb E[rZ]\le8$. Parseval, retaining the loss at $X(0)=0$, gives
+\[
+ 28(j+h)+\frac1{32}\sum_{T=1}(324-X^2)+64(16-2\rho)\ \le\ 2992 .
+\]
+On active points let $g=(-1)^F$ and $\pi=(X-2g)/8\bmod 2$. The possible values of $gX$ give $324-X^2\ge192\pi+4(18-gX)$. The second term permits a Fourier estimate while retaining part of the penalty for $\pi=1$.
+
+\head{Why the cases cover weight 960}
+\textbf{A cubic in $v$.} Translate the three radical bits by affine functions of $x$ to center the cubic at a singleton. The eight-point weight and the signed mean in each cell give incompatible bounds after projection to scalar quadratic functions.
+
+\textbf{No cubic in $v$.} The two alternating matrices of the quadratic terms in $v$ vary affinely with $x$ and have the same linear part. For a nonzero linear part its image has dimension one, two or three. The proof compares the restrictions to its parallel fibers. When both matrices are constant, every nonzero matrix has rank two. Completing the pair reduces the comparison to a scalar label and a constant term.
+
+\textbf{Both matrices zero.} Then $F=A+M\cdot v$ and $J=B+L\cdot v$ with quadratic or lower labels. Their corresponding polars coincide. The proof splits according to the dimension of the span of these polars, using comparisons on pairs and triples of scalar projections.
+\newpage
+\topline{Rank eight $\cdot$ Weight 1024}
+{\Large\bfseries\color{ink} Excluding the radical cubic at weight 1024\par}
+\medskip
+Write $T=q+z$, with radical coordinates $(u,v,z)$. If the common cubic term in these coordinates is nonzero, affine shifts put $F$ in the form
+\[
+ [u=v=z=0]+M_1(x)u+M_2(x)v+H(x)z+A(x).
+\]
+The corresponding three labels of $J$ have the same polar forms. A profile records half-ranks and counts on the two sides of $q$. Several polynomials may share a profile.
+
+\head{How the 40 profiles are excluded}
+The first comparison left 13 profiles at $\wt(q)=120$ and 27 at $\wt(q)=136$. Ten were compatible with polar span two. Seven of these have one independent component of $(M_1,M_2)$, and three have two.
+
+For one component $M$, take $M_2=0$. Let $\gamma=(-1)^\ell$ be the affine sign orienting the two section means and put $\delta=H+\ell$. Group the indices by $(q,M,\delta)$. Testing the section means against the sign of $\delta$ and a nonzero internal frequency against the sign of $M+\delta$ gives eight local minima. The possible cell counts follow from the weights of $M,\delta,M+\delta$ on each side of $q$. Each of the seven profiles exceeds the Parseval allowance.
+
+For two components, the 33 profiles give 41 assignments of the auxiliary quadratic data. Bounds on $\wt(J)$ exclude 35 assignments. Signed tests at the four $(u,v)$ frequencies exclude the last six, covering both possible polar spans. Thus the pure radical cubic is impossible.
+
+\head{Why constant matrices fail}
+The earlier reductions leave only
+\[
+ F=A+uM+vN+zH+zu,\qquad J=B+L\cdot(u,v,z).
+\]
+The label polars span at most one dimension. If $N$ has positive rank, a mixed difference in $u,v$ couples the active parity to errors on the odd Walsh half. Signed transforms on the resulting small sets exclude the surviving rows. An affine nonconstant $N$ instead gives two hyperplane tests. Constant one is too costly.
+
+For $N=0$, the scalar comparison initially leaves 19 rows. Joint differences and Fourier congruences reduce the positive-span cases to sections on four or six bits and one minimum quartic calculation. In span zero the minimum quartic has the symmetric form $1+\sigma_3+\sigma_4$, with $\sigma_i$ elementary symmetric. This reduces its quadratic corrections to 12,346 unlabeled graphs with affine terms. The least price is 6648 against the ceiling 6256. A separate moment argument excludes the higher weights.
+
+\head{Open cases}
+
+With varying matrices the $uv$ coefficients must both vanish or both vary. If they vary, one-dimensional variation is impossible. In dimension two the proof excludes residual rank six and leaves 313 profiles at rank four. If both coefficients vanish, two-dimensional variation requires residual rank four and dependent residual free polars. Further cases remain open in both branches.
+\newpage
+\topline{Rank eight $\cdot$ Weight 1088}
+{\Large\bfseries\color{ink} Excluding the final eight profiles\par}
+\medskip
+At weight $1088$, $T$ depends only on the eight coordinates $x$. The earlier constant-matrix proof forces $F$ to be affine in the three radical bits and $J$ to have a quadratic term there. The first comparisons exclude 22 of the 30 profiles in this case.
+
+\head{Where the exclusions come from}
+With two independent scalar labels write $F=A+uP+vR$. The coefficient of $uv$ in $\pi$ has the form $PR+U$ on each exterior slice. On the cheaper slice the parallel-plane check forces $U=T+P+R$. The same quadratic part occurs in a coefficient on the odd Walsh half. When $J=B+uv+uL+vS$, the three zeros at each $B+LS=0$ form a triangle. The parities on its edges bound the cost of errors in $Z$. Combining this with quartic weight bounds excludes nine profiles.
+
+A first difference on $T=P$ then excludes six more. Two further profiles force $B+LS$ to be the indicator of a four-flat. The resulting product structure on the largest active group forces a smaller absolute Walsh sum than the budget permits. The five profiles with three independent scalar labels are excluded by hyperplane restrictions and a separate parity test on the exterior bit.
+
+\head{The final eight exclusions}
+Each entry $ik.u.v$ gives the half-ranks of a projection and its sum with $T$, followed by its inactive and active weights. The third projection is the sum of the first two.
+\begin{center}
+\begin{tabular}{ccc}
+\hline
+$P$ & $R$ & $P+R$\\ \hline
+41.24.96 & 31.28.100 & 13.52.76\\
+41.24.96 & 32.36.76 & 32.36.76\\
+41.24.96 & 32.36.76 & 22.44.84\\
+41.24.96 & 32.36.76 & 22.60.100\\
+41.24.96 & 22.44.84 & 22.44.84\\
+31.28.100 & 32.36.76 & 32.36.76\\
+31.28.100 & 32.36.76 & 22.44.84\\
+31.36.108 & 32.36.76 & 32.36.76\\
+\hline
+\end{tabular}
+\end{center}
+In the first row two six-dimensional flats carry the critical signs. Oppositely sorting their transform magnitudes bounds the mean by seven in the last error configuration. The resulting cost is at least $140+64=204$, above the allowance of 176.
+
+In the other seven rows three simultaneous differences determine the sign on a large active group up to an affine term and a single flip on a four-bit block. Its normalized Fourier absolute sum is at most $(6/4)(10/4)(3/2)=45/8$. This increases the price by at least 144, exceeding every remaining allowance.
+
+\head{Reproduction}
+See \texttt{degree11/guide8.md} for the arguments and the four verification scripts. The new checks are in \texttt{degree11/verify\_variation.sh}. The varying cases at both weights remain open.
+\end{document}

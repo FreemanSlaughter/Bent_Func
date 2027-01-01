@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research notes $\cdot$ December 2026}
+{\LARGE\bfseries\color{ink} The degree-eleven case in twelve variables\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+\textbf{Status.} We exclude two complete classes of Walsh spectra for a balanced
+Boolean function of degree eleven and nonlinearity at least $2012$. We also narrow
+the surviving cubic case. Existence in degree eleven remains open, as do degrees
+nine and ten. Dobbertin's construction gives $2010$.
+
+\head{Two measurable quantities}
+Let $W$ be the unnormalized Walsh transform, so $W(0)=0$ and $|W|\le72$.
+In degree eleven $(W/4)\bmod 2$ is a nonzero linear form. Use coordinates
+$(a,c)\in\F^{11}\times\F$ in which this form is $c$. On the even half put
+\[
+ T(a)=W(a,0)/8\bmod 2,\qquad t=\wt(T).
+\]
+On the other half count the coefficients with the four indicated magnitudes,
+\[
+ w=\#\{a:|W(a,1)|\in\{12,20,44,52\}\}.
+\]
+The function $T$ is quadratic. Its polar rank and the two counts are independent of the chosen adapted coordinates. In particular $t$ counts magnitudes $8,24,40,56,72$ on the even half.
+
+\head{Necessary conditions}
+Earlier reductions excluded polar rank zero and the rank-two weights $512,1024$.
+The new exclusions are \textbf{rank four with $t=768$} and
+\textbf{rank six with $t=896$}. These are the smaller unbalanced weights
+at their respective ranks. The table gives every remaining pair of rank and weight,
+with necessary bounds on $w$.
+\begin{center}
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{crrr}
+\hline
+Polar rank of $T$ & $t$ & Lower bound on $w$ & Upper bound on $w$\\
+\hline
+2 & 1536 & 384 & 784\\
+4 & 1024 & 256 & 672\\
+4 & 1280 & 128 & 828\\
+6 & 1024 & 256 & 712\\
+6 & 1152 & 256 & 792\\
+8 & 960  & 368 & 772\\
+8 & 1024 & 368 & 812\\
+8 & 1088 & 368 & 852\\
+10 & 992 & 464 & 976\\
+10 & 1024 & 464 & 992\\
+10 & 1056 & 464 & 1008\\
+\hline
+\end{tabular}
+\end{center}
+Thus $w<1024$ in every case. No entry asserts that its endpoints are attained.
+The rank-two row requires $8\mid w$, and all other rows require $4\mid w$.
+
+\newpage
+\topline{Degree eleven $\cdot$ The cubic case}
+{\Large\bfseries\color{ink} The cubic must survive on all four slices\par}
+Normalize both halves by a common signed character so that, writing $X=W(a,0)/4$
+and $Z=W(a,1)/4$ after normalization, $X+Z$ and $Z-X$ are both $1$ modulo four.
+This is possible since the two quantities are odd half-spectra of eleven-bit signs
+and agree modulo four. Multiplication preserves $T$, $t$ and $w$. Define
+\[
+ r=(-1)^T,\quad F=(X-2T)/4\bmod2,\qquad J=(Z-r)/4\bmod2.
+\]
+Then $\wt(J)=w$ and $F+J$ is quadratic or lower. These facts follow by expanding
+the signed Walsh characters in integer multilinear form.
+
+\head{Rank two}
+Write $T=x+y+xy$ and fix the two bits $x,y$ in turn, leaving nine internal
+coordinates. Index the four resulting cells by $i=0,1,2,3$, with $T=0$ on cell
+zero. Earlier work forced $F$ and $J$ to be cubic. The new result is stronger.
+\[
+ \boxed{\deg F_i=\deg J_i=3\quad(0\le i\le3),\qquad 384\le \wt(J)\le784.}
+\]
+In particular no representation in which every cubic term contains an index
+bit can work. Each restriction has the same homogeneous cubic part. If $J$
+has an affine factor, its weight is at most $512$.
+
+\head{How the bounds arise}
+Let $N=2048$, $\rho=\mathbb E[rZ]$ and $h=\wt(F_0)$. The normalized Fourier
+coefficients of $X,Z$ have disjoint supports and nonzero magnitudes $1/2$.
+Consequently $\rho\le1$ in rank two. By Parseval,
+\[
+  \mathbb E\big[256+68T-X^2+256-(Z-r)^2\big]=50+2\rho\le52 .
+\]
+Both defects are nonnegative. Each of the $w+h$ positions costs at least $112$
+in the corresponding defect, and the origin adds $256$. Write
+$E_i=\sum_{a\text{ in cell }i}(324-X(a)^2)$ for $i=1,2,3$.
+The common cubic part gives two alternatives.
+\begin{itemize}\setlength\itemsep{2pt}
+\item If its divided square is nonzero, then $h\ge112$ and each $E_i\ge8\cdot224$.
+\item Otherwise $h\ge64$ and each $E_i\ge16\cdot224$. This uses a bound of eight on
+the normalized Fourier absolute sum of a cubic sign whose integer polynomial
+has degree at most four modulo eight.
+\end{itemize}
+Both alternatives give $112w+112\cdot160+256\le52N$. Divisibility by eight gives
+$w\le784$. The proof is in \texttt{degree11/upper11.md}.
+
+The lower bound uses a separate exclusion of $w=256$ by examining $15{,}571$
+normal forms, followed by the Reed--Muller weight gap. The four-cell proof uses
+an independent finite reduction to $23$ rows of necessary rank and weight data.
+The archive includes the arguments eliminating the rows that survive each check.
+
+\newpage
+\topline{Degree eleven $\cdot$ Higher ranks}
+{\Large\bfseries\color{ink} Two exclusions and a uniform upper bound\par}
+Write $2k$ for the rank of $T$. The nonzero normalized Fourier coefficients of
+$r$ have magnitude $2^{-k}$ and number $2^{2k}$, so $2\rho\le2^k$.
+For $k\ge2$, the quartic parts of $F,J$ are the sum of products of two distinct
+paired monomials of $T$. The sixth-degree part of $(1+T)F$ is the analogous sum
+over three distinct pairs. Write $h=\wt((1+T)F)$, extending the notation of page 2.
+The quartic and sixth-degree bounds in the accompanying notes give
+\[
+\begin{array}{c|rrrr}
+ 2k&4&6&8&10\\\hline
+ w\ \text{at least}&128&256&368&464\\
+ h\ \text{at least}&0&32&80&132
+\end{array}
+\]
+The balanced rank-four case further requires $w\ge256$. Applying the same
+Parseval identity as on page 2 with $\mathbb E T=t/N$ gives
+\[
+ 112(w+h)+256\le68t+N(2\rho-1)\le68t+N(2^k-1).
+\]
+
+\head{Why the two smaller weights fail}
+For rank four and $t=768$, pointwise bounds on $X+Z$ and $Z-X$ leave only two
+possible pairs of polar ranks for $(X+Z-1)/4$ and $(Z-X-1)/4$ modulo two.
+Translating the odd half independently then forces $T(-1)^F$ to depend on
+four bits up to a character. Its Fourier absolute sum is at most $\sqrt6$.
+The resulting upper bound on the shifted defects is
+$2\sqrt6+3/2<7$, while $J$ alone costs at least seven.
+
+For rank six and $t=896$, $T$ has six paired coordinates and a five-dimensional
+radical. The cost inequality gives $(w+h)/32<21$. A calculation on three radical
+coordinates first rules out cubic terms involving only radical variables.
+The alternating matrices of the remaining quadratic restrictions have a common
+linear dependence on the six paired coordinates. The proof bounds the dimension
+of its image by one and handles the constant and one-dimensional cases separately.
+The disjoint Fourier supports of $X,Z$ are important here. The full proof is in
+\texttt{radical6.md} and \texttt{finish6.md}.
+
+\head{Why rank ten also gives $w<1024$}
+Let $m$ count nonzero normalized coefficients of $Z$ and put
+$d_1=\mathbb E[256-(Z-r)^2]$. In rank ten each frequency contributes at most
+$1/64$ to $\rho$, so
+\[
+ 64\rho\le m=4\mathbb E[Z^2]=1020+8\rho-4d_1\le1020+8\rho-448w/N.
+\]
+Substitution in the preceding cost inequality yields
+$128w+112h+256\le68t+N(1020/28-1)$. Taking $h\ge132$ and rounding down
+to multiples of four gives the last three rows on page 1.
+
+\medskip
+{\small\textbf{Verification.} See \texttt{degree11/allranks.md} for the proof map.
+Run \texttt{bash verify.sh} for the finite checks. The analytic arguments are
+research drafts and require mathematical review.}
+\end{document}

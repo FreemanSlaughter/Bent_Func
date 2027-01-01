@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research draft $\cdot$ December 2026}
+{\LARGE\bfseries\color{ink} Two remaining cases at polar rank eight\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+
+Can a balanced Boolean function $f$ on $\F^{12}$ attain nonlinearity at least 2012?
+Equivalently, can its Walsh transform
+$W(a)=\sum_x(-1)^{f(x)+a\cdot x}$ have peak at most 72?
+The known construction reaches 2010. The following partial result concerns
+candidates of algebraic degree eleven.
+
+\head{A restriction on matrix variation}
+On the eleven-dimensional kernel of $W/4\bmod 2$, let $T=W/8\bmod 2$.
+Suppose the polar form of $T$ has rank eight. In the usual normalization let
+$X,Z$ be the two Walsh halves divided by four, after a common signed character
+multiplication, with $X$ on the kernel. The next residues are
+\[
+ F=(X-2T)/4\bmod 2,\qquad J=(Z-(-1)^T)/4\bmod 2.
+\]
+Use eight index coordinates $x$ and three radical coordinates $v$.
+Earlier reductions exclude the pure cubic in $v$. For each residue the
+coefficients of $v_2v_3,v_1v_3,v_1v_2$ form an affine vector $a(x)$.
+The two vectors have the same linear part, of rank $d$.
+
+\medskip
+\begingroup\color{ink}
+\textbf{Proposed theorem.} Under these hypotheses a candidate must satisfy
+\[
+  (\wt T,d)\ \in\ \{(1024,3),(1088,1)\}.
+\]
+At weight 1088 the matrix of $F$ must attain zero.
+\endgroup
+
+\begin{center}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{@{}lccc@{}}
+\hline
+$\wt T$ & Line ($d=1$) & Plane ($d=2$) & Full ($d=3$)\\ \hline
+1024 & Excluded & Excluded & 21 symmetry classes\\
+1088 & 51 rank profiles & Excluded & Excluded earlier\\ \hline
+\end{tabular}
+\end{center}
+
+The earlier work also excludes $d=0$ and weight 960. The two columns
+with remaining possibilities count different kinds of necessary data.
+Neither count implies that any compatible Walsh spectrum exists.
+
+\head{How the determinant argument extends}
+In full variation at weight 1088, a mixed coefficient on parallel sections
+had to equal both a determinant and its complement. On a line or plane
+there are fewer class directions. We instead retain a common quadratic
+correction to a mixed coefficient of $X$ and $Z$ modulo sixteen.
+Its polar constrains the signs on both halves. The final exclusions also
+use absolute Walsh sums of small signed supports.
+
+\newpage
+\topline{Proof outline $\cdot$ Computer-assisted reductions}
+{\LARGE\bfseries\color{ink} The three exclusions\par}
+\head{Weight 1024 on a line}
+The free-pair coefficient is already known to vanish in both residues
+for this case. Of 223 remaining projected rows, the 95 where the matrix of
+$F$ reaches zero have comparison cost at least 6270, exceeding the ceiling
+6256. The other 128 reduce to four rows. Two fall to a mixed coefficient
+and a six-variable sign calculation. In the last two, the sign on a
+six-flat has fourth part equal to the divided square of a nonsingular
+quadratic polar. Its mean absolute Walsh coefficient is at most seven.
+The resulting extra cost is at least
+$16\cdot64-128\cdot7=128$, against allowances of 48 and 104.
+
+\head{Weight 1024 on a plane}
+Of 150 remaining assignments, testing the same mixed coefficient in
+several bases leaves three. Paired restrictions exclude two. In the last
+assignment an affine graph estimate forces the inactive constant errors
+to vanish on a set of 40 points in each of two classes. On the complementary
+24 active cells, the sign reduces to a signed six-point set times an affine
+sign. The six-point set has an odd number of negatives after every character
+modulation. Its transform has magnitudes zero and four, hence absolute
+mean $3/2$. This forces at least $18\cdot24-256\cdot(3/2)=48$ extra units
+with only eight available.
+
+\head{Weight 1088 on a plane}
+There are 139 initial profiles with the matrix of $J$ reaching zero and
+12 with it missing zero. The first case ends with 91 slope tests. The
+second reduces to two polar tuples. At frequency zero the actual supports
+save 32 and 48 units, respectively. For a selected nonzero internal
+frequency, let $m$ be the squared norm of its restricted signed word and
+$L$ the mean absolute value of its unnormalized index transform. The cost
+is at least $18m-128L$. The two contradictions are
+\[
+ 18\cdot44-128\cdot\tfrac{17}{4}=248>48,\qquad
+ 18\cdot42-128\cdot\tfrac{35}{8}=196>16 .
+\]
+
+\head{What to test next}
+At weight 1088 the two lists for $J$ shrink from 400 and 273 profiles
+to 27 and 24. Test which scalar data can come from simultaneous quadratic
+forms with the prescribed signs. At weight 1024, 228 ordered assignments
+in 54 classes shrink to 74 in 21. Start with the four representatives
+whose restricted index polar has rank four. All have one-dimensional
+residual label span.
+
+\medskip
+{\small\color{ink}Full proofs and reproduction instructions are in
+\texttt{degree11/determinant.md}. The programs check the finite steps.
+The analytic arguments await independent review. Dobbertin's problem remains open here.}
+\end{document}

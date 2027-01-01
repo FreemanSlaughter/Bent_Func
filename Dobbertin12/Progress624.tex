@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research draft $\cdot$ Twelve variables}
+{\LARGE\bfseries\color{ink} Five cubic classes and a unique quartic\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+A balanced Boolean function on twelve bits with nonlinearity at least $2012$ would have absolute Walsh peak at most $72$. The known construction in these notes attains $2010$. We rule out two more auxiliary weights by computer-assisted arguments. The twelve-variable problem remains open.
+
+\head{Degree nine \enspace$\cdot$\enspace The five classes at weight 624}
+Split $Y=W_f/8$ by parity into $Y_0,Y_1$ on eleven bits. The binary words
+\[
+ T=Y_0/2\bmod 2,\qquad q=(Y_1-1)/2\bmod 2
+\]
+share a nonzero cubic part. Earlier arguments force both levels of $T$ to meet every affine hyperplane. Under this condition there are exactly five affine classes of $T$ at weight $624$. None is compatible with the Walsh conditions. Together with the earlier exclusion of $632$ this gives
+\[
+ \boxed{\quad\wt T\in\{640,648,\ldots,1016\}.\quad}
+\]
+
+A lightest hyperplane section has weight below $256$. The Kasami--Tokura classification gives either an affine factor and hence a nine-flat of zeros, or two disjoint triple indicators. For A--D put $T=zP+uQ+zuL$. For E let $\delta$ indicate the origin on three bits. Use independent letters and leave unused coordinates free.
+\begin{center}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{ccclc}
+Class & Minimum & $P$ & $Q$ & $L$\\\hline
+A &128& $ab$ & $cd+ef+gh$ & $1$\\
+B &128& $ab$ & $ab+cd+ef+gh$ & $i$\\
+C &128& $ab$ & $ac+bd+ef+gh$ & $i$\\
+D &192& $ab+cd$ & $ef+gh$ & $0$\\
+E &224&\multicolumn{3}{l}{$\delta(x)+\delta(y)+u[gh+(1+x_1)(1+y_1)]$}
+\end{tabular}
+\end{center}
+The minimum is over affine hyperplane sections. Absolute Walsh histograms distinguish the five classes.
+
+\head{Why no compatible phase survives}
+For A--C seven sections give incompatible bounds on the next binary digit of $Y_0$. For D an incidence count leaves five phase records. A common derivative forces at least $216$ ones in the correction on the odd half when at most $210$ are possible. For E the final $39$ records fail $69$ exact integer inequalities using the radicals of restricted phase polars.
+\newpage
+\topline{Degree eleven $\cdot$ Verification}
+\head{A unique quartic at weight 572}
+In degree eleven let $X,Z$ be the two halves of the signed transform $W_f/4$ in the rank-ten normalization. Define
+\[
+ T=X/2\bmod 2,\qquad J=(Z-(-1)^T)/4\bmod 2,\qquad
+ t=\wt T,\quad w=\wt J.
+\]
+Here $w$ counts the original Walsh magnitudes $12,20,44,52$. The polar $Q$ of $T$ has rank ten. In paired coordinates, if $p_i=x_{2i-1}x_{2i}$ for $1\le i\le5$, the prescribed fourth part of $J$ is the divided square $\Gamma(Q)=\sum_{i<j}p_i p_j$.
+
+\textbf{Classification.} Up to affine changes of input, exactly one quartic with this prescribed type of fourth part has weight $572$. In ten coordinates $x$ and the radical bit $z$, using the elementary symmetric functions $\sigma_i$, take
+\[
+ \boxed{\quad J(x,z)=1+\sigma_3(x)+\sigma_4(x)+z x_1(1+x_2+x_3+x_4).\quad}
+\]
+Its sections have weights $232$ and $340$. The radical derivative has weight $256$ on ten bits and polar rank two. This classification is independent of the remaining Walsh constraints.
+
+\head{Why the quartic cannot occur}
+For balanced $T$, section moments and integer bounds force two templates modulo sixteen. Parseval then contradicts the zero of $X$ required by balance. For either bias, the radical derivative of $(X-2T)/4\bmod 2$ has weight $256$, $512$ or $768$ on ten bits. The middle case requires a further split according to the common cubic term on four parallel sections. Projection bounds, eight-variable level counts and exact signed transforms exclude all three weights.
+
+The cumulative necessary intervals for $w$ now begin at $576$. The endpoints are unproved candidates.
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{ccc}
+$t$ & $w$ in steps of four & If $J$ ignores the radical, steps of eight\\\hline
+$992$ & $576$--$948$ & $576$--$648$\\
+$1024$ & $576$--$800$ & excluded\\
+$1056$ & $576$--$984$ & $576$--$680$
+\end{tabular}
+\end{center}
+
+\head{Correction and scope}
+The earlier balanced weight-$532$ decoder canceled a quadratic term. Correcting it leaves $18{,}990$ intermediate tuples in place of $470$. A new argument excludes them. The accompanying proof guide and checkers document the correction and the two new exclusions.
+
+Degrees nine, ten and eleven remain open. The next auxiliary weights are $640$ and $576$ in degrees nine and eleven. This draft awaits independent mathematical review.
+\end{document}

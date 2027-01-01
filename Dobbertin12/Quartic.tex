@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research draft $\cdot$ Twelve variables}
+{\LARGE\bfseries\color{ink} Excluding the quartic at weight 548\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+A balanced Boolean function on twelve bits with nonlinearity at least $2012$ must have Walsh peak at most $72$. We give a computer-assisted restriction on such a function in algebraic degree eleven. The existence question remains open.
+
+\head{Theorem}
+Suppose $f$ has these properties and degree eleven. The parity of its unnormalized Walsh transform divided by four is a nonzero linear form. In the degree-eleven normalization, let $X,Z$ be the even and odd halves of this scaled transform. Write
+\[
+ T=X/2\bmod 2,\qquad F=(X-2T)/4\bmod 2,\qquad
+ J=(Z-(-1)^T)/4\bmod 2.
+\]
+Put $t=\wt T$ and $w=\wt J$. Combining the previous reductions with the exclusion below gives
+\[
+ \boxed{\operatorname{rank}(\operatorname{pol}T)=10,\qquad w\ge552.}
+\]
+Thus at least $552$ of the $2048$ coefficients on the odd half have original magnitudes in $\{12,20,44,52\}$. The remaining necessary ranges are
+\[
+\begin{array}{c|c|c}
+t & w\text{ in steps of four} & w\text{ if }J\text{ ignores the radical, in steps of eight}\\ \hline
+992&552\text{--}948&552\text{--}648\\
+1024&552\text{--}800&552\text{--}576\\
+1056&552\text{--}984&552\text{--}680
+\end{array}
+\]
+
+\head{The equality case at the previous bound}
+The earlier classification gave $w\ge548$ and a single affine class at $548$. For ten core bits $x$ and the radical bit $z$ its representative is
+\[
+ J(x,z)=1+\sigma_3(x)+\sigma_4(x)+z\bigl(1+\sigma_2(x_1,\ldots,x_6)\bigr),
+\]
+where $\sigma_i$ denotes the elementary symmetric function. For $t=992,1056$ the word $T=q(x)$ ignores $z$. The polar of $q+M$, with $M=\Delta_z F$, has rank four. Its weight $u$ must therefore be $384$, $512$ or $640$. All three possibilities fail. When $t=1024$, the dependence of $T$ on $z$ requires a separate argument, which also excludes the model.
+
+\newpage
+\topline{Proof outline $\cdot$ Weight 548}
+\head{A geometric estimate}
+For biased $T$ the argument compares $Z$ with an integer word $Z^*$ agreeing with it modulo eight. The correction
+\[
+ V=(Z-Z^*)/8\bmod 2
+\]
+has degree at most four. If $\Delta_z V\ne0$ and $\wt V<256$, its support contains at least $46$ zeros of $J$. At weight $128$ the support is an affine seven-flat projecting injectively onto its image in the core. The minimum $46$ is attained among the $2724$ orbits of projected flats. The Kasami--Tokura classification reduces weights $192,224,240$ to quadratic restrictions or sums of products.
+
+\head{The three biased cases}
+\textbf{At $u=384$}, split the core into blocks of six and four bits. Six of the sixteen four-bit labels form an affine circuit. If $\Delta_z V=0$, a further correction depends only on these four bits. Otherwise the geometric estimate and a second energy bound limit the signs that need testing. The decisive comparison uses disjointness of the normalized spectra of $X,Z$. For real test words $a,b$, with hats denoting unnormalized transforms,
+\[
+ \sum(aX+bZ)\le \tfrac12\sum_{\omega}\max\{|\widehat a(\omega)|,|\widehat b(\omega)|\}.
+\]
+Adding local upper bounds on $X^2-aX$ and $Z^2-bZ$ contradicts the required total energy $2^{20}$. Proposed test coefficients are rounded and the inequalities checked in integers.
+
+\textbf{At $u=512$}, the low binary digits of a signed transform force an additional cost of at least $2560$. When $M$ depends on the four-bit block and $\Delta_z V\ne0$, the argument reduces to five-bit sections. A nonzero quadratic part costs at least $430$ against an allowance of $424$. With the quadratic part zero, the last two slope cases fail a transform test or require at least $426$.
+
+\textbf{At $u=640$}, the circuit determines the affine slopes on the other ten labels. Only $64$ sign records pass the initial bounds. Each requires a penalty at least $11072$ against an allowance of $10240$.
+
+\head{Balanced parity}
+At $t=1024$, the last enumeration gives $76{,}806$ records with repetitions. Local inequalities exclude $38{,}782$, joint Fourier inequalities exclude $37{,}991$, and a minimum-distance argument excludes the final $33$.
+
+\medskip
+{\small\color{ink}See \texttt{degree11/quartic.md} for the proof. Run \texttt{degree11/verify\_quartic.sh} to reproduce the finite comparisons. The mathematical reductions remain subject to independent review.}
+\end{document}

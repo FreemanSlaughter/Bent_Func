@@ -1,0 +1,82 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research draft $\cdot$ Twelve variables}
+{\LARGE\bfseries\color{ink} Nine cubic classes and two quartic exclusions\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+A balanced Boolean function on twelve variables with nonlinearity at least $2012$ would have absolute Walsh peak at most $72$. The best construction here attains $2010$. Earlier reductions leave degrees nine, ten and eleven. We exclude the lowest remaining residue weights in degrees nine and eleven by computer-assisted arguments. The conjecture remains open.
+
+\head{Degree nine \enspace$\cdot$\enspace All nine classes at weight 608}
+Split $Y=W_f/8$ into its even and odd halves $Y_0,Y_1$. On eleven bits the words
+\[
+ T=Y_0/2\bmod2,\qquad q=(Y_1-1)/2\bmod2
+\]
+have the same nonzero cubic part. The new necessary range is
+\[
+ \boxed{\quad\wt T\in\{624\}\cup\{640,648,\ldots,1016\}.\quad}
+\]
+At weight $608$, a lightest hyperplane section has weight below $256$. The Kasami--Tokura classification gives either a linear factor, hence a nine-flat on which $T$ vanishes, or a sum of two disjoint triple indicators. In the first case write $T=zP+uQ+zuL$. In the second let $\delta$ indicate the origin on three bits. These representatives use independent coordinates, with unused inputs free.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{ccclc}
+Class & Minimum & $P$ & $Q$ & $L$\\\hline
+A &128& $ab$ & $cd+ef$ & $1$\\
+B &128& $ab$ & $ab+cd+ef$ & $g$\\
+C &128& $ab$ & $ac+bd+ef$ & $g$\\
+D &128& $ab$ & $ac+de+fg$ & $h$\\
+E &128& $ab$ & $cd+ef+gh$ & $i$\\
+F &192& $ab+cd$ & $be+af$ & $0$\\
+G &192& $ab+cd$ & $ef+ag$ & $0$\\
+H,I &224&\multicolumn{3}{l}{$\delta(x)+\delta(y)+u[z(1+x_1+y_1)+\varepsilon(1+x_2)(1+y_2)]$}
+\end{tabular}
+\end{center}
+Here $\varepsilon=0,1$ gives H,I respectively. The nine absolute Walsh histograms distinguish the classes.
+
+\head{Why no compatible phase survives}
+Let $B=(Y_0-2T)/4\bmod2$ and $C=(Y_1-(-1)^q)/4\bmod2$. Count the ones of $B$ on $T=0$ by $b$. For A--D the spectral and section tests give $b\le108$, but seven section comparisons require $4b\ge7\cdot64$. E fails the joint section tests directly.
+
+For F,G the incidence test leaves $456$ and $328$ phase records. A common nonzero cubic derivative on three sections costs at least sixteen additional ones, leaving incompatible low-weight fourth parts. For H,I the last cases fail multiplication-rank tests, a quotient moment bound or integer incidence inequalities on eight-flats.
+\newpage
+\topline{Degree eleven $\cdot$ Verification}
+\head{A gap in the weights of quartics}
+In degree eleven write $X,Z$ for the even and odd halves of the signed transform $W_f/4$ in the rank-ten normalization. Set
+\[
+ T=X/2\bmod2,\qquad J=(Z-(-1)^T)/4\bmod2,\qquad t=\wt T,\quad w=\wt J.
+\]
+The count $w$ is the number of Walsh magnitudes in $\{12,20,44,52\}$. The polar form $Q$ of $T$ has rank ten. In paired coordinates put $p_i=x_{2i-1}x_{2i}$ for $1\le i\le5$. The fourth part of $J$ is the divided square $\Gamma(Q)=\sum_{i<j}p_i p_j$.
+
+\textbf{Quartic result.} Every eleven-bit quartic with this fourth part avoids weight $564$. At weight $568$ it is constant along the radical of $Q$. Both statements hold independently of the remaining Walsh conditions.
+
+\head{The varying radical}
+Write $J=B(x)+zL(x)$ with $z$ the radical bit and $\deg L\le2$. For $L\ne0$ a product bound and the quadratic weight formula leave only
+\[
+ (\operatorname{rank} L,\wt L)\in\{(2,256),(4,384),(6,448),(8,480)\},
+\]
+where rank refers to the polar. At rank eight the four sections of $B(1+L)$ would have to coincide. Their total weight would be $42$ or $44$, inconsistent with four equal even weights.
+
+Choose $B$ of minimum weight among sections $z=\ell(x)$ with $\ell$ affine. At $564$ the possible weights are $232,260,264,268$. At rank two none of the $697\,004$ affine eight-flats works for any of these models. At ranks four and six a quadratic sign on a subspace would have to attain a prescribed sum of transform coefficients. No such sign exists. At $568$ the same tests also cover the additional core weights $272,276$.
+
+\head{The fixed radical}
+If $L=0$, then $w=2\wt B$ is divisible by eight. At $568$ the core quartic has weight $284$. A new eight-flat bound permits the classification of $9\,453\,498$ records, with repetitions, into exactly five affine classes. Prior work here excludes fixed radicals when $t=1024$. Each of the five classes fails the Walsh conditions for both biased values of $t$. The remaining necessary intervals, in steps of four, are
+\[
+\boxed{\begin{array}{c|ccc}
+ t&992&1024&1056\\ \hline
+ w&572\text{--}948&572\text{--}800&572\text{--}984
+\end{array}}
+\]
+
+\head{Verification and scope}
+The accompanying archive contains the proof notes, earlier reductions and reproduction scripts. Start with \texttt{degree11/progress608.md} and run \texttt{bash degree11/verify\_progress608.sh}. These are research drafts for independent review. The degree-ten cases are unchanged.
+\end{document}

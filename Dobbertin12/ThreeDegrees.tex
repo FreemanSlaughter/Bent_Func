@@ -1,0 +1,110 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research draft $\cdot$ Degrees nine through eleven}
+{\LARGE\bfseries\color{ink} New restrictions in twelve variables\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+For a balanced Boolean function $f$ on twelve variables, write $W$ for its Walsh
+transform. Does there exist such an $f$ with
+\[
+  \NL(f)=2048-\tfrac12\max_\alpha |W(\alpha)|\ge 2012\,?
+\]
+The known construction reaches 2010. We give further necessary conditions
+for a Walsh peak at most 72. The existence question remains open.
+
+\head{Degree eleven. The first possible balanced weight rises to 544}
+On the kernel of the linear form $W/4\bmod 2$, put $T=W/8\bmod 2$ and
+$t=\wt T$. The earlier reductions leave a quadratic $T$ of polar rank ten.
+Let $w$ count the coefficients of magnitude $12,20,44$ or $52$. It is the
+weight of the auxiliary quartic $J$ on the other half. Write $z$ for the
+radical coordinate, $L=\Delta_z J$, $P$ for the polar of $L$, and $Q$
+for the nonsingular ten-dimensional polar induced by $T$. We obtain
+\[
+  \operatorname{rank} P+\operatorname{rank}(P+Q)\le 16.
+\]
+This removes the last pair of ranks summing to 18. The following ranges
+incorporate the earlier bounds. The middle column uses steps of four and
+the last column steps of eight.
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular}{rcc}
+\hline
+$t$ & Necessary range for $w$ & When $L=0$\\\hline
+992 & $532$--$948$, except $540$ & $536$--$648$\\
+1024 & $544$--$800$ & $544$--$576$\\
+1056 & $532$--$984$, except $540$ & $536$--$680$\\\hline
+\end{tabular}
+\end{center}
+At $w=532$ and $t=1024$ we split the core into four eight-dimensional
+sections. Moment ranks and majority decoding bound four error weights.
+The comparison covers 113627 tuples, including both possible patterns of
+section polars. Only one reaches the final norm test. For that tuple two
+explicit words agree with the spectral halves modulo sixteen. Parseval
+forces a mean squared error of at least 512, but the pointwise bound and
+the Walsh zero force it below 512.
+
+The transverse sections of $J$ rule out $540$ and force $L=0$ at $536$.
+The classification at ten-bit weight 268 excludes the latter case for balanced $T$.
+Reconstruction from at most sixteen correction points then leaves only
+$544,552,560,568,576$ for balanced $T$ with $L=0$. The two biased
+cases at $532$ remain open.
+\newpage
+\topline{Cubic and quadratic phases}
+\head{Degree nine. Two residue types below 512}
+Put $Y=W/8$ and take its nonzero linear parity as a coordinate. Write
+$Y_0,Y_1$ for the even and odd halves. In this section $T=Y_0/2\bmod 2$
+and $q=(Y_1-1)/2\bmod 2$. Earlier reductions force $q$ and $T$ to
+have the same nonzero cubic part.
+
+The minimum weight $256$ is impossible. Comparisons on affine planes
+and moments on the support of the transform of $(-1)^q$ exclude the two
+remaining minimum types. Applying the low-weight classification of
+Kasami and Tokura gives the following list for $\wt T<512$, up to
+affine change of coordinates.
+\begin{itemize}
+\item At weight $384$, $T=z(x_1x_2+x_3x_4)$. The restrictions of $q$
+to $z=0,1$ are quadratics of rank eight with disjoint Walsh supports.
+The tests leave 236 weight triples when the radicals meet in dimension
+one and 30 when they meet in dimension two.
+\item At weight $448$, only $T=x_1x_2x_3+x_4x_5x_6$ remains.
+The alternative $T=z(x_1x_2+x_3x_4+x_5x_6)$ is excluded by projecting
+each odd section onto the Walsh support of its phase. Averaging over
+four-point radical cosets gives a second-moment inequality that eliminates
+all 19 remaining weight triples.
+\end{itemize}
+Weights $480$ and $496$ are excluded. The argument does not exhaust
+the weights from $512$ upward.
+
+\head{Degree ten. Quadratic parity of polar rank two}
+Now the parity of $Y$ is quadratic. The hyperbolic case $ab$ was excluded
+earlier. On an odd slice the phase is $(Y-1)/2\bmod 2$.
+For balanced parity $ab+c$, the four odd phases cannot all be quadratic
+or lower of rank at most four.
+
+For elliptic parity $a+b+ab$, suppose the three odd phases are quadratic
+or lower and at most one has rank above four. The only remaining triple,
+up to order, is $(8,4,4)$. The even phase $Y/2\bmod 2$ vanishes on
+its slice. The common fourth part of the corrections is nonzero.
+Larger ranks and cubic phases require further work.
+
+\head{Scope and verification}
+{\small\raggedright The accompanying manuscript and code contain the proofs and exact
+integer checks. Start with \texttt{degree11/progress.md} and run
+\texttt{bash degree11/verify\_progress.sh}. These are computer-assisted
+proof drafts subject to independent review. The low-weight result used
+above is T.~Kasami and N.~Tokura, On the weight structure of
+Reed--Muller codes, \emph{IEEE Trans. Inform. Theory} 16 (1970),
+752--759.\par}
+\end{document}

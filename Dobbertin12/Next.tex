@@ -1,0 +1,121 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research draft $\cdot$ Twelve variables}
+{\LARGE\bfseries\color{ink} New restrictions on balanced Boolean functions\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+Can a balanced Boolean function on twelve variables have nonlinearity at least 2012?
+Equivalently, can all its Walsh coefficients satisfy $|W(\xi)|\le72$?
+We derive necessary conditions in each of degrees nine, ten and eleven.
+The existence question remains open.
+
+\head{Degree nine. The last case below 512}
+Write $Y=W/8$, split along its linear parity into even and odd halves
+$Y_0,Y_1$, and set
+\[
+ T=Y_0/2\bmod 2,\qquad q=(Y_1-1)/2\bmod 2.
+\]
+Previous reductions force a common cubic part. We obtain
+\[
+ \boxed{512\le\wt T\le1016,\qquad 8\mid\wt T.}
+\]
+In addition, $T$ must take both values on every affine hyperplane.
+The upper endpoint comes from the earlier cubic spectral bounds.
+The lower endpoint follows by excluding the last type below 512 in
+the Kasami--Tokura classification,
+\[
+ T(x,y,u)=[x=0]+[y=0],\qquad x,y\in\F^3,\quad u\in\F^5.
+\]
+Here addition is binary and $\wt T=448$. The correlation bound for
+$(-1)^q$ leaves 44 of 71 phase forms. For each pair of nonzero
+three-bit masks $n,m$, compare the four parallel sections given by
+$n\cdot x$ and $m\cdot y$. All 49 comparisons together leave five forms.
+A common-direction moment excludes one. The remaining proofs use
+a correlation on an eight-flat and restrictions on the two correction words.
+
+\head{Why light quartics help}
+Let $P$ have polar rank six on nine variables. A quartic with leading part
+the exterior divided square of that polar and weight below 88 is invariant
+under its radical. Indeed, a nonzero difference in a radical direction
+would be quadratic or lower on the eight-bit quotient. It must have
+weight 64. Its support lifts to a seven-flat, and the three hyperplanes
+disjoint from this flat each require at least 16 further points, counted
+twice in total. Thus the weight is at least $64+24=88$.
+In the last range of the calculation the required sections have weight
+at most 84, yet one must vary in a radical direction.
+
+\head{Beyond the cutoff}
+The two-section comparison excludes every $T$ vanishing on a hyperplane.
+At weight 512, a further comparison on six inactive nine-flats excludes a
+linear factor even in the cubic part. Taking a hyperplane of smallest
+intersection then leaves exactly two residue types to investigate,
+\[
+ z ab+u cd+zu e,\qquad z ab+u(ac+bd).
+\]
+They use seven and six independent variables, respectively.
+\newpage
+\topline{Necessary conditions $\cdot$ Degrees eleven and ten}
+\head{Degree eleven. One class at the new lower bound}
+In the rank-ten case use the normalized even and odd halves $X,Z$ of
+$W/4$. Put $T=X/2\bmod2$, $J=(Z-(-1)^T)/4\bmod2$, $t=\wt T$ and
+$w=\wt J$. Here $w$ counts original Walsh magnitudes 12, 20, 44 or 52.
+Both biased cases at 536 are excluded. With earlier results this gives
+$\mathbf{w\ge544}$ for all three parity weights.
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{rcc}
+\hline
+$t$ & Bounds on $w$ & If $J$ is fixed along the radical\\
+\hline
+992 & $544$--$948$ & $552$--$648$\\
+1024 & $544$--$800$ & $552$--$576$\\
+1056 & $544$--$984$ & $552$--$680$\\
+\hline
+\end{tabular}
+\end{center}
+At $w=544$, an invariant $J$ would give a ten-bit quartic of weight 272.
+The section calculation matches 5,833,972 records, including repetitions,
+to three classes. Each fails the spectral tests. If $J$ varies along the
+radical, only one class survives. With $z$ the radical bit, $x$ the ten
+others, $e$ the first four of $x$, and $\sigma_i$ elementary symmetric,
+\[
+ J(x,z)=1+\sigma_3(x)+\sigma_4(x)+z\big(1+\sigma_1(e)+\sigma_2(e)\big).
+\]
+For $t=992,1056$ write $q=T$ on the ten-bit core, $F=(X-2T)/4\bmod2$
+and $M=\Delta_z F$. The rank-six quadratic $q+M$ can have weight 448,
+512 or 576. Two calculations, distinguished by the dependence of $M$
+on the last six coordinates, exclude 576. For $t=1024$ the correction
+of the $X$ sum is supported on one whole 64-point section. The corresponding
+$Z$ correction depends only on $e$ and is supported where $J$ varies in $z$.
+
+\head{Degree ten. At least two large odd ranks}
+Assume the parity of $W/8$ has polar rank two and every odd phase
+has degree at most two. For both balanced and elliptic parity,
+at least two odd phases have polar rank at least six. The new elliptic
+exclusions are
+\[
+ (8,4,4),\ (6,6,0),\ (6,6,2),\ (6,6,4),\ (8,6,0),\ (10,6,0),\ (10,6,2).
+\]
+In the first triple the final inversion has a single extra frequency
+whose sign change contradicts a residue modulo eight. In the balanced
+case, if exactly two ranks reach six and one of the others is below four,
+only odd ranks $(2,4,6,6)$ paired with even ranks $(4,2,0,0)$ remain.
+
+\head{Scope and verification}
+The arguments are drafts for mathematical review. The repository guide
+\texttt{degree11/next.md} links the proofs and earlier lemmas.
+Run \texttt{bash degree11/verify\_next.sh} for the finite checks.
+The remaining cases include higher parity ranks and cubic phases in degree ten.
+\end{document}

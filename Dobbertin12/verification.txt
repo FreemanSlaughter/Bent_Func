@@ -1,0 +1,84 @@
+3 bits, NL 2 Walsh magnitude distribution [(0, 4), (4, 4)]
+6 bits, NL 26 Walsh magnitude distribution [(0, 8), (4, 16), (8, 24), (12, 16)]
+12 bits, NL 2010 Walsh magnitude distribution [(0, 64), (52, 512), (56, 768), (60, 512), (64, 448), (68, 512), (72, 768), (76, 512)]
+Orbit matrix congruences verified
+gcd 7 max 580
+gcd 21 max 176
+level 0 rank 6
+level 1 rank 6
+level 2 rank 21
+2 mod 4 cases {16: 32, 12: 20, 20: 12} and derivative degrees verified
+6 74 2 0
+7 78 2 0
+9 86 2 0
+Counter({12: 792, -4: 220, -100: 12})
+Checked 171 admissible ordered pairs.
+Missing-cell inequality verified on 190 residue-compatible triples.
+Rank-two comparison verified for 66 integer weight pairs after averaging.
+Upper endpoint comparison verified. Before the affine-flat test: [(540, 20, 1, 25)]
+Normal forms 15571 profiles 126
+Profile (((64, 512), (32, 1024)), 240, 20608) cases [(2, (2,), 2, 0), (3, (1,), 1, 0), (3, (2,), 1, 0), (3, (3,), 1, 0)]
+Profile (((96, 256), (32, 768)), 240, 17472) cases [(3, (1, 2), 1, 0), (3, (1, 2), 1, 1)]
+A fails with a >= 32. B requires a+b >= 199 with a >= 48.
+105 pairs checked, only the double mixed profile survives before the final weight test.
+1333 1111 48 0 (32, 32, 32) 3840
+1333 1111 52 0 (32, 32, 32) 3840
+1333 1111 56 0 (32, 32, 32) 3840
+2224 1111 32 2 (0, 0, 72) 0
+2333 0111 48 0 (32, 32, 32) 1792
+2333 0111 52 0 (32, 32, 32) 1024
+2333 0111 56 0 (32, 32, 32) 256
+2334 1111 56 0 (32, 32, 48) 512
+3333 0000 0 0 (64, 64, 64) 3328
+3333 0000 64 3 (0, 0, 0) 256
+3333 0011 0 0 (64, 64, 64) 3328
+3333 0011 32 0 (48, 48, 48) 256
+3333 0011 48 0 (32, 32, 32) 3328
+3333 0011 52 0 (32, 32, 32) 1792
+3333 0011 56 0 (32, 32, 32) 256
+3333 0011 64 3 (0, 0, 32) 256
+3334 0111 52 0 (32, 32, 52) 0
+3334 0111 56 0 (32, 32, 48) 64
+3344 0011 56 0 (32, 48, 48) 128
+4334 0011 48 0 (32, 32, 56) 2560
+4334 0011 52 0 (32, 32, 52) 1984
+4334 0011 56 0 (32, 32, 48) 1408
+4334 0011 64 3 (0, 0, 48) 2944
+Rank-six index inequalities checked for 4194304 quadratics including affine terms.
+Rank-six parallel sections, four matrix cases and Fourier comparisons verified.
+All upper endpoint comparisons verified.
+Tested 6545
+0 0 1 16 (16,) 0 7 9
+1 4 1 1 (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1) 1/8 369/8 65
+1 4 1 2 (1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2) 1/8 181/4 49
+2 1 1 8 (8, 8) 1/8 87/2 131/3
+2 1 1 10 (6, 10) 7/64 329/8 131/3
+3 0 1 16 (16,) 1/8 87/2 65
+0 1 [] 0 1
+1 1395 [7] 8 8
+20 54684 [13, 19] 12 32
+1064 468720 [14, 21, 35] 16 448
+1536 357120 [28, 35] 14 64
+12640 166656 [21, 22, 26, 38, 41] 18 3584
+Affine factor: 105 profile pairs, 11 after the initial test, one final row resolved in the proof.
+Balanced rank four: all 65,536 five-bit quadratics and index section bounds verified.
+Balanced rank four: constant and varying matrix comparisons verified.
+Decomposable cubic quotient minima [(8, 1), (16, 49), (20, 448), (24, 3430), (28, 168)]
+All rank-one cross term and rank-two internal term excesses verified.
+Balanced rank-four index counts and Fourier thresholds verified.
+Weights modulo translations [(12, 1), (16, 11), (20, 255), (24, 751), (28, 6)]
+[76, 82, 97] minimum 28 quotients 16384 minimum active cost 8
+[35, 70, 73] minimum 32 quotients 32768 minimum active cost 0
+[35, 76, 81] minimum 32 quotients 16384 minimum active cost 4
+[35, 74, 81, 100] minimum 36 quotients 16384 minimum active cost 8
+[38, 41, 69, 70, 74] minimum 36 quotients 32768 minimum active cost 4
+[38, 41, 74, 81] minimum 36 quotients 16384 minimum active cost 4
+[38, 41, 69, 70, 74, 112] minimum 40 quotients 16384 minimum active cost 4
+[19, 38, 41, 74, 84] minimum 36 quotients 16384 minimum active cost 8
+All index class counts verified.
+Disjoint triples: all internal cross ranks, affine costs and matrix allowances checked.
+Split six-coordinate cubic, 512 <= w <= 640. Checked 37 forms, 43947 index subspaces each.
+Weight 448 excluded for restrictions of ranks four and five. 71 profiles, 4483437 profile and plane pairs.
+2666496 cases, 1008 with none, 168 with three.
+Pencils verified. 192 retained.
+Blocking enumeration matches the saved table. Main checks passed. For the full nine-variable orbit calculation run bash degree11/verify_cubics.sh.

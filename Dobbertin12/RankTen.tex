@@ -1,0 +1,81 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research draft $\cdot$ December 2026}
+{\LARGE\bfseries\color{ink} Three exclusions at polar rank ten\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+
+\textbf{Question.} Can a balanced Boolean function on twelve variables have nonlinearity at least $2012$? This is equivalent to a Walsh peak at most $72$. The construction at $2010$ leaves a gap of two. We study the remaining polar rank in the degree-eleven case.
+
+\head{Proposed theorem}
+Let $f\colon\F^{12}\to\F$ be balanced, of algebraic degree eleven, with $\NL(f)\ge2012$. Write $W_f$ for its unnormalized Walsh transform. On the kernel of the nonzero linear form $W_f/4\bmod 2$, put $T=W_f/8\bmod 2$. Suppose the polar of $T$ has rank ten. Define
+\[
+ w=\#\{a:\ |W_f(a)|\in\{12,20,44,52\}\}.
+\]
+Then $w$ is a multiple of four and satisfies the following necessary bounds.
+\begin{center}
+\begin{tabular}{c@{\hspace{2em}}c@{\hspace{2em}}c}
+\hline
+$\wt T$ & Previous range & New range \\ \hline
+992 & $464\le w\le 976$ & $532\le w\le948$ \\
+1024 & $464\le w\le992$ & $532\le w\le800$ \\
+1056 & $464\le w\le1008$ & $532\le w\le984$ \\ \hline
+\end{tabular}
+\end{center}
+The lower bound eliminates all three previously possible values below $532$, namely $464$, $520$ and $528$. It applies to all three weights of $T$ without any symmetry assumption on $f$. Attainability of the endpoints remains open.
+
+\head{Why these three weights admit a common treatment}
+In frequency coordinates $(a,c)$ with $W_f/4\equiv c\pmod2$, denote the two halves of $W_f/4$ by $X,Z$ after common signed character normalization. This gives $Z\equiv(-1)^T\pmod4$. Set
+\[
+ F=\frac{X-2T}{4}\bmod2,\qquad
+ J=\frac{Z-(-1)^T}{4}\bmod2.
+\]
+Then $w=\wt J$. Both words are quartic with the same fourth part and $F+J$ has degree at most two. Write $x$ for ten core coordinates and $z$ for the radical bit. The earlier quartic gap implies $J$ is independent of $z$ below $532$. Its ten-variable restriction has weight $232$, $260$ or $264$. The minimum was already classified. Our new comparison gives one affine class at each of the other two weights as well.
+
+For $T=q(x)+z$ and $T=q(x)$, where $q$ has nonsingular polar, we apply separate Parseval identities to the sums and differences of the two $z$ slices.
+
+Let $P$ be the common polar of $\Delta_z F,\Delta_z J$ and $Q$ the polar of $q$. At every auxiliary weight, if the ranks of $P$ and $P+Q$ sum to at least $18$, only the ordered ranks $(10,8)$ at $\wt T=1024$ remain. This case requires $596\le w\le636$.
+
+\newpage
+\topline{Proof outline $\cdot$ Scope of the result}
+\head{Balanced $T$}
+A shear of the odd half, together with a common sign, removes the $z$ dependence of $F$. A parity calculation then reduces the problem to a low-weight error word prescribed modulo cubic terms. Moment matrices bound the error weight from below. The error bound is below $64$, so majority decoding recovers the cubic term uniquely whenever a solution exists.
+\begin{center}
+\begin{tabular}{c@{\qquad}r@{\qquad}r@{\qquad}r}
+\hline
+$w$ & Candidates & Signed Walsh bound & Orbit averaging \\ \hline
+464 & 39 & 34 & 5 \\
+520 & 4 & 3 & 1 \\
+528 & 4 & 2 & 2 \\ \hline
+Total & 47 & 39 & 8 \\ \hline
+\end{tabular}
+\end{center}
+These are the final candidates in the branch with vanishing quartic correction. The nonzero corrections are excluded separately. At $464$ the enumeration uses the action on a set of twelve points to reduce the polar search to $194{,}369$ representatives, each with $2048$ affine corrections. Integer certificates verify the final inequalities.
+
+\head{Biased $T$}
+Here $\Delta_z F$ is affine at the three small weights. The proof treats zero, one and nonconstant differences separately. The nonconstant case at $464$ includes $22{,}710{,}600$ hyperplane comparisons and a separate argument for a sparse integer lift. In the constant-one case a signed sum over twelve exceptional points must equal $648$ but is at most $590$.
+
+A further moment argument excludes $\Delta_z F=1$, $\Delta_z J=0$ at every remaining biased weight. If both differences vanish, the two slices on each half agree modulo $32$.
+
+\head{The first open weight}
+At $w=532$ the quartic $J$ has one possible affine form. With $\sigma_i$ denoting the elementary symmetric polynomial of degree $i$ in the ten variables $x$, it is
+\[
+ J(x,z)=1+\sigma_3(x)+\sigma_4(x)+z x_1x_2.
+\]
+Indeed the two transverse weights $232$ and $300$ force an eight-flat meeting the minimum word in $94$ points. The three normal characters form a triangle in its twelve-point representation. For balanced $T$, we can also arrange $\Delta_z F=x_1x_2$ or $x_1x_2+x_1$.
+
+\head{Status and verification}
+This computer-assisted proof draft leaves polar rank ten open. The earlier reductions also leave the cubic phase in degree nine and parts of degree ten. The complete arguments and dependencies are indexed in \texttt{degree11/ten.md}. Run \texttt{bash degree11/verify\_ten.sh} in the project directory to reproduce the finite checks.
+\end{document}

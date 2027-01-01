@@ -1,0 +1,62 @@
+3 flags 2 classes 2 mass 2
+4 flags 3 classes 2 mass 16
+5 flags 5 classes 3 mass 1024
+6 flags 11 classes 6 mass 1048576
+7 flags 35 classes 12 mass 34359738368
+8 flags 182 classes 32 mass 72057594037927936
+9 flags 20796 classes 349 mass 19342813113834066795298816
+First bound leaves 65 nonzero classes. Testing 44 by moments and Fourier constraints.
+Classes below minimum weight 156: 1 2 3 4 5 6 7 8 9 10 11 12 13 15 16 19 21 32 44 47 62
+Class 14 excludes active energy at most 5546.
+Class 17 excludes active energy at most 4352.
+Class 18 excludes active energy at most 5546.
+Class 20 excludes active energy at most 5546.
+Class 22 excludes active energy at most 4352.
+Class 23 excludes active energy at most 4352.
+Class 24 excludes active energy at most 5546.
+Class 25 excludes active energy at most 4053.
+Class 26 excludes active energy at most 5546.
+Class 27 excludes active energy at most 5546.
+Class 28 excludes active energy at most 4053.
+Class 29 excludes active energy at most 4053.
+Class 30 excludes active energy at most 4053.
+Class 31 excludes active energy at most 4053.
+Class 34 excludes active energy at most 5546.
+Class 37 excludes active energy at most 4053.
+Class 38 excludes active energy at most 4053.
+Class 39 excludes active energy at most 4352.
+Class 40 excludes active energy at most 4053.
+Class 41 excludes active energy at most 5546.
+Class 43 excludes active energy at most 4053.
+Class 45 excludes active energy at most 5546.
+Class 46 excludes active energy at most 4053.
+Class 48 excludes active energy at most 4352.
+Class 49 excludes active energy at most 4053.
+Class 50 excludes active energy at most 4352.
+Class 53 excludes active energy at most 4053.
+Class 54 excludes active energy at most 4053.
+Class 55 excludes active energy at most 4053.
+Class 56 excludes active energy at most 4053.
+Class 57 excludes active energy at most 5546.
+Class 58 excludes active energy at most 5546.
+Class 61 excludes active energy at most 5546.
+Class 63 excludes active energy at most 6293.
+Class 64 excludes active energy at most 4800.
+Class 65 excludes active energy at most 4053.
+Class 66 excludes active energy at most 4053.
+Class 67 excludes active energy at most 4800.
+Class 71 excludes active energy at most 4053.
+Class 76 excludes active energy at most 4800.
+Class 80 excludes active energy at most 5546.
+Class 83 excludes active energy at most 4053.
+Class 84 excludes active energy at most 4352.
+Class 100 excludes active energy at most 4053.
+Class 17 joint corrections 25248 remaining 0
+Class 22 joint corrections 24160 remaining 0
+Class 23 joint corrections 54432 remaining 0
+Class 39 joint corrections 19327 remaining 0
+Class 48 joint corrections 6490 remaining 0
+Class 49 joint corrections 119136 remaining 3
+Class 50 joint corrections 19136 remaining 0
+Class 84 joint corrections 4615 remaining 0
+All class, weight and moment checks passed. See cubic9.md for the analytic steps.

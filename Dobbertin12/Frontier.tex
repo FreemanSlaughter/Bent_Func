@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research draft $\cdot$ December 2026}
+{\LARGE\bfseries\color{ink} A cubic phase is necessary in degree nine\\[3pt] for Dobbertin's twelve-variable problem\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+
+For a Boolean function $f$ on $\F^{12}$ write $W(a)=\sum_x(-1)^{f(x)+a\cdot x}$.
+The problem is to decide whether a balanced $f$ can satisfy
+\[
+  \NL(f)=2048-\tfrac12\max_a|W(a)|\ \ge 2012 .
+\]
+Dobbertin's iteration attains $2010$. A gain of two requires reducing the Walsh peak from $76$ to at most $72$ while keeping $W(0)=0$. The existence question remains open in this work.
+
+\head{Main result}
+\textbf{Proposed theorem.} Suppose $f$ is balanced, has algebraic degree nine and has Walsh peak at most $72$. Then $Y=W/8$ is integral and has nonzero linear parity. In frequency coordinates making this parity the last bit, write $Y_i(a)=Y(a,i)$. The Boolean function
+\[
+                         q(a)=\frac{Y_1(a)-1}{2}\pmod 2
+\]
+has \textbf{degree exactly three}.
+
+The degree refers to the odd-half phase on eleven frequency variables. The proof excludes all quadratic and affine phases without assuming symmetry of $f$. Its main step forces a symmetric ten-variable word to occur as a sum of two small quartics. The splitting is impossible by a permutation argument and finite binary linear algebra.
+
+\head{What remains}
+The previous degree bound excludes degrees at most eight. Balance excludes degree twelve. Three degrees remain under consideration.
+\begin{itemize}
+\setlength\itemsep{3pt}
+\item \textbf{Degree nine.} In the cubic phase, the weight of $Y_0/2\bmod 2$ lies between 256 and 1016. The lower endpoint leaves two phase types.
+\item \textbf{Degree ten.} The parity of $W/8$ cannot have weight 1024. Only part of the weight-3072 case has been excluded. Other parity types remain.
+\item \textbf{Degree eleven.} Five combinations of polar rank and parity weight remain. The new results restrict auxiliary quartics at rank ten and matrix variation at rank eight. Page 3 lists these restrictions.
+\end{itemize}
+
+\textit{Status.} This summary accompanies a computer-assisted proof draft. The scripts check finite comparisons. Their coverage and the analytic reductions require independent mathematical review.
+
+\newpage
+\topline{Degree nine $\cdot$ proof outline}
+{\Large\bfseries\color{ink} From Walsh spectra to a splitting on twelve points\par}
+\head{1. A quartic with prescribed fourth part}
+Suppose $\deg q\le2$. The earlier reductions force polar rank ten, $4\mid Y_0$ and, with $r=(-1)^q$, quartics
+\[
+ H_0=Y_0/4\bmod 2,\qquad H_1=(Y_1-r)/4\bmod 2 .
+\]
+For every shift $a$, the fourth part of $J_a=H_1+H_0(\cdot+a)$ is the divided square of the polar of $q$. In five paired coordinates it is
+$\sum_{i<j}x_i y_i x_j y_j$. Write $z$ for the remaining radical coordinate.
+
+On ten bits the only weights through 268 for words with this fourth part are $232,260,264,268$. The minimum has one affine class, represented by $B=1+\sigma_3+\sigma_4$, with $\sigma_j$ elementary symmetric. The enumeration splits into four eight-bit sections sharing their cubic part. A nonzero quadratic or lower perturbation of $B$ has weight at least 300 after addition to $B$. Consequently below weight 532 on eleven bits the only possibilities are $464,520,528$, all independent of $z$.
+
+\head{2. A minimizing shift}
+Put $b=\wt H_0$, $c=\wt H_1$. The mean of $\wt J_a$ is $b+c-bc/1024$. On the two $z$ sections form $G_\pm=(9-rY_{1,\pm})/4$ and $L=G_++G_-$. The identity $g^2=4g-3[g\text{ odd}]-4[g=2]$ for $0\le g\le4$ gives a second-moment inequality. Applying signed transform bounds to a minimizing $J_a$ leaves 183 pairs, all with minimum 464 and mean at most 517.
+
+The shifts for which $J_a$ is independent of $z$ form a coset of the period group of the $z$-difference of $H_1$. The mean bound forces index at most four. A nonzero difference would occupy an eight-flat, on which the minimum word has too few ones. Thus both words descend to ten bits. The sharpened moment inequality leaves 47 pairs. After translation they give $A+C=B$, with
+\[
+ 128\le\wt A\le168,\quad128\le\wt C\le156,\quad268\le\wt A+\wt C\le296 .
+\]
+
+\head{3. The splitting contradiction}
+Represent the inputs by odd subsets of twelve points modulo complements. Then $B$ selects the singletons and triples. At most 32 five-sets have $A=C=1$. Every swap changing $A$ separates at least 20 of these five-sets, except for a structured case costing 16. Without exceptions five inequivalent points would require $10\cdot20>6\cdot32$ separations. This leaves at most four blocks. An exception forces sixteen five-sets to be constant on a fixed four-set. Testing its internal swaps gives two further cases. Binary elimination excludes all three.
+
+\newpage
+\topline{Degree eleven $\cdot$ remaining cases}
+{\Large\bfseries\color{ink} Restrictions at polar ranks eight and ten\par}
+\medskip
+
+Normalize the linear parity of $W/4$ to the last frequency bit. On its kernel let $T=W/8\bmod2$. Here rank means the rank of the polar form of $T$, and $t=\wt T$. The weight $w$ counts entries of Walsh magnitude $12,20,44$ or $52$ on the other half. The surviving rows are necessary conditions.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{rrcl}
+\hline
+Rank & $t$ & Range of $w$ & Further restriction\\
+\hline
+8 & 1024 & $368$--$812$ & See the three cases below\\
+8 & 1088 & $368$--$852$ & Variation dimension one or two\\
+10 & 992 & $464$--$976$ & $w<532$ forces $464,520,528$\\
+10 & 1024 & $464$--$992$ & Same gap\\
+10 & 1056 & $464$--$1008$ & Same gap\\
+\hline
+\end{tabular}
+\end{center}
+At rank ten the auxiliary word counted by $w$ has the same prescribed fourth part as $J_a$ on page 2. In particular, at $w=464$ its affine class is determined.
+
+\head{Rank eight at weight 1088}
+On the three radical variables the two internal alternating matrices have a common linear part. Its image dimension $d$ measures variation. Constant matrices were previously excluded at both weights. At $1088$ the joint comparison excludes twenty of the twenty-one profiles with $d=3$. In the last profile two radical labels have quadratic sum. On one half its mixed coefficient is a two-by-two determinant over $\F$. The three forced signs on the other half make the coefficient one plus the same determinant. A quadratic cannot have different mixed coefficients on parallel halves. Thus $d=3$ is excluded.
+
+\head{Rank eight at weight 1024}
+Use $u,v$ for the free internal variables of the rank-eight reduction. Equal zero coefficients of $uv$ now force $d=1$. Both coefficients varying allows $d=2,3$.
+\begin{center}
+\begin{tabular}{cll}
+\hline
+$d$ & $uv$ coefficients & Remaining necessary data\\
+\hline
+1 & both zero & 223 rows, dependent residual free polars\\
+2 & both varying & 150 of 313 profiles\\
+3 & both varying & 228 of 7049 assignments in 54 classes\\
+\hline
+\end{tabular}
+\end{center}
+These are different projections of the constraints. No surviving entry is known here to give a function.
+
+\head{Proofs and verification}
+The companion archive begins at \texttt{degree11/frontier.md}. The notes give the derivations, dependencies and prior references. Run \texttt{bash degree11/verify\_frontier.sh} to repeat the new finite tests. The corresponding log is \texttt{degree11/frontier\_checks.txt}.
+\end{document}

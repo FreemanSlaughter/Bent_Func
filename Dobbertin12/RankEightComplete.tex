@@ -1,0 +1,84 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research draft $\cdot$ December 2026}
+{\LARGE\bfseries\color{ink} Excluding polar rank eight in degree eleven\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+
+\textbf{Proposed theorem.} Let $f\colon\F^{12}\to\F$ be balanced of algebraic degree eleven with $\NL(f)\ge 2012$. Write $W_f$ for its unnormalized Walsh transform. On the kernel of the nonzero linear form $W_f/4\bmod 2$, define $T=W_f/8\bmod 2$. Then the polar form of $T$ cannot have rank eight.
+
+The new step excludes all 51 remaining profiles at $\wt(T)=1088$. Together with the earlier exclusions at weights 960 and 1024, this completes the rank-eight argument. The previous lower-rank results would then force
+\[
+   \operatorname{rank}(\operatorname{pol} T)=10,\qquad
+   \wt(T)\in\{992,1024,1056\}.
+\]
+This is a computer-assisted proof draft. The question of existence at nonlinearity 2012 remains open. Degree nine with cubic odd phase and parts of degree ten also remain.
+
+\head{The last matrix line}
+Write $X,Z$ for the normalized even and odd halves of $W_f/4$. The common sign normalization gives $Z\equiv(-1)^T\pmod4$. The next residues are
+\[
+   F=(X-2T)/4\bmod2,\qquad J=(Z-(-1)^T)/4\bmod2.
+\]
+In the remaining rank-eight case take eight index bits $(t,y)$ and three radical bits $u,v,w$. Earlier reductions give
+\[
+\begin{aligned}
+F&=tuv+Uu+Vv+\lambda w+A,\\
+J&=u((t+c)v+\varepsilon w)+U'u+V'v+\lambda'w+B.
+\end{aligned}
+\]
+The labels are quadratic or lower and corresponding labels differ by affine functions. On the seven $y$ bits write $Q=\operatorname{pol}T$ and $W=\operatorname{pol}\lambda$. The type of $W$ gives the half-ranks of $W$ and $W+Q$. The matrix of $J$ reaches zero exactly when $\varepsilon=0$.
+
+\head{Coverage of the earlier list}
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{@{}lrrrrr@{}}
+\hline
+Matrix of $J$ & Type 03 & Type 21 & Type 30 & Profiles & Ordered rows\\
+\hline
+Reaches zero & 15 & 1 & 11 & 27 & 70\\
+Misses zero & 1 & 6 & 17 & 24 & 27\\
+\hline
+Total & 16 & 7 & 28 & 51 & 97\\
+\hline
+\end{tabular}
+\end{center}
+The profiles retain only part of the common quadratic data. The proof recovers restrictions lost in that projection. In particular, an error on one half can determine a derivative on the other. The verification assigns each of the 97 ordered rows to exactly one case.
+
+\newpage
+\topline{Weight 1088 $\cdot$ Two proof steps}
+{\LARGE\bfseries\color{ink} How the last profiles fail\par}
+\medskip
+The earlier Parseval estimate allows 3264 units in total. At $t=1$, the discrepancy $D=A+UV$ on $w=0$ gives a single word $E=D+TH$. Here $H$ has polar $S+P+R$, where $P,R$ are the residual polars of $V,U$ and $S$ is the polar of the mixed $uv$ correction of $X$. At $T=0$ the word $E$ measures the discrepancy. At $T=1$ it measures a mixed parity. Its fourth part, in exterior notation, is
+\[
+   E_4=\Gamma(Q)+PR+Q(S+P+R),
+\]
+where $\Gamma$ is the divided square. We illustrate two uses of the common word.
+
+\head{Seven profiles of type 21}
+For either offset, the finite comparison and parity bounds force $P=0$ and $S\in\{0,Q\}$. The word $T+\lambda$ has weight 32 on this half. The types of $R$ and $R+W$ differ. At most 24 units remain, and each one of $E$ on $T=\lambda$ costs at least twelve.
+
+Write $Q=W+ab$ as a direct sum. The support of $T+\lambda$ fixes both affine pair coordinates. Each point off this support lies in two of the three hyperplanes avoiding it, with normals $a,b,a+b$. At least two hyperplanes retain a nonzero restriction of $E_4=\Gamma(Q)+QR$.
+
+Indeed, if two restrictions vanished, take their normals as $a,b$ and decompose $R=R_0+aL+bM+kab$ on the remaining five coordinates. The vanishings give $WL=WM=0$ and $WR_0=\Gamma(W)$. Multiplication by $W$ is injective on linear forms there. Thus $L=M=0$ and $R_0$ uses only the four coordinates of $W$. The two nonzero forms $R_0,R_0+W$ have equal Pfaffians and hence equal rank. This forces $R,R+W$ to have the same type, a contradiction.
+
+Each retained fourth part forces at least four ones on six bits. Counting twice gives at least four ones on $T=\lambda$, so the cost is at least $48>24$.
+
+\head{A close comparison of type 03}
+For the triple of types $(22,22,30)$ of $P,R,P+R$, the initial cost is $936+2128$. Only 200 units remain. In the tight case both paired words weigh twelve. Six of the $F$ errors are active and six are inactive. On either side three edge words sum to zero and have weights at least $8,8,12$. Hence at least fourteen indices carry a nonzero edge. At least two lie outside each twelve-point support, costing six apiece on each of two slices. The extra cost is therefore
+\[
+  12\cdot 6+14\cdot 6+24+24=204>200.
+\]
+{\small\textbf{Verification.} See \texttt{degree11/rank8complete.md}. Run \texttt{bash degree11/verify\_lines.sh} from the project directory. The checks reproduce the finite calculations. The mathematical reductions require independent review.\par}
+\end{document}

@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research notes $\cdot$ December 2026}
+{\LARGE\bfseries\color{ink} A rank bound for Dobbertin's problem\\[2pt] in twelve variables\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+\textbf{Question.} Can a balanced Boolean function on twelve variables have nonlinearity at least 2012? Write $W$ for its unnormalized Walsh transform. Since
+\[
+ \NL(f)=2048-\tfrac12\max_\xi|W(\xi)|,
+\]
+the proposed function must satisfy $W(0)=0$ and $|W(\xi)|\le72$ everywhere.
+
+\head{A necessary condition in degree eleven}
+Suppose $\deg f=11$. The parity of $W/4$ is then a nonzero linear form. Let $K$ be its kernel and define $T=W/8\bmod 2$ on $K$. This is a quadratic. Its polar form is
+$B_T(a,b)=T(a+b)+T(a)+T(b)+T(0)$.
+
+\medskip
+\noindent\colorbox{ink!7}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\vspace{4pt}
+\textbf{Proposed theorem.} Under the hypotheses above,
+$\operatorname{rank} B_T\ge 6$.
+The argument is computer-assisted and makes no assumption on symmetry, construction or the degree of restrictions of $f$.\vspace{4pt}}}
+
+\medskip
+The new step is the exclusion of rank two at $\wt(T)=1536$ and rank four at $\wt(T)=1280$. The earlier arguments exclude rank zero and the other weights at ranks two and four. In rank two all nineteen previously outstanding nine-variable cubic classes are eliminated. The rank-four calculation treats each of four possible cubic parts on seven variables.
+
+\head{What remains}
+Let $w$ count the coefficients outside $K$ with $|W|\in\{12,20,44,52\}$. The earlier bounds give the following necessary ranges in degree eleven, in the order of the listed weights.
+\begin{center}
+\begin{tabular}{cll}
+\hline
+Rank & $\wt(T)$ & Corresponding range of $w$\\ \hline
+6 & $1024,\ 1152$ & $256$--$712,\quad256$--$792$\\
+8 & $960,\ 1024,\ 1088$ & $368$--$772,\quad368$--$812,\quad368$--$852$\\
+10 & $992,\ 1024,\ 1056$ & $464$--$976,\quad464$--$992,\quad464$--$1008$\\ \hline
+\end{tabular}
+\end{center}
+These ranges give no existence assertion. Degrees nine and ten also remain under consideration. This is a research draft for review. It neither constructs the requested function nor proves its nonexistence.
+
+\head{How to read this note}
+The next two pages give the principal arguments and an index to the complete case analyses in the accompanying project. The programs check finite comparisons. The reductions and coverage arguments require mathematical review.
+\newpage
+\topline{Rank two $\cdot$ The common cubic}
+{\Large\bfseries\color{ink} Four cells and nineteen classes\par}
+\medskip
+Identify $K$ with $\F^{11}$. In the normalization of \texttt{degree11/linear11.md} write $X,Z$ for the even and odd halves of $W/4$ after multiplication by a common signed character. Their normalized Fourier coefficient pairs are $(\pm1/2,0)$ or $(0,\pm1/2)$. Put
+\[
+ r=(-1)^T,\qquad F=(X-2T)/4\bmod 2,\qquad J=(Z-r)/4\bmod 2.
+\]
+Here $F+J$ is quadratic or lower. At rank two the remaining case is $T=x+y+xy$. The four cells indexed by $(x,y)$ have a common nonzero cubic part $A$ in the other nine variables. Write $h=\wt(F_0)$ and $w=\wt(J)$. For each nonzero index $i$, put
+\[
+ E_i=\sum_{\text{cell }i}(324-X^2),\qquad
+ P_i=(X_i-2(-1)^{F_i})/8\bmod 2.
+\]
+If $b_j$ counts odd-cell positions with $J=0$ and $|Z-r|=8$, the residue constraints and Parseval give
+\[
+ 112(w+h)+\sum_{i\ne0} E_i+192\sum_j b_j\le106240,\qquad E_i\ge224\wt(P_i).
+\]
+\head{Coupling three corrections}
+Take quadratic corrections modulo contractions of $A$. Let $m(q)$ be the minimum weight after affine addition and $e(q)$ a lower bound for active energy from moments and the Fourier coefficient grid. Choose a least-energy active cell $i$, then the cheaper of the two odd pairs at difference $i$, using the weight and $b_j$ charges above. For its corrections $u,v$ and inactive correction $z$, the active correction is $u+v+z$. Hence
+\[
+ 3e(u+v+z)+112\bigl(2m(u)+2m(v)+m(z)\bigr)\le106240.
+\]
+For the four full-support classes, the numbers of triples requiring comparison after orbit reduction are $21,0,1,0$ for IDs $8,10,19,62$. None passes. For the six classes of support eight, only 88 triples pass. On a seven-flat disjoint from $J$, translate the odd parity to each of the four parallel active flats. Their quartic weight bounds give $\wt(P_i)+4b_j\ge L$, with $L$ the sum of those four bounds. Reintroducing these charges excludes all 88. The smallest excess is 256.
+
+\head{The nine smaller classes}
+Normal forms on the unused coordinates eliminate IDs $9,11,12,47$. Vanishing flats and a further moment calculation remove $3,4,5$. For $1,2$ a shared quartic and overlapping Walsh supports reduce the problem to ten ordered profiles. The final contradictions are in \texttt{lasttwo.md}. The full proof sequence is \texttt{cubic9.md}, \texttt{fullsupport.md}, \texttt{lowdim.md}, \texttt{small.md} and \texttt{lasttwo.md}, with prerequisites linked there.
+\newpage
+\topline{Rank four $\cdot$ The last weight}
+{\Large\bfseries\color{ink} Sixteen cells and four internal cubics\par}
+\medskip
+The last rank-four weight is 1280. Take $T=x_1x_2+x_1+x_2+x_3x_4$ on four index bits $x$. The six inactive indices satisfy $T=0$. The other ten are active. The top degree-four part of both $F$ and $J$ is $x_1x_2x_3x_4$, so all their restrictions have a common cubic term $H$ on the seven remaining bits. The earlier calculation in \texttt{elliptic4.md} reduces the possibilities to
+\[
+ 0,\qquad abc,\qquad a(bc+de),\qquad abc+def .
+\]
+Let $\rho$ be the mean of $(-1)^T Z$. The normalized Fourier absolute sum of $(-1)^T$ is four, so $\rho\le2$. Parseval, followed by subtraction of the origin charge, leaves
+\[
+ \frac{68\cdot1280+2048(2\rho-1)-256}{16}\ \le\ 5808
+\]
+units for all other losses. Each one of $J$ or inactive $F$ consumes at least seven units. The quadratic classes on each side vary affinely with $x$, and the two maps have the same linear part.
+
+\head{How the cases close}
+\textbf{Zero.} The shared quartic constrains the dimension of the common direction of the two matrix maps. The final possibility has the odd matrix equal to a nonconstant affine scalar times a rank-two matrix. Translations and the frequency labels of the two halves exclude it. The proof runs from \texttt{elliptic\_index.md} through \texttt{elliptic\_last.md}.
+
+\textbf{Two triples and the five-variable factor.} For $abc+def$, earlier work in the project rules out equal images. The distinct-image argument uses the weight penalties of nonoptimal linear terms and odd parity of the constant corrections. For $a(bc+de)$, separate the two unused coordinates and then compare the remaining classes by the dimension of their images. See \texttt{distinct.md} and \texttt{ellfact.md}.
+
+\textbf{One triple.} For $abc$ write the other four bits as $u$. The proofs separate constant classes, nonzero pure quadratic terms in $u$, and the remaining mixed matrices. In the final low-rank comparison the available allowance for $F$ is 2672 units. Summing the two half-space lower bounds gives at least $1232+1632=2864$. See \texttt{triple\_low.md} and the complete case index in \texttt{degree11/guide.md}.
+
+\head{Reproduction}
+Use the four shell commands in \texttt{README.md} with assertions enabled. The archive contains the source, matrix certificates, comparison logs and all earlier reductions. This report summarizes the proof and does not replace those files.
+\end{document}

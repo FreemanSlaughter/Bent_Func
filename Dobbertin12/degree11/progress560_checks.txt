@@ -1,0 +1,208 @@
+Checking core quartics
+Split 0, candidates 12535
+Split 1, candidates 11584
+Covered 21891 parameter sets by 16 section scans
+Class 1: 967705 equivalent records
+Class 2: 1469798 equivalent records
+Class 3: 51998 equivalent records
+Checking the biased branch
+model 1, core weight 496, L=0 count 14, least cost 74944 > 67968, affine count 6, hyperplanes 6138, least excess 2656, odd tests 0, failed 0
+model 1, core weight 528, L=0 count 116, least cost 80128 > 72320, affine count 0, hyperplanes 0, odd tests 0, failed 0
+model 2, core weight 496, L=0 count 20, least cost 73152 > 67968, affine count 4, hyperplanes 4092, least excess 1664, odd tests 0, failed 0
+model 2, core weight 528, L=0 count 200, least cost 81088 > 72320, affine count 0, hyperplanes 0, odd tests 0, failed 0
+model 3, core weight 496, L=0 count 6, least cost 73120 > 67968, affine count 6, hyperplanes 6138, least excess -192, odd tests 20, failed 0
+model 3, core weight 528, L=0 count 2562, least cost 76576 > 72320, affine count 2, hyperplanes 2046, least excess 3232, odd tests 0, failed 0
+model 232, core weight 496, affine count 2, hyperplanes 2046, least excess 4224, odd tests 0, failed 0
+model 232, core weight 528, affine count 0, hyperplanes 0, odd tests 0, failed 0
+Checking the balanced branch
+Support size 12
+Tested 1 through 1 1 1
+232 14816 1
+Support size 14
+Tested 3 through 3 0 0
+Support size 16
+Tested 44 through 44 3 2
+288 16416 1
+348 20752 1
+Support size 18
+Tested 7111 through 7111 0 0
+Model 1 C lower bound 44
+Model 3 C lower bound 20
+Class 3 cap 22 tested 10081 kept 9
+Model 2 C lower bound 42
+Class 3 cap 22 tested 4255 kept 7
+Class 3 cap 22 tested 8658 kept 12
+Class 3 cap 22 tested 9428 kept 20
+Class 3 cap 22 tested 3634 kept 4
+rank 42
+Elimination counts 0 0 0 622 16 2
+remain 2
+0 l1 16864
+25769939622306 l1 16864
+H+K <= 125
+B >= 280, C >= 20, E <= 23
+B >= 280, C >= 20, D <= 556
+B >= 280, C >= 20, -D <= -268
+B >= 280, C >= 20, -D when E >= 16 <= -356
+B >= 280, C >= 20, -correlation when E >= 18 <= -23872
+B >= 284, C >= 20, E <= 21
+B >= 284, C >= 20, D <= 549
+B >= 284, C >= 20, -D <= -328
+B >= 284, C >= 20, -D when E >= 16 <= -416
+B >= 284, C >= 20, -D when E >= 20 <= -504
+B >= 284, C >= 20, -correlation when E >= 20 <= -29984
+B >= 288, C >= 16, E <= 19
+B >= 288, C >= 16, D <= 545
+B >= 288, C >= 16, -D <= -364
+B >= 288, C >= 16, -D when E >= 16 <= -452
+B >= 280, C >= 42, E <= 17
+minus correlation upper bound -29984
+support sum upper bound 43
+Surviving polar ranks [(8, 2)]
+Reconstruction weights [280, 744] absolute sum 16864
+Checking balanced varying rank two
+Generated 63719907
+Pair screen 2202645
+Relabeled 194369
+0 rank 12
+tiny 0 0 12
+tiny 0 1024 12
+533521886943 rank 28
+1026733654068 rank 28
+2069701294080 rank 26
+2069701294512 rank 26
+8278801121280 rank 26
+8278802448896 rank 26
+17592186044415 rank 28
+tiny 17592186044415 255 28
+tiny 17592186044415 1279 28
+17626545782784 rank 26
+27457491042303 rank 28
+34149521440820 rank 28
+count 11
+P <= 127
+N <= 63
+outside H <= 105
+outside N1 <= 53
+(64, 64, 0) E <= 29
+(64, 64, 0) D <= 559
+(64, 64, 0) -D for E >= 28 <= -438
+(70, 35, 7) E <= 15
+(70, 35, 7) -D <= -308
+(70, 35, 7) D <= 533
+(78, 31, 3) energy <= 1047904
+(78, 49, 1) E <= 19
+(78, 49, 1) -D <= -308
+(78, 49, 1) D <= 507
+(78, 49, 1) -D for E >= 16 <= -396
+(84, 38, 6) E <= 14
+(84, 38, 6) -D <= -392
+(84, 38, 6) D <= 551
+(86, 37, 5) energy <= 1048416
+(88, 36, 4) energy <= 1047632
+(90, 35, 3) energy <= 1046848
+(92, 34, 2) energy <= 1046064
+(98, 23, 7) energy <= 1041920
+(98, 41, 5) energy <= 1047360
+(106, 37, 1) energy <= 1044224
+(112, 8, 8) energy <= 1034640
+symmetric orbit 0 <= 2081360
+symmetric orbit 3 <= 2081360
+Checking degree ten
+Signed maxima 2 and 2
+2233 0211 volume 19
+2233 0211 other 23
+2233 0311 volume 5
+2233 0311 other 9
+2233 0411 other 2
+2233 1111 volume 15
+2233 1111 other 31
+2233 1112 other 3
+2233 1201 volume 19
+2233 1201 other 23
+2233 1211 other 3
+2233 1301 volume 5
+2233 1301 other 9
+2233 2200 zero 3
+2233 2200 volume 23
+2233 2200 other 15
+2234 1121 other 13
+2234 1211 other 13
+2234 1301 other 19
+2234 2201 other 5
+2234 2210 other 5
+2244 1211 other 24
+2244 1311 other 10
+2244 1411 other 3
+2244 2200 zero 8
+2244 2200 volume 12
+2244 2200 other 36
+2244 2201 other 16
+2244 2301 other 2
+0333 2111 4 7
+0333 3000 0 65
+0333 3000 1 29
+0333 3000 2 53
+0333 3000 4 53
+0333 3011 2 1
+0333 3011 4 13
+0334 3111 4 3
+0334 4110 4 16
+0344 3011 4 34
+0344 3111 4 14
+0344 4111 4 7
+0444 3111 4 25
+0444 4000 0 57
+0444 4000 1 6
+0444 4000 4 78
+0444 4011 4 38
+0444 4111 4 18
+Checking degree nine
+Weights through 584 [544, 576]
+899 records, 713 after initial spectral comparison
+Basic comparison 183 joint comparison 28
+Phase 0 249174272 (1, 8) active c interval 160 280
+Phase 0 244977920 (1, 2, 8) active c interval 176 312
+Phase 0 110759936 (1, 2, 8) active c interval 176 312
+Phase 0 12783616 (1, 8, 16) active c interval 176 312
+Phase 0 176689152 (1, 8, 18) active c interval 176 312
+Phase 0 42467328 (1, 8, 18) active c interval 176 312
+All zero-beta cases excluded. {'Four masks': 12, 'Small allowance': 9, 'Seven masks': 1} Remaining 6
+All small inactive sections with invariant fourth part excluded except the four-64 case
+Mask 4 no factor configuration
+Mask 5 no factor configuration
+Mask 6 no factor configuration
+Mask 7 no factor configuration
+244977920 [4, 5, 6, 7]
+110759936 [4, 5, 6, 7]
+12783616 [2, 3, 4, 5, 6, 7]
+176689152 [2, 3, 4, 5, 6, 7]
+42467328 [2, 3, 4, 5, 6, 7]
+1 0 4340 604 3 192
+1 1 4340 604 3 192
+2 0 4340 604 3 192
+2 1 4340 604 3 192
+3 0 4340 604 3 192
+3 1 4340 604 3 192
+4 0 2100 504 0 0
+4 1 2100 504 0 0
+5 0 2100 504 0 0
+5 1 2100 504 0 0
+6 0 2100 504 0 0
+6 1 2100 504 0 0
+7 0 2100 504 0 0
+7 1 2100 504 0 0
+Disjoint triples [(3, 0, -20)]
+4 [([3, 6, 9], 12)]
+5 [([6, 17], 720)]
+6 [([20, 33], 2880), ([3, 48], 5120)]
+Distinct absolute spectra 10
+592 possible minimum >= 256 before second cut [256]
+600 possible minimum >= 256 before second cut [256, 264]
+608 possible minimum >= 256 before second cut [256, 264]
+616 possible minimum >= 256 before second cut [256, 264, 272]
+624 possible minimum >= 256 before second cut [256, 264, 272, 280]
+632 possible minimum >= 256 before second cut [256, 264, 272, 280, 288]
+All such sections excluded
+Weight 592, smallest section 128
+Weight 592, smallest section 224

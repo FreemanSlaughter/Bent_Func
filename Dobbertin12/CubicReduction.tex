@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research notes $\cdot$ December 2026}
+{\LARGE\bfseries\color{ink} Nineteen cubic classes in degree eleven\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+We study the existence of a balanced twelve-variable Boolean function of nonlinearity at least $2012$. For a function of algebraic degree eleven we exclude the entire balanced rank-four case. In rank two only nineteen of the $348$ nonzero linear-equivalence classes of the common cubic remain possible. These are computer-assisted necessary conditions. The existence question remains open.
+
+\head{What the ranks measure}
+Let $W$ denote the unnormalized Walsh transform. Balance gives $W(0)=0$, and the nonlinearity assumption gives $|W|\le72$. In degree eleven $(W/4)\bmod 2$ is a nonzero linear form. Choose frequency coordinates $(a,c)\in\F^{11}\times\F$ in which it equals $c$. Define
+\[
+  T(a)=W(a,0)/8\bmod2,\qquad t=\wt(T),\qquad
+  w=\#\{a:|W(a,1)|\in\{12,20,44,52\}\}.
+\]
+The auxiliary function $T$ is quadratic. All ranks in the table refer to the alternating polar form of $T$. The original Boolean function is balanced throughout.
+
+\head{Remaining parity weights}
+\begin{center}
+\renewcommand{\arraystretch}{1.16}
+\begin{tabular}{crl}
+\hline
+Rank & Remaining $t$ & Necessary restrictions\\
+\hline
+2 & $1536$ & $512\le w\le784$, \quad $8\mid w$\\
+4 & $1280$ & Four possible internal cubic types\\
+6 & $1024,\ 1152$ & Earlier bounds unchanged\\
+8 & $960,\ 1024,\ 1088$ & Earlier bounds unchanged\\
+10 & $992,\ 1024,\ 1056$ & Earlier bounds unchanged\\
+\hline
+\end{tabular}
+\end{center}
+In rank four the weight $768$ was already excluded. The new exclusion is $t=1024$. In rank two the previous lower bound was $384$. The two weight counts are intrinsic to the Walsh spectrum.
+
+\head{The common cubic}
+Put $X=W(a,0)/4$ and $Z=W(a,1)/4$, after multiplying both by the same signed character so that $X+Z$ and $Z-X$ are $1$ modulo four. Set
+\[
+ r=(-1)^T,\qquad F=(X-2T)/4\bmod2,\qquad J=(Z-r)/4\bmod2.
+\]
+Then $F+J$ has degree at most two, and $\wt(J)=w$. In rank two write $T=x+y+xy$. Fixing $x,y$ gives four slices of dimension nine. All eight restrictions of $F,J$ have the same nonzero homogeneous cubic part $A$.
+
+\newpage
+\topline{Degree eleven $\cdot$ Rank two}
+{\Large\bfseries\color{ink} The nineteen possible cubic parts\par}
+We classify $A$ under invertible linear substitutions, retaining its homogeneous cubic part. For each representative $m$ is the least weight of $A+Q$ as $Q$ runs through all polynomials of degree at most two. The dimension is the minimum number of independent coordinates needed for $A$ modulo lower terms.
+
+Each integer encodes a triple by its binary digits, with the variables numbered from the least significant bit. For example, $131=1+2+128$ means $u_1u_2u_8$. Add the indicated monomials over $\F$. The IDs refer to the zero-based list for dimension nine in \texttt{degree11/orbits.txt}.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{rrrl}
+\hline
+ID & Dimension & $m$ & Monomial masks\\\hline
+1 & 3 & 64 & 131 \\
+2 & 5 & 96 & 131, 261 \\
+3 & 6 & 128 & 131, 262, 265 \\
+4 & 6 & 112 & 131, 268 \\
+5 & 7 & 128 & 131, 268, 273 \\
+6 & 8 & 144 & 131, 268, 274, 289 \\
+7 & 8 & 136 & 131, 280, 292 \\
+8 & 9 & 144 & 131, 280, 292, 321 \\
+9 & 7 & 144 & 131, 266, 273, 388 \\
+10 & 9 & 152 & 131, 280, 290, 321, 388 \\
+11 & 6 & 144 & 134, 137, 261, 262, 266 \\
+12 & 7 & 144 & 134, 137, 266, 273 \\
+13 & 8 & 144 & 134, 137, 274, 289 \\
+15 & 8 & 152 & 134, 137, 280, 289 \\
+16 & 8 & 144 & 134, 137, 262, 304 \\
+19 & 9 & 152 & 134, 137, 304, 321 \\
+44 & 8 & 152 & 67, 134, 137, 280, 321 \\
+47 & 7 & 144 & 67, 134, 137, 266, 324 \\
+62 & 9 & 148 & 67, 140, 304 \\
+\hline
+\end{tabular}
+\end{center}
+Only IDs $8,10,19,62$ need all nine coordinates. No row is known here to extend to a candidate spectrum.
+
+\head{How the list was obtained}
+Distinguishing a hyperplane reduces classification to one fewer coordinate and a quadratic correction modulo contractions. Forgetting that hyperplane merges equivalent classes. The orbit sizes sum to $2^{84}$, accounting for all homogeneous cubics in nine variables.
+
+Minimum weights and a first parity bound leave $65$ nonzero classes. A moment calculation and the Walsh constraints on the active slices exclude all $44$ of these with $m\ge156$. Separate arguments eliminate the product of a linear form and a quadratic of rank six or eight. In ID $4$, the sum of two disjoint cubic monomials, one has the stronger bound $512\le w\le640$.
+
+\newpage
+\topline{Degree eleven $\cdot$ Proof outline}
+{\Large\bfseries\color{ink} The common estimate and rank four\par}
+For a slice on which $T=1$, put $g=(-1)^F$, $P=(X-2g)/8\bmod 2$ and $E=\sum(324-X^2)$, summing over the slice. The allowed values of $gX$ are $18,10,2,-6,-14$. Consequently
+\[
+ E\ge224\,\wt(P),\qquad E\ge192\,\wt(P)+4\sum(18-gX).
+\]
+In rank two the nine-bit Walsh coefficients of $X$ on a slice belong to $256\{-4,\ldots,4\}$. This restricts how close $X$ can be to a multiple of $g$. On the other hand, the degree-five and degree-six terms of $P$ determine its moments through order four. The rank of the Gram matrix of quadratic evaluations then gives a lower bound on $\wt(P)$. Both tests enter the comparison
+\[
+ 112(w+\wt(F_0))+E_1+E_2+E_3\le106240.
+\]
+Here $F_0$ is the restriction to $x=y=0$. The last cases also require the quadratic terms of $F$ and $J$ to be compatible across all four slices.
+
+\head{Balanced rank four}
+Now $T=x_1x_2+x_3x_4+z$. Fixing these five coordinates leaves six internal variables. Write $H$ for the common cubic part on those variables. Parseval gives
+\[
+ \wt(J)+\wt((1+T)F)\le674.
+\]
+This counts $32$ slices of $J$ and $16$ of $F$. Earlier estimates left three choices for $H$. For $H=abc$ or $a(bc+de)$, reducing quadratic terms modulo translations of $H$ gives a small set of possible corrections. Their minimum weights, the required quartic in the five fixed coordinates, and a Fourier bound exclude both choices. For $H=0$, the polar matrices of the quadratic slices vary affinely with the five coordinates. Their common linear part has image dimension at most one. The constant case and the one-dimensional case both contradict the spectral estimates.
+
+\head{What remains}
+Rank four now requires $t=1280$. Its seven internal variables admit only the cubic parts $0$, $abc$, $a(bc+de)$ or $abc+def$, up to linear substitution. The other ranks on page 1 and the unrestricted degree-nine and degree-ten cases still require further work.
+
+\medskip
+{\small\textbf{Verification.} The archive includes proof drafts and reproducible integer checks. Start with \texttt{degree11/cubic9.md} for the moment argument and \texttt{README.md} for the rank-four proofs. These results have not been formally verified.}
+\end{document}
