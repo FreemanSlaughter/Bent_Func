@@ -297,12 +297,12 @@ template<class F> static void family24(const L *g,int tmin,bool filter,int step,
  }
 }
 // The distinct signatures of all candidates of cost at most cap for the sections with fourth
-// parts K+g[i] and half-ranks r[i].  The candidate set is complete for cap up to 611:
+// parts K+g[i] and half-ranks r[i].  The candidate set is complete for cap up to 623:
 //   some section zero, or two sections zero or a volume                       (any cap)
 //   one section a volume and all others of weight at least 24                 (cap from 552)
-//   no weight below 24 and at least 8, 7, 6 sections of weight 24             (cap from 576, 588, 600)
+//   no weight below 24 and at least 8, 7, 6 or 5 sections of weight 24             (cap from 576, 588, 600, 612)
 static int core(const L *g,const int *r,int cap,int *out,int maxout){
- assert(cap<=611);
+ assert(cap<=623);
  set<array<int,10>> seen;
  array<int,10> s;
  auto tryK=[&](L K,int heavy){ if(signature(K,g,r,cap,s.data(),heavy))seen.insert(s); };
@@ -342,7 +342,7 @@ static int core(const L *g,const int *r,int cap,int *out,int maxout){
    }
   }
  }
- if(cap>=576)family24(g,cap>=600?6:cap>=588?7:8,true,1,[&](L K){tryK(K,255);});
+ if(cap>=576)family24(g,8-(cap-576)/12,true,1,[&](L K){tryK(K,255);});
  if(int(seen.size())>maxout)return -1;
  int n=0;
  for(auto &q:seen){for(int t=0;t<10;t++)out[10*n+t]=q[t];n++;}

@@ -6,9 +6,11 @@
 
 **The conjecture remains open.** The [construction](../lower_bound.py) gives balanced nonlinearity 2010. The question is whether a balanced function can reach at least 2012, equivalently have absolute Walsh peak at most 72. All weights below are for auxiliary words. A surviving residue need not give a Boolean function meeting the target.
 
-## Degree nine
+## Degree nine at this stage
 
-The [classification](class672.md) gives exactly **99 affine classes at weight 672** before imposing the phase conditions. The phase comparisons exclude **79** of them. The twenty remaining classes all require at least ten essential variables. Equivalently, any surviving T of weight 672 has at most one independent period. The previous interval of necessary weights, 672 through 952 in steps of eight, is unchanged. In particular this does not raise the lower endpoint to 680.
+**Subsequent result.** The [next comparison](finish672.md) excludes the last twenty classes and raises the degree-nine lower endpoint to 680. The counts below record the input to that comparison.
+
+The [classification](class672.md) gives exactly **99 affine classes at weight 672** before imposing the phase conditions. The phase comparisons exclude **79** of them. The twenty remaining classes all require at least ten essential variables. Equivalently, any surviving T of weight 672 has at most one independent period. At this stage the interval of necessary weights was still 672 through 952 in steps of eight.
 
 | Minimum hyperplane weight | Classes | Excluded | Remaining |
 |---:|---:|---:|---:|

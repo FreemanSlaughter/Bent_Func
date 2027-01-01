@@ -208,7 +208,11 @@ int main(int argc,char** argv){ flag=atoi(argv[1]);
  }
  cin>>n;assert(cin && n==0);
  for(int k=0;2*k<=11-dim;k++)for(int l=max(0,9-dim-2*k);l<=11-dim-2*k;l++){
-  if(argc==3){assert(string(argv[2])=="--unused"&&dim==10);if(l)continue;}
+  if(argc==3){
+   string mode=argv[2];
+   assert((mode=="--unused"||mode=="--coupled")&&dim==10);
+   if((mode=="--unused")!=(!l))continue;
+  }
   unordered_set<U>done;
   vector<int>v,w={0};go(k,l,v,w,done);
   U p=1,d=1;for(int i=0;i<l;i++)p*=N-(1<<i),d*=(1<<l)-(1<<i);assert(done.size()==p/d);
