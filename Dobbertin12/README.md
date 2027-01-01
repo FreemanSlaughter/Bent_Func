@@ -6,7 +6,7 @@ Research notes and finite checks. The general existence question remains open in
 
 ## Weight 648 in degree nine and the next weights in degree eleven
 
-[Proof guide, open cases, and verification status](degree11/progress648.md)
+[Two-page summary](Progress648.pdf) · [LaTeX](Progress648.tex) · [Proof guide, open cases, and verification status](degree11/progress648.md) · [Run the calculations](degree11/verify_progress648.sh)
 
 * In degree nine the [residue weight 648 is impossible](degree11/nine648.md): every cubic of that weight on eleven bits vanishes on an affine hyperplane. At 656 [seven classes with a light section](degree11/progress656lo.md) fail, and among the [five other classes](degree11/class656hi.md) three fail and two leave [134 phase records](degree11/joint656hi.md). A [second-digit bound](degree11/nineup.md) lowers the upper end from 1016 to 1008.
 * In degree eleven the fixed-radical weights [584 and 592 are excluded for both biases](degree11/fixedrad_uniform.md), using the [26 classes at 292](degree11/form292.md) and the [61 classes at 296](degree11/form296.md). With a varying radical there are [two classes at 580](degree11/vary580.md) and [three at 584](degree11/vary584v.md). Balanced parity fails for both classes at 580, and the first class at 584 fails for every parity weight. The biased cases at 580 and the other two classes at 584 are open.
