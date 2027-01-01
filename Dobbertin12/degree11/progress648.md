@@ -2,7 +2,7 @@
 
 [Verification](#verification-and-scope) · [Previous guide](progress640.md)
 
-**Result.** In degree nine the residue weight 648 is impossible, the weight 656 is reduced to four classes with 728 phase records, and the upper end drops from 1016 to 1008. In degree eleven the fixed-radical weights 584 and 592 are excluded for both biases, the weights 580 and 584 with a varying radical are classified, and several of their cases are excluded. The unrestricted question remains open.
+**Result.** In degree nine the residue weight 648 is impossible, the weight 656 is reduced to two classes with 134 phase records, and the upper end drops from 1016 to 1008. In degree eleven the fixed-radical weights 584 and 592 are excluded for both biases, the weights 580 and 584 with a varying radical are classified, and several of their cases are excluded. The unrestricted question remains open.
 
 A balanced function on twelve bits with nonlinearity at least 2012 would have absolute Walsh peak at most 72. A [construction](../lower_bound.py) attains 2010. All weights below count entries of auxiliary words, as in the [previous guide](progress640.md).
 
@@ -14,14 +14,14 @@ Use the [degree-nine reduction](models.md), with T the cubic residue on eleven b
 
 * **Weight 648.** [Every word of degree at most three and weight 648 on eleven bits vanishes on an affine hyperplane](nine648.md). So 648 is impossible. The proof uses the Kasami–Tokura forms below 256, two variance comparisons, and a third cut at section weight 296. No phase enters.
 * **Weight 656, m at most 192.** A zero nine-flat exists exactly when m is 128 or 192. There are [three classes with m=128](small656lo.md) and [four with m=192](pencil656lo.md). [All seven fail the phase conditions](medium656lo.md). The [status note](progress656lo.md) lists the files.
-* **Weight 656, m at least 224.** There are [exactly five classes](class656hi.md), one with m=256 and four disjoint-triples words with m=224. The [phase calculation](high656hi.md) excludes the class with m=256. For the four others it leaves [728 phase records](high656hi_survivors.txt) out of 1,554,296. These are open.
+* **Weight 656, m at least 224.** There are [exactly five classes](class656hi.md), one with m=256 and four disjoint-triples words t0, t1, t2, t3 with m=224. The [phase calculation](high656hi.md) excludes the class with m=256 and leaves 728 phase records of the four others out of 1,554,296. A [joint comparison of the eight sections of a cut](joint656hi.md) excludes t0 and t1 and leaves [128 records of t2 and six of t3](joint656hi_survivors.txt). These are open.
 * **Upper end.** A [second-digit refinement of the odd case](nineup.md) gives wt T≤1008 in every case, which removes 1016.
 
 Together with the [earlier exclusions](progress640.md),
 
     wt T ∈ {656,664,…,1008},
 
-and at 656 only the four disjoint-triples classes with the listed phase records remain.
+and at 656 only the two disjoint-triples classes t2 and t3 with the listed phase records remain.
 
 ## Degree eleven
 
@@ -35,7 +35,7 @@ Take the [rank-ten normalization](allranks.md), with t=wt T, w=wt J, and J=B(x)+
 
 **Varying radical at 580.** There are [exactly two classes](vary580.md), A on the core of weight 232 and B on the core of weight 260, both with rank pair (1,4). Balanced parity fails for [class A](balanced580.md) and for [class B](balanced580b.md). So t=1024 requires w≥584. The biased cases t=992 and t=1056 are open for both classes. Only their [setup](biased580.md) is recorded: both classes belong to the family of the [proof at 572](b572.md), and class B needs a signed template.
 
-**Varying radical at 584.** There are [exactly three classes](vary584v.md): I and II on the 232 core with pol L of rank two and four, and III on the 260 core with rank four. [Class I fails at t=1024](balanced584v.md). For classes II and III at t=1024 the same note proves that the digit P is one label and H is an odd set of labels inside L=1. The other pairs of class and t are open.
+**Varying radical at 584.** There are [exactly three classes](vary584v.md): I and II on the 232 core with pol L of rank two and four, and III on the 260 core with rank four. Class I fails at [t=1024](balanced584v.md) and at [both biases](biased584v.md). For classes II and III at t=1024 the balanced note proves that the digit P is one label and H is an odd set of labels inside L=1. Classes II and III are open for every t, as the [status table](status584v.md) records.
 
 **A family at t=1024.** [Every orthogonal rank-two model on the 232 core of weight at least 592](family584v.md) fails at t=1024. This is a statement about 212 models, not a classification at those weights.
 
@@ -47,7 +47,7 @@ Take the [rank-ten normalization](allranks.md), with t=wt T, w=wt J, and J=B(x)+
 |1024|584–800|none|
 |1056|580–984|600–664|
 
-At w=580 only the two biased cases of classes A and B remain. At w=584 the fixed radical is closed and the varying radical leaves classes I, II, and III as listed.
+At w=580 only the two biased cases of classes A and B remain. At w=584 the fixed radical is closed and the varying radical leaves classes II and III.
 
 ## Degree ten
 
@@ -61,12 +61,12 @@ Run from this directory with GNU C++17, Python 3.10 or later, and NumPy 2 or lat
 |---|---|---:|---|---|
 |648|bash verify_nine648.sh|2|identical to [transcript](nine648_checks.txt)|proof checked by hand|
 |656, m≤192|bash verify_656lo.sh|693|identical to [transcript](656lo_checks.txt)|not yet|
-|656, m≥224|bash verify_656hi.sh|312|identical to [transcript](656hi_checks.txt)|not yet|
+|656, m≥224|bash verify_656hi.sh|337|identical to [transcript](656hi_checks.txt)|not yet|
 |Upper end in degree nine|bash nineup_verify.sh|2|identical to [transcript](nineup_checks.txt)|the two new rows and the checker read by hand|
 |Fixed radical 292, 584|bash verify_584f.sh|110|identical to [transcript](fixed584f_checks.txt)|not yet|
 |Fixed radical 296, uniform test|bash verify_fixedrad.sh|185|identical to [transcript](fixedrad_checks.txt) up to one reworded label|not yet|
 |Varying radical 580|bash verify_580.sh|213|identical to [transcript](quartic580_checks.txt) up to blank lines|not yet|
-|Varying radical 584|bash verify_584v.sh|132|identical to [transcript](quartic584v_checks.txt)|confirmed, see below|
+|Varying radical 584|bash verify_584v.sh|265|identical to [transcript](quartic584v_checks.txt) up to the header of its appended section|classification and t=1024 confirmed, see below. Biases not yet|
 |Rank-pair program|bash verify_r10lp.sh|2|agrees with [transcript](r10lp_checks.txt)|not yet|
 |Degree ten|bash ../degree10/verify_ranks10.sh|6|identical to [transcript](../degree10/ranks10_checks.txt)|not yet|
 
