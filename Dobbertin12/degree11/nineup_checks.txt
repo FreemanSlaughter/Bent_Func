@@ -1,0 +1,68 @@
+== python3 nineup_gen.py (writes nineup.json)
+odd-68-0 LP optimum 889.7959 exact 43600/49 method basis
+odd-80-1 LP optimum 888.4898 exact 43536/49 method basis
+odd-80-2 LP optimum 932.898 exact 45712/49 method basis
+odd-80-3 LP optimum 968.5195 exact 74576/77 method basis
+odd-80-4 LP optimum 998.4416 exact 76880/77 method basis
+odd-80-5 LP optimum 1011.2653 exact 49552/49 method basis
+even-48-0 LP optimum 1012.5714 exact 7088/7 method basis
+even-48-1024 LP optimum 990.3673 exact 48528/49 method basis
+even-48-2048 LP optimum 823.1837 exact 40336/49 method basis
+even-80-512 LP optimum 1011.2653 exact 49552/49 method basis
+even-80-768 LP optimum 969.4694 exact 47504/49 method basis
+even-80-896 LP optimum 948.5714 exact 6640/7 method basis
+even-80-960 LP optimum 938.1224 exact 45968/49 method basis
+even-80-992 LP optimum 932.898 exact 45712/49 method basis
+even-80-1024 LP optimum 927.6735 exact 45456/49 method basis
+even-80-1056 LP optimum 922.449 exact 45200/49 method basis
+even-80-1088 LP optimum 917.2245 exact 44944/49 method basis
+even-80-1152 LP optimum 906.7755 exact 44432/49 method basis
+even-80-1280 LP optimum 885.8776 exact 43408/49 method basis
+even-80-1536 LP optimum 844.0816 exact 41360/49 method basis
+wrote nineup.json
+== python3 nineup_gen.py ablate
+odd case: k, floor, optimum without both rows, with lam only, with self only, with both
+0 68  1034.78   964.78  1009.52   889.80
+1 80  1011.27   946.08   992.46   888.49
+2 80  1011.27   953.56  1002.21   932.90
+3 80  1011.27   968.52  1011.27   968.52
+4 80  1011.27   998.44  1011.27   998.44
+5 80  1011.27  1011.27  1011.27  1011.27
+== python3 nineup_gen.py evensign
+p, k, optimum without signs, optimum with signs (both values of the sign of r(0))
+512 1 1011.265 1011.265 1011.265
+768 2 969.469 969.469 969.469
+896 3 948.571 948.571 948.571
+1024 1 927.673 927.673 927.673
+1536 1 844.082 844.082 844.082
+== python3 nineup_check.py
+case  floor for wt H  invariant   exact LP bound   w at most
+odd    68  k=0         889.796    888
+odd    80  k=1         888.490    888
+odd    80  k=2         932.898    928
+odd    80  k=3         968.519    968
+odd    80  k=4         998.442    992
+odd    80  k=5        1011.265   1008
+even   48  p=0        1012.571   1008
+even   48  p=1024      990.367    984
+even   48  p=2048      823.184    816
+even   80  p=512      1011.265   1008
+even   80  p=768       969.469    968
+even   80  p=896       948.571    944
+even   80  p=960       938.122    936
+even   80  p=992       932.898    928
+even   80  p=1024      927.673    920
+even   80  p=1056      922.449    920
+even   80  p=1088      917.224    912
+even   80  p=1152      906.776    904
+even   80  p=1280      885.878    880
+even   80  p=1536      844.082    840
+uniform bound 1008
+== python3 nineup_check.py --selftest
+digit rule, polar form, and both odd-case rows verified on 224 cubics
+cases met (case, k): count {('even', 0): 98, ('even', 1): 27, ('even', 2): 12, ('even', 3): 15, ('even', 4): 10, ('even', 5): 5, ('odd', 1): 25, ('odd', 2): 7, ('odd', 3): 12, ('odd', 4): 3, ('odd', 5): 10}
+all 6 corrupted certificates were rejected
+
+real	0m4.026s
+user	0m2.707s
+sys	0m0.064s

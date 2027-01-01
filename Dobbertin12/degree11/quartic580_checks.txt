@@ -1,0 +1,129 @@
+Classification at weight 580 (vary580.md)
+Product floors {2: 32, 4: 42, 6: 42, 8: 40, 10: 50} admissible (rank, weight) of L [(2, 256), (2, 512), (4, 384), (6, 448), (8, 480)]
+Nine models of weights [232, 260, 264, 268, 272, 272, 272, 276, 276] have fourth part Gamma(Q), Q nonsingular
+Weight 232 model 1 flats 16632 peaks {116: 16632} minimal 16632 | ranks 4,6,8 (spaces, signs, bent signs) [(14652, 7920, 0), (792, 16632, 0), (1705, 7920, 0)]
+Weight 260 model 1 flats 35 peaks {60: 35} minimal 35 | ranks 4,6,8 (spaces, signs, bent signs) [(127, 6, 0), (617, 0, 0), (2479, 0, 0)]
+Weight 264 model 1 flats 50 peaks {60: 20, 116: 30} minimal 0 | ranks 4,6,8 (spaces, signs, bent signs) [(47, 0, 0), (262, 0, 0), (211, 0, 0)]
+Weight 268 model 1 flats 30 peaks {116: 30} minimal 0 | ranks 4,6,8 (spaces, signs, bent signs) [(75, 0, 0), (452, 0, 0), (1306, 0, 0)]
+Weight 272 model 1 flats 0 peaks {} minimal 0 | ranks 4,6,8 (spaces, signs, bent signs) [(43, 0, 0), (161, 0, 0), (99, 0, 0)]
+Weight 272 model 2 flats 0 peaks {} minimal 0 | ranks 4,6,8 (spaces, signs, bent signs) [(63, 0, 0), (231, 0, 0), (413, 0, 0)]
+Weight 272 model 3 flats 1 peaks {60: 1} minimal 0 | ranks 4,6,8 (spaces, signs, bent signs) [(11, 0, 0), (87, 0, 0), (127, 0, 0)]
+Weight 276 model 1 flats 3 peaks {60: 1, 116: 2} minimal 0 | ranks 4,6,8 (spaces, signs, bent signs) [(35, 0, 0), (112, 0, 0), (934, 0, 0)]
+Weight 276 model 2 flats 0 peaks {} minimal 0 | ranks 4,6,8 (spaces, signs, bent signs) [(0, 0, 0), (106, 0, 0), (199, 0, 0)]
+Class A section weights (232, 348) rank pair (1,4), lighter parallel section by slope [(232, 4), (264, 20), (268, 20), (276, 40), (280, 100), (284, 240), (288, 600)]
+Class B section weights (260, 320) rank pair (1,4), lighter parallel section by slope [(260, 20), (264, 24), (272, 4), (276, 36), (280, 120), (284, 240), (288, 580)]
+Each minimal list is a single orbit: 16632 flats for class A, 35 for class B
+Controls: 792 bent signs at weight 544 and rank 4, 220 at weight 560 and rank 8, 13860 and 7920 flats at weights 576 and 572
+model 1 weight 232 rank 2 flats 16632 balanced words 0
+model 1 weight 232 rank 4 N 376 spaces 14652 sign matches 7920 bent 0
+model 1 weight 232 rank 6 N 1032 spaces 792 sign matches 16632 bent 0
+model 1 weight 232 rank 8 N 2344 spaces 1705 sign matches 7920 bent 0
+model 2 weight 260 rank 2 flats 35 balanced words 0
+model 2 weight 260 rank 4 N 516 spaces 127 sign matches 6 bent 0
+model 2 weight 260 rank 6 N 1284 spaces 617 sign matches 0 bent 0
+model 2 weight 260 rank 8 N 2820 spaces 2479 sign matches 0 bent 0
+model 3 weight 264 rank 2 flats 50 balanced words 0
+model 3 weight 264 rank 4 N 536 spaces 47 sign matches 0 bent 0
+model 3 weight 264 rank 6 N 1320 spaces 262 sign matches 0 bent 0
+model 3 weight 264 rank 8 N 2888 spaces 211 sign matches 0 bent 0
+model 4 weight 268 rank 2 flats 30 balanced words 0
+model 4 weight 268 rank 4 N 556 spaces 75 sign matches 0 bent 0
+model 4 weight 268 rank 6 N 1356 spaces 452 sign matches 0 bent 0
+model 4 weight 268 rank 8 N 2956 spaces 1306 sign matches 0 bent 0
+model 5 weight 272 rank 2 flats 0 balanced words 0
+model 5 weight 272 rank 4 N 576 spaces 43 sign matches 0 bent 0
+model 5 weight 272 rank 6 N 1392 spaces 161 sign matches 0 bent 0
+model 5 weight 272 rank 8 N 3024 spaces 99 sign matches 0 bent 0
+model 6 weight 272 rank 2 flats 0 balanced words 0
+model 6 weight 272 rank 4 N 576 spaces 63 sign matches 0 bent 0
+model 6 weight 272 rank 6 N 1392 spaces 231 sign matches 0 bent 0
+model 6 weight 272 rank 8 N 3024 spaces 413 sign matches 0 bent 0
+model 7 weight 272 rank 2 flats 1 balanced words 0
+model 7 weight 272 rank 4 N 576 spaces 11 sign matches 0 bent 0
+model 7 weight 272 rank 6 N 1392 spaces 87 sign matches 0 bent 0
+model 7 weight 272 rank 8 N 3024 spaces 127 sign matches 0 bent 0
+model 8 weight 276 rank 2 flats 3 balanced words 0
+model 8 weight 276 rank 4 N 596 spaces 35 sign matches 0 bent 0
+model 8 weight 276 rank 6 N 1428 spaces 112 sign matches 0 bent 0
+model 8 weight 276 rank 8 N 3092 spaces 934 sign matches 0 bent 0
+model 9 weight 276 rank 2 flats 0 balanced words 0
+model 9 weight 276 rank 4 N 596 spaces 0 sign matches 0 bent 0
+model 9 weight 276 rank 6 N 1428 spaces 106 sign matches 0 bent 0
+model 9 weight 276 rank 8 N 3092 spaces 199 sign matches 0 bent 0
+The independent enumeration agrees on all 36 rows
+Negative control: a corrupted row must be rejected
+corrupted row rejected
+Balanced parity at weight 580 (balanced580.md, balanced580b.md)
+Regression: rows at weight 572 reproduced, including the rows with a triple imposed, and archived multipliers verified on them
+Class A hypotheses verified, section weights of B [46, 70, 46, 70] values of G [-3, 1, 5]
+Class A M on label 0 integer certificates verified 37 | controls: all fail without multipliers, 34 fail without the largest one
+Class A M on label 1 integer certificates verified 37 | controls: all fail without multipliers, 34 fail without the largest one
+Class A M on label 2 integer certificates verified 37 | controls: all fail without multipliers, 34 fail without the largest one
+Class A M on label 3 integer certificates verified 37 | controls: all fail without multipliers, 34 fail without the largest one
+Class B hypotheses verified, section weights of B [54, 54, 54, 98] values of G [-7, -3, 1, 5]
+Class B M on label 0 integer certificates verified 61 | controls: all fail without multipliers, 57 fail without the largest one
+Class B M on label 1 integer certificates verified 61 | controls: all fail without multipliers, 57 fail without the largest one
+Class B M on label 2 integer certificates verified 61 | controls: all fail without multipliers, 57 fail without the largest one
+Class B M on label 3 integer certificates verified 100 | controls: all fail without multipliers, 94 fail without the largest one
+Class A: coordinates and four section identities verified
+Class B: section identity verified on the 13 stored configurations, final spectra verified
+Control: the tests with fixed D hold for arbitrary disjoint spectra and are attained
+floor sum 12 weight of D 232 records 2024
+floor sum 20 weight of D 280 records 20320
+floor sum 20 weight of D 344 records 168
+Class A: 22512 records with floor sum at most 20, every floor sum is at least 12 and 22 wt pi - wt D is at least 32
+section 0: wt B 46, wt E 1
+section 1: wt B 70, wt E 5
+section 2: wt B 46, wt E 1
+section 3: wt B 70, wt E 5
+section 0: words K with W congruent to 1, 3, 5 points: 1, 120, 252
+section 1: words K with W congruent to 1, 3, 5 points: 1, 120, 252
+section 2: words K with W congruent to 1, 3, 5 points: 1, 120, 252
+section 3: words K with W congruent to 1, 3, 5 points: 1, 120, 252
+pairs of light sections with compatible polars: 2532
+floor sum 12 weight of D 232 records 24
+floor sum 20 weight of D 280 records 240
+floor sum 20 weight of D 344 records 40
+least floor sum 12, least 22 wt pi - wt D 32
+section 0: bound (3) equals three for j in { }
+section 1: bound (3) equals three for j in { }
+section 2: bound (3) equals three for j in { }
+section 3: bound (3) equals three for j in { }
+nonzero fourth part of V: 968 words with first floor at most three, wt pi at least 20 for every even 6<=j<=24
+Class A: same three pairs as the orbit enumeration of check_moments580.cpp
+section 0: wt B 54, wt E 5
+section 1: wt B 54, wt E 5
+section 2: wt B 54, wt E 5
+section 3: wt B 98, wt E 13
+section 0: words K with W congruent to 1, 3, 5 points: 1, 12, 154
+section 1: words K with W congruent to 1, 3, 5 points: 1, 12, 154
+section 2: words K with W congruent to 1, 3, 5 points: 1, 12, 154
+section 3: words K with W congruent to 1, 3, 5 points: 1, 12, 154
+pairs of light sections with compatible polars: 2004
+floor sum 4 weight of D 248 records 6
+floor sum 12 weight of D 232 records 12
+floor sum 12 weight of D 360 records 60
+floor sum 20 weight of D 216 records 6
+floor sum 20 weight of D 312 records 72
+floor sum 20 weight of D 328 records 120
+floor sum 20 weight of D 344 records 918
+least floor sum 4, least 22 wt pi - wt D -160
+section 0: bound (3) equals three for j in { 6 8 10 22 24 }
+section 1: bound (3) equals three for j in { 6 8 10 22 24 }
+section 2: bound (3) equals three for j in { 6 8 10 22 24 }
+section 3: bound (3) equals three for j in { 6 8 10 22 24 }
+nonzero fourth part of V: 152 words with first floor at most three, wt pi at least 12 for every even 6<=j<=24
+Class B: 13 configurations with floor sum at most twelve, all with M on label 3: one with pair (4,248), two with (12,232), ten with (12,360)
+The 13 configurations of class B printed by the program are the stored ones
+Negative control: a certificate with one multiplier removed must be rejected
+rejected 401 of 431 weakened certificates
+Setup for biased parity at weight 580 (biased580.md). The comparison is open.
+Class A: (-1)^q Z* is 1 on J=0 except -7 at z=1, x in [1, 65, 129, 257, 513]
+Class B: with Z*=(-1)^(q+q0)(d+4z(-1)^x1 L), (-1)^q Z* is 1 on J=0 except -7 at z=0, x in [0] and at z=1, x in [7, 15, 23, 39]
+n 496 m 256 budgets at u=480,512,544: [23488, 20416, 17344]
+n 496 m 512 budgets at u=480,512,544: [19392, 16320, 13248]
+n 496 m 768 budgets at u=480,512,544: [15296, 12224, 9152]
+n 528 m 256 budgets at u=480,512,544: [28352, 25280, 22208]
+n 528 m 512 budgets at u=480,512,544: [24256, 21184, 18112]
+n 528 m 768 budgets at u=480,512,544: [20160, 17088, 14016]
+Setup for biased parity at weight 580 verified. The comparison is not carried out.

@@ -1,0 +1,75 @@
+# Weight 648 in degree nine and the next weights in degree eleven
+
+[Verification](#verification-and-scope) · [Previous guide](progress640.md)
+
+**Result.** In degree nine the residue weight 648 is impossible, the weight 656 is reduced to four classes with 728 phase records, and the upper end drops from 1016 to 1008. In degree eleven the fixed-radical weights 584 and 592 are excluded for both biases, the weights 580 and 584 with a varying radical are classified, and several of their cases are excluded. The unrestricted question remains open.
+
+A balanced function on twelve bits with nonlinearity at least 2012 would have absolute Walsh peak at most 72. A [construction](../lower_bound.py) attains 2010. All weights below count entries of auxiliary words, as in the [previous guide](progress640.md).
+
+This stage was produced in parallel pieces. The last section says for each piece what has been rerun and what has been read by a second reader. Pieces marked as not yet refereed are drafts in the strict sense.
+
+## Degree nine
+
+Use the [degree-nine reduction](models.md), with T the cubic residue on eleven bits, each level of which meets every affine hyperplane, and m its least hyperplane section weight.
+
+* **Weight 648.** [Every word of degree at most three and weight 648 on eleven bits vanishes on an affine hyperplane](nine648.md). So 648 is impossible. The proof uses the Kasami–Tokura forms below 256, two variance comparisons, and a third cut at section weight 296. No phase enters.
+* **Weight 656, m at most 192.** A zero nine-flat exists exactly when m is 128 or 192. There are [three classes with m=128](small656lo.md) and [four with m=192](pencil656lo.md). [All seven fail the phase conditions](medium656lo.md). The [status note](progress656lo.md) lists the files.
+* **Weight 656, m at least 224.** There are [exactly five classes](class656hi.md), one with m=256 and four disjoint-triples words with m=224. The [phase calculation](high656hi.md) excludes the class with m=256. For the four others it leaves [728 phase records](high656hi_survivors.txt) out of 1,554,296. These are open.
+* **Upper end.** A [second-digit refinement of the odd case](nineup.md) gives wt T≤1008 in every case, which removes 1016.
+
+Together with the [earlier exclusions](progress640.md),
+
+    wt T ∈ {656,664,…,1008},
+
+and at 656 only the four disjoint-triples classes with the listed phase records remain.
+
+## Degree eleven
+
+Take the [rank-ten normalization](allranks.md), with t=wt T, w=wt J, and J=B(x)+zL(x) on ten bits x and the radical bit z.
+
+**Fixed radical.** Here L=0 and J descends to a ten-bit quartic of weight w/2.
+
+* There are [26 classes at weight 292](form292.md) and [61 at weight 296](form296.md).
+* [Both biases fail at w=584](biased584f.md).
+* A [test that is monotone in the weight](fixedrad_uniform.md) shows that the coset of B contains no word of weight at most 296. Hence w=584 and w=592 are impossible for t=992 and t=1056. For t=992 and w≥608 the radical difference of F vanishes as well.
+
+**Varying radical at 580.** There are [exactly two classes](vary580.md), A on the core of weight 232 and B on the core of weight 260, both with rank pair (1,4). Balanced parity fails for [class A](balanced580.md) and for [class B](balanced580b.md). So t=1024 requires w≥584. The biased cases t=992 and t=1056 are open for both classes. Only their [setup](biased580.md) is recorded: both classes belong to the family of the [proof at 572](b572.md), and class B needs a signed template.
+
+**Varying radical at 584.** There are [exactly three classes](vary584v.md): I and II on the 232 core with pol L of rank two and four, and III on the 260 core with rank four. [Class I fails at t=1024](balanced584v.md). For classes II and III at t=1024 the same note proves that the digit P is one label and H is an odd set of labels inside L=1. The other pairs of class and t are open.
+
+**A family at t=1024.** [Every orthogonal rank-two model on the 232 core of weight at least 592](family584v.md) fails at t=1024. This is a statement about 212 models, not a classification at those weights.
+
+**Upper bounds.** The [rank-pair linear program](r10lp.md) is rebuilt with a generator and exact certificates. Added rows sharpen 31 entries of the [published table](r10pairs.md). No cell closes, and the column maxima stay at 948, 800, and 984. The fixed-radical interval at t=1056 now ends at 664. The note also shows that the four weight floors used in the program are attained, so they cannot be improved by coding theory alone.
+
+| t | Remaining w in steps of four | Fixed radical only, steps of eight |
+|---:|---:|---:|
+|992|580–948|600–648|
+|1024|584–800|none|
+|1056|580–984|600–664|
+
+At w=580 only the two biased cases of classes A and B remain. At w=584 the fixed radical is closed and the varying radical leaves classes I, II, and III as listed.
+
+## Degree ten
+
+The [framework for every parity rank and type](../degree10/allranks10.md) gives the digit structure, both Parseval defect identities, the complete Fourier bound for the budget, and cost floors in all seventeen cases. It excludes no case beyond the known hyperbolic rank two, and it shows why: in every case some first digit passes all first-digit tests. The [first results for hyperbolic rank four](../degree10/rank4.md) exclude T₀=0 and every first digit of degree at most two on the radical cosets with at most two polar forms.
+
+## Verification and scope
+
+Run from this directory with GNU C++17, Python 3.10 or later, and NumPy 2 or later. Leave assertions enabled.
+
+| Piece | Command | Seconds | Rerun | Second reader |
+|---|---|---:|---|---|
+|648|bash verify_nine648.sh|2|identical to [transcript](nine648_checks.txt)|proof checked by hand|
+|656, m≤192|bash verify_656lo.sh|693|identical to [transcript](656lo_checks.txt)|not yet|
+|656, m≥224|bash verify_656hi.sh|312|identical to [transcript](656hi_checks.txt)|not yet|
+|Upper end in degree nine|bash nineup_verify.sh|2|identical to [transcript](nineup_checks.txt)|not yet|
+|Fixed radical 292, 584|bash verify_584f.sh|110|identical to [transcript](fixed584f_checks.txt)|not yet|
+|Fixed radical 296, uniform test|bash verify_fixedrad.sh|185|identical to [transcript](fixedrad_checks.txt) up to one reworded label|not yet|
+|Varying radical 580|bash verify_580.sh|213|identical to [transcript](quartic580_checks.txt) up to blank lines|not yet|
+|Varying radical 584|bash verify_584v.sh|132|identical to [transcript](quartic584v_checks.txt)|in progress|
+|Rank-pair program|bash verify_r10lp.sh|2|agrees with [transcript](r10lp_checks.txt)|not yet|
+|Degree ten|bash ../degree10/verify_ranks10.sh|6|identical to [transcript](../degree10/ranks10_checks.txt)|not yet|
+
+The column Rerun records a second run of each script on a fresh machine after the notes were written. The generators of the two linear programs need SciPy and HiGHS. Their verifiers do not.
+
+The ranges above are necessary conditions. They do not assert existence at any endpoint. The classifications concern the auxiliary words only, and the exclusions are computer-assisted case analyses whose finite checks are the listed programs.

@@ -4,6 +4,17 @@
 
 Research notes and finite checks. The general existence question remains open in these notes. The arguments are drafts for mathematical review. The scripts verify the finite calculations only.
 
+## Weight 648 in degree nine and the next weights in degree eleven
+
+[Proof guide, open cases, and verification status](degree11/progress648.md)
+
+* In degree nine the [residue weight 648 is impossible](degree11/nine648.md): every cubic of that weight on eleven bits vanishes on an affine hyperplane. At 656 [seven classes with a light section](degree11/progress656lo.md) fail, and among the [five other classes](degree11/class656hi.md) one fails and four leave [728 phase records](degree11/high656hi.md). A [second-digit bound](degree11/nineup.md) lowers the upper end from 1016 to 1008.
+* In degree eleven the fixed-radical weights [584 and 592 are excluded for both biases](degree11/fixedrad_uniform.md), using the [26 classes at 292](degree11/form292.md) and the [61 classes at 296](degree11/form296.md). With a varying radical there are [two classes at 580](degree11/vary580.md) and [three at 584](degree11/vary584v.md). Balanced parity fails for both classes at 580 and for the first class at 584. The biased cases at 580 and the remaining cases at 584 are open.
+* The [rank-pair linear program](degree11/r10lp.md) now has a generator and a sharper table. No cell closes.
+* In degree ten the [framework for all seventeen parity ranks and types](degree10/allranks10.md) is set up, with [first results for hyperbolic rank four](degree10/rank4.md). No new case is excluded.
+
+The guide states which of these pieces have been rerun and which have had a second reader. The sections below record earlier stages.
+
 ## Degree nine at 640 and degree eleven at 576
 
 [Two-page summary](Progress640.pdf) · [LaTeX](Progress640.tex) · [Proof guide and recorded checks](degree11/progress640.md) · [Run the calculations](degree11/verify_progress640.sh)
