@@ -1,0 +1,6 @@
+m=128 model / phase cover / preliminary / after seven cuts
+A13 100446 70445 416
+A20 2181 1388 2
+A21 6007 4169 1
+A22 43954 36194 0
+A31 2750 2598 0

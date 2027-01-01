@@ -6,10 +6,10 @@ Research notes and finite checks. The general existence question remains open in
 
 ## Current results
 
-[Two-page summary](Progress664.pdf) · [LaTeX](Progress664.tex) · [Proof guide](degree11/progress664.md) · [Reproduce the checks](degree11/verify_progress664.sh)
+[Current results and open cases](degree11/progress672.md) · [Reproduce the checks](degree11/verify_progress672.sh) · [Earlier two-page summary](Progress664.pdf)
 
-* **Degree nine.** The residue weight is a multiple of eight from **672 through 952**. The [corrected comparison at 656](degree11/finish656.md) covers all 9,269 budget pairs. The [unique class at 664](degree11/nine664.md) fails the phase conditions. The [upper-bound proof](degree11/upper952.md) eliminates the last type at 960.
-* **Degree eleven.** The [fixed-radical branch is excluded at every weight](degree11/fixedrad_end.md). The [biased comparison at 580](degree11/b580.md) raises the minimum correction weight to **584** throughout. [Classes II and III](degree11/status584v.md) remain at 584.
+* **Degree nine.** The residue weight is a multiple of eight from **672 through 952**. At 672 there are [99 cubic classes](degree11/class672.md). The phase tests exclude 75, including all 24 disjoint-triples models and every class with minimum section weight 288.
+* **Degree eleven.** The correction must [vary along the radical](degree11/fixedrad_end.md). The [balanced exclusion at 584](degree11/end584.md) raises the balanced minimum to **588**. The [biased cases](degree11/status584v.md) still require at least **584**.
 * **Degree ten.** Sixteen parity types remain open in the [rank framework](degree10/allranks10.md).
 
 The sections below record earlier stages. Statements of open cases in those sections refer to the stage in question.
