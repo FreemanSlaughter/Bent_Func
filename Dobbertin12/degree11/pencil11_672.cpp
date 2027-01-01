@@ -7,7 +7,13 @@ namespace cut9 {
 }
 using U=uint64_t;
 int T[2048];long long countR,countP;
-constexpr int N=2048,D0=296;
+constexpr int N=2048;
+int floor4,D0;
+void set_weight(int w){
+ assert(w>=672&&w<=952&&w%8==0);
+ floor4=7*w/4+4;
+ D0=2*((floor4+7)/8);
+}
 alignas(64) short H[55][2048];
 int first(U v){return __builtin_ctzll(v);}
 // Every projection record can have many lifts with identical nine-flat data.
@@ -72,7 +78,7 @@ void test(U g){
  for(int x=0;x<2048;x++){
   int mag=abs(r[x]);assert(mag%16==0);cnt[mag/16]++;
  }
- int s=0,left=1172,t=128;
+ int s=0,left=1024+D0/2,t=128;
  while(left){
   int n=min(cnt[t],left);
   s+=t*n;left-=n;
@@ -86,14 +92,14 @@ void test(U g){
  int cum=0;
  for(int i=128;i>=t;i--)cum+=cnt[i];
  int j=0,A=999,B=0,C=0;
- for(int d=296;d<700;d+=2){
+ for(int d=D0;d<700;d+=2){
   int e=s/2-128-4*d;
   if(e<144)break;
   while(cum<=1024+d/2){assert(t>0);cum+=cnt[--t];}
   s+=t;
   while(j<=62&&w.cost[j]>e)j++;
   if(j>62)break;
-  int b=(d-295)*4/3;
+  int b=(4*d-floor4)/3;
   if(b<2*j)continue;
   A=min(A,2*j);B=max(B,b);C=max(C,e);
  }
@@ -111,6 +117,7 @@ void test(U g){
 using namespace std;
 using L=uint64_t;
 using Mat=array<int,9>;
+bool drop;
 int idx,lenT,terms[100];
 Mat id;
 int bitalt[512];
@@ -267,7 +274,7 @@ struct Intersections {
    if(!t)for(int k=0;k<3;k++)s[k]+=val[j][k];
   }
   for(int i=0;i<=62;i++){
-   int d=2*((1180+6*i+7)/8);
+   int d=2*((ten11::floor4+6*i+7)/8);
    int w=1024+d/2;
    int v=min(s[0],min(s[1]+w,s[2]+2*w));
    if(v>=128+4*d+max(144,cost[i]))return true;
@@ -319,7 +326,7 @@ void test(L p){
  Intersections co; co.make(P);
  int a=0;
  const int *initial=coarse(co.rho), *exact=nullptr;
- checked+=(idx==4||idx==5||idx==6||idx==8?1:2)*(1<<l);
+ checked+=(drop?1:2)*(1<<l);
  for(int i=0;i<(1<<l);i++){
   if(i)g^=spare[bit(i)],a^=code[bit(i)];
   if(!extraCheck){
@@ -332,7 +339,7 @@ void test(L p){
    if(!co.pass(a,exact))continue;
   }
   ten11::test(g);
-  if(idx!=4&&idx!=5&&idx!=6&&idx!=8)ten11::test(g^1);
+  if(!drop)ten11::test(g^1);
  }
 
 }
@@ -401,9 +408,13 @@ int main(int argc,char**argv){
   for(int z=0;z<4;z++)for(int y=0;y<512;y++)T[z][y]^=((4*y+z)&m)==m;
  }
  // The final y translation removes zu in these models.
- if(idx==4||idx==5||idx==6||idx==8)
-  for(int z=0;z<4;z++)for(int y=0;y<512;y++)
-    assert((T[z][y]^T[z][y^256])==(z==3));
+ int weight=0;
+ drop=true;
+ for(int z=0;z<4;z++)for(int y=0;y<512;y++){
+   weight+=T[z][y];
+   if((T[z][y]^T[z][y^256])!=(z==3))drop=false;
+ }
+ ten11::set_weight(weight);
  int n;cin>>n;vector<Mat> G(n);
  for(int i=0;i<9;i++)id[i]=1<<i;
  for(Mat&g:G)for(int &b:g)cin>>b;
