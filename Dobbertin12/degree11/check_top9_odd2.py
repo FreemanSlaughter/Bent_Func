@@ -460,6 +460,163 @@ def part_F(cmp):
     Dmax = K - 102 * ac
     assert Dmax < 394.43 and Dmax < 404
     print('  certificate k3a: D + %s c <= %s, so D <= %.5f at c=102' % (ac, K, float(Dmax)))
+    # ρ=1 on W costs 6656, quoted in the note
+    assert c3.fslack[(1, 1)] == c3.fslack[(1, -1)] == 6656 and c3.fslack[(1, 0)] == 5632
+    return K, ac
+
+
+# ---------------------------------------------------------------- Part G
+def span_list(gens):
+    S = [0]
+    for g in gens:
+        S = S + [s ^ g for s in S]
+    return S
+
+
+def part_G1(rng):
+    """the identities behind the count over h, tested exactly on random sets C and random V"""
+    print('Part G1: the identities of the count over h, on random sets and random subspaces')
+    ntest = 0
+    for trial in range(60):
+        k = int(rng.integers(1, 6))
+        while True:
+            gens = [int(x) for x in rng.integers(1, NPTS, size=2 * k)]
+            V = span_list(gens)
+            if len(set(V)) == 4 ** k:
+                break
+        U = [u for u in range(NPTS) if all(bin(u & g).count('1') % 2 == 0 for g in gens)]
+        assert len(U) == 2 ** (11 - 2 * k)
+        c = int(rng.integers(20, 200))
+        C = np.zeros(NPTS, dtype=np.int64); C[rng.choice(NPTS, c, replace=False)] = 1
+        F = fwht(C)
+        assert int(np.sum(F * F)) == 2048 * c
+        label = -np.ones(NPTS, dtype=np.int64); cnt = 0
+        for x in range(NPTS):
+            if label[x] < 0:
+                label[np.array([x ^ v for v in V])] = cnt; cnt += 1
+        assert cnt == len(U)
+        nd = np.bincount(label, weights=C, minlength=cnt).astype(np.int64)
+        N2 = int(np.sum(nd * nd))
+        assert int(np.sum(F[U] ** 2)) == len(U) * N2                    # Parseval along U
+        hs = [h for h in V if h]
+        m = [int(np.sum(C ^ C[PTS ^ h])) // 2 for h in hs]               # pairs {x,x+h} meeting C once
+        assert sum(m) == 4 ** k * c - N2
+        off = np.ones(NPTS, dtype=bool); off[U] = False
+        assert int(np.sum(F[off] ** 2)) == len(U) * sum(m)
+        # the weight of the derivative on a side P of a normal a, with a.h=0
+        a = int(rng.integers(1, NPTS)); eps = int(rng.integers(0, 2))
+        h = hs[int(rng.integers(0, len(hs)))]
+        if bin(a & h).count('1') % 2:
+            continue
+        inP = (parity(PTS & a) == eps).astype(np.int64)
+        CP = C * inP
+        FP = fwht(CP)                      # each character of P appears twice, as u and u+a
+        wt = int(np.sum((CP ^ CP[PTS ^ h]) * inP))
+        sel = parity(PTS & h) == 1
+        assert 2 * int(np.sum(FP[sel] ** 2)) == 1024 * wt
+        ntest += 1
+    # negative control: the identity for sum m_h fails with |V| replaced by |V|-1
+    assert sum(m) != (4 ** k - 1) * c - N2
+    print('  60 random (C, V) with 1<=k<=5: Parseval along U, sum_h m_h = 4^k c - N2, the nonradical mass'
+          ' = |U| sum_h m_h, and the derivative weight on a side (%d cases) are exact' % ntest)
+
+
+def hcount_options(k, c):
+    """per nonzero h in V, by the least side weight l of a normal in its fibre: (l, bound on Phi(h), bound
+    on m_h).  At most three normals of a fibre have a side of weight <= 42 (upper712.md, k<=3)."""
+    U = 2 ** (11 - 2 * k)
+    assert c - 88 >= 0
+    out = []
+    for l in range(40, c // 2 + 1, 2):
+        mmax = min(c, (l - 40) ** 2 + (c - l))
+        if l <= 42:
+            phi = 3 * (c - 2 * l) ** 2 + (U - 3) * (c - 88) ** 2
+        else:
+            phi = U * (c - 2 * l) ** 2
+        out.append((l, phi, mmax))
+    return out
+
+
+def hcount_M(k, c, hyper):
+    """lower bound for sum_h m_h when every hyperplane carries at least `hyper` points of C"""
+    U = 2 ** (11 - 2 * k)
+    R = c - 2 * hyper
+    N2max = (c * c + (U - 1) * R * R) // U
+    return 4 ** k * c - N2max, N2max
+
+
+def hcount_dp(k, c, hyper):
+    """exact: largest sum of (Phi(h) - |U| m_h) over all choices per h, with sum m_h >= M (m_h even)"""
+    U = 2 ** (11 - 2 * k); H = 4 ** k - 1
+    M, _ = hcount_M(k, c, hyper)
+    opts = hcount_options(k, c)
+    best = {0: 0}
+    for _ in range(H):
+        nb = {}
+        for sm, val in best.items():
+            for l, phi, mmax in opts:
+                for m in range(0, mmax + 1, 2):
+                    key = min(sm + m, M); v = val + phi - U * m
+                    if nb.get(key, None) is None or nb[key] < v:
+                        nb[key] = v
+        best = nb
+    return best.get(M, None)
+
+
+def hcount_by_counts(k, c, hyper):
+    """independent: feasible iff some numbers n_l of h per option give sum n_l mmax_l >= M' and
+    sum n_l phi_l >= |U| M', where M' is M rounded up to even (every m_h is even)"""
+    U = 2 ** (11 - 2 * k); H = 4 ** k - 1
+    M, _ = hcount_M(k, c, hyper)
+    M += M % 2
+    opts = hcount_options(k, c)
+    found = False
+    def rec(i, left, sm, sp):
+        nonlocal found
+        if found:
+            return
+        if i == len(opts) - 1:
+            l, phi, mmax = opts[i]
+            if sm + left * mmax >= M and sp + left * phi >= U * M:
+                found = True
+            return
+        l, phi, mmax = opts[i]
+        for n_ in range(left + 1):
+            rec(i + 1, left - n_, sm + n_ * mmax, sp + n_ * phi)
+    rec(0, H, 0, 0)
+    return found
+
+
+def part_G2():
+    print('Part G2: the count over h at c=98')
+    results = {}
+    for k, hyper, mu in ((3, 32, 108), (3, 38, 108), (2, 40, 400)):
+        U = 2 ** (11 - 2 * k); H = 4 ** k - 1
+        c = 98
+        M, N2max = hcount_M(k, c, hyper)
+        opts = hcount_options(k, c)
+        # the multiplier certificate: sum_h (Phi(h) + mu m_h) = (|U|+mu) sum_h m_h >= (|U|+mu) M,
+        # while each h contributes at most max_l (phi_l + mu mmax_l)
+        per_h = max(phi + mu * mmax for l, phi, mmax in opts)
+        lhs = H * per_h; rhs = (U + mu) * M
+        assert lhs < rhs
+        dp = hcount_dp(k, c, hyper)
+        assert dp is None or dp < 0
+        assert not hcount_by_counts(k, c, hyper)
+        results[(k, hyper)] = (M, N2max, per_h, lhs, rhs, dp)
+        print('  k=%d, hyperplanes >= %d: N2 <= %d, sum m_h >= %d; options (l, Phi, m) %s;'
+              ' with mu=%d each h gives at most %d, total %d < %d. Exact program: best surplus %s < 0'
+              % (k, hyper, N2max, M, opts, mu, per_h, lhs, rhs, dp))
+    assert results[(3, 32)][:5] == (4852, 1420, 10760, 677880, 679280)
+    assert results[(2, 40)][:5] == (1172, 396, 40800, 612000, 618816)
+    assert results[(3, 32)][5] == -2816
+    # negative controls: the count does not close with weaker hyperplane bounds, nor at c=102
+    for k, c, hyper in ((3, 98, 30), (2, 98, 38), (3, 102, 38), (2, 102, 40)):
+        dp = hcount_dp(k, c, hyper)
+        assert dp is not None and dp >= 0 and hcount_by_counts(k, c, hyper)
+    print('  controls: feasible at k=3 with hyperplanes >= 30, at k=2 with >= 38, and at c=102 with'
+          ' >= 38 (k=3) and >= 40 (k=2), so none of these is claimed')
+    return results
 
 
 if __name__ == '__main__':

@@ -1,6 +1,6 @@
 # Even types at 912, continued
 
-Work in progress. Not refereed. Proved here, with exact checks: a lemma on rank four, the **exclusion of the type k=2, p=768, D=408 at w=912** (both c=100 and c=96), and for k=0 the exclusion of c=80 with z₁≤15. Still open in this note: c=80 with z₁≥16 for k=0, and the other even types listed at the end.
+Work in progress. Not refereed. Proved here, with exact checks: a lemma on rank four, the **exclusion of the type k=2, p=768, D=408 at w=912 and at w=904** (both c=100 and c=96), and for k=0 the exclusion of c=80 with z₁≤15. Still open in this note: c=80 with z₁≥16 for k=0, and the other even types listed at the end.
 
 Notation is that of [upper712.md](upper712.md) and [top9_even912.md](top9_even912.md). The type in question has rank Ξ=4, p=768, D=408 and c in {96, 100}, with e=3c+4z₁ and wt v=m=1024+D/2=1228.
 
@@ -96,34 +96,44 @@ The checker lists all fibre patterns with values in A0 and such a spectrum off �
 
 Now ε=0, so every value Y_F(β) is divisible by eight. We show that **c=96 is impossible**. The proof is a finite computation with exact certificates, in the checker [check_top9_even2_eps0.py](check_top9_even2_eps0.py).
 
-**Coordinates.** Fix a complement C of V. The complement C^⊥ of R=V^⊥ picks one frequency in each coset β of R, so every frequency is a=(ρ,β) with ρ∈R. For a fibre with representative t∈C we get a·t=ρ·t, hence
+**Coordinates.** Fix a complement C of V. Then C^⊥ is a complement of R=V^⊥ and meets each coset β of R in one frequency c_β. Write a=ρ+c_β with ρ in R. For a fibre with representative t in C we have a·t=ρ·t, and Poisson summation gives
 
-    R_F(β) = (1/4)·Σ_{a∈β} x(a)(−1)^{ρ·t},   Y_F(β) = 2·Σ_{a∈β} g(a)(−1)^{ρ·t}.
+    R_F(β) = (1/4)·Σ_{ρ∈R} x(ρ+c_β)(−1)^{ρ·t},   Y_F(β) = 2·Σ_{ρ∈R} g(ρ+c_β)(−1)^{ρ·t}.
 
-Another complement translates the coordinates ρ on the coset β by L(β), for a linear map L from V^* to R, and multiplies each fibre spectrum by a character of V. Fibre types are taken up to these characters, so such translations are free.
+**Symmetries.** The constraints used below are the fibre patterns, the identities of [the fibres](#the-slack-and-the-fibres), the slack, wt v=1228, and Σxv=1760+e. They are invariant under the following changes.
+
+* Translating the domain of r and y. This multiplies x, v and g by a character.
+* Changing the signs of x, v, g, r and y together.
+* Linear maps of the domain of r that fix V pointwise and map C to itself. They act on ρ by any element of GL(R).
+* Linear maps that map V to itself and act on the characters of V by the stabilizer of Ω̄, of order 120. It is transitive on the ten characters off Ω̄.
+* Changing the complement, and translating the domain of x by an element of R. Together they translate ρ on each coset β by an affine function of β, which can take any prescribed values at three distinct characters.
+
+Fibre types are taken up to the stabilizer of Ω̄, the characters of V, and sign.
 
 **Points off Ω.** Off Ω the word x is even, so g is even. Put h=g/2. The slack identity gives Σ_{a∉Ω} g² + Σ_{a∈Ω}(g²−1) = 48−16z₁, so Σh² ≤ 12−4z₁. Since Y_F(β)≡0 modulo 8, every coset off Ω̄ carries an even number of odd values of h. For β off Ω̄ we have Y_F(β)=4·W_β(t), where W_β is the Walsh transform of h on the coset β, a function of seven bits. The ℓ¹-norm of the ten off values of a fibre is at most 4Σ|h|≤48.
 
-**Fibre types.** The vectors in (8ℤ)^10 with ℓ¹-norm at most 48 fall into 158 orbits under the stabilizer of Ω̄, the characters of V, and sign. For each orbit the checker lists all fibre words y with values r(4G−1), G≠2, and the given ten off values, leaving the six values on Ω̄ free. For z₁≥1 it also allows G=2, with ℓ¹-norm at most 32. The counts in the span, 2112 and 23340, agree with Part C of the first checker. Each word is reduced to its aggregates: the sums of R², Y² and RY on Ω̄ and off it, c', e', and the number of entries G=2.
+**Fibre types.** The vectors in (8ℤ)^10 with ℓ¹-norm at most 48 fall into 158 orbits. For each orbit the checker lists all fibre words y with values r(4G−1), G≠2, and the given ten off values, leaving the six values on Ω̄ free. For z₁≥1 it also allows G=2, with ℓ¹-norm at most 32. The counts in the span, 2112 and 23340, agree with Part C of the first checker. Each word is reduced to its aggregates: the sums of R², Y² and RY on Ω̄ and off it, c', e', and the number of entries G=2.
 
-**Linear programs.** The unknowns are the numbers of fibres in each aggregate class and the numbers of spectral positions in each state (x,v). The rows are the fibre counts, c=96, z₁, the point counts, the slack budget on Ω, the six aggregated energy identities of [the fibres](#the-slack-and-the-fibres), wt v=1228, and Σxv=1760+e. A certificate is a vector y that makes every column nonnegative and the right side negative. The file stores only the multipliers of the global rows. The checker recomputes those of the count rows as exact minima over their columns.
+**Linear programs.** The unknowns are the numbers of fibres in each aggregate class and the numbers of spectral positions in each state (x,v). The rows are the fibre counts, c=96, z₁, the point counts, the slack budget on Ω, the six aggregated energy identities, wt v=1228, and Σxv=1760+e. A certificate is a vector y that makes every column nonnegative and the right side negative. The file stores only the multipliers of the global rows. The checker recomputes those of the count rows as exact minima over their columns.
 
 **Step 1. All off values at most 24.** For every vector of counts of |g| in {2, 4, 6} allowed by the budget and the parity, and z₁ in {0, 1, 2}, the program with a free distribution of fibre types whose entries are at most 24 is infeasible. This takes 28 certificates. It settles z₁=2, since there Σ|h|≤Σh²≤4.
 
-**Step 2. A big coset.** Otherwise some |Y_F(β₁)|≥32, so |W_{β₁}(t)|≥8 for some t. A translation of time and the complement f↦f+1 move a largest value to t=0 with W_{β₁}(0)=Σh≥8. Then Σ_{β₁}h²≥8, and the weights on β₁ form one of ten multisets: eight, ten or twelve values ±1, one value 2 with six or eight values ±1, or two values 2 with four values 1. The checker enumerates the point sets up to affine equivalence, confirms completeness by counting orbits with their stabilizers, and lists the histograms of |Y_·(β₁)|. For z₁=1 the budget allows only eight values 1 and no other point. Its twelve histograms are excluded by three certificates.
+**Step 2. A big coset.** Otherwise some |Y_F(β₁)|≥32. By the symmetries we may fix β₁ and assume that W_{β₁}(0)=Σh≥8 is a largest value of |W_{β₁}|. Then Σ_{β₁}h²≥8, and the weights on β₁ form one of ten multisets: eight, ten or twelve values ±1, one value 2 with six or eight values ±1, or two values 2 with four values 1. The value W(0) is invariant under affine maps of ρ. The checker enumerates the point sets up to affine maps, confirms completeness by counting orbits with their stabilizers, and lists the histograms of |Y_F(β₁)| over the fibres. For z₁=1 the budget allows only eight values 1 and no other point. Its twelve histograms are excluded by three certificates.
 
 **Step 3. The other points.** For z₁=0 the rest of the budget is 0, 2 or 4 units. It holds nothing, a pair ±1 in a second coset, four values ±1 in one coset, two pairs in two cosets, or one value ±2. The columns of these cosets have four possible histograms. A program fixes the histogram of each column and leaves their joint distribution free. Running over the two orbits of a second coset and the orbits of a third, 42 certificates cover all 733 cases except 28. These are the three-flat with four extra points, two cores close to a three-flat with a pair, and twelve histograms of a single coset.
 
 **Step 4. A moment identity.** Let U be a subspace of R and P=U^⊥ in C. The formulas above give
 
-    Σ_{t∈P} R_F(β)·Y_F(β) = (|P|/2)·Σ_C X_C·G_C,
+    Σ_{t∈P} R_F(β)·Y_F(β) = (|P|/2)·Σ_K X_K·G_K,
 
-where C runs over the cosets of U in β and X_C, G_C are the sums of x and g over C. Summing over β off Ω̄ gives an identity for the off part of Σ RY over the fibres in P. If g=2 on a flat C then X_C≤4|C|, since x=g+2v. For a three-flat this bounds the average of R_F(β₁) over its sixteen fibres by 8, while the relaxed programs put 16 there. These identities settle the 28 cases.
+where K runs over the cosets of U in β and X_K, G_K are the sums of x and g over K. Summing over β off Ω̄ gives an identity for the off part of Σ RY over the fibres in P. If g=2 on a flat K then X_K≤4|K|, since x=g+2v. For a three-flat this bounds the average of R_F(β₁) over its sixteen fibres by 8, which the programs of Step 3 do not see. These identities settle the 28 cases.
 
-* For the three-flat with four extra points, one extra point in each coset is moved to ρ=0, and the stabilizer of the flat moves the configuration into span(e₁,…,e₆). Over all placements there are 164 joint histograms. Two certificates cover them, and 20 of them need the identity.
-* The other cases are 7063 explicit configurations. They use the identity for the flat where the big coset aligns, or for all flats of dimension two and three on which g is constant. Twenty certificates cover them.
+* For the three-flat with four extra points, an affine translation puts one extra point of each coset at ρ=0, and a linear map fixing the flat moves the configuration into span(e₁,…,e₆). Only the absolute values of Y_F enter, so the sign of that point is free. Over all placements there are 164 joint histograms of |Y_F| on the two or three cosets. Two certificates cover them. In the twenty that need the identity, the extra columns vanish on the sixteen fibres of the flat, so only the flat enters the identity.
+* The other cases are 7063 explicit configurations. These are all weighted point sets with the given histograms, up to affine maps, and for the two cores with a pair, all pairs {0,d} at both positions. A translation of the domain of r by an element of V fixes the sign of the point at 0. The configurations use the identity for U=P^⊥, where P is the set of fibres on which |Y_F(β₁)| is largest and is a subspace in all these cases, or for all flats of dimension two and three on which g is constant. Twenty certificates cover them.
 
 Hence c=96 is impossible. With c=100 this **excludes the type k=2, p=768, D=408 at w=912**.
+
+**The same type at 904.** None of the arguments for this type uses w. They use only rank Ξ=4, p=768, Σx²=4096, wt v=1024+D/2, Σxv=128+4D+e, and c in {96, 100}. At w=904 the type k=2, p=768, D=408 has the same data, with c≥96 and e≤1920−7D/2−p/4=300, so c is again 96 or 100. Thus it is **excluded at w=904** as well.
 
 ## The pairs with c=80 for k=0
 
@@ -155,3 +165,17 @@ Run `python3 -B check_top9_even2.py` with assertions enabled, or `bash verify_to
 * Parts D and E do the arithmetic of the sections on the rank-four type. The anisotropy bound is checked over all pairs and triples of nondegenerate forms. As a control, if the coset slack could be 4 modulo 8, fewer than eight affine fibres per character would be possible.
 * Part F checks the arithmetic for c=80 over all D and z₁ and lists what is left. As a control, the final comparison does not exclude z₁=25.
 * Part G lists the patterns for ε=4, cross-checks the symmetry reduction on random spectra, and checks the certificate on all patterns and point states. As controls, the fibre inequality fails on some patterns in the span, which have ε=0, and it fails on some pattern for ε=4 when one multiplier is lowered by one.
+
+Run `python3 -B check_top9_even2_eps0.py`, or `bash verify_top9_even2_eps0.sh` to compare with the [transcript](top9_even2_eps0_checks.txt). It takes about four minutes, reads the certificates from [top9_even2_eps0_certs.json](top9_even2_eps0_certs.json), and imports nothing from the repository. Each certificate is checked in exact integer arithmetic on the full constraint matrix.
+
+* H.1 and H.2 compute the 158 orbits of off spectra and the fibre patterns for both alphabets, with the counts in the span of Part C as a cross-check.
+* H.3b tests the coordinate formulas on random fibrations and the moment identity on random subspaces. As a control, the identity fails over a translate of P.
+* H.4 checks Step 1. As a control, a certificate fails when entries 32 are allowed.
+* H.5 lists the ten multisets and the histograms of the big coset.
+* H.6 and H.7 check Steps 2 and 3 and assert the list of the 28 cases left, so the marginal programs do not pass everything.
+* H.8 and H.9 check Step 4. As controls, the certificates fail without the moment multipliers.
+
+## What is left
+
+At w=912 the even types still open are k=0 with p=0 (18 pairs (D,c) minus the two excluded above, with z₁≥16 for c=80), k=1 with D=404 (three lists with κ=0), and k=1 with D=408 (b=8 without three points in Z, and b=4 with t=12). See [top9_even912.md](top9_even912.md#result). At w=904 they are k=1 with D=404 and b=4, k=1 with D=408, and k=2 with p=768 and D=404.
+

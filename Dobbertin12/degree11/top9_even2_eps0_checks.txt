@@ -1,0 +1,13 @@
+H.1: 134245 off spectra with l1<=48 in 158 orbits under a group of order 3840
+H.2: alphabet A0: 158 spectra, 158 with patterns, 44910 patterns in all, 2112 in the span
+H.2: alphabet A1: 30 spectra, 30 with patterns, 204583 patterns in all, 23340 in the span
+H.3b: coordinate formulas on 3 random fibrations and the moment identity on 20 random subspaces; control with a translate of P fails
+H.4: entries at most 24: 28 relaxations, all certified; control with entries 32 fails
+H.5: ten weight multisets on the big coset: [(2, 2, 1, 1, 1, 1), (2, 1, 1, 1, 1, 1, 1), (1, 1, 1, 1, 1, 1, 1, 1), (2, 1, 1, 1, 1, 1, 1, 1, -1), (2, 1, 1, 1, 1, 1, 1, 1, 1), (1, 1, 1, 1, 1, 1, 1, 1, 1, -1), (1, 1, 1, 1, 1, 1, 1, 1, 1, 1), (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1, -1), (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, -1), (1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)]
+H.5: core histograms: {'a': 12, 'b1': 31, 'b2': 27, 'd1': 9, 'e': 7, 'd2': 30, 'd3': 31, 'c1': 94, 'c2': 98, 'c3': 44}
+H.6: z1=1 with a big coset: 12 histograms certified by 3 certificates
+H.7: 733 marginal programs; not certified: 28
+H.7: the uncertified cases are the three-flat with four extra points, the two H1 cores with a pair, and 12 single-coset histograms
+H.8: three-flat with extra points: 164 joint histograms certified, 20 of them need the moment identity
+H.9: 7063 explicit configurations certified by 20 certificates
+Part H: c=96 with eps=0 is impossible; all checks passed
