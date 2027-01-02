@@ -1,0 +1,46 @@
+(4) NNF divisibility of affine and quadratic functions: 200 random trials each
+sample 1: (1), (2), (3) hold on both sides; degree of s16 so far at most 8
+sample 2: (1), (2), (3) hold on both sides; degree of s16 so far at most 8
+sample 3: (1), (2), (3) hold on both sides; degree of s16 so far at most 8
+sample 4: (1), (2), (3) hold on both sides; degree of s16 so far at most 8
+sample 5: (1), (2), (3) hold on both sides; degree of s16 so far at most 8
+sample 6: (1), (2), (3) hold on both sides; degree of s16 so far at most 8
+sample 7: (1), (2), (3) hold on both sides; degree of s16 so far at most 8
+sample 8: (1), (2), (3) hold on both sides; degree of s16 so far at most 8
+sample 9: (1), (2), (3) hold on both sides; degree of s16 so far at most 8
+sample 10: (1), (2), (3) hold on both sides; degree of s16 so far at most 8
+sample 11: (1), (2), (3) hold on both sides; degree of s16 so far at most 8
+sample 12: (1), (2), (3) hold on both sides; degree of s16 so far at most 8
+samples with e=0: 12 (of 22 drawn)
+controls: (3) without rho fails in 24 side tests, s16 has degree above four in 24, the X formula fails on the Z side in 12 samples
+all digit-lemma tests passed
+local states: 343, bits and objective agree with independent formulas
+16-digit formulas S_X=4(m+q)+8(zeta+m) and S_Z=2+4(m+q)+8(zeta+m+q) mod 16: 343 states
+level sets and words pinned to the raw bits: 5488 checks
+fourth parts with P=Q: f, u, f+qm, u+qm have Gamma(Q); f+u, qm, f+u+qm have none
+class tables from 512 normal forms x 2048 affine shifts: 93 weight pairs (q0), 93 (q0+1); time 1 s
+random quadratic pairs found in the tables: 300 trials
+cell (5,0): top11_gap.json with the case I trees of top11_rigid.json
+   t  trees  leaves  empty  zl rows  s16 rows  record  case II  case I  bound on w  top11_gap.md
+  992      4      18      6        2         4   810.7    822.6   847.3         844           848
+ 1056      4      62     13       17        35   824.5    868.7   891.6         888           896
+negative controls (each must be rejected):
+  control passed (rejected): zeta-level row with its floor raised by two: ('zeta-level floor not justified', ('zl', 1, 1, 0, 0, 1, ('cm', 0, 1), 6))
+  control passed (rejected): zeta-level row on the word f+u, which has no fourth part when P=Q: ('bad zeta-level row', ('zl', 1, 3, 0, 0, 1, ('cm', 0, 1), 4))
+  control passed (rejected): class table of the other weight of q (q0+1 and q0 swapped): ('zeta-level floor not justified', ('zl', 1, 1, 0, 0, 1, ('cm', 0, 1), 4))
+  control passed (rejected): a live box declared empty: ('box is not empty', {'empty': 0}, {'X': (0, 1024), 'Xq': (0, 1024), 'Xm': (0, 1024), 'Xqm
+  control passed (rejected): 16-digit split at (0,128): degree four allows weight 64: ('bad 16-digit split', ['SX', 0, 128])
+  control passed (rejected): a leaf with its 16-digit rows removed: ('pointwise check failed', (0, 0, 0, -16, 0, 0, 0, 0))
+  control passed (rejected): case I tree replaced by its first leaf: ('zeta-level floor not justified', ('zl', 1, 1, 0, 0, 1, ('cm', 0, 1), 4))
+  control passed (rejected): split that skips a Dickson weight, seen by the count of points alone: ('tree is not a partition', 6776839836)
+  control passed (rejected): split that skips a Dickson weight, full check: ('split skips a Dickson weight', ['Zqm', 256, 448])
+  control passed (rejected): one non-record weight leaf without a tree: ('trees and non-record leaves differ', ['{"k0": 0, "k1": 0, "m0": 528, "m1": 528}', '{"k0"
+  control passed (rejected): claimed bound lowered by four: ('the leaves do not prove the stated bound', 888, 884)
+  control passed (rejected): certificate used in the cell (4,1): the new rows are proved only for case I of the cell (5,0) with e=0
+  control passed (rejected): 16-digit formula of the X side used on the Z side: ('16-digit formula', (1, 0, -15, -15, 0, 0, 0, 0))
+  control passed (rejected): certificate file with the entry t=1056 only: ('certificate entries', ['1056,5,0'])
+all certificates verified in exact arithmetic, time 4 s
+
+real	0m5.131s
+user	0m5.131s
+sys	0m0.028s

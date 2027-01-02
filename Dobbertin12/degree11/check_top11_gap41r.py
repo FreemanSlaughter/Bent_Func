@@ -181,12 +181,24 @@ def configurations(facts, good, gmax):
     # the coset contains no section of weight <= 14: every section has weight >= 16
     if 3 * OTHER < gmax:
         out.append((3 * OTHER, None, 'other coset'))
+    wt = lambda s: s.weight if s else CAP + 2
     for j in range(1, 5):
-        lists = [facts.by[j, t] + [None] for t in levels]      # None: a section of weight >= CAP+2
-        for combo in product(*lists):
-            G = sum(s.weight if s else CAP + 2 for s in combo)
-            if G >= gmax:
-                continue
+        lists = [facts.by[j, t] + [None] for t in levels]      # None: a section of weight >= CAP+2, sorted last
+        low = [min(wt(s) for s in l) for l in lists]
+        combos = []
+        for s1 in lists[0]:
+            if wt(s1) + low[1] + low[2] >= gmax:
+                break
+            for s2 in lists[1]:
+                if wt(s1) + wt(s2) + low[2] >= gmax:
+                    break
+                for s3 in lists[2]:
+                    if wt(s1) + wt(s2) + wt(s3) >= gmax:
+                        break
+                    combos.append((s1, s2, s3))
+        for combo in combos:
+            G = sum(wt(s) for s in combo)
+            assert G < gmax
             ids = [s.id if s else None for s in combo]
             if None not in ids and ids[0] == ids[1] == ids[2]:
                 out.append((G, 6 * combo[0].L1, f'line {j}, three equal sections'))

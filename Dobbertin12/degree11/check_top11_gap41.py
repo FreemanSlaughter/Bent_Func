@@ -18,9 +18,13 @@ The section facts used (computed by top11_gap_fib.cpp, twice, and by the level8 
       level of 136 points is that section itself, and every section on a level of 120 points has weight at least 20.
 The checker derives from S1 and S2 the least weight of f on the cell (0,0) in every configuration, and checks that
 the leaves of each split node cover all configurations.  It recomputes the active transform of the section of
-weight 10 directly.
+weight 10 directly.  With --valid VALID --fib FIB (as verify_top11_gap41.sh runs it), VALID being the output of
+level8_lift.py and FIB that of top11_gap_fib.cpp with cap 20, it reads S1 and S2 from these files, asserts that
+they give the constants below, and asserts that LINE1 is the first line of VALID.  Without them it says that the
+constants were not tied.
 
-Run python3 check_top11_gap41.py from the degree11 directory.  Standard library only (plus the archive files).
+Run python3 check_top11_gap41.py [--valid VALID --fib FIB] from the degree11 directory.  Standard library only
+(plus the archive files).
 """
 import json
 import sys
@@ -33,6 +37,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 import check_r10pairs as old   # noqa: E402
 import r10lp_check as new      # noqa: E402
+import check_top11_gap as g50  # noqa: E402  (objective and the pins of the local states)
 
 HERE = Path(__file__).parent
 OLD_KINDS = {'o', 'P', 'n', 'q', 'm', 'k', 'w', 'F', 'O'}
@@ -167,7 +172,7 @@ def check_leaf(states, ctx, leaf, floors, allowed):
             v, w = coef(tag, st, ctx, floors, allowed)
             a += mult * v
             b += mult * w
-        assert a >= scale * st[0] * (st[4] + st[5]), ('pointwise check failed', st)
+        assert a >= scale * g50.objective(st), ('pointwise check failed', st)
         if limit is None:
             limit = b
         assert limit == b, 'right side depends on the state'
@@ -199,11 +204,17 @@ def check_split(t, m0, node, lam):
     return floors
 
 
-def check_cell(key, cert, lam):
+def cell_guard(key):
     t, i, j = map(int, key.split(','))
     assert (i, j) == (4, 1) and t in (992, 1056), 'the split is proved only for the cell (4,1) with e=0'
+    return t, i, j
+
+
+def check_cell(key, cert, lam, states=None):
+    t, i, j = cell_guard(key)
     bounds = new.floors()[i, j]
-    states = list(old.states(0))
+    states = list(old.states(0)) if states is None else states
+    assert len(states) == 343, ('the local states of e=0 are 343', len(states))
     vals = []
     for leaf in cert['leaves']:
         fix = leaf['fix']
@@ -230,6 +241,43 @@ def check_cell(key, cert, lam):
     return max(live), bound, len(vals)
 
 
+def check_entry(key, entry, lam):
+    """check_cell and the equality of the proved bound with the entry's target and with TARGET."""
+    best, bound, n = check_cell(key, entry, lam)
+    t = int(key.split(',')[0])
+    assert bound == entry['target'] == TARGET[t], ('bound, stated target, and TARGET differ', bound, entry['target'])
+    return best, bound, n
+
+
+def check_file(cert):
+    """The certificate file must hold exactly the two cells of the note, with the stated bounds."""
+    assert set(cert) == {f'{t},4,1' for t in TARGET}, ('certificate entries', sorted(cert))
+    for t, b in TARGET.items():
+        assert cert[f'{t},4,1']['target'] == b, ('claimed bound', t, cert[f'{t},4,1']['target'])
+
+
+def tie_sections(valid_path, fib_path):
+    """S1 from the lift output and S2 from the fibre scan with cap 20, compared with the constants of this file."""
+    lines = [tuple(map(int, l.split())) for l in Path(valid_path).read_text().splitlines() if l.strip()]
+    assert lines[0] == LINE1, ('LINE1 differs from the first line of the lift output', lines[0])
+    least = {}
+    for h, e, *_ in lines:
+        least.setdefault((136, 120)[e], []).append(h)
+    assert least == {136: [10], 120: [12, 14, 14]}, least
+    assert SECTION == {136: min(least[136]), 120: min(least[120])}
+    assert NEXT136 == 16                       # no other line on 136 points: the next weight is even and >= 16
+    fib = {}
+    for l in Path(fib_path).read_text().splitlines():
+        head, _, tail = l.partition(':')
+        p = head.split()
+        if p[:1] == ['line'] and 'weight <=20' in head:
+            fib[int(p[1]), int(p[7])] = [tuple(map(int, x.split('@'))) for x in tail.split()]
+    assert fib[1, 0] == [(10, 1)], fib[1, 0]          # on 136 points only the section itself, up to 20
+    assert min(w for w, _ in fib[1, 1]) == 20        # on 120 points every section has weight >= 20
+    assert COSET10 == {136: 22, 120: 20}
+    return lines, fib
+
+
 def expect_failure(label, fn):
     try:
         fn()
@@ -239,7 +287,7 @@ def expect_failure(label, fn):
     raise SystemExit(f'NEGATIVE CONTROL FAILED: {label} was accepted')
 
 
-def controls(cert, lam):
+def controls(cert, lam, tied=None):
     print('negative controls (each must be rejected):')
     key = '992,4,1'
     c = cert[key]
@@ -259,11 +307,82 @@ def controls(cert, lam):
     expect_failure('active row with the value 12 L1 that ignores the alignment', no_cancellation)
 
     def strong_g():
+        # kind and row both changed: the certificate stays valid pointwise (the G row has the same coefficients and
+        # a lower right side), so only the coverage of the configurations can reject it
         bad = json.loads(json.dumps(c))
         n = next(n for n in split_node(bad, 480) if n['kind'] and n['kind'][0] == 'G')
         n['kind'] = ['G', 44]
+        n['cert']['mult'] = {t.replace("('G', 42)", "('G', 44)"): v for t, v in n['cert']['mult'].items()}
         check_cell(key, bad, lam)
-    expect_failure('leaf G>=44 where only 42 follows from S1 and S2', strong_g)
+    expect_failure('leaf G>=44 (kind and row) where only 42 follows from S1 and S2', strong_g)
+
+    def act_alone():
+        bad = json.loads(json.dumps(c))
+        node = split_node(bad, 480)
+        node[:] = [n for n in node if not (n['kind'] and n['kind'][0] == 'G')]
+        check_cell(key, bad, lam)
+    expect_failure('node wt M=480 with the aligned leaf alone, which must not cover the other configurations',
+                   act_alone)
+
+    def no_items():
+        bad = json.loads(json.dumps(cert['1056,4,1']))
+        next(l for l in bad['leaves'] if 'split' in l and l['fix']['m0'] == 544)['split'] = []
+        check_cell('1056,4,1', bad, lam)
+    expect_failure('split of the node (1056, wt M=544) with no leaf, leaving the configuration without the '
+                   'section of weight 10 uncovered', no_items)
+
+    def split_k512():
+        bad = json.loads(json.dumps(cert['1056,4,1']))
+        leaf = next(l for l in bad['leaves'] if l['fix'] == {'m0': 512, 'k0': 512})
+        leaf['split'] = [{'kind': None, 'cert': leaf.pop('plain')}]
+        check_cell('1056,4,1', bad, lam)
+    expect_failure('fibre split at a node with wt(q+M)=512', split_k512)
+
+    def fib_h3():
+        st = next(s for s in old.states(0) if s[0] == 0 and s[1] == 0 and s[6] == 0)
+        coef(('fib', 3, 0, 0, 0, 0, 0, 30), st, (496, 4, 1, new.floors()[4, 1], {}), {(0, 0): 30}, {'fib': None})
+    expect_failure('fibre row for the word f+u (h=3), whose quartic part vanishes on the fibres', fib_h3)
+
+    def lowered_multiplier():
+        bad = json.loads(json.dumps(cert['1056,4,1']))
+        leaf = bad['leaves'][0]['plain']
+        assert leaf['mult']["('q', 0, 1)"] == 880
+        leaf['mult']["('q', 0, 1)"] = 879
+        check_cell('1056,4,1', bad, lam)
+    expect_failure('one multiplier lowered by one (fails at one state by exactly one)', lowered_multiplier)
+
+    def few_states():
+        check_cell(key, c, lam, states=[s for s in old.states(0) if s[0] == 0])
+    expect_failure('state list cut to the X side', few_states)
+
+    def guard():
+        cell_guard('992,5,0')
+    expect_failure('cell guard on the key 992,5,0', guard)
+
+    def raised_target():
+        bad = json.loads(json.dumps(c))
+        bad['target'] += 4
+        check_entry(key, bad, lam)
+    expect_failure('claimed bound raised by four', raised_target)
+
+    def one_entry():
+        check_file({key: c})
+    expect_failure('certificate file with the entry t=992 only', one_entry)
+
+    if tied is None:
+        print('  (the control of LINE1 needs --valid and --fib and was skipped)')
+    else:
+        def other_line1():
+            import tempfile
+            text = Path(tied[0]).read_text().splitlines()
+            text[0] = text[0] + ' 255'
+            with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as fh:
+                fh.write('\n'.join(text) + '\n')
+            try:
+                tie_sections(fh.name, tied[1])
+            finally:
+                Path(fh.name).unlink()
+        expect_failure('lift output whose first line differs from LINE1', other_line1)
 
     def wrong_floor():
         bad = json.loads(json.dumps(c))
@@ -292,11 +411,23 @@ def controls(cert, lam):
 
     def other_cell():
         check_cell('992,5,0', c, lam)
-    expect_failure('certificate used in the cell (5,0)', other_cell)
+    expect_failure('certificate used in the cell (5,0) (rejected by the cell guard, and without it by the weights '
+                   'of r10lp_check.row)', other_cell)
 
 
 def main():
     t0 = time.time()
+    args = sys.argv[1:]
+    tied = None
+    if '--valid' in args and '--fib' in args:
+        tied = (args[args.index('--valid') + 1], args[args.index('--fib') + 1])
+        tie_sections(*tied)
+        print('S1 and S2 read from the lift output and the fibre scan: LINE1, SECTION, NEXT136 and COSET10 agree')
+    else:
+        print('S1 and S2 constants NOT tied to the program outputs (run with --valid and --fib, as '
+              'verify_top11_gap41.sh does)')
+    states = list(old.states(0))
+    print(f'local states: {g50.pin_states(states)}, bits and objective pinned')
     w0, size0, l1 = record10()
     assert (w0, size0, l1) == (10, 136, 1440), (w0, size0, l1)
     lam = 6 * l1
@@ -312,15 +443,15 @@ def main():
             else:
                 print(f'  t={t} wt M={m0}: no fibre pattern')
     cert = json.loads((HERE / 'top11_gap41.json').read_text())
+    check_file(cert)
     print('cell (4,1), fibre split of top11_gap.md')
     print('   t   leaves   largest leaf bound   bound on w   r10lp.md')
     for key in sorted(cert, key=lambda s: int(s.split(',')[0])):
-        best, bound, n = check_cell(key, cert[key], lam)
+        best, bound, n = check_entry(key, cert[key], lam)
         t = int(key.split(',')[0])
-        assert bound == cert[key]['target'] == TARGET[t]
         print(f'{t:5d}   {n:6d}   {float(best):18.4f}   {bound:10d}   {(872, 912)[t == 1056]:8d}')
     if '--no-controls' not in sys.argv:
-        controls(cert, lam)
+        controls(cert, lam, tied)
     print(f'all certificates verified in exact arithmetic, time {time.time() - t0:.0f} s')
 
 

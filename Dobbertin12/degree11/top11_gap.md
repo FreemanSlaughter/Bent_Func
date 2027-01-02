@@ -78,7 +78,7 @@ The split leaves occur only where the plain bound is above the target. The large
 
 ## The cell (4,1)
 
-Here P has rank eight and P+Q rank two. In r10lp.md the top of this cell has wt(q+M)=256. The other branches are small: with wt(q+M)=512 the plain program gives at most 654 at t=992 and 698 at t=1056, and wt(q+M)=768 is infeasible. These are plain leaves of the certificate.
+Here P has rank eight and P+Q rank two. In r10lp.md the top of this cell has wt(q+M)=256. The other branches are small. With wt(q+M)=512 the plain program gives 654.25, 649.68, and 645.11 at t=992 and 697.68, 693.11, and 688.54 at t=1056, for wt M=480, 512, and 544 (values of the linear program). With wt(q+M)=768 it is infeasible. In the certificate the nodes wt M=480 and 512 at t=992 and wt M=512 and 544 at t=1056 are split by wt(q+M). There the branches wt(q+M)=512 are separate plain leaves, and wt(q+M)=768 is certified infeasible by four Farkas leaves. The nodes wt M=544 at t=992 and wt M=480 at t=1056 are single plain leaves for all wt(q+M), with bounds 839.11 and 891.68.
 
 **Fibres.** A rank-two quadric of weight 256 is a product, q+M=ℓ₁ℓ₂ with independent affine forms. Let V be the common kernel of their linear parts. It is the radical of P+Q, of dimension eight. It meets R=rad P only in zero. Indeed for r in R we have Q(r,·)=(P+Q)(r,·)=ℓ₁(r)ℓ₂+ℓ₂(r)ℓ₁, which is nonzero for r≠0 because Q is nonsingular. So the ten-space is V⊕R, and P restricted to V is nonsingular. Write x=y+ar₁+br₂ with y in V. The four cosets of V are the *fibres*, labeled by (a,b). One of them is E={q+M=1}. On the other three, the *good* fibres, q=M.
 
@@ -109,7 +109,7 @@ We use two facts about eight-bit sections, that is, restrictions to one level {q
 
 Only the first line is used. S1 gives the *fibre rows*: each word above has weight at least the sum, over the fibre levels of a cell, of 10 per level of 136 points and 12 per level of 120 points.
 
-**Configurations.** The good fibres lie in one coset. If one of them carries the section of weight 10, S2 bounds the other two. Otherwise S1 does. The last column of the table lists the resulting lower bounds for the weight G of f on the cell (0,0). Only one configuration has G<40: at t=992 with wt M=480, all three good fibres carry the section of weight 10. Then S2 forces them to carry the same section, with the same affine correction. Their functions on the active levels therefore agree up to a constant, and up to one affine word common to all fibres. So their active transforms W agree up to sign and a common shift.
+**Configurations.** The good fibres lie in one coset. If one of them carries the section of weight 10, S2 bounds the other two. Otherwise S1 does. The last column of the table lists the resulting lower bounds for the weight G of f on the cell (0,0). Only one configuration at t=992 has G<40: with wt M=480, all three good fibres carry the section of weight 10. (At t=1056 the node wt M=544 has G≥36, and there the fibre rows alone suffice.) Then S2 forces the three fibres to carry the same section. So the restrictions of f to two of them differ by a quadratic that vanishes on the level of 136 points of m₈. Such a quadratic is 0 or m₈, since the quadratics vanishing on a level of m₈ form a space of dimension one. On the active levels, where m₈=1, the three restrictions therefore agree up to constants. In the canonical coordinates of S2 they are V₁ plus one affine word common to all fibres, up to constants, with V₁ the first lift solution. So their active transforms W agree up to sign, with one common shift.
 
 **Alignment bites.** The row (1) restricted to the good fibres reads Σ_{q=M=1} (−1)^f O ≤ L1(ĝ)/2, where ĝ is the ten-bit transform of the good active points signed by f. It holds for every f. At a frequency (β,γ), with γ dual to the labels, ĝ=Σ (−1)^{γ·a} W_a(β) over the three good labels. When the three W_a agree up to sign, summing |ĝ| over γ gives 3+1+1+1 times |W|. So L1(ĝ)=6·1440=8640, where 1440 is the absolute sum of the active transform of the section of weight 10 (recomputed by the checker). Without alignment the bound would be 12·1440, which is useless.
 
@@ -123,7 +123,9 @@ Only the first line is used. S1 gives the *fibre rows*: each word above has weig
 | 1056 | 512 | fibre rows, G≥40 | 889.07 |
 | 1056 | 544 | fibre rows | 889.07 |
 
-The plain leaves are lower, except the node wt M=480 at t=1056, a plain leaf with 891.68. So w≤844 at t=992 and w≤888 at t=1056. The only inputs are the rows of r10lp.md, S1 (refereed with fixedrad_end.md), S2 (computed twice here), and the identity (1). Lemmas A and B of top11_rows.md are not used.
+The plain leaves are lower, except the node wt M=480 at t=1056, a plain leaf with 891.68. So w≤844 at t=992 and w≤888 at t=1056.
+
+**Dependencies of Theorem 2.** The inputs are the rows of r10lp.md, S1 (refereed with fixedrad_end.md), S2 (computed twice here), and the identity (1). Lemmas A and B of top11_rows.md are not used. The floors of the rows 'w' of r10lp.md are minima over the simultaneous normal forms of (Q,P) in the class (4,1), which r10lp.md cites from [twisted8.md](twisted8.md). Unlike in the cell (5,0), where P=Q, this dependence is not vacuous here. The binding plain leaf at t=1056 (wt M=480, 891.68) uses the floors 10, 40, and 120. In the split leaves every floor 'w' that is used is also implied by the fibre rows, so only the plain leaves depend on the normal forms.
 
 ## Verification
 
@@ -147,7 +149,26 @@ For Theorem 2:
 
     bash verify_top11_gap41.sh
 
-This takes about five minutes, almost all of it the brute force. It reruns the support and lift steps of fixedrad_end.md and asserts the four least sections of S1. It runs [top11_gap_fib.cpp](top11_gap_fib.cpp) (two seconds) and [top11_gap_fib_brute.cpp](top11_gap_fib_brute.cpp) (four and a half minutes) and asserts that both give the first line of the table of S2. Then [check_top11_gap41.py](check_top11_gap41.py) verifies [top11_gap41.json](top11_gap41.json) in exact integer arithmetic. It derives the pattern of κ and the fibre floors of every node from the weights, derives the least G of every configuration from S1 and S2, checks that the leaves of each split cover all configurations, and recomputes the value 1440 from the section of weight 10. Eight negative controls must be rejected: the aligned leaf without the row (1), the row (1) with 12·1440, a leaf G≥44 where only 42 follows, floors of 12 on levels of 136 points, the split of one node used at another, a lower claimed bound, missing weight leaves, and the certificate applied to the cell (5,0). The transcript is [top11_gap41_checks.txt](top11_gap41_checks.txt). The generator is [top11_gap41_gen.py](top11_gap41_gen.py) (4 seconds).
+This takes about five minutes (4m51s in the transcript), almost all of it the brute force. It reruns the support and lift steps of fixedrad_end.md and asserts the four least sections of S1. It runs [top11_gap_fib.cpp](top11_gap_fib.cpp) (two seconds) and [top11_gap_fib_brute.cpp](top11_gap_fib_brute.cpp) (four and a half minutes) and asserts that both give the first line of the table of S2. Then [check_top11_gap41.py](check_top11_gap41.py) runs with `--valid` and `--fib` on the lift output and the scan. It reads S1 and S2 from them and asserts that they give its constants, and that its copy of the first lift line is that line. It pins the 343 local states and the objective. It asserts that the file holds exactly the two cells with the bounds 844 and 888. It verifies [top11_gap41.json](top11_gap41.json) in exact integer arithmetic. It derives the pattern of κ and the fibre floors of every node from the weights, derives the least G of every configuration from S1 and S2, checks that the leaves of each split cover all configurations, and recomputes the value 1440 from the section of weight 10.
+
+Eighteen negative controls must be rejected:
+* the aligned leaf without the row (1), and the row (1) with 12·1440
+* a leaf G≥44, with its row changed too, where only 42 follows
+* the node wt M=480 with the aligned leaf alone
+* the node (1056, wt M=544) with no leaf
+* a fibre split at a node with wt(q+M)=512, and a fibre row for the word f+u, whose quartic part vanishes on the fibres
+* one multiplier lowered by one, which fails at one state by exactly one
+* the state list cut to the X side
+* the cell guard on another cell
+* a claimed bound raised by four, and one lowered by four
+* a file with one entry
+* a lift output whose first line differs from the checker's copy
+* floors of 12 on levels of 136 points
+* the split of one node used at another
+* missing weight leaves
+* the certificate applied to the cell (5,0), which the cell guard rejects, and without it the weights of r10lp_check.row
+
+The transcript is [top11_gap41_checks.txt](top11_gap41_checks.txt). The generator is [top11_gap41_gen.py](top11_gap41_gen.py) (4 seconds).
 
 ## Outlook (scratch)
 
