@@ -94,7 +94,15 @@ def setup(cls):
             orbit[x] = rep
         orbits.append((rep, len(seen)))
     assert sum(n for _, n in orbits) == 2048
-    return ones, orbits, orbit
+    # The scenarios described in close584v.md, found from their words on L=1.
+    nae = lambda a, c, e: ((M.bit(a)+M.bit(c)+M.bit(e)) % 3 != 0).astype(int)
+    if cls == 2:
+        described = [par(lam) ^ nae(4, 5, 6) for lam in (1, 2, 4, 7)]
+        described += [par(lam) ^ nae(1, 2, 3) for lam in (8, 16, 32, 56)]
+    else:
+        described = [par(31) ^ (label == 0)]
+    described = sorted(table[w[support].astype(np.uint8).tobytes()] for w in described)
+    return ones, orbits, orbit, described
 
 
 def model(cls, mask, kappa):
@@ -212,13 +220,13 @@ def main():
     certs = json.loads(Path(__file__).with_name('close584v.json').read_text())
     for cls in (2, 3):
         name = 'II' if cls == 2 else 'III'
-        ones, orbits, orbit = setup(cls)
+        ones, orbits, orbit, described = setup(cls)
+        assert described == sorted(s for s in orbit if orbit[s] in SURVIVORS[cls])
         store = certs[str(cls)]
         assert len(store) == len(orbits)-len(SURVIVORS[cls])
         excluded = 0
         worst = None
         first = True
-        kept = None
         for rep, n in orbits:
             if rep in SURVIVORS[cls]:
                 assert n == SURVIVORS[cls][rep] and key(*rep) not in store
@@ -233,15 +241,17 @@ def main():
                 assert verify(data, cert) == val
                 assert verify(data, [1, []]) == 0
                 assert any(fast(data, [cert[0], cert[1][:k]+cert[1][k+1:]]) >= 0 for k in range(len(cert[1])))
-                kept = cert
                 first = False
             worst = val if worst is None else max(worst, val)
             excluded += n
-        # Control: a certificate of another scenario does not exclude a surviving one.
+        # Control: the certificates of the other scenarios with the same slope mask, which use
+        # the same rows, do not give a negative value on a surviving scenario.
         for rep in SURVIVORS[cls]:
             data = model(cls, *rep)
-            if all(i < len(data[0]) for i, _ in kept[1]):
-                assert fast(data, kept) >= 0
+            others = [key(*s) for s, n in orbits if s[0] == rep[0] and s not in SURVIVORS[cls]]
+            assert len(others) >= 3
+            for name_ in others:
+                assert fast(data, [store[name_][0], [tuple(t) for t in store[name_][1]]]) >= 0
         left = sum(SURVIVORS[cls].values())
         assert excluded+left == 2048
         print('Class', name, 'labels of L=1:', ones, 'orbits', len(orbits), 'with zero slope',
