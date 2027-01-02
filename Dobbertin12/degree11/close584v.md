@@ -92,7 +92,7 @@ For the nine scenarios fix also the label e* of P, so P=1_{e*}. Recall M=Δ_z F=
 
 and when m≠0 also |Σχ_k(−1)^t v′|+|Σχ_{k+k₁} r₀l|=1024. The rows are the four inequalities ±Σ±Σ≤1024 for each of these 16 or 32 frequencies.
 
-**The character k₁.** The sum C₀+C₁=v+Z₀+Z₁ of the two slices of C=X+Z has all multilinear coefficients of order at least three divisible by sixteen, in any linear coordinates. This is the fact used at [544](close544.md) and [548](bal548.md). Indeed C₀+C₁ at x is one quarter of the sum of the transform of the sign function over the four frequencies above x, which is the transform of its restriction to a ten-dimensional subspace. The coefficient of a monomial of order k is (−2)^k times the sum of the signs over a flat of dimension 10−k. So it is divisible by 2^(k+1) for k<10 and by 2^10 for k=10. The normalization of X and Z preserves these divisibilities, as stated in the [balanced proof](bal10.md), section "Aligning the halves". Take coordinates that contain the four label forms. By the definitions of P and H,
+**The character k₁.** The sum C₀+C₁=v+Z₀+Z₁ of the two slices of C=X+Z has all multilinear coefficients of order at least three divisible by sixteen, in any linear coordinates. This is the fact used at [544](close544.md) and [548](bal548.md). Indeed C₀+C₁ at x is one quarter of the sum of the transform of the sign function over the four frequencies above x, which is the transform of its restriction to a ten-dimensional subspace. The coefficient of a monomial of order k is (−2)^k times the sum of the signs over a flat of dimension 10−k. So it is divisible by 2^(k+1) for k<10 and by 2^10 for k=10. Every step of the normalization is a linear change of frequency coordinates that keeps the split by c, followed by multiplication by a signed character common to X and Z, as stated in the [balanced proof](bal10.md), section "Aligning the halves". So the normalized X and Z are the halves of ±W_{f′}/4 for a Boolean function f′, and the argument applies to f′ directly. The character must be common to both halves, since the divisibility fails if it is applied to one half only. Take coordinates that contain the four label forms. By the definitions of P and H,
 
     v+Z₀+Z₁ ≡ 2−4M+4L+8·1_{e*}+8·1_A    modulo sixteen,
 
@@ -114,6 +114,8 @@ Class III is open at t=1024. A floating-point linear program reports the rows of
 
 A second observation concerns class II. In a floating-point sample of six pairs, three labels e* for each of the two orbit representatives, the rows of the second step are consistent without the comparison rows and inconsistent with them for every one of the sixteen label characters in place of k₁. So the exclusion of class II does not seem to depend on the value of k₁. The proof above uses only the value given by the coefficient condition.
 
+Not every row is needed. No certificate uses |Σχr₀c|≤1024, |ΣGl|≤1024b, wt P≤64, or H′=0 on L=0, and the first step needs only wt P≥64, not the one-label result. The 128 pairs of the second step form ten orbits under the generators, so the 32 stored certificates are more than the proof needs.
+
 The biased cases t=992 and t=1056 of classes II and III are not treated here.
 
 ## Verification
@@ -122,11 +124,11 @@ Run in the degree-eleven directory with NumPy 2 and assertions enabled.
 
     python3 check_close584v.py
 
-It uses integer arithmetic only and takes about ten seconds. The certificate file has one entry per excluded orbit of the first step, keyed by the mask m and the pattern κ on the labels of L=1 in increasing order, and one entry per certified pair of the second step, keyed by mask, pattern, and e*.
+It uses integer arithmetic only and takes between five and twenty seconds. It refuses to run under python3 -O, since its checks are assertions. The certificate file has one entry per excluded orbit of the first step, keyed by the mask m and the pattern κ on the labels of L=1 in increasing order, and one entry per certified pair of the second step, keyed by mask, pattern, and e*.
 
 Controls.
 
-* The frequency bookkeeping of the character rows and of the comparison is tested on the transform of a random Boolean function of twelve bits, which has the same two complementary channels. The comparison holds with equality for k₁=k₀+k₂ and fails for other characters. The divisibility of the coefficients of C₀+C₁ is tested on the same function.
+* The frequency bookkeeping of the character rows and of the comparison is tested on the transform of a random Boolean function of twelve bits, which has the same two complementary channels. The comparison holds with equality for k₁=k₀+k₂ and fails for at least one other character. The divisibility of the coefficients of C₀+C₁ is tested on the same function.
 * The routine verify of the balanced checker agrees with the 64-bit evaluation on the first certificates. The empty certificate gives zero. Dropping one multiplier makes the value nonnegative for at least one choice.
-* In the first step the certificates of the other orbits with the same mask never give a negative value on one of the nine remaining scenarios.
+* In the first step the certificates of the other orbits with the same mask never give a negative value on the three orbit representatives that remain. This control is vacuous for the two orbit members of class II with mask 8, which have no certificate with the same mask. An independent check on all nine remaining scenarios gave no negative value either.
 * In the second step the first two certificates give a nonnegative value for at least one wrong character in place of k₁.

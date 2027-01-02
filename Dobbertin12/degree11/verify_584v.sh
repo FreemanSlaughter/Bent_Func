@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Checks for weight 584 with varying radical. See vary584v.md and balanced584v.md.
-# Needs Python 3 with NumPy 2 and g++. About two and a half minutes on one core.
+# Needs Python 3 with NumPy 2 and g++. About six minutes on one core, including the appended sections.
 set -euo pipefail
 cd "$(dirname "$0")"
 export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1

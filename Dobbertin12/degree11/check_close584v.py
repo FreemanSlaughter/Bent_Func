@@ -346,6 +346,8 @@ def load(store, name):
 
 
 def main():
+    if not __debug__:
+        raise SystemExit('run without -O: the checks are assertions')
     certs = json.loads(Path(__file__).with_name('close584v.json').read_text())
     for cls in (2, 3):
         name = 'II' if cls == 2 else 'III'

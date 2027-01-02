@@ -35,7 +35,7 @@ Take the [rank-ten normalization](allranks.md), with t=wt T, w=wt J, and J=B(x)+
 
 **Varying radical at 580.** There are [exactly two classes](vary580.md), A on the core of weight 232 and B on the core of weight 260, both with rank pair (1,4). Balanced parity fails for [class A](balanced580.md) and for [class B](balanced580b.md). So t=1024 requires w≥584. The biased cases t=992 and t=1056 are open for both classes. Only their [setup](biased580.md) is recorded: both classes belong to the family of the [proof at 572](b572.md), and class B needs a signed template.
 
-**Varying radical at 584.** There are [exactly three classes](vary584v.md): I and II on the 232 core with pol L of rank two and four, and III on the 260 core with rank four. Class I fails at [t=1024](balanced584v.md) and at [both biases](biased584v.md). For classes II and III at t=1024 the balanced note proves that the digit P is one label and H is an odd set of labels inside L=1. Classes II and III are open for every t, as the [status table](status584v.md) records.
+**Varying radical at 584.** There are [exactly three classes](vary584v.md): I and II on the 232 core with pol L of rank two and four, and III on the 260 core with rank four. Class I fails at [t=1024](balanced584v.md) and at [both biases](biased584v.md). For classes II and III at t=1024 the balanced note proves that the digit P is one label and H is an odd set of labels inside L=1. A [closing argument](close584v.md) then excludes class II at t=1024 and reduces class III there to one explicit digit word, which is open. The biased cases of classes II and III are open, as the [status table](status584v.md) records.
 
 **A family at t=1024.** [Every orthogonal rank-two model on the 232 core of weight at least 592](family584v.md) fails at t=1024. This is a statement about 212 models, not a classification at those weights.
 
@@ -47,7 +47,7 @@ Take the [rank-ten normalization](allranks.md), with t=wt T, w=wt J, and J=B(x)+
 |1024|584–800|none|
 |1056|580–984|600–664|
 
-At w=580 only the two biased cases of classes A and B remain. At w=584 the fixed radical is closed and the varying radical leaves classes II and III.
+At w=580 only the two biased cases of classes A and B remain. At w=584 the fixed radical is closed and the varying radical leaves class II for the two biases and class III for every t.
 
 ## Degree ten
 
@@ -55,10 +55,9 @@ The [framework for every parity rank and type](../degree10/allranks10.md) gives 
 
 ## Work in progress
 
-The files of three pieces are ahead of the verified statements above. They are recorded as partial results. Their status is stated item by item.
+The files of two pieces are ahead of the verified statements above. They are recorded as partial results. Their status is stated item by item.
 
 * **Fixed radical at 600 and 608.** A [classification at ten-bit weight 300](form300.md) lists 135 classes and one at [weight 304](form304.md) lists 335, and the [uniform test](fixedrad_uniform.md) is extended to both. If these hold, w=600 and w=608 are impossible for both biases and the fixed-radical intervals become 616–648 for t=992 and 616–664 for t=1056. The [script at 300](verify_600f.sh) passed once on a clean run, including its regression at 296 and its negative control, and the [script at 304](verify_608f.sh) took twenty minutes on a rerun and reproduces its [transcript](fixed608f_checks.txt) exactly. The fixed-radical referee's independent closure search found exactly 135 words at weight 300, matching the list one to one, and 335 at weight 304 by sampling. The classification proofs at 300 and 304 have not been read by a second person, and the files at 304 are still changing.
-* **Class II at weight 584 with balanced parity.** A [closing argument](close584v.md) with integer certificates excludes class II at t=1024 and reduces class III there to one explicit digit word, which is open. The [status table](status584v.md) is updated. The [script](verify_584v.sh) now includes it, took 390 seconds on a rerun, and reproduces its transcript apart from the transcript's section headers. Not yet refereed.
 * **A bug in the period test at 640 and 656.** The routine that translates along a radical code in [the pair checker at 640](check_high640.py) adds the direction vectors as integers where a binary sum is needed. The vectors overlap in some cuts, so a few translations are wrong. The period test of [the pair comparison at 640](high640.md) and of the joint comparison at 656 uses this routine. A first recomputation with the binary sum finds that every affected record at 640 still has periods whose derivative has degree at least four, so the exclusion at 640 appears to stand, but the period stated in that note is wrong. An erratum with a corrected check is being prepared. Until then the affected step of the 640 argument should be read as unverified.
 * **Weight 656 in degree nine.** The [joint comparison](joint656hi.md) is being repaired after the gap described above, and extended to cuts of cost up to 611 with a further test. Its note carries a status paragraph that says which statements are not established. The programs, lists, and transcript for it in this directory are intermediate.
 
@@ -75,7 +74,7 @@ Run from this directory with GNU C++17, Python 3.10 or later, and NumPy 2 or lat
 |Fixed radical 292, 584|bash verify_584f.sh|110|identical to [transcript](fixed584f_checks.txt)|confirmed, see below|
 |Fixed radical 296, uniform test|bash verify_fixedrad.sh|185|identical to [transcript](fixedrad_checks.txt) up to one reworded label|confirmed, see below|
 |Varying radical 580|bash verify_580.sh|213|identical to [transcript](quartic580_checks.txt) up to blank lines|confirmed, see below|
-|Varying radical 584|bash verify_584v.sh|265|identical to [transcript](quartic584v_checks.txt) up to the header of its appended section|classification and t=1024 confirmed, see below. Biases not yet|
+|Varying radical 584|bash verify_584v.sh|390|identical to [transcript](quartic584v_checks.txt) up to the headers of its appended sections|classification, class I at t=1024, and class II at t=1024 confirmed, see below. Biases of class I not yet|
 |Rank-pair program|bash verify_r10lp.sh|2|agrees with [transcript](r10lp_checks.txt)|not yet|
 |Degree ten|bash ../degree10/verify_ranks10.sh|6|identical to [transcript](../degree10/ranks10_checks.txt)|not yet|
 
@@ -89,6 +88,8 @@ The column Rerun records a second run of each script on a fresh machine after th
 
 The referee's closure search also produced exactly 135 words at weight 300, which match the 135 classes of the [list in progress](form300.md) one to one, and its coset scan agrees with all rows for those classes. The proof of that classification has not been read by a second person.
 
-**Second reader at 656 with a light section, in progress.** A referee recomputed the seven representatives on their truth tables, with no constant affine hyperplane among all 4094, the stated least sections and zero nine-flats, and pairwise inequivalence by an affine invariant of the pencils of nine-flats. It read both classifications line by line and recomputed them by independent exhaustive orbit counts, one class at m=128 with t=2 and two with t=3, and the four classes at m=192. No gap was found. Both classification proofs use only that some hyperplane section has weight 128 or 192, not that it is the least. The referee of the phase exclusions of the seven classes is still running. The generators of the two linear programs need SciPy and HiGHS. Their verifiers do not.
+**Second reader at 656 with a light section, in progress.** A referee recomputed the seven representatives on their truth tables, with no constant affine hyperplane among all 4094, the stated least sections and zero nine-flats, and pairwise inequivalence by an affine invariant of the pencils of nine-flats. It read both classifications line by line and recomputed them by independent exhaustive orbit counts, one class at m=128 with t=2 and two with t=3, and the four classes at m=192. No gap was found. Both classification proofs use only that some hyperplane section has weight 128 or 192, not that it is the least. The referee of the phase exclusions of the seven classes is still running.
+
+**Second reader for class II at 584.** A referee recomputed the 2048 scenarios, the symmetry groups of orders 1728 and 960 with their 80 and 144 orbits, every row of ten models, all 253 stored certificates, the character k₁ by a different criterion, and the closure of the certified pairs, with no error found. It checked the rows against 120 actual Walsh spectra of twelve-bit functions and ran 45 mutation tests, of which the checker rejects 42. The three that pass remove rows or certificates the proof does not need. An independent linear program confirms that class II is infeasible for every choice of k₁ and that class III is feasible for the surviving word. Its corrections are in the note: the normalization uses a signed character common to both halves, two controls were described more strongly than they are, and the checker now refuses to run with assertions disabled. The generators of the two linear programs need SciPy and HiGHS. Their verifiers do not.
 
 The ranges above are necessary conditions. They do not assert existence at any endpoint. The classifications concern the auxiliary words only, and the exclusions are computer-assisted case analyses whose finite checks are the listed programs.
