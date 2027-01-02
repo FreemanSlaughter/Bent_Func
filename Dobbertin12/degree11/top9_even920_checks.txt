@@ -1,0 +1,8 @@
+L3 identities checked on 120 random dense triples (A,w,h1,h2)
+L1 nonzero third powers 3448 rank two 1688 and 60 dense images: double contraction zero in all; control with one direction outside the radical nonzero in 794
+L2 tested 150 pairs (R,P): l=0 on solution spaces of dimension 1 to 7 ; control without QR^[2]=0 finds l!=0 in 150 cases
+Fibres: 10000 states; slack >= 0, and >= 24c' on positive products; constant 25 fails (control)
+Spectral: 387 states with |x|<=64; slack >= 28(h-|v|); constant 29 fails (control)
+Total slack at D=412,c=100: 1296 ; positive products cost >= 2400 ; negative products cost >= 1400
+Projection identities checked exactly on 5 random (V,f1,f2)
+All checks passed

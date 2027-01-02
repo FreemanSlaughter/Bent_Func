@@ -18,7 +18,9 @@ In the [cubic reduction](../spectral/cubic.md) T is a cubic on eleven bits and w
 
 The bound 904 at k=4 uses the second projection onto the fibres along the radical of Ξ. The first target is k=3, so that every odd spectrum has w≤904. Notes: top9_odd*.
 
-*Scratch findings on the last type at 920.* These are not yet written up.
+*Claimed: the last type at 920 is excluded, so w≤912.* [top9_even920.md](top9_even920.md) proves that when Ξ has rank two, the double contraction of A along its image vanishes, so the second difference of the phase along that plane is constant. A fibre and spectral slack count then excludes the type at 920. The [check](verify_top9_even.sh) runs in a second and passes. The lemma has not been refereed, and until it is, the bound 920 stands.
+
+*Earlier scratch findings on that type.* These were found before the lemma and are not needed for it.
 
 * A point with Y₁=r costs at least 1040 in the fibre slack, so z₁≤1.
 * An empty nine-flat is impossible. The restricted transform is 8S with S a signed sum of four values of x, so S is divisible by sixteen and ΣS²=4096, while |x|≤5 and each position with |x|≥4 costs at least 496.
@@ -39,4 +41,7 @@ The program uses only coding-theoretic floors, and the four floors are sharp. Fa
 
 ## Status of the notes
 
-No note of this page has been written yet.
+| Note | Claim | Check | Referee |
+|---|---|---|---|
+|[top9_even920.md](top9_even920.md)|last type at 920 excluded, w≤912|[verify_top9_even.sh](verify_top9_even.sh), passes|not yet|
+|top11 files|certificates for the cell (5,0) at t=992 and 1056|generator only so far, note and checker in progress|not yet|
