@@ -1,0 +1,34 @@
+sample 0: e=1, (i,j)=(5,4), Lemma A holds, Lemma B holds
+sample 1: e=0, (i,j)=(4,4), Lemma A holds, Lemma B holds
+sample 2: e=0, (i,j)=(4,4), Lemma A holds, Lemma B holds
+sample 3: e=1, (i,j)=(4,5), Lemma A holds, Lemma B holds
+sample 4: e=1, (i,j)=(4,5), Lemma A holds, Lemma B holds
+sample 5: e=0, (i,j)=(4,4), Lemma A holds, Lemma B holds
+sample 6: e=0, (i,j)=(4,5), Lemma A holds, Lemma B holds
+sample 7: e=1, (i,j)=(5,5), Lemma A holds, Lemma B holds
+sample 8: e=1, (i,j)=(4,4), Lemma A holds, Lemma B holds
+sample 9: e=1, (i,j)=(4,5), Lemma A holds, Lemma B holds
+sample 10: e=0, (i,j)=(4,4), Lemma A holds, Lemma B holds
+sample 11: e=1, (i,j)=(4,4), Lemma A holds, Lemma B holds
+samples with e=0: 5  with e=1: 7
+controls: f_X top differs from Gamma2(P+Q) in 12 samples; u_X+u_Z cubic in 12 and zeta_X+zeta_Z cubic in 12 samples
+all lemma tests passed
+cell (5,0), cubic split of top11_rows.md
+   t   leaves   largest leaf bound   bound on w   published (r10lp.md)
+  992       19             898.5714          896        948
+ 1056       19             947.1429          944        984
+negative controls (each must be rejected):
+  control passed (rejected): case I tree with one child removed: ('the leaves do not prove the stated bound', 1856, 896)
+  control passed (rejected): split that skips a Dickson weight: ('split skips a Dickson weight', ['Z', 0, 384])
+  control passed (rejected): rows built from f+u instead of f+u+qm: ('pointwise check failed', (0, 1, -18, 18, 1, 0, 1, 1))
+  control passed (rejected): case II leaf without its new rows: ('the leaves do not prove the stated bound', 948, 896)
+  control passed (rejected): case II rows with floor 0 instead of 128: ('the leaves do not prove the stated bound', 1036, 896)
+  control passed (rejected): claimed bound lowered by four: ('the leaves do not prove the stated bound', 896, 892)
+  control passed (rejected): one weight leaf removed: ('uncovered', {'m0': 496, 'k0': 0, 'm1': 496, 'k1': 0})
+  control passed (rejected): certificate used in the cell (5,1): the new rows are proved only for the cell (5,0) with e=0
+  control passed (rejected): largest multiplier of a case II leaf halved: ('pointwise check failed', (1, 0, -15, -15, 0, 0, 0, 0))
+all certificates verified in exact arithmetic, time 2 s
+
+real	0m2.619s
+user	0m2.798s
+sys	0m0.031s

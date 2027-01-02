@@ -1,0 +1,31 @@
+# Current upper bounds on w at rank ten, top down
+
+**Work in progress. Not refereed.** The table is that of [r10lp.md](r10lp.md) with the entries changed by [top11_rows.md](top11_rows.md) in bold. Every entry has an exact integer certificate: the bold entries in [top11.json](top11.json), checked by [check_top11.py](check_top11.py), and the others in r10lp.json, checked by r10lp_check.py.
+
+| i | j | 992 | 1024 | 1056 |
+|---:|---:|---:|---:|---:|
+| 0 | 5 | 652 | 640 | 668 |
+| 1 | 4 | 704 | 652 | 720 |
+| 1 | 5 | 652 | 656 | 692 |
+| 2 | 3 | 760 | 640 | 784 |
+| 2 | 4 | 692 | 640 | 732 |
+| 2 | 5 | 632 | 636 | 676 |
+| 3 | 2 | 808 | 644 | 844 |
+| 3 | 3 | 736 | 648 | 780 |
+| 3 | 4 | 680 | 648 | 724 |
+| 3 | 5 | 620 | 644 | 664 |
+| 4 | 1 | 872 | 720 | 912 |
+| 4 | 2 | 764 | 724 | 808 |
+| 4 | 3 | 708 | 728 | 752 |
+| 4 | 4 | 656 | 724 | 700 |
+| 4 | 5 | excluded | 672 | 628 |
+| 5 | 0 | **896** | 748 | **944** |
+| 5 | 1 | 828 | 768 | 872 |
+| 5 | 2 | 716 | 800 | 760 |
+| 5 | 3 | 644 | 756 | 704 |
+| 5 | 4 | excluded | 676 | 616 |
+| 5 | 5 | excluded | excluded | excluded |
+
+Column maxima over the live cells: 896 (was 948), 800, and 944 (was 984). No cell closes. The bottom-up bounds are w≥588 (balanced) and w≥584 (biased).
+
+Cells above 700 that this work has not lowered: (4,1), (5,1), (3,2), (4,2), (2,3), (3,3), (5,2), (4,3), (5,3), (1,4), (2,4), (3,4), (4,4) at some t. See top11_rows.md for what was tried.
