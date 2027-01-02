@@ -1,16 +1,25 @@
-# A level gap for the varying radical: the cell (5,0)
+# A level gap for the varying radical: the cells (5,0) and (4,1)
 
-**Work in progress. Not refereed.** Proved here, with exact certificates: w≤848 at t=992 and w≤896 at t=1056 in the cell (5,0), given the cubic split of [top11_rows.md](top11_rows.md), which is itself unrefereed. The section on the cell (4,1) is scratch.
+**Work in progress. Not refereed.** Proved here, with exact certificates: in the cell (5,0), w≤848 at t=992 and w≤896 at t=1056, given the cubic split of [top11_rows.md](top11_rows.md), which is itself unrefereed. In the cell (4,1), w≤844 at t=992 and w≤888 at t=1056, with no unrefereed input beyond this note. Scratch: the outlook at the end.
 
 ## Result
 
 Use the [rank-ten normalization](allranks.md) and the notation of [r10pairs.md](r10pairs.md): e=0, T=q on ten core bits, n=wt q, F=A+zM, J=B+zL, P the common polar of M and L, i=rank(P)/2, j=rank(P+Q)/2.
 
-**Theorem (computer-verified).** In the cell (i,j)=(5,0) we have w≤848 at t=992 and w≤896 at t=1056.
+**Theorem 1 (computer-verified).** In the cell (i,j)=(5,0) we have w≤848 at t=992 and w≤896 at t=1056.
 
-The previous bounds were 948 and 984 in [r10lp.md](r10lp.md) and 896 and 944 in [top11_rows.md](top11_rows.md). After this theorem the largest entries of the [current table](top11_table.md) are the cell (4,1), with 872 at t=992 and 912 at t=1056. So the column maxima become **872 at t=992 and 912 at t=1056**. The column t=1024 is unchanged at 800.
+**Theorem 2 (computer-verified).** In the cell (i,j)=(4,1) we have w≤844 at t=992 and w≤888 at t=1056.
 
-The argument is the method of [fixedrad_end.md](fixedrad_end.md) transplanted to the varying radical. Its two parts are the same: the refereed level-gap enumeration of fixedrad_end.md, and a test that every light level fails. The test is new. It uses the odd quarter of X, which the fixed radical never needed.
+The previous bounds were 948 and 984 for (5,0) and 872 and 912 for (4,1) in [r10lp.md](r10lp.md), and 896 and 944 for (5,0) in [top11_rows.md](top11_rows.md). After both theorems the largest entries of the [current table](top11_table.md) are
+
+| t | Largest cells |
+|---:|---|
+| 992 | (5,0) 848, (4,1) 844, (5,1) 828, (3,2) 808 |
+| 1056 | (5,0) 896, (4,1) 888, (5,1) 872, (3,2) 844 |
+
+So the column maxima become **848 at t=992 and 896 at t=1056**. The column t=1024 is unchanged at 800.
+
+Both arguments follow [fixedrad_end.md](fixedrad_end.md): a refereed enumeration of light sections, and a test that every light configuration fails. In (5,0) the sections live on a ten-bit level, in (4,1) on eight-bit fibres. The test is new. It uses the odd quarter of X, which the fixed radical never needed.
 
 ## Answers to the three questions
 
@@ -60,12 +69,61 @@ The split leaves occur only where the plain bound is above the target. The large
 
 **Why the floor matters.** In the optimal solution of the program of r10lp.md at t=992 with M=q, the X side has exactly 66 inactive F ones on q=0, at the sextic floor 66, and the active level is free, with X₀=−X₁=±18. This is the shape of the 232 record. Raising only the row for A on q=0 from 66 to 90 moves the optimum of case I from 898.33 to 848.36. Adding the level-gap floors to the other coset words of the split changes nothing at t=992. So the record test and the single row for A do all the work.
 
-## Dependencies
+## Dependencies of Theorem 1
 
 * The level bound and the records of [fixedrad_end.md](fixedrad_end.md), refereed. Only the records of the enumeration are used, not the coset tests of fixedrad_uniform.md.
 * The congruence h≡2 modulo four of [genzero.md](genzero.md), as used in fixedrad_end.md.
 * Lemmas A and B and the case split of [top11_rows.md](top11_rows.md), not refereed. Without the split the non-record leaf gives only 908.71 at t=992.
 * The rows of [r10lp.md](r10lp.md), with the simultaneous normal forms cited there.
+
+## The cell (4,1)
+
+Here P has rank eight and P+Q rank two. In r10lp.md the top of this cell has wt(q+M)=256. The other branches are small: with wt(q+M)=512 the plain program gives at most 654 at t=992 and 698 at t=1056, and wt(q+M)=768 is infeasible. These are plain leaves of the certificate.
+
+**Fibres.** A rank-two quadric of weight 256 is a product, q+M=ℓ₁ℓ₂ with independent affine forms. Let V be the common kernel of their linear parts. It is the radical of P+Q, of dimension eight. It meets R=rad P only in zero. Indeed for r in R we have Q(r,·)=(P+Q)(r,·)=ℓ₁(r)ℓ₂+ℓ₂(r)ℓ₁, which is nonzero for r≠0 because Q is nonsingular. So the ten-space is V⊕R, and P restricted to V is nonsingular. Write x=y+ar₁+br₂ with y in V. The four cosets of V are the *fibres*, labeled by (a,b). One of them is E={q+M=1}. On the other three, the *good* fibres, q=M.
+
+On R the form M has zero polar, so M=m₈(y)+κ(a,b) with κ affine. Replacing m₈ by m₈+1 if needed, wt m₈=120. A fibre with κ=0 has 120 points with M=1, one with κ=1 has 136. The weights wt M and wt q=t/2 fix the pattern of κ.
+
+| t | wt M | κ on the good fibres | κ on E | f on the cell (0,0), by configuration |
+|---:|---:|---|---:|---|
+| 992 | 480 | 0, 0, 0 | 0 | 30 (aligned), 42, 48, 54 |
+| 992 | 512 | 0, 0, 1 | 1 | 40, 44, 52 |
+| 1056 | 512 | 0, 1, 1 | 0 | 40, 50 |
+| 1056 | 544 | 1, 1, 1 | 1 | 36 |
+
+The other pairs (992,544) and (1056,480) admit no pattern, and the program confirms them infeasible.
+
+**Sections.** Q restricts to P₈=P|V on V and to a∧b on R, and V is orthogonal to R. So Γ(Q)=Γ(P₈)+q₈·ab+(lower terms), where q₈ is any quadratic with polar P₈. Hence every word of type f, u, f+qm, or u+qm, plus any affine word in q, m, and 1, restricts on each fibre to an eight-bit word with quartic part Γ(P₈). Its restrictions to two fibres differ by a quadratic word, since no monomial has three y bits and one label bit. The cells of (q,M) are unions of fibre levels: the cell (0,0) is the union of the levels M=0 of the good fibres, (1,1) of their levels M=1, and (1,0) and (0,1) are the two levels of E.
+
+We use two facts about eight-bit sections, that is, restrictions to one level {q₈=c} of a word with quartic part Γ(P₈).
+
+* **S1.** On a level of 136 points the least section weights are 10 and then 16. On a level of 120 points the least is 12. This is the support and lift step of fixedrad_end.md: its four consistent solutions of weight at most 14 have weights 10 on a level of 136 points and 12, 14, 14 on a level of 120 points. Weights are even by degree.
+* **S2.** In the coset, modulo quadratics, of the section of weight 10, the only section of weight at most 20 on a level of 136 points is that section itself. Every section of that coset on a level of 120 points has weight at least 20. Both follow from the table below, computed by [top11_gap_fib.cpp](top11_gap_fib.cpp) with the polar scan of fixedrad_end.md and, for the first line, by the independent brute force [top11_gap_fib_brute.cpp](top11_gap_fib_brute.cpp) over all 2²⁷ quadratic parts modulo one pair product. The kernel of the lift, (q₈+c) times an affine word, changes no section, so the coset is well defined for this purpose.
+
+| Least section of the coset | Sections of weight ≤20 on 136 points | on 120 points |
+|---|---|---|
+| 10 on 136 points | 10 (itself, once) | 20 (126 times) |
+| 12 on 120 points | 18 (3 times) | 12 (itself, once) |
+| 14 on 120 points, first | 16 (once), 18 (twice) | 14 (itself, once) |
+| 14 on 120 points, second | none | 14 (itself, once) |
+
+Only the first line is used. S1 gives the *fibre rows*: each word above has weight at least the sum, over the fibre levels of a cell, of 10 per level of 136 points and 12 per level of 120 points.
+
+**Configurations.** The good fibres lie in one coset. If one of them carries the section of weight 10, S2 bounds the other two. Otherwise S1 does. The last column of the table lists the resulting lower bounds for the weight G of f on the cell (0,0). Only one configuration has G<40: at t=992 with wt M=480, all three good fibres carry the section of weight 10. Then S2 forces them to carry the same section, with the same affine correction. Their functions on the active levels therefore agree up to a constant, and up to one affine word common to all fibres. So their active transforms W agree up to sign and a common shift.
+
+**Alignment bites.** The row (1) restricted to the good fibres reads Σ_{q=M=1} (−1)^f O ≤ L1(ĝ)/2, where ĝ is the ten-bit transform of the good active points signed by f. It holds for every f. At a frequency (β,γ), with γ dual to the labels, ĝ=Σ (−1)^{γ·a} W_a(β) over the three good labels. When the three W_a agree up to sign, summing |ĝ| over γ gives 3+1+1+1 times |W|. So L1(ĝ)=6·1440=8640, where 1440 is the absolute sum of the active transform of the section of weight 10 (recomputed by the checker). Without alignment the bound would be 12·1440, which is useless.
+
+**Leaves.** The exact bounds of the split leaves, at the weight nodes with wt(q+M)=256, are:
+
+| t | wt M | Leaf | Bound |
+|---:|---:|---|---:|
+| 992 | 480 | fibre rows, G≥42 | 846.21 |
+| 992 | 480 | fibre rows, aligned, row (1) with 8640 | 715.93 |
+| 992 | 512 | fibre rows, G≥40 | 842.21 |
+| 1056 | 512 | fibre rows, G≥40 | 889.07 |
+| 1056 | 544 | fibre rows | 889.07 |
+
+The plain leaves are lower, except the node wt M=480 at t=1056, a plain leaf with 891.68. So w≤844 at t=992 and w≤888 at t=1056. The only inputs are the rows of r10lp.md, S1 (refereed with fixedrad_end.md), S2 (computed twice here), and the identity (1). Lemmas A and B of top11_rows.md are not used.
 
 ## Verification
 
@@ -74,3 +132,13 @@ From the degree11 directory:
     bash verify_top11_gap.sh
 
 This takes about 25 seconds. It reruns the level-gap enumeration of fixedrad_end.md (level8_support, level8_lift.py, level8_scan, level8_glue) and [top11_gap_l1.cpp](top11_gap_l1.cpp), asserts the three rows of the table of records, and runs [check_top11_gap.py](check_top11_gap.py). The checker verifies [top11_gap.json](top11_gap.json) in exact integer arithmetic, pointwise at every local state, together with the covering of all quadratic weights, the Dickson tree, and the adjacency of the record and non-record limits. It recomputes the class-232 model directly and tests the identity (1) on random data. Eight negative controls must be rejected: the record leaf without the row (1), the row (1) with the generic value 22806 of Cauchy-Schwarz, a non-record leaf that leaves h=90 uncovered, the sign of O reversed, a tree child removed, a lower claimed bound, a missing weight leaf, and the certificate applied to the cell (4,1). The transcript is [top11_gap_checks.txt](top11_gap_checks.txt). The generator is [top11_gap_gen.py](top11_gap_gen.py) (3 seconds, needs highspy as r10lp_gen.py does).
+
+For Theorem 2:
+
+    bash verify_top11_gap41.sh
+
+This takes about five minutes, almost all of it the brute force. It reruns the support and lift steps of fixedrad_end.md and asserts the four least sections of S1. It runs [top11_gap_fib.cpp](top11_gap_fib.cpp) (two seconds) and [top11_gap_fib_brute.cpp](top11_gap_fib_brute.cpp) (four and a half minutes) and asserts that both give the first line of the table of S2. Then [check_top11_gap41.py](check_top11_gap41.py) verifies [top11_gap41.json](top11_gap41.json) in exact integer arithmetic. It derives the pattern of κ and the fibre floors of every node from the weights, derives the least G of every configuration from S1 and S2, checks that the leaves of each split cover all configurations, and recomputes the value 1440 from the section of weight 10. Eight negative controls must be rejected: the aligned leaf without the row (1), the row (1) with 12·1440, a leaf G≥44 where only 42 follows, floors of 12 on levels of 136 points, the split of one node used at another, a lower claimed bound, missing weight leaves, and the certificate applied to the cell (5,0). The transcript is [top11_gap41_checks.txt](top11_gap41_checks.txt). The generator is [top11_gap41_gen.py](top11_gap41_gen.py) (4 seconds).
+
+## Outlook (scratch)
+
+Both tops now sit in (5,0) again, at the non-record leaf of case I. There the row h≥90 at t=992 (h≥86 at t=1056) carries the bound, with multiplier about 1.27. Each further step of four in h gains about five. The next step is to extend the level-gap enumeration of fixedrad_end.md by one level weight, to h=90 on 528 points and h=86 on 496 points, and to compute the absolute sums of the active transforms of the new sections. Its small-section lemma has to be redone for these h. In (4,1) the leaf G≥42 is next, at 846.21. The section facts of S2 for the cosets of weight 12 and 14 are not used yet.
