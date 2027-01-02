@@ -1,0 +1,9 @@
+288 opposite sums [(-16, 32, 64, 64), (0, 16, 64, 64), (16, 32, 32, 64)]
+304 opposite sums [(16, 32, 64, 64)]
+pencils 0 [('A', 160), ('B', 144), ('C', 2496), ('repsA', 15), ('repsB', 10), ('repsC', 58)]
+pencils 1 [('C', 2688), ('repsC', 168)]
+pencils 2 [('C', 112), ('repsC', 28)]
+pencils 3 [('D', 1152), ('repsD', 3)]
+raw Counter({'C': 316, 'A': 210, 'B': 10, 'D': 3}) retained Counter({'C': 316, 'A': 210, 'B': 10, 'D': 3})
+by minimum [(288, 19), (304, 1)]
+classes 20

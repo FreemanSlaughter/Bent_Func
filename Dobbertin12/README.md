@@ -6,9 +6,9 @@ Research notes and finite checks. The general existence question remains open in
 
 ## Current results
 
-[Weight 704 and verification](degree11/progress704.md) · [The final 29 exclusions](degree11/full704.md) · [Proof at 688](degree11/progress688.md) · [Earlier two-page summary](Progress664.pdf)
+[New proof guide and verification](degree11/progress712.md) · [Joint spectral bounds](degree11/upper712.md) · [Family rank argument](degree11/family712.md) · [Earlier summary](Progress664.pdf)
 
-* **Degree nine.** The 31 remaining residue weights are the multiples of eight from **712 through 952**. The [weight-704 calculation](degree11/progress704.md) excludes all **692** affine classes. The [final 29 exclusions](degree11/full704.md) combine a bound on minimum nine-flats with a dual Walsh inequality. For [20 of the 29 models](degree11/full704_bounds.txt) the argument also excludes every higher weight with the same cubic part, allowing arbitrary lower terms. [Balanced examples](degree11/lift704.md) realize all 692 residues with Walsh peaks above 72. Earlier calculations cover [688](degree11/progress688.md) and [680 and 696](degree11/progress680.md).
+* **Degree nine.** The **25** remaining auxiliary weights are **720** and the multiples of eight from **736 through 920**. The [new calculation](degree11/progress712.md) excludes all 16 classes at 712 and all 73 at 728. [Spectral inequalities](degree11/upper712.md) exclude every weight above 920. At 920 only rank two with p=512, D=412, c=100 and b equal to 4 or 8 remains. The [low-section calculation](degree11/lowodd712.md) and [phase comparison](degree11/family712.md) also exclude 2,388 classes across sixteen weights. See the earlier [692-class proof at 704](degree11/progress704.md) and [balanced examples](degree11/lift704.md).
 * **Degree eleven.** The correction must [vary along the radical](degree11/fixedrad_end.md). The [balanced exclusion at 584](degree11/end584.md) raises the balanced minimum to **588**. The [biased cases](degree11/status584v.md) still require at least **584**.
 * **Degree ten.** Sixteen parity types remain open in the [rank framework](degree10/allranks10.md).
 

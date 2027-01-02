@@ -175,4 +175,5 @@ int main(int argc,char**argv){
     }
     assert(cin.eof()&&count);
     cerr<<"screen "<<count<<" "<<slow<<" "<<passes<<endl;
+    return 0;
 }
