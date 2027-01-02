@@ -27,3 +27,7 @@ Not reached: the eight-bit table of [quartic8.md](quartic8.md) beyond a rerun of
 ## The four period steps at 656
 
 [linsys656.md](linsys656.md) replaces the period test for four budget steps of class t3 in [the proof at 656](finish656.md). The count of 13 points of R on the certifying five-flat was recomputed independently for both masks. The note has not yet been refereed.
+
+## A remark on the type at 920 in the joint spectral bounds
+
+In the section "A second projection and the remaining type at 920" of [upper712.md](upper712.md), the text says that at 920 "the nonconstant second difference on V and the lower bound of four on all nonzero contraction ranks still apply". Both statements were proved in the section on 928 under the hypothesis that the double contraction of A along the image V of Ξ is nonzero. The lemma of [top9_even920.md](top9_even920.md), not yet refereed, shows that for rank two this double contraction is always zero. So these statements should not be reused as general facts. The type at 920 is closed by that note in any case, and the subsections of the 928 section that treat a nonzero double contraction at rank two concern a case that cannot occur. They are not wrong. This remark comes from the author of top9_even920.md and has not been checked by a referee.

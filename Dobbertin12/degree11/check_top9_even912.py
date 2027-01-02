@@ -131,6 +131,22 @@ for D in range(400, 424, 4):
 assert max(D for D, c in p0) == 412 and {c for D, c in p0} == set(range(80, 108, 4))
 print('k=0, p=0 at 912: (D,c) left', sorted(p0))
 
+# Rank four at 912: the ordinary even inequality x^2+4|v|-(x mod 2)-4xv >= 0.
+zero = set()
+for x, v in product(range(-64, 65), (-1, 0, 1)):
+    sl = x * x + 4 * abs(v) - (x % 2) - 4 * x * v
+    assert sl >= 0 and sl % 4 == 0
+    if sl == 0:
+        zero.add((x, v))
+assert zero == {(0, 0), (1, 0), (-1, 0)} | {(m * v, v) for v in (-1, 1) for m in (1, 2, 3)}
+for c, z1 in [(96, z) for z in range(4)] + [(100, 0)]:
+    e = 3 * c + 4 * z1
+    total = 7680 - 14 * 408 - 768 - 4 * e
+    assert total == (48 - 16 * z1 if c == 96 else 0)
+assert 1200 - 4 * (3 * 100 + 4) < 0 and 1200 - 4 * (3 * 104) < 0
+print('k=2, p=768, D=408 at 912: total slack 48-16z1 (c=96) or 0 (c=100);',
+      'zero-slack states', sorted(zero))
+
 # ---------------------------------------------------------------------------
 # Part B. The mod-eight residue test. H=hat T/8, H(0)=w/8, sum H^2=32w,
 # H = (1/2) hat(3*1_S+2*1_J+4*1_Z) mod 8, T=1 on J and T=0 on S,Z.
