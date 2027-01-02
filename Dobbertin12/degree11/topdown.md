@@ -39,9 +39,13 @@ In the [rank-ten normalization](allranks.md) t=wt T is 992, 1024, or 1056, and w
 
 The program uses only coding-theoretic floors, and the four floors are sharp. Facts proved since then are not in it. In particular the correction must [vary along the radical](fixedrad_end.md), so L≠0. The lead is the step that lowered the degree-nine bound: keep the same signed variable in two correlations instead of bounding each by its absolute value. Notes: top11*.
 
+*Scratch: the cell (5,0).* A split by the cubic parts of the two ζ words, either both quadratic with Dickson weights or both of weight at least 128 after adding any quadratic label, lowers the value of the program in the cell (5,0) from 950.7 to 898.6 at t=992 and from 984.7 to 947.1 at t=1056. These are floating-point values. Exact certificates and the note top11_rows.md are being written, so the published bounds 948 and 984 stand for now.
+
+*A gap for the varying radical.* A second line of attack tries the method of [fixedrad_end.md](fixedrad_end.md) for L≠0: a lemma that forces a light section at large w, and a short enumeration that places every light section in a case already excluded. Notes: top11_gap*.
+
 ## Status of the notes
 
 | Note | Claim | Check | Referee |
 |---|---|---|---|
-|[top9_even920.md](top9_even920.md)|last type at 920 excluded, w≤912|[verify_top9_even.sh](verify_top9_even.sh), passes|not yet|
-|top11 files|certificates for the cell (5,0) at t=992 and 1056|generator only so far, note and checker in progress|not yet|
+|[top9_even920.md](top9_even920.md)|last type at 920 excluded, w≤912|[verify_top9_even.sh](verify_top9_even.sh), passes|in progress|
+|top11 files|certificates for the cell (5,0) at t=992 and 1056|generator and first checker, note in progress|not yet|
