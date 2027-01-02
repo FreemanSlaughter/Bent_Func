@@ -232,3 +232,21 @@ local cases 181
 Certificates 60 minimum scaled excess 28228 weights of M [256, 512, 768] zero mask best -122880
 All 584v checks for class I at t=992 and t=1056 passed.
 real	1m50.327s
+
+---- Appended section: classes II and III at t=1024 (close584v.md) ----
+Output of the second appended section of verify_584v.sh, run on its own on 2027-01-02 (UTC).
+== Classes II and III at t=1024, the digit H' on L=1 and the label of P: check_close584v.py ==
+Class II labels of L=1: [1, 2, 3, 4, 8, 12] orbits 80 with zero slope 4
+  first step: certificates 78 scenarios excluded 2040 of 2048, largest value -151104
+  listed: slope mask 1 pattern 000111 orbit size 6 members ['1:000111', '1:011111', '1:101111', '8:111000', '8:111011', '8:111101']
+  listed: slope mask 1 pattern 110111 orbit size 2 members ['1:110111', '8:111110']
+  second step: certificates 32 pairs (scenario, label of P) excluded 128 of 128 largest value -52736
+  No pair is left. Class II is excluded at t=1024.
+Class III labels of L=1: [0, 1, 2, 4, 8, 15] orbits 144 with zero slope 6
+  first step: certificates 143 scenarios excluded 2047 of 2048, largest value -52448
+  listed: slope mask 1 pattern 101111 orbit size 1 members ['1:101111']
+  second step: certificates 0 pairs (scenario, label of P) excluded 0 of 16 largest value None
+  not excluded: 1:101111:0 1:101111:1 1:101111:2 1:101111:3 1:101111:4 1:101111:5 1:101111:6 1:101111:7 1:101111:8 1:101111:9 1:101111:10 1:101111:11 1:101111:12 1:101111:13 1:101111:14 1:101111:15
+All certificates hold.
+All 584v checks of close584v.md for classes II and III at t=1024 passed.
+real	0m15.924s

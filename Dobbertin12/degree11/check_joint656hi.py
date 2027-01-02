@@ -324,6 +324,7 @@ def stage(V, VS, stored):
     slow = [0, 0]                 # cuts compared with an empty and a nonempty answer
     wide = 0                      # cuts on which the plane test was compared with its omission
     cnt = Counter()
+    firstfail = []                # least bound that the multipliers of a certified step do not reach
     for n in sorted(recs):
         d, A, get, top = H.prepare(n)
         MK = H.masks(n, d)
@@ -366,14 +367,24 @@ def stage(V, VS, stored):
                     # with those of the earlier tests
                     assert len(sigs) == len(A)
                     hr = [tuple(map(int, row)) for row in r]
-                    y = np.array([min([least_even(H, s, hr[j], e) for s in sigs[j] if s[-1] <= e] + [999])
-                                  for j in range(len(A))])
-                    y = np.maximum(y, H.floors(x, r, np.array([e]), H.slopes(d, g, top, MK))[:, 0])
+                    yj = np.array([min([least_even(H, s, hr[j], e) for s in sigs[j] if s[-1] <= e] + [999])
+                                   for j in range(len(A))])
+                    yo = H.floors(x, r, np.array([e]), H.slopes(d, g, top, MK))[:, 0]
+                    y = np.maximum(yj, yo)
                     if y.max() > b or y.sum() > b * inc:
                         cnt['direct'] += 1
                         continue
                     if pool.certified(b, y) or (building and pool.solve(b, y)):
                         cnt['certified'] += 1
+                        # Negative controls.  The rows must not certify the bound from either
+                        # family of floors alone, and they must fail from some larger bound on.
+                        # No valid row certifies 2048, since every point may carry its maximum.
+                        probe = H.Pool(A, pool.rows())
+                        assert probe.certified(b, y) and not probe.certified(b, yo) and not probe.certified(b, yj)
+                        fail = next(v for v in range(b, 2050) if not probe.certified(v, y))
+                        assert b < fail <= 2048 and (y <= A.sum(1) * probe.cap).all()
+                        firstfail.append(fail)
+                        cnt['controls'] += 1
                         continue
                 rest.append((b, e))
             if rest:
@@ -389,6 +400,8 @@ def stage(V, VS, stored):
     print("cuts compared without the plane test", wide)
     print("steps excluded by the joint floor", cnt['floor'], "by a period", cnt['period'],
           "by the incidence tests", cnt['direct'], "by a multiplier", cnt['certified'])
+    assert cnt['controls'] == cnt['certified']
+    print("multiplier steps with negative controls", cnt['controls'], "first bounds not certified", firstfail)
     return left, certs
 
 
@@ -401,6 +414,8 @@ if __name__ == '__main__':
     MAXOUT = 100000
     buf = (ct.c_int * (10 * MAXOUT))()
     V, VS = controls()
+    import check_high656hi as H0
+    H0.pool_controls()                       # the multiplier test on systems with known optimum
     building = '--generate' in sys.argv
     stored = {} if building else json.loads(CERTS.read_text())
     left, certs = stage(V, VS, stored)
@@ -413,5 +428,5 @@ if __name__ == '__main__':
     per = Counter(s.split()[0] for s in left)
     print("Records left after the joint comparison", {n: per[n] for n in ('t0', 't1', 't2', 't3')},
           "budget pairs", sum(len(s.split()) - 2 for s in left))
-    if not left:
-        print("The classes t0, t1, t2, and t3 are excluded")
+    assert not left, "a phase record survives"
+    print("The classes t0, t1, t2, and t3 are excluded")

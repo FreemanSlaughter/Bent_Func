@@ -7,6 +7,7 @@
 // with -DWITH300 also those of weight 300 in model300.hpp,
 // and with -DWITH304 also those of weight 304 in model304.hpp.
 // The last function checks the arithmetic of the transform bound in fixedrad_uniform.md.
+// With the argument "summary" the two lines for each coset are not printed.
 // Keep assertions enabled.
 #define AFF528_LIBRARY
 #include "check_aff528.cpp" // Scan, basis, wh, f, and the model of weight 264 as ::q, ::B
@@ -92,9 +93,9 @@ int residual(int n,int np){
 }
 // The model has degree four, and its fourth part is the divided square of the polar of q.
 void family(){
- static int a[1024],c[1024];
+ static int a[1024],c[1024],tb[1024],tq[1024];
  int wB=0,wq=0;
- for(int x=0;x<1024;x++){a[x]=B(x);c[x]=q(x);wB+=a[x];wq+=c[x];}
+ for(int x=0;x<1024;x++){a[x]=tb[x]=B(x);c[x]=tq[x]=q(x);wB+=a[x];wq+=c[x];}
  assert(wB==M.weight&&(wq==496||wq==528));
  for(int p=1;p<1024;p*=2)for(int i=0;i<1024;i++)if(i&p){a[i]^=a[i^p];c[i]^=c[i^p];}
  for(int i=0;i<1024;i++){
@@ -106,6 +107,14 @@ void family(){
    int pf=(c[b[0]|b[1]]&c[b[2]|b[3]])^(c[b[0]|b[2]]&c[b[1]|b[3]])^(c[b[0]|b[3]]&c[b[1]|b[2]]);
    assert(a[i]==pf);
   }
+ }
+ // Translation: B(x+u)+B(x)+q(x)Q(u,x) is quadratic or lower for every u,
+ // where Q is the polar of q. So the translates of the coset are the cosets B+q*linear.
+ for(int u=1;u<1024;u++){
+  static int t[1024];
+  for(int x=0;x<1024;x++)t[x]=tb[x^u]^tb[x]^(tq[x]&(tq[x^u]^tq[x]^tq[u]^tq[0]));
+  for(int p=1;p<1024;p*=2)for(int i=0;i<1024;i++)if(i&p)t[i]^=t[i^p];
+  for(int i=0;i<1024;i++)if(pc(i)>2)assert(!t[i]);
  }
  // The polar is nonsingular.
  int row[10]={};
@@ -124,6 +133,7 @@ struct Result{
  int zero=0,minh=INT_MAX,zeroMargin=INT_MAX;   // L=0
  int light=0;                                  // corrections with h=66
  int lightTotal=INT_MAX;                       // least wt(B+V+T*lambda) over those, lambda affine
+ int witness=0;                                // those with an explicit word of weight 232 in the coset
  int aff=0,trials=0,affMargin=INT_MAX;         // nonconstant L, D'=0
 };
 // np is the weight of the quadratic whose zero level carries the counted ones.
@@ -139,6 +149,7 @@ Result ten(int np){
   S.Y[i]=v*(1-2*B(x));
   T[i]=v;
  }
+ const Wide T0=T;      // indicator of T=1 in index order
  wh(T);assert(T[0]==np);
  int zeroCap=(ceiling(np)-80*np-1024)/224;
  int affCap=max(residual(496,np),residual(528,np))/224;
@@ -160,10 +171,29 @@ Result ten(int np){
   r.zero++;
   if(h==66){
    // The word B+V+T*lambda has h ones on T=0 and (np-|W(lambda)|)/2 or more on T=1.
-   int top=0;
-   for(int a:W)top=max(top,abs(a));
+   int top=0,arg=0;
+   for(int i=0;i<1024;i++)if(abs(W[i])>top){top=abs(W[i]);arg=i;}
    r.light++;
    r.lightTotal=min(r.lightTotal,h+(np-top)/2);
+   // Explicit check. The word f=B+V+T*(lambda+eps) at the largest transform value has
+   // weight h+(np-top)/2, and some translate of f differs from B by a quadratic or lower word.
+   static int f[1024],t[1024];
+   int eps=W[arg]<0,wf=0;
+   for(int i=0;i<1024;i++){
+    assert(d[i^arg]==(d[i]^d[arg]));             // the index map is linear
+    int x=d[i];
+    f[x]=B(x)^(g[i]<0)^(T0[i]&(__builtin_parity(i&arg)^eps));
+    wf+=f[x];
+   }
+   assert(wf==h+(np-top)/2);
+   bool found=false;
+   for(int u=0;u<1024&&!found;u++){
+    for(int x=0;x<1024;x++)t[x]=f[x^u]^B(x);
+    for(int p=1;p<1024;p*=2)for(int i=0;i<1024;i++)if(i&p)t[i]^=t[i^p];
+    found=true;
+    for(int i=0;i<1024;i++)if(pc(i)>2&&t[i]){found=false;break;}
+   }
+   r.witness+=found;
   }
   int cost=144*np+224*h;
   for(int a:W)cost-=4*max(0,abs(a)-16);
@@ -196,27 +226,42 @@ int worst=292;
 vector<string> late;
 int cost232=0,aff232=0;   // the minimum coset, quadratic of weight 496
 vector<string> minimal;   // classes found to lie in the minimum coset
+bool quiet=false;         // with the argument "summary" only the table by weight is printed
+// One row of the table in fixedrad_uniform.md: the classes of one weight,
+// with those in the minimum coset kept apart.
+struct Row{
+ int weight;bool minimum;
+ int classes=0,h528=INT_MAX,h496=INT_MAX,zero=INT_MAX,affClasses=0,aff=INT_MAX,need=0;
+};
+vector<Row> table;
 void run(int weight,int id){
  M={weight,id};
  family();
  int need=292;
  bool minimum=false;
+ Row one{weight,false};
  for(int np:{496,528}){
   Result r=ten(np);
-  cout<<"coset "<<weight<<"."<<id<<", quadratic of weight "<<np<<": corrections "<<r.zero;
-  if(r.zero)cout<<", least h "<<r.minh<<", L=0 margin "<<r.zeroMargin;
-  cout<<", within the affine limit "<<r.aff<<", hyperplanes "<<r.trials;
-  if(r.trials)cout<<", affine margin "<<r.affMargin;
-  cout<<endl;
+  if(!quiet){
+   cout<<"coset "<<weight<<"."<<id<<", quadratic of weight "<<np<<": corrections "<<r.zero;
+   if(r.zero)cout<<", least h "<<r.minh<<", L=0 margin "<<r.zeroMargin;
+   cout<<", within the affine limit "<<r.aff<<", hyperplanes "<<r.trials;
+   if(r.trials)cout<<", affine margin "<<r.affMargin;
+   cout<<endl;
+  }
   need=max(need,max(threshold(r.zeroMargin),threshold(r.affMargin)));
+  (np==496?one.h528:one.h496)=r.minh;          // the level T=0 has 1024-np points
+  one.zero=min(one.zero,r.zeroMargin);
+  one.aff=min(one.aff,r.affMargin);
+  one.affClasses|=r.aff>0;
   if(np==496){
    // A correction K with h=66 occurs only when K+T*lambda has weight 232 for some affine
-   // lambda. That word lies in a translate of the coset, so the coset itself contains a
-   // word of weight 232, which is the minimum model.
+   // lambda. A translate of that word lies in the coset itself, which is checked
+   // explicitly above. A word of weight 232 is the minimum model.
    minimum=r.light>0;
    assert(minimum||weight!=232);
    if(minimum){
-    assert(r.zero==2&&r.light==2&&r.aff==2&&r.trials==4092&&r.lightTotal==232);
+    assert(r.zero==2&&r.light==2&&r.aff==2&&r.trials==4092&&r.lightTotal==232&&r.witness==2);
     if(weight==232){cost232=r.zeroMargin+ceiling(496);aff232=r.affMargin;}
     else assert(r.zeroMargin+ceiling(496)==cost232&&r.affMargin==aff232);
     minimal.push_back(to_string(weight)+"."+to_string(id));
@@ -227,12 +272,35 @@ void run(int weight,int id){
    if(minimum)assert(r.aff==0&&r.minh==110);
   }
  }
- if(minimum&&weight!=232)cout<<"coset "<<weight<<"."<<id<<" contains a word of weight 232"<<endl;
- cout<<"coset "<<weight<<"."<<id<<" is excluded for every core weight from "<<need<<endl;
+ if(!quiet){
+  if(minimum&&weight!=232)cout<<"coset "<<weight<<"."<<id<<" contains a word of weight 232"<<endl;
+  cout<<"coset "<<weight<<"."<<id<<" is excluded for every core weight from "<<need<<endl;
+ }
  // A class of weight beta is excluded at its own weight when the threshold is at most beta.
  if(weight>=292)assert(need<=weight);
  if(need>292)late.push_back(to_string(weight)+"."+to_string(id)+" from "+to_string(need));
  worst=max(worst,need);
+ one.minimum=minimum;one.need=need;
+ Row* row=nullptr;
+ for(auto& t:table)if(t.weight==weight&&t.minimum==minimum)row=&t;
+ if(!row){table.push_back(Row{weight,minimum});row=&table.back();}
+ row->classes++;
+ row->h528=min(row->h528,one.h528);row->h496=min(row->h496,one.h496);
+ row->zero=min(row->zero,one.zero);row->aff=min(row->aff,one.aff);
+ row->affClasses+=one.affClasses;row->need=max(row->need,one.need);
+}
+string shown(int v){return v==INT_MAX?"none":to_string(v);}
+void summary(){
+ int total=0;
+ for(auto& t:table){
+  total+=t.classes;
+  cout<<"weight "<<t.weight<<(t.minimum&&t.weight!=232?", in the minimum coset":"")
+      <<": classes "<<t.classes<<", least h "<<shown(t.h528)<<" on 528 points and "
+      <<shown(t.h496)<<" on 496 points, least L=0 margin "<<shown(t.zero)
+      <<", classes within the affine limit "<<t.affClasses<<", least affine margin "
+      <<shown(t.aff)<<", largest threshold "<<t.need<<endl;
+ }
+ cout<<"cosets tested: "<<total<<endl;
 }
 // The arithmetic of fixedrad_uniform.md for core weights beta = 292, 296, ..., 340.
 void uniform(){
@@ -280,7 +348,8 @@ void transformBound(){
  }
  cout<<"transform bound: L=0 needs mu+beta<=635 for n=496 and mu+beta<=659 for n=528"<<endl;
 }
-int main(){
+int main(int argc,char** argv){
+ quiet=argc>1&&string(argv[1])=="summary";
  int p=0;
  for(int i=1;i<64;i++)if(wt(i)==2){
   for(int x=0;x<64;x++)f[x]|=((i&x)==i)<<p;
@@ -306,6 +375,7 @@ int main(){
 #ifdef WITH304
  for(int i=1;i<=NCL304;i++)run(304,i);
 #endif
+ summary();
  uniform();
  transformBound();
  cout<<"classes with a correction of level weight 66, all in the minimum coset:";
@@ -316,4 +386,4 @@ int main(){
  return 0;
 }
 }
-int main(){return Cosets::main();}
+int main(int argc,char** argv){return Cosets::main(argc,argv);}

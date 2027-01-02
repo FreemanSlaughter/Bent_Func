@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Checks for weight 584 with varying radical. See vary584v.md and balanced584v.md.
-# Needs Python 3 with NumPy 2 and g++. About two and a half minutes on one core.
+# Needs Python 3 with NumPy 2 and g++. About six minutes on one core, including the appended sections.
 set -euo pipefail
 cd "$(dirname "$0")"
 export OPENBLAS_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
@@ -42,3 +42,9 @@ echo "== Class I, biased T, last comparison: check_dual584v.py =="
 python3 check_dual584v.py
 
 echo "All 584v checks for class I at t=992 and t=1056 passed."
+
+# Appended section: classes II and III at t=1024. See close584v.md. About ten seconds.
+echo "== Classes II and III at t=1024, the digit H' on L=1 and the label of P: check_close584v.py =="
+python3 check_close584v.py
+
+echo "All 584v checks of close584v.md for classes II and III at t=1024 passed."

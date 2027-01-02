@@ -11,6 +11,7 @@ import numpy as np
 
 import check_high656hi as H
 import check_joint656hi as J
+import check_linsys656 as L
 from check_last624e import rows
 
 HERE = Path(__file__).resolve().parent
@@ -120,14 +121,16 @@ def run(n, t, pooldata):
             counts['steps'] += 1
             if y.max() > b or y.sum() > b*inc or pool.certified(b, y):
                 counts['incidence'] += 1
-            elif b < 16 and J.period(n, g, x, r, e):
-                counts['period'] += 1
+            elif b < 16 and L.excluded(n, g, x, r, e):
+                # The linear system of linsys656.md.  The period test J.period is not used, since its
+                # join routine once formed integer sums of the direction vectors, see high640.md.
+                counts['linear'] += 1
             else:
                 caps.append(e)
         if caps:
             counts[compare(g, x, r, d, top, masks, slopes, max(caps))] += 1
             counts['closed'] += len(caps)
-    assert counts['steps'] == counts['incidence'] + counts['period'] + counts['closed']
+    assert counts['steps'] == counts['incidence'] + counts['linear'] + counts['closed']
     assert pool.used.all()
     print(n, dict(sorted(counts.items())), 'rows', int(pool.used.sum()), '/', len(pooldata), flush=True)
     return counts

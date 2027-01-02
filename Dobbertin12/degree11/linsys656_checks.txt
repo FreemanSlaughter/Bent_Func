@@ -1,0 +1,16 @@
+controls: transform, R, solver, join with overlapping basis vectors, and both known answers agree
+budget steps 9269 left by the incidence tests 5638 with b below 16 4
+t3 36292490493952 step 0:688 tight cuts 42 with t0 [672] rank-six sections 252 forced pairs 27136 classes 120 periods 0 equations 1928 unknowns 562 rank 499 certificate: pairs 26 points 32 degree 6
+   the certificate is the span of [1, 2, 8, 128, 1028] which meets 6 classes in [2, 2, 6, 6, 8, 8] points, and R has 13 points on it
+   radical codes whose integer and binary sums differ 84 of 756 | with integer sums, as first written: classes 40 periods 31 with derivative of degree at least four 31
+t3 36292490493952 step 2:681 tight cuts 42 with t0 [672] rank-six sections 252 forced pairs 27136 classes 120 periods 0 equations 1928 unknowns 562 rank 499 certificate: pairs 26 points 32 degree 6
+   the certificate is the span of [1, 2, 8, 128, 1028] which meets 6 classes in [2, 2, 6, 6, 8, 8] points, and R has 13 points on it
+   radical codes whose integer and binary sums differ 84 of 756 | with integer sums, as first written: classes 40 periods 31 with derivative of degree at least four 31
+t3 36292490493952 step 5:674 tight cuts 42 with t0 [672] rank-six sections 252 forced pairs 27136 classes 120 periods 0 equations 1928 unknowns 562 rank 499 certificate: pairs 26 points 32 degree 6
+   the certificate is the span of [1, 2, 8, 128, 1028] which meets 6 classes in [2, 2, 6, 6, 8, 8] points, and R has 13 points on it
+   radical codes whose integer and binary sums differ 84 of 756 | with integer sums, as first written: classes 40 periods 31 with derivative of degree at least four 31
+t3 36292624711680 step 0:688 tight cuts 42 with t0 [672] rank-six sections 252 forced pairs 27136 classes 120 periods 0 equations 1928 unknowns 562 rank 499 certificate: pairs 26 points 32 degree 6
+   the certificate is the span of [1, 2, 8, 128, 1028] which meets 6 classes in [2, 2, 6, 6, 8, 8] points, and R has 13 points on it
+   radical codes whose integer and binary sums differ 84 of 756 | with integer sums, as first written: classes 40 periods 31 with derivative of degree at least four 31
+planted words constant on the classes give consistent systems for all 4 steps
+All four budget steps are excluded by the class system.

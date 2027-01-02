@@ -42,13 +42,13 @@ First take cuts with all eight ranks six. For e<768 use the floors of [the last 
 
       c≥16(m−k)+28(8−m−i)+max(32k+40i,μ).
 
-For e caps at least 768 the records here have b<16 and e<804. Thus a=0. All eight weights are at least 32 and below 44, so by [rigidity](last448.md) with a dummy bit every section ignores its radical. A coupled common direction contradicts the projected derivative directly. Otherwise join all pairs forced equal on each section of every such cut. For the four exceptional records, every point is then identified with its translate by mask 2.
+For e caps at least 768 the records here have b<16 and e<804. Thus a=0. All eight weights are at least 32 and below 44, so by [rigidity](last448.md) with a dummy bit every section ignores its radical. A coupled common direction contradicts the projected derivative directly. Otherwise join all pairs forced equal on each section of every such cut. For the four exceptional records the resulting classes have periods, that is, translations t with every point in the class of its translate by t. See the erratum below for the counts.
 
-To verify this last contradiction form R as the binary sum of products of unordered distinct monomials in q. The degree-five and higher coefficients of C equal those of R. Indeed the lift Y₁ has degree at most four modulo eight, and r is the product of the integer factors 1−2M. After removing 1−2ΣM, dividing the remaining multiple of four leaves exactly R modulo two in those degrees. Hence a period of C gives a derivative of R of degree at most three. The checker finds a term of degree at least four in each case.
+To verify this last contradiction form R as the binary sum of products of unordered distinct monomials in q. The degree-five and higher coefficients of C equal those of R. Indeed the lift Y₁ has degree at most four modulo eight, and r is the product of the integer factors 1−2M. After removing 1−2ΣM, dividing the remaining multiple of four leaves exactly R modulo two in those degrees. Hence a period of C gives a derivative of R of degree at most three. The checker finds a period whose derivative of R has a term of degree at least four in each case.
 
 ## Two further rank patterns
 
-For x6 and quadratic mask 334390182281216 there are 72 cuts with seven ranks six and one rank four. At a=0 the weights cost at least 7·32+16=240. When e≥720 the checker finds b<16 and e<756. Every rank-six word then has weight below 44 and the preceding identification test again forces period 2 using only those sections.
+For x6 and quadratic mask 334390182281216 there are 72 cuts with seven ranks six and one rank four. At a=0 the weights cost at least 7·32+16=240. When e≥720 the checker finds b<16 and e<756. Every rank-six word then has weight below 44, and the preceding identification test, using only those sections, again gives a period whose derivative of R has degree at least four.
 
 For e<720 require a≥16. At a=16 at most five rank-six weights can fall below 32 by the radical subset test. If the rank-four word is positive then c≥5·24+2·32+16=200. Otherwise K is the volume of the rank-four image, contained in at most two rank-six images by the checked ranks. This costs at least 2·24+5·32=208. Thus a≥24 for e<600. At a=24 at most two rank-six weights can be at most 24 by radical multiplicity, so c≥5·28+2·16+16=188. At a=28 or 30 all seven rank-six words cost at least 24 and the other one at least 16. Thus a≥32 for e<552.
 
@@ -68,4 +68,22 @@ The remaining special comparison is the [simultaneous count on three free bits](
 
 The 15 models give 474,057 phase records in this cover. The first spectral test retains 385,096. The incidence and pair comparisons reduce this to 561. The remaining checks use 524 strict integer inequalities in addition to the structural tests. These counts concern phase representatives, which need not be inequivalent.
 
-Run **bash verify_high640.sh** in this directory with NumPy 2 and GNU C++17. The optional flag **--generate** regenerates the nonnegative multipliers with SciPy and verifies every inequality in integers before writing them.
+## Erratum (January 2027)
+
+The routine join of the [checker](check_high640.py) identifies each point of a rank-six section with its translates along the radical of the polar. The polar is written in the direction basis of the cut, so a radical vector is the binary sum of the basis vectors selected by its code. The routine formed an integer sum instead. The two differ when the selected basis vectors overlap, which happens on some cuts of every model. So the earlier classes were joined along wrong translations, and the earlier statements that every point is identified with its translate by mask 2, for the four exceptional records and for x6, are false.
+
+With binary sums the checker finds the following. Here a period is a translation t with every point in the class of its translate by t, and good periods are those for which R+R(x+t) has a monomial of degree at least four.
+
+| Model | Quadratic mask | Cuts | Classes | Periods | Good periods | Least good period |
+|---|---:|---:|---:|---:|---:|---:|
+|4|18014400757661904|80|64|31|31|4|
+|4|18014400757729472|80|64|31|31|4|
+|8|563096116527112|48|32|63|63|4|
+|8|563115443879944|48|32|63|63|4|
+|x6|334390182281216|72|21|7|7|128|
+
+Mask 2 is not a period in any of the five cases. One good period suffices. Indeed C is constant on the classes, so a period t of the classes is a period of C. Since C+R has degree at most four, as shown above, R+R(x+t) would then have degree at most three. So the conclusion at 640 stands, and all fifteen calculations of this note hold with the corrected check. The checker now forms binary sums, asserts that every translation is a nonzero direction of its cut, and runs a known-answer test on a cut whose first two basis vectors 3 and 5 overlap. There a radical code selecting both must give the direction 6, whereas the integer sum gives 8. A separate run with the integer sum restored fails this test. It prints one line for each record above, including whether mask 2 is a period.
+
+## Verification
+
+Run **bash verify_high640.sh** in this directory with NumPy 2 and GNU C++17. It takes about two minutes on one core, and its output is the [transcript](high640_checks.txt). The optional flag **--generate** regenerates the nonnegative multipliers with SciPy and verifies every inequality in integers before writing them.

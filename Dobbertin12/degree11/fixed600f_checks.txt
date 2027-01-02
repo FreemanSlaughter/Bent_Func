@@ -1,5 +1,293 @@
-Placeholder, 2027-01-01 16:40 UTC. The combined transcript of verify_600f.sh is being recorded
-and will replace this file. So far the certified run at weight 300 (status 0, 135 classes,
-3834579 records, peak memory 805 MB) and the independent Python check have passed with the
-present programs. The regression at 296 and the negative control passed with the versions of
-the programs before the change that stopped storing sections heavier than 100.
+Ten-bit classes at weight 300
+Classes 14 and 18 share the invariant 437895168 and are separated by exhaustive search
+Split 0, candidates 132963
+Split 1, candidates 322892
+Split 2, candidates 200056
+Split 3, candidates 603076
+Parameter sets with a section through 66: 65112 107372 57108 133438
+Covered 363030 parameter sets by 79 section scans
+Section scans started in the four normal forms: 76 3 0 0
+Class 1, records 2769
+Class 2, records 28030
+Class 3, records 4158
+Class 4, records 9816
+Class 5, records 7427
+Class 6, records 27715
+Class 7, records 22567
+Class 8, records 9639
+Class 9, records 28298
+Class 10, records 17523
+Class 11, records 67751
+Class 12, records 53361
+Class 13, records 38156
+Class 14, records 29693
+Class 15, records 17361
+Class 16, records 26372
+Class 17, records 22339
+Class 18, records 38394
+Class 19, records 31865
+Class 20, records 41133
+Class 21, records 38718
+Class 22, records 19390
+Class 23, records 48299
+Class 24, records 59084
+Class 25, records 20793
+Class 26, records 85943
+Class 27, records 120162
+Class 28, records 69305
+Class 29, records 11569
+Class 30, records 29305
+Class 31, records 74685
+Class 32, records 9698
+Class 33, records 58237
+Class 34, records 13477
+Class 35, records 65956
+Class 36, records 36109
+Class 37, records 20744
+Class 38, records 38444
+Class 39, records 18349
+Class 40, records 32231
+Class 41, records 34826
+Class 42, records 4324
+Class 43, records 36365
+Class 44, records 27065
+Class 45, records 35821
+Class 46, records 57380
+Class 47, records 22427
+Class 48, records 40504
+Class 49, records 32494
+Class 50, records 54400
+Class 51, records 41086
+Class 52, records 33703
+Class 53, records 30439
+Class 54, records 45323
+Class 55, records 22023
+Class 56, records 23982
+Class 57, records 41856
+Class 58, records 55910
+Class 59, records 55983
+Class 60, records 65819
+Class 61, records 31994
+Class 62, records 32413
+Class 63, records 28660
+Class 64, records 5950
+Class 65, records 14068
+Class 66, records 58704
+Class 67, records 15638
+Class 68, records 6425
+Class 69, records 4394
+Class 70, records 38457
+Class 71, records 38710
+Class 72, records 18878
+Class 73, records 45564
+Class 74, records 36609
+Class 75, records 30795
+Class 76, records 18274
+Class 77, records 22513
+Class 78, records 26046
+Class 79, records 25913
+Class 80, records 35118
+Class 81, records 32262
+Class 82, records 83876
+Class 83, records 35839
+Class 84, records 49878
+Class 85, records 21059
+Class 86, records 18394
+Class 87, records 3981
+Class 88, records 15241
+Class 89, records 24404
+Class 90, records 22037
+Class 91, records 7764
+Class 92, records 26102
+Class 93, records 31402
+Class 94, records 18449
+Class 95, records 32162
+Class 96, records 28443
+Class 97, records 22540
+Class 98, records 46063
+Class 99, records 13998
+Class 100, records 42162
+Class 101, records 13479
+Class 102, records 18134
+Class 103, records 5934
+Class 104, records 42824
+Class 105, records 21128
+Class 106, records 42480
+Class 107, records 5543
+Class 108, records 21564
+Class 109, records 63888
+Class 110, records 19915
+Class 111, records 7570
+Class 112, records 14134
+Class 113, records 5484
+Class 114, records 8917
+Class 115, records 17047
+Class 116, records 12319
+Class 117, records 7050
+Class 118, records 7393
+Class 119, records 20515
+Class 120, records 15532
+Class 121, records 22853
+Class 122, records 21253
+Class 123, records 3596
+Class 124, records 12422
+Class 125, records 7178
+Class 126, records 4776
+Class 127, records 3898
+Class 128, records 4961
+Class 129, records 41637
+Class 130, records 7292
+Class 131, records 18076
+Class 132, records 11609
+Class 133, records 17925
+Class 134, records 12613
+Class 135, records 5866
+Independent check of the representatives
+class 1: weight 300, monomials 19, invariant 1176502272, D range [-168,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 2: weight 300, monomials 29, invariant 667828224, D range [-112,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 3: weight 300, monomials 30, invariant 730349568, D range [-128,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 4: weight 300, monomials 29, invariant 665518080, D range [-104,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 5: weight 300, monomials 26, invariant 537870336, D range [-80,72], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 6: weight 300, monomials 27, invariant 512507904, D range [-88,72], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 7: weight 300, monomials 26, invariant 500711424, D range [-88,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 8: weight 300, monomials 24, invariant 686997504, D range [-96,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144, 160]
+class 9: weight 300, monomials 22, invariant 475054080, D range [-80,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 10: weight 300, monomials 23, invariant 431210496, D range [-88,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 11: weight 300, monomials 21, invariant 469942272, D range [-80,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 12: weight 300, monomials 23, invariant 462471168, D range [-80,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 13: weight 300, monomials 22, invariant 478543872, D range [-80,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 14: weight 300, monomials 24, invariant 437895168, D range [-80,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 15: weight 300, monomials 23, invariant 663011328, D range [-104,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 16: weight 300, monomials 34, invariant 466747392, D range [-72,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 17: weight 300, monomials 35, invariant 459866112, D range [-72,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 18: weight 300, monomials 31, invariant 437895168, D range [-80,56], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 19: weight 300, monomials 22, invariant 381616128, D range [-72,48], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 20: weight 300, monomials 23, invariant 406437888, D range [-72,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 21: weight 300, monomials 24, invariant 387661824, D range [-80,48], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 22: weight 300, monomials 26, invariant 419119104, D range [-80,48], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 23: weight 300, monomials 27, invariant 413122560, D range [-72,48], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 24: weight 300, monomials 29, invariant 409731072, D range [-72,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 25: weight 300, monomials 31, invariant 375373824, D range [-72,48], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 26: weight 300, monomials 32, invariant 381960192, D range [-72,56], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 27: weight 300, monomials 33, invariant 407175168, D range [-72,56], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 28: weight 300, monomials 36, invariant 369524736, D range [-72,56], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 29: weight 300, monomials 29, invariant 366133248, D range [-64,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 30: weight 300, monomials 30, invariant 325287936, D range [-64,48], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 31: weight 300, monomials 31, invariant 337920000, D range [-72,48], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 32: weight 300, monomials 32, invariant 365789184, D range [-64,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 33: weight 300, monomials 32, invariant 363233280, D range [-72,48], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 34: weight 300, monomials 34, invariant 368984064, D range [-72,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 35: weight 300, monomials 36, invariant 325681152, D range [-64,48], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 36: weight 300, monomials 35, invariant 654065664, D range [-96,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 37: weight 300, monomials 35, invariant 625606656, D range [-96,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 38: weight 300, monomials 35, invariant 460505088, D range [-72,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 39: weight 300, monomials 38, invariant 401129472, D range [-64,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 40: weight 300, monomials 36, invariant 430080000, D range [-72,72], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 41: weight 300, monomials 36, invariant 508968960, D range [-72,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 42: weight 300, monomials 39, invariant 709263360, D range [-72,120], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144, 160]
+class 43: weight 300, monomials 28, invariant 367214592, D range [-64,72], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 44: weight 300, monomials 30, invariant 454901760, D range [-72,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 45: weight 300, monomials 28, invariant 449249280, D range [-72,88], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 46: weight 300, monomials 30, invariant 425017344, D range [-72,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 47: weight 300, monomials 31, invariant 662077440, D range [-88,104], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 48: weight 300, monomials 34, invariant 460111872, D range [-72,72], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 49: weight 300, monomials 36, invariant 360677376, D range [-72,56], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 50: weight 300, monomials 31, invariant 480411648, D range [-72,88], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 51: weight 300, monomials 32, invariant 483852288, D range [-72,88], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 52: weight 300, monomials 35, invariant 495697920, D range [-72,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 53: weight 300, monomials 34, invariant 688078848, D range [-80,112], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 54: weight 300, monomials 36, invariant 430178304, D range [-72,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 55: weight 300, monomials 38, invariant 397983744, D range [-72,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 56: weight 300, monomials 36, invariant 486555648, D range [-72,88], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 57: weight 300, monomials 35, invariant 498450432, D range [-72,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 58: weight 300, monomials 36, invariant 406044672, D range [-72,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 59: weight 300, monomials 38, invariant 312262656, D range [-64,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120]
+class 60: weight 300, monomials 37, invariant 379944960, D range [-72,72], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 61: weight 300, monomials 41, invariant 414400512, D range [-72,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 62: weight 300, monomials 38, invariant 487243776, D range [-80,56], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 63: weight 300, monomials 30, invariant 696238080, D range [-88,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 64: weight 300, monomials 36, invariant 515850240, D range [-72,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144, 160]
+class 65: weight 300, monomials 34, invariant 388546560, D range [-80,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 66: weight 300, monomials 38, invariant 348143616, D range [-72,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 67: weight 300, monomials 40, invariant 512655360, D range [-80,56], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 68: weight 300, monomials 36, invariant 821624832, D range [-88,88], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 69: weight 300, monomials 40, invariant 821968896, D range [-80,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 70: weight 300, monomials 28, invariant 332759040, D range [-64,72], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120]
+class 71: weight 300, monomials 35, invariant 335462400, D range [-64,56], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 72: weight 300, monomials 34, invariant 632586240, D range [-88,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 73: weight 300, monomials 32, invariant 351485952, D range [-64,72], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 74: weight 300, monomials 27, invariant 363577344, D range [-72,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 75: weight 300, monomials 32, invariant 642662400, D range [-88,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 76: weight 300, monomials 31, invariant 346521600, D range [-64,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 77: weight 300, monomials 31, invariant 388694016, D range [-72,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 78: weight 300, monomials 38, invariant 640892928, D range [-72,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 79: weight 300, monomials 47, invariant 506855424, D range [-72,56], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 80: weight 300, monomials 32, invariant 653721600, D range [-72,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 81: weight 300, monomials 38, invariant 436224000, D range [-72,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 82: weight 300, monomials 35, invariant 660406272, D range [-72,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 83: weight 300, monomials 33, invariant 322830336, D range [-64,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 84: weight 300, monomials 37, invariant 497909760, D range [-80,48], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 85: weight 300, monomials 30, invariant 338755584, D range [-64,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 86: weight 300, monomials 41, invariant 451067904, D range [-64,88], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 87: weight 300, monomials 40, invariant 707297280, D range [-72,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 88: weight 300, monomials 44, invariant 484737024, D range [-72,48], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 89: weight 300, monomials 42, invariant 656375808, D range [-72,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 90: weight 300, monomials 41, invariant 778616832, D range [-80,88], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 91: weight 300, monomials 53, invariant 502824960, D range [-72,88], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 92: weight 300, monomials 48, invariant 474071040, D range [-72,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 93: weight 300, monomials 49, invariant 883163136, D range [-80,104], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 94: weight 300, monomials 49, invariant 819609600, D range [-80,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 95: weight 300, monomials 50, invariant 557285376, D range [-64,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 96: weight 300, monomials 49, invariant 845561856, D range [-80,104], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 97: weight 300, monomials 47, invariant 482328576, D range [-80,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 98: weight 300, monomials 46, invariant 458637312, D range [-72,88], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 99: weight 300, monomials 47, invariant 651755520, D range [-88,104], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 100: weight 300, monomials 49, invariant 367067136, D range [-72,72], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 101: weight 300, monomials 47, invariant 552419328, D range [-72,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 102: weight 300, monomials 54, invariant 728285184, D range [-88,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 103: weight 300, monomials 48, invariant 974880768, D range [-88,104], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 104: weight 300, monomials 42, invariant 665763840, D range [-72,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 105: weight 300, monomials 39, invariant 358219776, D range [-64,72], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 106: weight 300, monomials 51, invariant 361119744, D range [-64,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 107: weight 300, monomials 53, invariant 699678720, D range [-88,104], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 108: weight 300, monomials 55, invariant 617693184, D range [-72,88], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 109: weight 300, monomials 59, invariant 682033152, D range [-72,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 110: weight 300, monomials 54, invariant 716390400, D range [-72,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 111: weight 300, monomials 64, invariant 786432000, D range [-80,112], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 112: weight 300, monomials 58, invariant 370163712, D range [-64,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 113: weight 300, monomials 50, invariant 614498304, D range [-72,88], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 114: weight 300, monomials 54, invariant 816709632, D range [-64,104], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 115: weight 300, monomials 43, invariant 426786816, D range [-72,72], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 116: weight 300, monomials 34, invariant 357875712, D range [-72,72], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 117: weight 300, monomials 40, invariant 433274880, D range [-72,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 118: weight 300, monomials 42, invariant 750256128, D range [-88,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 119: weight 300, monomials 37, invariant 335020032, D range [-72,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 120: weight 300, monomials 42, invariant 514965504, D range [-72,88], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 121: weight 300, monomials 38, invariant 313737216, D range [-64,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 122: weight 300, monomials 48, invariant 329515008, D range [-64,72], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 123: weight 300, monomials 36, invariant 1086504960, D range [-88,104], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 124: weight 300, monomials 37, invariant 389136384, D range [-64,72], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 125: weight 300, monomials 48, invariant 548831232, D range [-80,88], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 126: weight 300, monomials 47, invariant 686014464, D range [-72,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 127: weight 300, monomials 46, invariant 845316096, D range [-80,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 128: weight 300, monomials 45, invariant 553304064, D range [-72,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144, 160]
+class 129: weight 300, monomials 26, invariant 304054272, D range [-64,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 130: weight 300, monomials 34, invariant 335118336, D range [-72,56], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 131: weight 300, monomials 48, invariant 323223552, D range [-64,72], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 132: weight 300, monomials 44, invariant 665862144, D range [-72,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 133: weight 300, monomials 44, invariant 266403840, D range [-56,56], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120]
+class 134: weight 300, monomials 49, invariant 310149120, D range [-64,80], lightest nonsingular eight-flat 54, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 135: weight 300, monomials 57, invariant 297959424, D range [-64,64], lightest nonsingular eight-flat 54, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+classes [14, 18] share the invariant and differ in the sorted signed values
+135 representatives verified, signed value lists pairwise distinct
+Regression: cutoff 66 and four normal forms at total 296, without a model file
+Split 0, candidates 132963
+Split 1, candidates 322892
+Split 2, candidates 200056
+Split 3, candidates 603076
+Parameter sets with a section through 66: 65112 107372 57108 133438
+Covered 363030 parameter sets by 79 section scans
+Section scans started in the four normal forms: 76 3 0 0
+The 61 classes found without the list are the listed ones
+Negative control: the list at 300 without class 1
+Unknown invariant 1176502272

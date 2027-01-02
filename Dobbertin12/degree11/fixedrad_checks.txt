@@ -906,6 +906,20 @@ coset 300.134 is excluded for every core weight from 292
 coset 300.135, quadratic of weight 496: corrections 0, within the affine limit 0, hyperplanes 0
 coset 300.135, quadratic of weight 528: corrections 0, within the affine limit 0, hyperplanes 0
 coset 300.135 is excluded for every core weight from 292
+weight 232: classes 1, least h 66 on 528 points and 110 on 496 points, least L=0 margin 3264, classes within the affine limit 1, least affine margin -768, largest threshold 296
+weight 260: classes 1, least h 86 on 528 points and 90 on 496 points, least L=0 margin 6208, classes within the affine limit 1, least affine margin 1728, largest threshold 292
+weight 264: classes 1, least h 90 on 528 points and 86 on 496 points, least L=0 margin 6944, classes within the affine limit 1, least affine margin 2496, largest threshold 292
+weight 268: classes 1, least h 90 on 528 points and 86 on 496 points, least L=0 margin 6944, classes within the affine limit 1, least affine margin 2496, largest threshold 292
+weight 272: classes 3, least h 86 on 528 points and 82 on 496 points, least L=0 margin 6208, classes within the affine limit 3, least affine margin 1728, largest threshold 292
+weight 276: classes 2, least h 94 on 528 points and 82 on 496 points, least L=0 margin 6272, classes within the affine limit 2, least affine margin 4320, largest threshold 292
+weight 280: classes 3, least h 90 on 528 points and 86 on 496 points, least L=0 margin 6944, classes within the affine limit 2, least affine margin 2496, largest threshold 292
+weight 284: classes 5, least h 98 on 528 points and 102 on 496 points, least L=0 margin 8144, classes within the affine limit 1, least affine margin 4352, largest threshold 292
+weight 288: classes 16, least h 86 on 528 points and 90 on 496 points, least L=0 margin 6208, classes within the affine limit 2, least affine margin 1728, largest threshold 292
+weight 292: classes 26, least h 102 on 528 points and 90 on 496 points, least L=0 margin 6560, classes within the affine limit 0, least affine margin none, largest threshold 292
+weight 296: classes 61, least h 98 on 528 points and 94 on 496 points, least L=0 margin 6560, classes within the affine limit 2, least affine margin 4352, largest threshold 292
+weight 300, in the minimum coset: classes 1, least h 66 on 528 points and 110 on 496 points, least L=0 margin 3264, classes within the affine limit 1, least affine margin -768, largest threshold 296
+weight 300: classes 134, least h 86 on 528 points and 90 on 496 points, least L=0 margin 6208, classes within the affine limit 4, least affine margin 1728, largest threshold 292
+cosets tested: 255
 D' nonzero at core weight 292: least excess 5760
 D' nonzero at core weight 296: least excess 6272
 control: minimum coset, L=0, least cost 68544 against 78720 at w=464 and 65280 at w=584
