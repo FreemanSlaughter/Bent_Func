@@ -19,7 +19,7 @@ The guide states which of these pieces have been rerun and which have had a seco
 
 [Two-page summary](Progress640.pdf) · [LaTeX](Progress640.tex) · [Proof guide and recorded checks](degree11/progress640.md) · [Run the calculations](degree11/verify_progress640.sh)
 
-* All **65 cubic classes** at weight 640 fail the Walsh conditions. The [boundary case](degree11/boundary640.md) accounts for eleven of them. The next possible weight of the degree-nine residue is 648.
+* All **65 cubic classes** at weight 640 fail the Walsh conditions. The [boundary case](degree11/boundary640.md) accounts for eleven of them. The next possible weight of the degree-nine residue is 648. A bug was later found in the period test used in the [pair comparison](degree11/high640.md). A first recomputation suggests the conclusion stands, and the [current guide](degree11/progress648.md) states the status until an erratum is in place.
 * All **17 quartic classes** at weight 576 fail, including [16 fixed-radical classes](degree11/form288.md) and [one varying-radical class](degree11/vary576.md). The next possible weight of the degree-eleven correction is 580, or 584 if the radical is fixed.
 
 The sections below record earlier stages. Their numerical bounds reflect the stage at which they were written. The [previous guide](degree11/progress624.md) describes the correction to the balanced calculation at 532.
