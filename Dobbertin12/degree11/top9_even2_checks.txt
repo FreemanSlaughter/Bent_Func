@@ -1,0 +1,14 @@
+Part A: triple-contraction identity checked on 40 random dense forms
+Part A: rank Xi = 4 in 880 random cubics, A vanishes on V in all; control: a random four-space does not in 814
+Part B: 448 six-point quadric supports, GL(4,2)-orbits of sizes 168 and 280, exchanged by translation
+Part C: type I (0, 1, 2, 4, 8, 15) A0: (2112, 224, 1888) A1: (23340, [0, 1, 4, 5, 6, 8, 10, 16])
+Part C: type II (1, 2, 3, 4, 8, 12) A0: (2112, 224, 1888) A1: (23340, [0, 1, 4, 5, 6, 8, 10, 16])
+Part C: c=0 kinds [((16, -256, ()), 12), ((112, 1792, (128,)), 120), ((240, 3840, ()), 12)]
+Part C control: for the non-quadric six-set (0, 1, 2, 3, 4, 8) the congruence fails on 1536 of 8320 patterns
+Part D: c 100 z1 0 zero slack, local residue 0 global 4 -> excluded
+Part D: c 96 z1 0 slack 48 : congruence passes, see Part E
+Part D: c 96 z1 1 slack 32 : excluded when every fibre is in the span
+Part D: c 96 z1 2 slack 16 : excluded when every fibre is in the span
+Part D: c 96 z1 3 zero slack, local residue 6 global 0 -> excluded
+Part E: anisotropic subspaces have dimension <= 2; N4 >= 90; at N4=96 each of the six characters carries 8 mod 16 affine fibres ( 30 states), 48 > 32
+All checks passed

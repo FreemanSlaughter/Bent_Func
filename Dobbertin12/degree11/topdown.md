@@ -12,8 +12,10 @@ In the [cubic reduction](../spectral/cubic.md) T is a cubic on eleven bits and w
 
 | w | k=0 | k=1, p=512 | k=2, p=768 |
 |---:|---|---|---|
-| 912 | p=1024 excluded. p=0 reduces to 18 pairs (D,c), open | D=404: 21 of 24 lists excluded, three s-periodic lists open. D=408: b=10 and part of b=8 excluded, the rest open | D=408, c=96 or 100, open. The ordinary bound is nearly tight here |
+| 912 | p=1024 excluded. p=0 reduces to 18 pairs (D,c), open | D=404: 21 of 24 lists excluded, three s-periodic lists open. D=408: b=10 and part of b=8 excluded, the rest open | D=408: c=100 excluded, and c=96 when g vanishes off the quadric. The rest of c=96 open |
 | 904 | impossible by divisibility | D=400 excluded. D=404: b=8 and b=10 excluded, b=4 open. D=408 open | D=404 and 408, open |
+
+*The rank-four type at 912.* [top9_even2.md](top9_even2.md) proves that when Ξ has rank four, A vanishes on V×V×V for V=im Ξ, so q is quadratic on every coset of V. With a global congruence, Σ G≡c modulo eight, this excludes c=100 for the type k=2, p=768, D=408 at 912, where the ordinary slack is zero. It also excludes c=96 when g=x−2v vanishes off the odd quadric. What remains of this type is c=96 with g nonzero somewhere off the quadric. [verify_top9_even2.sh](verify_top9_even2.sh) passes in nine seconds. Not yet refereed.
 
 The exclusions in the table use a test modulo eight on the residue H=hat T/8, checked exactly. Two uniform inequalities for rank two with p=512 are proved as well: 84D+67c≤41216 when the second difference κ on V is 0, and 497D+390c≤243712 when κ=1. Notes: top9_even*.
 
@@ -58,5 +60,6 @@ The program uses only coding-theoretic floors, and the four floors are sharp. Fa
 |---|---|---|---|
 |[top9_even920.md](top9_even920.md)|last type at 920 excluded, w≤912|[verify_top9_even.sh](verify_top9_even.sh), passes|confirmed, see [reviews](reviews.md)|
 |[top9_even912.md](top9_even912.md)|even types at 912 and 904, with partial exclusions|[verify_top9_even.sh](verify_top9_even.sh), passes in 14 s|not yet|
+|[top9_even2.md](top9_even2.md)|rank four forces A=0 on V. At 912, k=2, D=408: c=100 excluded, c=96 partly|[verify_top9_even2.sh](verify_top9_even2.sh), passes in 9 s|not yet|
 |[top11_rows.md](top11_rows.md)|cell (5,0): w≤896 at t=992 and w≤944 at t=1056, and M=q there at t=992|[verify_top11.sh](verify_top11.sh), passes|confirmed, see [reviews](reviews.md)|
 |[top11_gap.md](top11_gap.md)|cell (5,0): w≤848 at t=992 and w≤896 at t=1056|[verify_top11_gap.sh](verify_top11_gap.sh), passes in 21 s|not yet|
