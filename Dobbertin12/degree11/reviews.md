@@ -74,6 +74,31 @@ Problems, none of which affects the claims.
 
 *Repairs after the review.* Points 1, 2, 4, 5, and 6 are repaired. The checker asserts the two entries and the bounds 896 and 944, and it checks the claim M=q at t=992 directly, together with the statement at t=1056, with three new negative controls that are rejected. The note cites the right sources, states the dependencies accurately, and the control for (5,1) says that it tests the guard. Point 3 is open: the shipped lemma test does not yet include the symmetric family over GF(1024).
 
+## The level gap in the cell (5,0)
+
+Theorem 1 of [top11_gap.md](top11_gap.md) carries the level-gap method of [fixedrad_end.md](fixedrad_end.md) over to the varying radical in the cell (5,0) and certifies w≤848 at t=992 and w≤896 at t=1056. The section on the cell (4,1) has its own referee.
+
+**Verdict: confirmed.** No mathematical error and no gap.
+
+* Every leaf was recomputed with independent exact code. The largest leaves are 9332/11 at t=992 and 6280/7 at t=1056, both in case I. All 36 weight combinations are covered at each t. The top branch is M=q at both t, and the new rows do not depend on it.
+* The level object was rederived: (T′,K)=(q,F(·,0)), of weight t/2 with nonsingular polar and quartic part Γ₂(Q). The level bound of fixedrad_end.md concerns this pair alone and does not depend on balance, w, or the coset of B. The records live on the level q=0, with limit 86 on the 528-point level (t=992) and 82 on the 496-point level (t=1056), and the active transform is that of the level q=1. Since RM(3,10) has rank 165 of 176 on either level, A on q=1 is fixed by the level data up to an affine word, so L1 is an invariant of the record.
+* The active transform row was derived and tested on 96 actual functions in the cell. Every level weight is 2 modulo 4, as genzero.md shows, so no value falls between the record leaves and the non-record leaves.
+* The constants 11296, 13376, and 13880 were recomputed from two independent sets of 92,621 records, with every record checked for its weight, peak, Parseval, degree, quartic part, and polar rank. The bounds would survive any L1 up to 14696 at t=992 and 16296 at t=1056.
+* Of 38 mutations, every change of the certificate file was rejected, apart from doubling all multipliers and the scale, which is still a valid certificate.
+
+Problems, none of which affects the result.
+
+1. check_top11_gap.py accepts a certificate file missing one of its two entries.
+2. The record limits and the values of L1 are typed in the checker and the generator, and nothing in code ties them to the enumeration. A consistent change of code and file passes.
+3. A line of the note writes the record row on the level q=1 where q=0 is meant, and the note does not say that the record leaves use only the active transform row.
+4. The note still calls top11_rows.md unrefereed.
+5. Two asides in the note, an allowance in w and the bounds 800, 832, and 856 derived from it, are not proved. Nothing uses them.
+6. Some mutations of the checker's state model go undetected, and one negative control reverses a row that is valid in either sign.
+7. The table [top11_table.md](top11_table.md) gave stale column maxima. This is repaired.
+8. The stated running time is about 25 s. A rerun took 16.6 s.
+
+The author is repairing points 1 to 6 and 8.
+
 ## A remark on the type at 920 in the joint spectral bounds
 
 In the section "A second projection and the remaining type at 920" of [upper712.md](upper712.md), the text says that at 920 "the nonconstant second difference on V and the lower bound of four on all nonzero contraction ranks still apply". Both statements were proved in the section on 928 under the hypothesis that the double contraction of A along the image V of Ξ is nonzero. The lemma of [top9_even920.md](top9_even920.md), not yet refereed, shows that for rank two this double contraction is always zero. So these statements should not be reused as general facts. The type at 920 is closed by that note in any case, and the subsections of the 928 section that treat a nonzero double contraction at rank two concern a case that cannot occur. They are not wrong. This remark comes from the author of top9_even920.md and has not been checked by a referee.

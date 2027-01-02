@@ -11,4 +11,5 @@ Part D: c 96 z1 1 slack 32 : excluded when every fibre is in the span
 Part D: c 96 z1 2 slack 16 : excluded when every fibre is in the span
 Part D: c 96 z1 3 zero slack, local residue 6 global 0 -> excluded
 Part E: anisotropic subspaces have dimension <= 2; N4 >= 90; at N4=96 each of the six characters carries 8 mod 16 affine fibres ( 30 states), 48 > 32
+Part F: k=0, p=0, c=80 excluded for z1<=15; left (D,z1): [(400, 16), (400, 17), (400, 18), (400, 19), (400, 20), (404, 16)]
 All checks passed

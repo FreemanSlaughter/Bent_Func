@@ -1,6 +1,6 @@
-# The rank-four type at 912
+# Even types at 912, continued
 
-Work in progress. Not refereed. Proved here, with exact checks: a lemma on rank four, the exclusion of c=100 for the type k=2, p=768, D=408 at w=912, and the exclusion of c=96 whenever g=x−2v vanishes off the odd quadric. Still open: c=96 with g nonzero somewhere off the quadric (last section).
+Work in progress. Not refereed. Proved here, with exact checks: a lemma on rank four, the exclusion of c=100 for the type k=2, p=768, D=408 at w=912, the exclusion of c=96 whenever g=x−2v vanishes off the odd quadric, and for k=0 the exclusion of c=80 with z₁≤15. Still open: c=96 with g nonzero somewhere off the quadric, and c=80 with z₁≥16.
 
 Notation is that of [upper712.md](upper712.md) and [top9_even912.md](top9_even912.md). The type in question has rank Ξ=4, p=768, D=408 and c in {96, 100}, with e=3c+4z₁ and wt v=m=1024+D/2=1228.
 
@@ -83,6 +83,26 @@ Only **c=96 with z₁≤2 and g≠0 at some a∉Ω** is left. There every such p
 * For each character β, the residue of Y_F(β) modulo 8 does not depend on F, since g has constant parity on each coset of R. As Y_F ≡ −R_F+4c' modulo 8 and r is quadratic on each fibre, this residue is a constant ε for all β, bent fibres have c' ≡ 1+ε/4 and the others c' ≡ ε/4 modulo 2. If ε=4, every coset of R outside Ω contains an odd number of entries g ≡ 2 modulo 4, which costs at least 40.
 * The number of bent fibres is the weight of a quadratic function on the 128 cosets, so it lies in {0, 32, 48, 56, 64, 72, 80, 96, 128}.
 
+## The pairs with c=80 for k=0
+
+Take k=0 and p=0 at 912, where [top9_even912.md](top9_even912.md) leaves 18 pairs (D,c). We exclude c=80 whenever z₁≤15. This removes the pairs (412,80) and (408,80) and leaves (404,80) only with z₁=16 and (400,80) only with 16≤z₁≤20.
+
+The argument is the one that [finishes 928](upper712.md#the-two-defects), with Ẑ in place of a single occurrence. Write Z₁ for the set of occurrences of Y₁=r, so z₁=|Z₁|, and F for the transform of the indicator of C. Three facts from [upper712.md](upper712.md) are used, none of which depends on w.
+
+* An empty nine-flat with fewer than eight occurrences costs at least 128 in the slack 960−2D−e/2. Here the slack is at most 40−2z₁, since D≥400 and c=80. So every empty nine-flat contains at least eight occurrences.
+* A hyperplane with at most 38 points of C contains an empty nine-flat, by the extension to 38 points.
+* Hyperplane weights of C are even.
+
+Hence a side of a hyperplane with at most seven occurrences carries at least 40 points of C. Let a≠0 and write Ẑ(a)=z⁰−z¹ for the numbers of occurrences on the two sides. If Ẑ(a)>0 and z₁≤15, then z¹≤7, so the side a·x=1 carries at least 40 points and F(a)≤0. Symmetrically F(a)≥0 when Ẑ(a)<0, and F(a)=0 when Ẑ(a)=0. So F(a)Ẑ(a)≤0 for all a≠0, with F(a)=0 where Ẑ(a)=0. Since C and Z₁ are disjoint, inversion gives
+
+    Σ_{a≠0} F(a)Ẑ(a) = −F(0)Ẑ(0) = −80z₁.
+
+Therefore Σ_{a≠0}|F(a)| ≤ 80z₁, and since |F(a)|≤80,
+
+    2048·80 − 80² = Σ_{a≠0} F(a)² ≤ 80·80z₁,
+
+which fails for z₁≤24. For larger z₁ the argument breaks at hyperplanes with at least eight occurrences on each side.
+
 ## Verification
 
 Run `python3 -B check_top9_even2.py` with assertions enabled, or `bash verify_top9_even2.sh` to compare with the [transcript](top9_even2_checks.txt). It takes about eight seconds and imports nothing from the repository.
@@ -90,4 +110,5 @@ Run `python3 -B check_top9_even2.py` with assertions enabled, or `bash verify_to
 * Part A tests the two contraction identities on random dense forms and the lemma on 880 random cubics of rank four. As a control, a random four-space carries a nonzero restriction of A in 814 of them.
 * Part B lists the 448 six-point supports and their two orbits.
 * Part C enumerates the fibre patterns for both representatives and checks every statement of the section on fibres, directly on each pattern.
-* Parts D and E do the arithmetic of the last three sections. The anisotropy bound is checked over all pairs and triples of nondegenerate forms. As a control, if the coset slack could be 4 modulo 8, fewer than eight affine fibres per character would be possible.
+* Parts D and E do the arithmetic of the sections on the rank-four type. The anisotropy bound is checked over all pairs and triples of nondegenerate forms. As a control, if the coset slack could be 4 modulo 8, fewer than eight affine fibres per character would be possible.
+* Part F checks the arithmetic for c=80 over all D and z₁ and lists what is left. As a control, the final comparison does not exclude z₁=25.

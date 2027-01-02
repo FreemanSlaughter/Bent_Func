@@ -1,0 +1,40 @@
+10 0 10 14 48 50 52 56 194 196 200 208 224
+12 1 0
+14 1 3 3 7 11
+14 1 15 3 11 12 20 36 68 84 96 112 132 144 164 176 208 224
+line 1 h 10 e 0 level 0 sections of weight <=20: 10@1
+line 1 h 10 e 0 level 1 sections of weight <=20: 20@126
+line 2 h 12 e 1 level 0 sections of weight <=20: 18@3
+line 2 h 12 e 1 level 1 sections of weight <=20: 12@1
+line 3 h 14 e 1 level 0 sections of weight <=20: 16@1 18@2
+line 3 h 14 e 1 level 1 sections of weight <=20: 14@1
+line 4 h 14 e 1 level 0 sections of weight <=20:
+line 4 h 14 e 1 level 1 sections of weight <=20: 14@1
+line 1 h 10 e 0 level 0 sections of weight <=20: 10@1
+line 1 h 10 e 0 level 1 sections of weight <=20: 20@126
+section facts S1 and S2 as used in check_top11_gap41.py
+section of weight 10 on the level of 136 points: active transform absolute sum 1440, aligned value 6*1440 = 8640
+  t=992 wt M=480: kappa of the good fibres (0, 0, 0), of E 0; floors {(0, 0): 30, (1, 1): 36, (1, 0): 10, (0, 1): 12}; least f on cell (0,0) by configuration [(30, True), (42, False), (48, False), (54, False)]
+  t=992 wt M=512: kappa of the good fibres (0, 0, 1), of E 1; floors {(0, 0): 32, (1, 1): 34, (1, 0): 12, (0, 1): 10}; least f on cell (0,0) by configuration [(40, False), (44, False), (52, False)]
+  t=992 wt M=544: no fibre pattern
+  t=1056 wt M=480: no fibre pattern
+  t=1056 wt M=512: kappa of the good fibres (0, 1, 1), of E 0; floors {(0, 0): 34, (1, 1): 32, (1, 0): 10, (0, 1): 12}; least f on cell (0,0) by configuration [(40, False), (50, False)]
+  t=1056 wt M=544: kappa of the good fibres (1, 1, 1), of E 1; floors {(0, 0): 36, (1, 1): 30, (1, 0): 12, (0, 1): 10}; least f on cell (0,0) by configuration [(36, False)]
+cell (4,1), fibre split of top11_gap.md
+   t   leaves   largest leaf bound   bound on w   r10lp.md
+  992        8             846.2143          844        872
+ 1056        7             891.6786          888        912
+negative controls (each must be rejected):
+  control passed (rejected): aligned leaf without the active row: ('pointwise check failed', (0, 1, -18, 18, 1, 0, 1, 1))
+  control passed (rejected): active row with the value 12 L1 that ignores the alignment: ('configuration not covered', 992, 480, 30, True, [('G', 42), ('act', 8640)])
+  control passed (rejected): leaf G>=44 where only 42 follows from S1 and S2: ('configuration not covered', 992, 480, 42, False, [('G', 44), ('act', 8640)])
+  control passed (rejected): floor 12 per fibre on levels of 136 points: ('fibre floor differs from the derived one', ('fib', 1, 0, 0, 0, 0, 0, 36), 30)
+  control passed (rejected): split of the node m0=512 used for m0=480: ('configuration not covered', 992, 480, 30, True, [('G', 40)])
+  control passed (rejected): claimed bound lowered by four: ('the leaves do not prove the stated bound', 844, 840)
+  control passed (rejected): weight leaves with wt(q+M)=512 removed: ('uncovered', {'m0': 480, 'k0': 512, 'm1': 480, 'k1': 256})
+  control passed (rejected): certificate used in the cell (5,0): the split is proved only for the cell (4,1) with e=0
+all certificates verified in exact arithmetic, time 3 s
+
+real	4m30.130s
+user	4m29.505s
+sys	0m0.336s

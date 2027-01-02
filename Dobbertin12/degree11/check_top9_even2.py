@@ -390,4 +390,33 @@ assert 6 * 8 > 32          # six characters, each with at least 8 of the 32 affi
 assert any(a1 + a2 + a3p < 8 for a1, a2, a3p, a3pp, s in per_character(48, step=4))
 print('Part E: anisotropic subspaces have dimension <= 2; N4 >= 90; at N4=96 each of the',
       'six characters carries 8 mod 16 affine fibres (', len(pool), 'states), 48 > 32')
+
+# ---------------------------------------------------------------------------
+# Part F. k=0, p=0 at 912 with c=80. The slack for p=0 is 960-2D-e/2 with
+# e=3c+4z1. An empty nine-flat with fewer than eight occurrences of Y1=r costs
+# at least 128 (upper712, cost of an empty nine-flat). If every hyperplane side
+# with at most seven occurrences carries at least 40 points of C, then for
+# z1<=15 one has F(a)Zhat(a)<=0 for a!=0, with F(a)!=0 only where Zhat(a)!=0,
+# and sum_{a!=0} F(a)Zhat(a) = -80 z1. Hence sum_{a!=0}|F(a)| <= 80 z1 and
+# sum_{a!=0} F(a)^2 <= 80*80*z1, against Parseval 2048*80-80^2.
+# ---------------------------------------------------------------------------
+c80_left = []
+for D in range(400, 424, 4):
+    for z1 in range(0, 60):
+        e = 3 * 80 + 4 * z1
+        if 960 - 2 * D - Fr(e, 2) < 0:
+            continue                       # negative slack: impossible anyway
+        if e > 1920 - 4 * D:
+            continue
+        assert 960 - 2 * D - Fr(e, 2) < 128   # every empty nine-flat has >= 8 occurrences
+        if z1 < 8:
+            continue                           # excluded in top9_even912 already
+        if z1 <= 15:
+            assert 80 * 80 * z1 < 2048 * 80 - 80 ** 2
+            continue
+        c80_left.append((D, z1))
+assert c80_left == [(400, z) for z in range(16, 21)] + [(404, 16)], c80_left
+# control: the Parseval comparison alone would not exclude z1=25
+assert not 80 * 80 * 25 < 2048 * 80 - 80 ** 2
+print('Part F: k=0, p=0, c=80 excluded for z1<=15; left (D,z1):', c80_left)
 print('All checks passed')

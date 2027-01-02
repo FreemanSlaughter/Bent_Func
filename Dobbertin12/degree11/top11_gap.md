@@ -53,7 +53,7 @@ Each L1 is constant on its records. For class 232 the record is B₀=1+σ₃+σ�
 
 For comparison, 144n−4L1 is 26240 and 17920 at t=992 and 20512 at t=1056. Adding 224h for the level gives 41024, 37184, and 38880. Against b this already gives w≤800, 832, and 856 for the records, before any linear program.
 
-## Proof of the theorem
+## Proof of Theorem 1
 
 The certificates follow [top11_rows.md](top11_rows.md). Its weight leaves fix some of the four quadratic weights wt M, wt(q+M), wt L, wt(q+L). A leaf is plain, with the rows of [r10lp.md](r10lp.md) only, or it is split by h=wt(A on q=0).
 
@@ -91,14 +91,14 @@ On R the form M has zero polar, so M=m₈(y)+κ(a,b) with κ affine. Replacing m
 | 1056 | 512 | 0, 1, 1 | 0 | 40, 50 |
 | 1056 | 544 | 1, 1, 1 | 1 | 36 |
 
-The other pairs (992,544) and (1056,480) admit no pattern, and the program confirms them infeasible.
+The other pairs (992,544) and (1056,480) admit no pattern. The certificate does not need this: their nodes are plain leaves, with bounds 839.11 and 891.68.
 
-**Sections.** Q restricts to P₈=P|V on V and to a∧b on R, and V is orthogonal to R. So Γ(Q)=Γ(P₈)+q₈·ab+(lower terms), where q₈ is any quadratic with polar P₈. Hence every word of type f, u, f+qm, or u+qm, plus any affine word in q, m, and 1, restricts on each fibre to an eight-bit word with quartic part Γ(P₈). Its restrictions to two fibres differ by a quadratic word, since no monomial has three y bits and one label bit. The cells of (q,M) are unions of fibre levels: the cell (0,0) is the union of the levels M=0 of the good fibres, (1,1) of their levels M=1, and (1,0) and (0,1) are the two levels of E.
+**Sections.** Q restricts to P₈=P|V on V and to a∧b on R, and V is orthogonal to R. So Γ(Q)=Γ(P₈)+q₈·ab up to terms of degree at most three, where q₈ is any quadratic with polar P₈. Hence every word of type f, u, f+qm, or u+qm, plus any affine word in q, m, and 1, restricts on each fibre to an eight-bit word with quartic part Γ(P₈). Its restrictions to two fibres differ by a quadratic word, since no monomial has three y bits and one label bit. The cells of (q,M) are unions of fibre levels: the cell (0,0) is the union of the levels M=0 of the good fibres, (1,1) of their levels M=1, and (1,0) and (0,1) are the two levels of E.
 
 We use two facts about eight-bit sections, that is, restrictions to one level {q₈=c} of a word with quartic part Γ(P₈).
 
 * **S1.** On a level of 136 points the least section weights are 10 and then 16. On a level of 120 points the least is 12. This is the support and lift step of fixedrad_end.md: its four consistent solutions of weight at most 14 have weights 10 on a level of 136 points and 12, 14, 14 on a level of 120 points. Weights are even by degree.
-* **S2.** In the coset, modulo quadratics, of the section of weight 10, the only section of weight at most 20 on a level of 136 points is that section itself. Every section of that coset on a level of 120 points has weight at least 20. Both follow from the table below, computed by [top11_gap_fib.cpp](top11_gap_fib.cpp) with the polar scan of fixedrad_end.md and, for the first line, by the independent brute force [top11_gap_fib_brute.cpp](top11_gap_fib_brute.cpp) over all 2²⁷ quadratic parts modulo one pair product. The kernel of the lift, (q₈+c) times an affine word, changes no section, so the coset is well defined for this purpose.
+* **S2.** In the coset, modulo quadratics, of the section of weight 10, the only section of weight at most 20 on a level of 136 points is that section itself. Every section of that coset on a level of 120 points has weight at least 20. Both follow from the table below, computed by [top11_gap_fib.cpp](top11_gap_fib.cpp) with the polar scan of fixedrad_end.md and, for the first line, by the independent brute force [top11_gap_fib_brute.cpp](top11_gap_fib_brute.cpp) over all 2²⁷ quadratic parts modulo one pair product. By S1 and the lift, a word with a section of weight 10 is, after an affine symplectic change of the fibre coordinates, the first lift solution plus (q₈+c)λ with λ affine. On each level that extra term is affine, and the scan minimizes over all affine corrections. So S2 holds for every such word.
 
 | Least section of the coset | Sections of weight ≤20 on 136 points | on 120 points |
 |---|---|---|
