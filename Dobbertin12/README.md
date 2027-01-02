@@ -12,6 +12,7 @@ Research notes and finite checks. The general existence question remains open in
 * **Degree eleven.** The correction must [vary along the radical](degree11/fixedrad_end.md). The [balanced exclusion at 584](degree11/end584.md) raises the balanced minimum to **588**. The [biased cases](degree11/status584v.md) still require at least **584**.
 * **Degree ten.** Sixteen parity types remain open in the [rank framework](degree10/allranks10.md).
 * **From the top down.** [Work in progress](degree11/topdown.md) on the largest open weights: the last type at 920 and the odd spectra below it in degree nine, and the rank-pair bounds 948, 800, and 984 in degree eleven.
+* **Independent checks.** [Referee reports](degree11/reviews.md) on later notes. The exclusion of every fixed radical with w≥600 is confirmed.
 
 The sections below record earlier stages. Statements of open cases in those sections refer to the stage in question.
 
