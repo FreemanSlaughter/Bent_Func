@@ -183,6 +183,35 @@ def model232():
     return h, sum(abs(w) for w in W), max(abs(w) for w in W)
 
 
+def local_active():
+    """At T=1 with M=1: (-1)^A X0 = 2 and (-1)^A X1 = 6 modulo eight, |Xi|<=18.  The local cost
+    (324-X0^2)+(324-X1^2)+R^2/4 with R=(X0+X1)/2 is at least 8(18-(-1)^A O), O=(X0-X1)/2.
+    Returns the set of values of (-1)^A O where equality holds.  Not used by the certificates."""
+    tight = set()
+    for A in (0, 1):
+        s = 1 - 2 * A
+        for x0, x1 in product(range(-18, 19, 2), repeat=2):
+            if (s * x0 - 2) % 8 or (s * x1 - 6) % 8:
+                continue
+            R, O = (x0 + x1) // 2, (x0 - x1) // 2
+            cost4 = 4 * (324 - x0 * x0) + 4 * (324 - x1 * x1) + R * R     # four times the local cost
+            assert cost4 >= 32 * (18 - s * O), (A, x0, x1)
+            if cost4 == 32 * (18 - s * O):
+                tight.add(s * O)
+    return tight
+
+
+def record_arithmetic():
+    """The direct count for the records: active level at least 144n-4 L1, inactive F ones 224 each."""
+    out = []
+    for n, h, l1 in ((496, 66, 11296), (496, 86, 13376), (528, 82, 13880)):
+        cost = 144 * n - 4 * l1 + 224 * h
+        w = (136 * n + 63232 - cost) // 112
+        out.append((n, h, 144 * n - 4 * l1, cost, 4 * (w // 4)))
+    assert [c for *_, c in out] == [800, 832, 856]
+    return out
+
+
 def fourier_identity_test(trials=20, seed=2027):
     """sum_{q=1} (-1)^A O equals (1/1024) sum_b O^(b) W(b), and is at most L1(W)/2 when |O^|<=512."""
     rng = random.Random(seed)
@@ -277,6 +306,11 @@ def main():
     print(f'weight-232 model, q=s2: level weight on q=0 {h}, active transform peak {peak}, absolute sum {l1}')
     assert (h, l1, peak) == (66, 11296, 164) and l1 <= GAP[992][1]
     print(f'Fourier identity for the active row: {fourier_identity_test()} random trials passed')
+    tight = local_active()
+    assert tight == {18, -14}, tight
+    print(f'local active inequality cost >= 8(18-(-1)^A O) at M=1: holds, equality for (-1)^A O in {sorted(tight)}')
+    for n, h, act, cost, w in record_arithmetic():
+        print(f'  direct count for the records, n={n}, h={h}: active {act}, with the level {cost}, w<={w}')
     cert = json.loads((HERE / 'top11_gap.json').read_text())
     print('cell (5,0), level-gap split of top11_gap.md (with the cubic split of top11_rows.md)')
     print('   t  leaves  largest leaf bound  record  case II  case I  bound on w  top11_rows.md  r10lp.md')
