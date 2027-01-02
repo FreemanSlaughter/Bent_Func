@@ -1,0 +1,17 @@
+c=98, hypothetical upper and lower bounds on the common mean
+k 2 g 30 N 1920 H 18 1079/14 < 781/10
+k 3 g 18 N 2016 H 18 438442/5845 < 1886/21
+k 4 g 30 N 2040 H 66 1053404/13685 < 6692/85
+k 5 g 62 N 2046 H 66 656732/7975 < 1004/11
+k 2 budget 576 unit 128 required 768
+k 3 budget 40192 unit 5632 required 99840
+c=100 with no empty nine-flat
+k 2 size 1024 minimum fives 154
+Minimum negative-product fibre costs: [0, 64, 112, 144]
+k, odd D,w, even D,w
+0 380 856 404 912
+1 368 832 404 912
+2 384 864 404 904
+3 404 904 396 888
+4 404 904 392 872
+5 400 888 392 872

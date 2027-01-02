@@ -1,0 +1,11 @@
+D=404, b=0
+z 1 ordered lists 50864 pairs [((448, 448), 64), ((448, 480), 56)]
+z 2 ordered lists 2960 pairs []
+z 3 ordered lists 248 pairs []
+z 4 ordered lists 32 pairs []
+z 5 ordered lists 6 pairs []
+total [((448, 448), 64), ((448, 480), 56)]
+D=408, b=8
+z 1 ordered lists 19184 no admissible pairs
+z 2 ordered lists 944 no admissible pairs
+z 3 ordered lists 72 no admissible pairs

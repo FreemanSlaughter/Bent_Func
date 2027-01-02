@@ -6,9 +6,9 @@ Research notes and finite checks. The general existence question remains open in
 
 ## Current results
 
-[New proof guide and verification](degree11/progress712.md) · [Joint spectral bounds](degree11/upper712.md) · [Family rank argument](degree11/family712.md) · [Earlier summary](Progress664.pdf)
+[Degree nine through 904](degree11/progress920.md) · [Earlier verification](degree11/progress712.md) · [Joint spectral bounds](degree11/upper712.md) · [Family rank argument](degree11/family712.md) · [Earlier summary](Progress664.pdf)
 
-* **Degree nine.** The **25** remaining auxiliary weights are **720** and the multiples of eight from **736 through 920**. The [new calculation](degree11/progress712.md) excludes all 16 classes at 712 and all 73 at 728. [Spectral inequalities](degree11/upper712.md) exclude every weight above 920. At 920 only rank two with p=512, D=412, c=100 and b equal to 4 or 8 remains. The [low-section calculation](degree11/lowodd712.md) and [phase comparison](degree11/family712.md) also exclude 2,388 classes across sixteen weights. See the earlier [692-class proof at 704](degree11/progress704.md) and [balanced examples](degree11/lift704.md).
+* **Degree nine.** The [uniform defect argument](degree11/progress920.md) excludes **912 and 920**. The remaining **23** auxiliary weights are **720** and the multiples of eight from **736 through 904**. At [904](degree11/even904.md) only even spectra at ranks two or four with D=404 survive. [Two independent periods](degree11/even720.md) are impossible at six of the remaining weights, including 720. Earlier work covers [712 and 728](degree11/progress712.md), the [692-class proof at 704](degree11/progress704.md) and [balanced examples](degree11/lift704.md).
 * **Degree eleven.** The correction must [vary along the radical](degree11/fixedrad_end.md). The [balanced exclusion at 584](degree11/end584.md) raises the balanced minimum to **588**. The [biased cases](degree11/status584v.md) still require at least **584**.
 * **Degree ten.** Sixteen parity types remain open in the [rank framework](degree10/allranks10.md).
 

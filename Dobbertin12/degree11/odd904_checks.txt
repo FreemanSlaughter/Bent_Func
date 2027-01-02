@@ -1,0 +1,4 @@
+Rank six slack: [(1, 896), (1, 1792)]
+Rank six slack: [(3, 896)]
+Rank eight, within V: 246 positions, minimum 29200 > 28928
+Outside V: unconstrained minimum 26576, budget 2352

@@ -1,0 +1,8 @@
+b j z 4 2 1 span rank 2 2 supports lists perpendicular 1 20 0
+b j z 4 0 2 span rank 2 2 supports lists perpendicular 1 4 3
+b j z 8 0 3 span rank 4 2 supports lists perpendicular 10 170 0
+b j z 8 0 3 span rank 5 4 supports lists perpendicular 10 330 0
+b j z 10 1 1 span rank 4 4 supports lists perpendicular 27 1566 0
+b j z 10 1 1 span rank 5 2 supports lists perpendicular 80 43040 0
+b j z 10 1 1 span rank 5 4 supports lists perpendicular 390 209820 0
+b j z 10 1 1 span rank 6 4 supports lists perpendicular 245 743330 0

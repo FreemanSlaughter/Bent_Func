@@ -1,0 +1,21 @@
+Pair 0 0 minimum 672
+Pair 0 1 minimum 576
+Pair 1 0 minimum 640
+Pair 1 1 minimum 528
+Pair 2 0 minimum 576
+Pair 2 1 minimum 416
+Weight 720 D minimum 320 c cap 224
+Weight 736 D minimum 324 c cap 219
+Weight 752 D minimum 332 c cap 210
+Weight 768 D minimum 340 c cap 200
+Weight 784 D minimum 344 c cap 196
+Weight 800 D minimum 352 c cap 186
+Weight 816 D minimum 360 c cap 177
+Weight 832 D minimum 368 c cap 168
+Weight 848 D minimum 372 c cap 163
+Weight 864 D minimum 380 c cap 154
+Weight 880 D minimum 388 c cap 144
+Weight 896 D minimum 396 c cap 135
+Weight 912 D minimum 400 c cap 130
+All scalar comparisons verified
+One-period scalar comparisons verified
