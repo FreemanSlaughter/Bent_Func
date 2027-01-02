@@ -53,9 +53,9 @@ Reading x₂,…,x₁₀ from the first nine positions and x₁=e₁ gives an af
 
     Q=⌈wt y/2⌉ mod 2,   A=[wt y≤2 or wt y≥7],   δ=[y=0].
 
-Let ρ and ρ′ be the sums of pair products on the first and last five positions of (y, parity y, 0). Each is invariant under complementation, and ρ+ρ′=Q. The checker verifies on all 1024 points
+Let ρ and ρ′ be the sums of pair products on the first and last five positions of (y, parity y, 0). Each is invariant under complementation, and ρ+ρ′=Q+λ, where λ is the parity of the first five positions. The checker verifies on all 1024 points
 
-    B=A+Uₑ,     Uₑ=e₁(1+ρ′)+LQ,
+    B=A+Uₑ,     Uₑ=e₁(1+ρ′)+L(ρ+ρ′),
     q₀+Q affine on each section,
     Eₑ=δ+(A+Q)Uₑ+Γ(pol Uₑ)   modulo cubics,
 
