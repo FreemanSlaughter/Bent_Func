@@ -107,7 +107,7 @@ The case I optimum of the non-record leaves, with the 'Anon' limit h′ raised, 
 | 1056 | 90 | 886.05 | 879.0 |
 | 1056 | 94 | 876.0 | 870.6 |
 
-So a gap to h=90 at t=992 and h=86 at t=1056 would give about 840 and 876 with both ingredients, if the record leaves stay below.
+So a gap to h=90 at t=992 and h=86 at t=1056 would give about 840 and 876 with both ingredients, if the record leaves stay below. A dry run of top11_rigid_gen.py with 'Anon' at 94 and 90 found exact case I trees for 840 and 876, with largest leaves 843.27 and 879.83. They are not stored, since the record leaves of that setting do not exist yet. To merge, change GAP in top11_gap_gen.py and check_top11_gap.py, regenerate top11_gap.json, set TARGET in top11_rigid_gen.py and check_top11_rigid.py, and rerun the generator. The checker takes the row 'Anon' and its limit from check_top11_gap.py.
 
 ## Outlook (scratch)
 

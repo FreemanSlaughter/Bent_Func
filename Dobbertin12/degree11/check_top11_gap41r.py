@@ -1,7 +1,7 @@
-"""Exact verifier for top11_gap41r.json: the refined fibre split of the cell (4,1) (top11_gap.md, section "The cell
-(4,1), refined").  Cell (i,j)=(4,1) at t=992 and t=1056, where e=0.  Rows, fibres and floors are those of
-check_top11_gap41.py (imported).  Each split node has items {G: g, act: lam}: the rows 'fib', 'G' with value g and,
-if lam is not None, 'act' with value lam.
+"""Exact verifier for top11_gap41r.json: Theorem 3 of top11_gap.md, the refined fibre split of the cell (4,1), at
+t=992 and t=1056, where e=0.  Rows, fibres, and floors are those of check_top11_gap41.py (imported).  Each split node
+has items {G: g, act: lam}: the fibre rows, the row 'G' with value g and, if lam is not None, the row 'act' with
+value lam.
 
 Section facts.  S1: the level8 support and lift steps of fixedrad_end.md give exactly four sections of weight at
 most 14 on a level of an eight-bit nonsingular quadric, up to symmetry: 10 on a level of 136 points (line 1) and
@@ -19,17 +19,24 @@ restricted to the good fibres, holds with
 The checker enumerates every configuration with f-weight G below the least g of the items without 'act', and checks
 that an item with 'act' covers it: g <= G and the configuration's L1 is at most lam.
 
+Alignment values, second method.  For every configuration with two or three equal sections the checker also
+computes L1 directly, as the absolute sum of a ten-bit transform: the three good fibres get three distinct labels in
+F_2^2, signs, and one common linear shift, all chosen pseudo-randomly, and for the configuration with the largest L1
+of each node every choice of labels and signs is tried.  Each value must equal the formula.
+
 Run from the degree11 directory:
   python3 check_top11_gap41r.py --valid VALID --scan SCAN [--brute BRUTE]
 where VALID is the output of level8_lift.py and SCAN, BRUTE the outputs of the two section programs with cap 28.
 verify_top11_gap41r.sh makes these files.  Standard library only (plus the archive files).
 """
 import json
+import random
 import sys
+import tempfile
 import time
 from ast import literal_eval
 from fractions import Fraction
-from itertools import product
+from itertools import permutations, product
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -41,6 +48,7 @@ import check_top11_gap as g50    # noqa: E402  (objective and the pins of the lo
 HERE = Path(__file__).parent
 TARGET = {992: 832, 1056: 872}
 PRIOR = {992: 844, 1056: 888}       # Theorem 2 of top11_gap.md (top11_gap41.json)
+R10LP = {992: 872, 1056: 912}       # r10lp.md
 CAP = 28                            # the section lists are complete up to this weight
 LINES = ((10, 0, 10, 14, 48, 50, 52, 56, 194, 196, 200, 208, 224),        # the output of level8_lift.py
          (12, 1, 0),
@@ -129,13 +137,16 @@ def read_sections(path):
 def read_valid(path):
     lines = tuple(tuple(map(int, l.split())) for l in Path(path).read_text().splitlines() if l.strip())
     assert lines == LINES, ('the lift output differs from the four lines of fixedrad_end.md', lines)
+    # the section floors of the fibre rows (check_top11_gap41.SECTION) are the least weights of S1 on each level
+    least = {(136, 120)[l[1]]: l[0] for l in sorted(lines, reverse=True)}
+    assert f41.SECTION == least == {136: 10, 120: 12}, ('fibre floors differ from S1', f41.SECTION, least)
     return lines
 
 
 class Facts:
     """The section lists of the four lines, every weight recomputed."""
 
-    def __init__(self, secs):
+    def __init__(self, secs, other=OTHER):
         self.V = [bits(lambda y, V=line_word(l): V[y]) for l in LINES]
         for j, l in enumerate(LINES):
             s = Section(self.V[j], l[1], 0, 0)
@@ -149,10 +160,10 @@ class Facts:
         for j in range(1, 5):
             for t in (0, 1):
                 self.by[j, t].sort(key=lambda s: (s.weight, s.quad, s.beta))
-        # S1 restated on the lists: the least section of each line is unique on its level, and below 16 the lists
-        # hold only the four least sections
+        # S1 restated on the lists: each coset of a line holds exactly one section of weight below OTHER, its least
+        # section (so the four cosets are distinct, and a coset outside them has every section of weight >= 16)
         for j, l in enumerate(LINES, 1):
-            low = [s.weight for t in (0, 1) for s in self.by[j, t] if s.weight < OTHER]
+            low = [s.weight for t in (0, 1) for s in self.by[j, t] if s.weight < other]
             assert low == [l[0]], ('sections below 16 in the coset of line', j, low)
 
     def table(self, wmax=26):
@@ -175,12 +186,12 @@ def pair_l1(B, A):
 
 def configurations(facts, good, gmax):
     """Every configuration of the three good fibres with f-weight G < gmax on the cell (0,0).
-    Yields (G, L1 or None, description).  L1 is None when no two fibres carry the same section."""
+    Yields (G, L1 or None, description, sections).  L1 is None when no two fibres carry the same section."""
     levels = [k for k in good]              # inactive level Q=kappa: 136 points for kappa 0, 120 for kappa 1
     out = []
     # the coset contains no section of weight <= 14: every section has weight >= 16
     if 3 * OTHER < gmax:
-        out.append((3 * OTHER, None, 'other coset'))
+        out.append((3 * OTHER, None, 'other coset', None))
     wt = lambda s: s.weight if s else CAP + 2
     for j in range(1, 5):
         lists = [facts.by[j, t] + [None] for t in levels]      # None: a section of weight >= CAP+2, sorted last
@@ -201,15 +212,52 @@ def configurations(facts, good, gmax):
             assert G < gmax
             ids = [s.id if s else None for s in combo]
             if None not in ids and ids[0] == ids[1] == ids[2]:
-                out.append((G, 6 * combo[0].L1, f'line {j}, three equal sections'))
+                out.append((G, 6 * combo[0].L1, f'line {j}, three equal sections', combo))
                 continue
             l1 = None
             for b, c, a in ((0, 1, 2), (0, 2, 1), (1, 2, 0)):
                 if ids[b] is not None and ids[b] == ids[c] and ids[a] is not None:
                     l1 = pair_l1(combo[b], combo[a])
             out.append((G, l1, f'line {j}, weights {[s.weight if s else "30+" for s in combo]}'
-                                + (', two equal sections' if l1 is not None else '')))
+                                + (', two equal sections' if l1 is not None else ''), combo))
     return out
+
+
+def direct_l1(combo, good, labels, signs, shift):
+    """L1 of the ten-bit transform of the good active points signed by f, computed directly.  Fibre x has the label
+    labels[x] in F_2^2, the inactive level Q=good[x], and on its active level the function combo[x] + shift.y times
+    the sign signs[x]."""
+    assert len(set(labels)) == 3
+    F = [0] * 1024
+    for s, k, lab, sg in zip(combo, good, labels, signs):
+        act = LEVEL[1 - k]
+        for y in range(256):
+            if act >> y & 1:
+                F[lab << 8 | y] = sg * (1 - 2 * ((s.vals >> y & 1) ^ (bin(shift & y).count('1') & 1)))
+    return sum(abs(v) for v in f41.fwt(F))
+
+
+def check_alignment(confs, good, rng, everything=False):
+    """The second method for the alignment values.  Returns the number of ten-bit transforms computed."""
+    seen, n = set(), 0
+    top = max((c for c in confs if c[1] is not None), key=lambda c: c[1])
+    for G, l1, what, combo in confs:
+        if l1 is None:
+            continue
+        key = tuple(s.id for s in combo)
+        if key in seen:
+            continue
+        seen.add(key)
+        if everything or combo is top[3]:
+            choices = [(labs, (1,) + sg, 0) for labs in permutations(range(4), 3) for sg in product((1, -1), repeat=2)]
+        else:
+            choices = [(tuple(rng.sample(range(4), 3)), tuple(rng.choice((1, -1)) for _ in range(3)),
+                        rng.randrange(256))]
+        for labs, sg, shift in choices:
+            d = direct_l1(combo, good, labs, sg, shift)
+            assert d == l1, ('alignment value differs from the direct transform', what, l1, d, labs, sg, shift)
+            n += 1
+    return n
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -237,7 +285,7 @@ def check_leaf(states, ctx, leaf, floors, allowed):
     return Fraction(limit, scale)
 
 
-def check_split(facts, t, m0, items, report=None):
+def check_split(facts, t, m0, items, report=None, rng=None):
     ks = f41.kappas(t, m0)
     assert len(ks) == 1, ('fibre pattern not unique', t, m0, ks)
     good, ke = ks[0]
@@ -246,22 +294,28 @@ def check_split(facts, t, m0, items, report=None):
     assert plain, 'a split node needs an item without the active row'
     g0 = min(plain)
     confs = configurations(facts, good, g0)
-    for G, l1, what in confs:
+    for G, l1, what, _ in confs:
         assert G >= floors[0, 0]
         assert any(it['act'] is not None and it['G'] <= G and l1 is not None and l1 <= it['act'] for it in items), \
             ('configuration not covered', t, m0, G, l1, what)
     if report is not None:
-        report.append((t, m0, good, ke, g0, len(confs), min(G for G, _, _ in confs),
-                       max(l1 for _, l1, _ in confs if l1 is not None)))
+        n = check_alignment(confs, good, rng or random.Random(f'{t},{m0}'))
+        report.append((t, m0, good, ke, g0, len(confs), min(G for G, _, _, _ in confs),
+                       max(l1 for _, l1, _, _ in confs if l1 is not None), n))
     return floors
 
 
-def check_cell(facts, key, cert, report=None):
+def cell_guard(key):
     t, i, j = map(int, key.split(','))
     assert (i, j) == (4, 1) and t in (992, 1056), 'the split is proved only for the cell (4,1) with e=0'
+    return t, i, j
+
+
+def check_cell(facts, key, cert, report=None, states=None):
+    t, i, j = cell_guard(key)
     bounds = new.floors()[i, j]
-    states = list(old.states(0))
-    assert len(states) == 343
+    states = list(old.states(0)) if states is None else states
+    assert len(states) == 343, ('the local states of e=0 are 343', len(states))
     vals = []
     for leaf in cert['leaves']:
         fix = leaf['fix']
@@ -293,6 +347,14 @@ def check_cell(facts, key, cert, report=None):
     return max(live), bound, len(vals)
 
 
+def check_entry(facts, key, entry, report=None):
+    """check_cell and the equality of the proved bound with the entry's target and with TARGET."""
+    best, bound, n = check_cell(facts, key, entry, report)
+    t = int(key.split(',')[0])
+    assert bound == entry['target'] == TARGET[t], ('bound, stated target, and TARGET differ', bound, entry['target'])
+    return best, bound, n
+
+
 def check_file(cert):
     assert set(cert) == {f'{t},4,1' for t in TARGET}, ('certificate entries', sorted(cert))
     for t, b in TARGET.items():
@@ -301,6 +363,15 @@ def check_file(cert):
 
 # ---------------------------------------------------------------------------------------------------------
 # Negative controls
+
+class SetupError(Exception):
+    """A control whose own setup went wrong: it must not count as a rejection."""
+
+
+def setup(cond, what):
+    if not cond:
+        raise SetupError(what)
+
 
 def expect_failure(label, fn):
     try:
@@ -311,7 +382,7 @@ def expect_failure(label, fn):
     raise SystemExit(f'NEGATIVE CONTROL FAILED: {label} was accepted')
 
 
-def controls(facts, cert, scan, brute):
+def controls(facts, cert, scan, brute, paths):
     print('negative controls (each must be rejected):')
     key = '992,4,1'
     c = cert[key]
@@ -321,6 +392,10 @@ def controls(facts, cert, scan, brute):
 
     def act_item(bad, m0):
         return next(it for it in node(bad, m0) if it['act'] is not None)
+
+    def renamed(it, old_tag, new_tag):
+        setup(old_tag in it['cert']['mult'], ('row not in the item', old_tag))
+        it['cert']['mult'] = {(new_tag if t == old_tag else t): v for t, v in it['cert']['mult'].items()}
 
     def no_active():
         bad = json.loads(json.dumps(c))
@@ -332,7 +407,7 @@ def controls(facts, cert, scan, brute):
     def triple_value():
         bad = json.loads(json.dumps(c))
         it = act_item(bad, 480)
-        it['cert']['mult'] = {t.replace("('act', 11136)", "('act', 8640)"): v for t, v in it['cert']['mult'].items()}
+        renamed(it, "('act', 11136)", "('act', 8640)")
         it['act'] = 8640
         check_cell(facts, key, bad)
     expect_failure('active row with the value 6*1440 of three equal sections, where two are equal', triple_value)
@@ -340,18 +415,33 @@ def controls(facts, cert, scan, brute):
     def below_pair():
         bad = json.loads(json.dumps(c))
         it = act_item(bad, 480)
-        it['cert']['mult'] = {t.replace("('act', 11136)", "('act', 11000)"): v for t, v in it['cert']['mult'].items()}
+        renamed(it, "('act', 11136)", "('act', 11000)")
         it['act'] = 11000
         check_cell(facts, key, bad)
     expect_failure('active row 11000, below the pair value 11136', below_pair)
 
+    def act_g_high():
+        # the row G and the item both raised to 32: the leaf stays valid, only the coverage can reject it
+        bad = json.loads(json.dumps(c))
+        it = act_item(bad, 480)
+        renamed(it, "('G', 30)", "('G', 32)")
+        it['G'] = 32
+        check_cell(facts, key, bad)
+    expect_failure('active item with G>=32 (row and item), where three equal sections give 30', act_g_high)
+
     def high_rest():
         bad = json.loads(json.dumps(c))
         it = next(it for it in node(bad, 480) if it['act'] is None)
-        it['cert']['mult'] = {t.replace("('G', 48)", "('G', 50)"): v for t, v in it['cert']['mult'].items()}
+        renamed(it, "('G', 48)", "('G', 50)")
         it['G'] = 50
         check_cell(facts, key, bad)
     expect_failure('item G>=50 without the active row, above the other cosets at 48', high_rest)
+
+    def act_alone():
+        bad = json.loads(json.dumps(c))
+        node(bad, 480)[:] = [it for it in node(bad, 480) if it['act'] is not None]
+        check_cell(facts, key, bad)
+    expect_failure('node wt M=480 with the active item alone', act_alone)
 
     def false_empty():
         bad = json.loads(json.dumps(c))
@@ -361,12 +451,44 @@ def controls(facts, cert, scan, brute):
         check_cell(facts, key, bad)
     expect_failure('node wt M=480 declared empty', false_empty)
 
+    def split_k512():
+        bad = json.loads(json.dumps(c))
+        leaf = next(l for l in bad['leaves'] if l['fix'] == {'k0': 512, 'm0': 480})
+        leaf['split'] = [{'G': 48, 'act': None, 'cert': leaf.pop('plain')}]
+        check_cell(facts, key, bad)
+    expect_failure('fibre split at a node with wt(q+M)=512', split_k512)
+
+    def empty_k512():
+        bad = json.loads(json.dumps(c))
+        leaf = next(l for l in bad['leaves'] if l['fix'] == {'k0': 512, 'm0': 544})
+        del leaf['plain']
+        leaf['empty'] = 'kappa'
+        check_cell(facts, key, bad)
+    expect_failure('node (wt M=544, wt(q+M)=512) declared empty', empty_k512)
+
+    def empty_farkas():
+        bad = json.loads(json.dumps(c))
+        leaf = next(l for l in bad['leaves'] if l['fix'] == {'k0': 768, 'm0': 480})
+        setup(leaf['plain']['scale'] == 0, 'not a Farkas leaf')
+        leaf['plain'] = {'scale': 0, 'mult': {}}
+        check_cell(facts, key, bad)
+    expect_failure('Farkas leaf with no rows', empty_farkas)
+
     def wrong_floor():
         bad = json.loads(json.dumps(c))
         for it in node(bad, 480):
+            setup(any(t.endswith(", 0, 0, 30)") for t in it['cert']['mult']), 'no fibre row on the cell (0,0)')
             it['cert']['mult'] = {t.replace(", 0, 0, 30)", ", 0, 0, 36)"): v for t, v in it['cert']['mult'].items()}
         check_cell(facts, key, bad)
     expect_failure('fibre floor 12 on levels of 136 points', wrong_floor)
+
+    def lowered_multiplier():
+        bad = json.loads(json.dumps(c))
+        it = act_item(bad, 480)
+        setup(it['cert']['mult'].get("('q', 0, 1)") == 1280, 'multiplier of the row q')
+        it['cert']['mult']["('q', 0, 1)"] = 1279
+        check_cell(facts, key, bad)
+    expect_failure('one multiplier lowered by one (fails at one state by exactly one)', lowered_multiplier)
 
     def moved_node():
         bad = json.loads(json.dumps(c))
@@ -374,21 +496,31 @@ def controls(facts, cert, scan, brute):
         check_cell(facts, key, bad)
     expect_failure('split of the node wt M=512 used for wt M=480', moved_node)
 
-    def claim_lower():
-        bad = json.loads(json.dumps(c))
-        bad['target'] -= 4
-        check_cell(facts, key, bad)
-    expect_failure('claimed bound lowered by four', claim_lower)
-
     def missing_leaf():
         bad = json.loads(json.dumps(c))
         bad['leaves'] = [l for l in bad['leaves'] if l['fix'].get('k0') != 512]
         check_cell(facts, key, bad)
     expect_failure('weight leaves with wt(q+M)=512 removed', missing_leaf)
 
-    def other_cell():
-        check_cell(facts, '992,5,0', c)
-    expect_failure('certificate used in the cell (5,0) (tests the guard on the cell)', other_cell)
+    def few_states():
+        check_cell(facts, key, c, states=[s for s in old.states(0) if s[0] == 0])
+    expect_failure('state list cut to the X side', few_states)
+
+    def guard():
+        cell_guard('992,5,0')
+    expect_failure('cell guard on the key 992,5,0', guard)
+
+    def claim_lower():
+        bad = json.loads(json.dumps(c))
+        bad['target'] -= 4
+        check_cell(facts, key, bad)
+    expect_failure('claimed bound lowered by four', claim_lower)
+
+    def claim_higher():
+        bad = json.loads(json.dumps(c))
+        bad['target'] += 4
+        check_entry(facts, key, bad)
+    expect_failure('claimed bound raised by four', claim_higher)
 
     def one_entry():
         check_file({key: c})
@@ -398,6 +530,47 @@ def controls(facts, cert, scan, brute):
         s = sorted(scan)[0]
         Facts((scan - {s}) | {(s[0], s[1], s[2] - 2, s[3], s[4])})
     expect_failure('a listed section weight lowered by two', wrong_weight)
+
+    def other18():
+        Facts(scan, other=18)
+    expect_failure('the bound 16 for the other cosets raised to 18 (line 3 has a section of weight 16)', other18)
+
+    def wrong_total():
+        text = Path(paths['--scan']).read_text().splitlines()
+        k = next(i for i, l in enumerate(text) if l.startswith('sec 1 0 24 '))
+        with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as fh:
+            fh.write('\n'.join(text[:k] + text[k + 1:]) + '\n')
+        try:
+            read_sections(fh.name)
+        finally:
+            Path(fh.name).unlink()
+    expect_failure('list of method 1 with one section line deleted, its total kept', wrong_total)
+
+    def other_line():
+        text = Path(paths['--valid']).read_text().splitlines()
+        text[2] = text[2] + ' 255'
+        with tempfile.NamedTemporaryFile('w', suffix='.txt', delete=False) as fh:
+            fh.write('\n'.join(text) + '\n')
+        try:
+            read_valid(fh.name)
+        finally:
+            Path(fh.name).unlink()
+    expect_failure('lift output with the third line changed', other_line)
+
+    def equal_labels():
+        confs = configurations(facts, (0, 0, 0), 48)
+        G, l1, what, combo = next(x for x in confs if x[1] is not None and 'two equal' in x[2])
+        k = next(k for k in range(3) if combo[k].id != combo[(k + 1) % 3].id and combo[k].id != combo[(k + 2) % 3].id)
+        labs = [0, 1, 2]
+        labs[k] = labs[(k + 1) % 3]                       # the odd fibre shares a label: not three distinct fibres
+        setup(direct_l1(combo, (0, 0, 0), (0, 1, 2), (1, 1, 1), 0) == l1, 'the direct value with distinct labels')
+        F = [0] * 1024
+        for s, lab, sg in zip(combo, labs, (1, 1, 1)):
+            for y in range(256):
+                if LEVEL[1] >> y & 1:
+                    F[lab << 8 | y] += sg * (1 - 2 * (s.vals >> y & 1))
+        assert sum(abs(v) for v in f41.fwt(F)) == l1, 'the direct value with a repeated label differs'
+    expect_failure('direct alignment value with two fibres on one label', equal_labels)
 
     if brute is None:
         print('  (the control of the two section lists needs --brute and was skipped)')
@@ -415,7 +588,8 @@ def main():
     opt = {k: args[args.index(k) + 1] for k in ('--valid', '--scan', '--brute') if k in args}
     assert '--valid' in opt and '--scan' in opt, 'usage: check_top11_gap41r.py --valid V --scan S [--brute B]'
     read_valid(opt['--valid'])
-    print('S1: the level8 lift gives the four lines of fixedrad_end.md (10 on 136 points, 12, 14, 14 on 120 points)')
+    print('S1: the level8 lift gives the four lines of fixedrad_end.md (10 on 136 points, 12, 14, 14 on 120 points); '
+          'the fibre floors 10 and 12 of check_top11_gap41.py agree')
     scan = read_sections(opt['--scan'])
     brute = read_sections(opt['--brute']) if '--brute' in opt else None
     if brute is None:
@@ -434,22 +608,24 @@ def main():
     cert = json.loads((HERE / 'top11_gap41r.json').read_text())
     check_file(cert)
     report = []
-    print('cell (4,1), refined fibre split of top11_gap.md')
+    print('cell (4,1), refined fibre split of top11_gap.md (Theorem 3)')
     print('   t   leaves   largest leaf bound   bound on w   Theorem 2   r10lp.md')
     for key in sorted(cert, key=lambda s: int(s.split(',')[0])):
-        best, bound, n = check_cell(facts, key, cert[key], report)
+        best, bound, n = check_entry(facts, key, cert[key], report)
         t = int(key.split(',')[0])
-        assert bound == cert[key]['target'] == TARGET[t]
-        print(f'{t:5d}   {n:6d}   {float(best):18.4f}   {bound:10d}   {PRIOR[t]:9d}   {(872, 912)[t == 1056]:8d}')
-    for t in TARGET:
-        for m0 in (480, 512, 544):
-            if not f41.kappas(t, m0):
-                print(f'  t={t} wt M={m0}: no fibre pattern, the node is empty')
-    for t, m0, good, ke, g0, n, gmin, lmax in report:
+        print(f'{t:5d}   {n:6d}   {float(best):18.4f}   {bound:10d}   {PRIOR[t]:9d}   {R10LP[t]:8d}')
+    for key in sorted(cert, key=lambda s: int(s.split(',')[0])):
+        t = int(key.split(',')[0])
+        for leaf in cert[key]['leaves']:
+            fix = leaf['fix']
+            if fix.get('k0') == 256 and 'plain' in leaf and leaf['plain']['scale'] == 0:
+                print(f'  t={t} wt M={fix["m0"]}, wt(q+M)=256: Farkas leaf (no fibre pattern: '
+                      f'{f41.kappas(t, fix["m0"]) == []})')
+    for t, m0, good, ke, g0, n, gmin, lmax, nd in report:
         print(f'  t={t} wt M={m0}: kappa {good}, E {ke}; {n} configurations with G<{g0}, all with two or three '
-              f'equal sections, least G {gmin}, largest L1 {lmax}')
+              f'equal sections, least G {gmin}, largest L1 {lmax}; {nd} direct ten-bit transforms agree')
     if '--no-controls' not in args:
-        controls(facts, cert, scan, brute)
+        controls(facts, cert, scan, brute, opt)
     print(f'all certificates verified in exact arithmetic, time {time.time() - t0:.0f} s')
 
 

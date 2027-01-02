@@ -104,10 +104,10 @@ def radical(rows):
     return U
 
 def part_A(rng):
-    print('Part A: fibre identities of the second projection')
-    need = {3: 6, 4: 4, 5: 3}
-    for k in (3, 4, 5):
-        done = 0; tries = 0
+    print('Part A: fibre identities of the second projection, for every coset of V')
+    need = {2: 4, 3: 6, 4: 4, 5: 3}
+    for k in (2, 3, 4, 5):
+        done = 0; tries = 0; nb_list = []
         while done < need[k]:
             tries += 1
             assert tries < 200000, 'could not find test cubics'
@@ -116,50 +116,84 @@ def part_A(rng):
             r, h, chi, rows = res
             U = radical(rows)
             assert len(U) == 2 ** (n - 2 * k)
+            Uarr = np.array(U, dtype=np.int64)
             hchi = fwht_int(chi)
             W = [a for a in range(NPTS) if hchi[a] != 0]
             assert len(W) == 4 ** k and all(abs(hchi[a]) == 2 ** (n - k) for a in W)
-            # Walsh support of chi is a coset of U-perp
             a0 = W[0]
-            Wset = set(W)
-            assert all(((a ^ a0) & u == 0) or bin((a ^ a0) & u).count('1') % 2 == 0 for a in W for u in U[:8])
-            # chi(x+z) = chi(x) (-1)^{a0.z} for z in U
-            for z in U[:8]:
+            Varr = np.array([a ^ a0 for a in W], dtype=np.int64)          # V = W + a0, a subspace
+            Vset = set(Varr.tolist())
+            assert all((x ^ y) in Vset for x in Vset for y in list(Vset)[:16])
+            assert all(bin(int(x) & u).count('1') % 2 == 0 for x in Varr for u in U)   # V is orthogonal to U
+            for z in U:                                                    # chi(y+z) = chi(y) (-1)^{a0.z}
                 sgn = 1 - 2 * (bin(a0 & z).count('1') % 2)
                 assert np.all(chi[PTS ^ z] == chi * sgn)
+            # coset representatives of V in the frequency space
+            seen = np.zeros(NPTS, dtype=bool); creps = []
+            for a in range(NPTS):
+                if not seen[a]:
+                    creps.append(a); seen[a ^ Varr] = True
+            assert len(creps) == 2 ** (n - 2 * k)
+            seen = np.zeros(NPTS, dtype=bool); reps = []
+            for x in range(NPTS):
+                if not seen[x]:
+                    reps.append(x); seen[x ^ Uarr] = True
+            assert len(reps) == 4 ** k
+            reps = np.array(reps, dtype=np.int64)
             t = h * chi
+            # sign matrices: fibre reps x coset points, and fibre points x harmonics
+            Wpts = a0 ^ Varr
+            sigma = hchi[Wpts] // (2 ** (n - k))
+            if k == 2:
+                # rank-four lemma: r is quadratic on every coset of V, so RT over a coset is 0, 4, 8 or 16 in size
+                nbent = 0
+                for c in creps:
+                    P = np.array([int(np.sum(r[c ^ Varr] * dotsign(c ^ Varr, int(y)))) for y in reps])
+                    assert set(np.abs(P).tolist()) in ({4}, {0, 8}, {0, 16})
+                    nbent += int(set(np.abs(P).tolist()) == {4})
+                assert nbent % 4 == 0
+                nb_list.append(nbent)
             for trial in range(2):
                 v = rng.integers(-1, 2, size=NPTS)
                 hv = fwht_int(v)
                 j = v * chi
-                # fibre representatives
-                seen = np.zeros(NPTS, dtype=bool); reps = []
-                Uarr = np.array(U, dtype=np.int64)
-                for x in range(NPTS):
-                    if not seen[x]:
-                        reps.append(x); seen[x ^ Uarr] = True
-                assert len(reps) == 4 ** k
-                Warr = np.array(W, dtype=np.int64)
-                sigma = hchi[Warr] // (2 ** (n - k))
-                rW = r[Warr]; hvW = hv[Warr]
+                for y in reps:
+                    y = int(y); cy = int(chi[y])
+                    tf = t[y ^ Uarr]; jf = j[y ^ Uarr]
+                    ps = dotsign(Wpts, y)
+                    RTs = int(np.sum(sigma * ps))
+                    assert RTs == 2 ** k * cy                                   # RT_W(sigma) = 2^k chi
+                    for c in creps:
+                        b = c ^ a0
+                        zs = dotsign(np.full(len(U), b, dtype=np.int64), Uarr)
+                        Tb = int(np.sum(tf * zs)); Jb = int(np.sum(jf * zs))
+                        pts = c ^ Varr; pc = dotsign(pts, y)
+                        RTr = int(np.sum(r[pts] * pc)); RTv = int(np.sum(hv[pts] * pc))
+                        assert 2 ** (2 * k) * Tb == 2 ** 7 * cy * RTr           # T'_b = 2^(7-2k) chi RT_{c+V}(r)
+                        assert 2 ** (2 * k) * Jb == cy * RTv                    # J'_b = 2^(2-2k) chi RT_{c+V}(Y1)
+                        if (c ^ a0) in Vset:                                    # the coset W itself
+                            X16 = RTv - 4 * RTr + 32 * RTs
+                            assert 2 ** (2 * k + 4) * (2 ** (10 - k) + 32 * Jb - Tb) == 2 ** 9 * cy * X16
                 S_TT = S_TJ = S_JJ = 0
                 for y in reps:
-                    ps = dotsign(Warr, y)
-                    RTr = int(np.sum(rW * ps)); RTv = int(np.sum(hvW * ps)); RTs = int(np.sum(sigma * ps))
-                    Tp = int(np.sum(t[y ^ Uarr])); Jp = int(np.sum(j[y ^ Uarr])); cy = int(chi[y])
-                    assert RTs == 2 ** k * cy                                   # RT_W(sigma) = 2^k chi
-                    assert 2 ** (2 * k) * Tp == 2 ** 7 * cy * RTr               # T' = 2^(7-2k) chi RT_W(r)
-                    assert 2 ** (2 * k) * Jp == cy * RTv                        # J' = 2^(2-2k) chi RT_W(Y1)
-                    X16 = RTv - 4 * RTr + 32 * RTs                              # 16 X
-                    assert 2 ** (2 * k + 4) * (2 ** (10 - k) + 32 * Jp - Tp) == 2 ** 9 * cy * X16
+                    Tp = int(np.sum(t[int(y) ^ Uarr])); Jp = int(np.sum(j[int(y) ^ Uarr]))
                     S_TT += Tp * Tp; S_TJ += Tp * Jp; S_JJ += Jp * Jp
                 assert S_TT == 16384
-                assert 2 ** (2 * k + 2) * S_TJ == 2 ** 9 * int(np.sum(rW * hvW))   # sum T'J' = 2^(9-2k) sum_W rho
-                assert 2 ** (2 * k) * S_JJ == int(np.sum(hvW * hvW))                # sum J'^2 = 2^(4-2k) sum_W rho^2
-                # negative control: a random coset of a wrong subspace breaks the T' identity
+                assert 2 ** (2 * k + 2) * S_TJ == 2 ** 9 * int(np.sum(r[Wpts] * hv[Wpts]))   # sum T'J' = 2^(9-2k) sum_W rho
+                assert 2 ** (2 * k) * S_JJ == int(np.sum(hv[Wpts] ** 2))                    # sum J'^2 = 2^(4-2k) sum_W rho^2
+            # negative control: a flat W' = W + e not equal to W fails the identity for T' somewhere
+            e = next(a for a in range(1, NPTS) if a not in Vset)
+            bad = False
+            for y in reps:
+                y = int(y)
+                Tp = int(np.sum(t[y ^ Uarr])); pts = a0 ^ e ^ Varr
+                if 2 ** (2 * k) * Tp != 2 ** 7 * int(chi[y]) * int(np.sum(r[pts] * dotsign(pts, y))): bad = True
+            assert bad
             done += 1
-        print('  k=%d: %d cubics of rank %d with odd spectrum, 2 words v each, all identities exact (%d tries)'
-              % (k, done, 2 * k, tries))
+        msg = '  k=%d: %d cubics of rank %d with odd spectrum, 2 words v each, all identities exact for all %d cosets (%d tries)' % (k, done, 2 * k, 2 ** (n - 2 * k), tries)
+        if k == 2: msg += '; bent cosets per cubic: %s, all divisible by 4' % nb_list
+        print(msg)
+    print('  control: the flat next to W violates the formula for T\' in every case')
     return True
 
 # ---------------------------------------------------------------- Part B
@@ -368,6 +402,50 @@ def part_E():
                for r, s in FREQ if s != 0 and absx(r, s) > 0)
     return True
 
+# ---------------------------------------------------------------- Part F
+def part_F():
+    print('Part F: the case k=2 at w=880 is rigid')
+    den, R = 112, 4
+    a = [-126, 6, 2, -2, -4, -240, 1, -4, 96]          # the k=2 row of upper712.md, over 112
+    def fslack(rho, s):   # 112 times the slack of the frequency inequality
+        return -(a[0] + a[2] * rho * rho + a[4] * rho + a[5] * abs(s) + a[6] * 128 * s + a[7] * 4 * s * rho + a[8] * int(rho in (-3, 5)))
+    def sslack(t, j):     # 112 times the slack of the spectral inequality
+        return -2 * abs(j) * den - (a[1] - 128 * abs(j) * a[2] + a[3] * t * t - 4 * t * j * a[4] - R * t * a[6] - R * j * a[7])
+    TD = range(-127, 126, 4)
+    FS = {(rho, s): fslack(rho, s) for rho, s in FREQ}
+    SS = {(t, j): sslack(t, j) for t in TD for j in (-1, 0, 1)}
+    assert len(FS) == 15 and len(SS) == 192
+    assert min(FS.values()) == 0 and min(SS.values()) == 0
+    bound = -2048 * den - 2048 * (a[0] + a[1]) - 16384 * a[3] - R * R * a[5]     # 112 D + 96 c <= bound
+    assert bound == 52992
+    assert least_D(880, 2) == 392
+    assert (bound - 96 * 98) // den < 392            # c >= 98 gives D <= 389, so c = 94
+    assert (bound - 96 * 94) // den == 392           # and D = 392
+    slack = bound - 96 * 94 - den * 392
+    assert slack == 64
+    pos = sorted(set(FS.values()) | set(SS.values()) - {0})
+    assert pos[0] == 0 and pos[1] == 64               # every nonzero slack is at least 64
+    assert all(FS[(rho, -1)] >= 224 for rho in (-7, -3, 1, 5, 9))
+    assert [k for k, v in FS.items() if 0 < v <= 64] == [(-3, 1)]
+    assert sorted(k for k, v in SS.items() if 0 < v <= 64) == [(-11, -1), (-7, 0), (-3, 1), (1, -1), (5, 0), (9, 1)]
+    assert all(v == 64 for v in SS.values() if 0 < v <= 64)
+    assert sorted(k for k, v in FS.items() if v == 0) == [(-7, 0), (-7, 1), (-3, 0), (5, 0), (9, 0)]
+    assert FS[(1, 0)] == 128
+    free = sorted(k for k, v in SS.items() if v == 0)
+    assert free == [(-7, -1), (-3, -1), (-3, 0), (1, 0), (1, 1), (5, 1)]
+    assert free == sorted((t, j) for t in TD for j in (-1, 0, 1) if (1 - t + 4 * j) // 4 in (0, 1))
+    assert all(FS[(rho, s)] >= 64 * absx(rho, s) for rho, s in FREQ if s != 0)
+    print('  c=94, D=392, total slack 64/112; nonzero slacks are at least 64')
+    print('  s=-1 costs at least 224 on every state, and the only states of cost 64 are (rho,s)=(-3,1) and')
+    print('  (t,j) in', sorted(k for k, v in SS.items() if v == 64))
+    print('  free spectral states', free, 'are those with (1-t+4j)/4 in {0,1}')
+    # negative control: the coefficient of c cannot be raised by one
+    a[8] += 1
+    assert min(fslack(rho, s) for rho, s in FREQ) < 0
+    a[8] -= 1
+    print('  control: raising the coefficient of c by 1/112 breaks the frequency inequality')
+    return True
+
 if __name__ == '__main__':
     import time
     t0 = time.time()
@@ -377,4 +455,5 @@ if __name__ == '__main__':
     part_C(rng)
     part_D()
     part_E()
+    part_F()
     print('all checks passed in %.0f s' % (time.time() - t0))
