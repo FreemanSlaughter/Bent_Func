@@ -423,8 +423,8 @@ def part_F():
     assert (bound - 96 * 94) // den == 392           # and D = 392
     slack = bound - 96 * 94 - den * 392
     assert slack == 64
-    pos = sorted(set(FS.values()) | set(SS.values()) - {0})
-    assert pos[0] == 0 and pos[1] == 64               # every nonzero slack is at least 64
+    vals = sorted(set(FS.values()) | set(SS.values()))
+    assert vals[0] == 0 and vals[1] == 64             # every nonzero slack is at least 64
     assert all(FS[(rho, -1)] >= 224 for rho in (-7, -3, 1, 5, 9))
     assert [k for k, v in FS.items() if 0 < v <= 64] == [(-3, 1)]
     assert sorted(k for k, v in SS.items() if 0 < v <= 64) == [(-11, -1), (-7, 0), (-3, 1), (1, -1), (5, 0), (9, 1)]

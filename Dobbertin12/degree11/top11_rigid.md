@@ -8,7 +8,7 @@ Use the [rank-ten normalization](allranks.md), the notation of [r10pairs.md](r10
 
 **Theorem (computer-verified).** In the cell (i,j)=(5,0) we have w≤844 at t=992 and w≤888 at t=1056.
 
-The previous bounds were 848 and 896, by Theorem 1 of top11_gap.md. The new bounds equal those of the cell (4,1) in Theorem 2 there. So once that theorem is confirmed, the column maxima at t=992 and t=1056 are 844 and 888, reached in both (5,0) and (4,1). The next cell is (5,1), at 828 and 872.
+The previous bounds were 848 and 896, by Theorem 1 of top11_gap.md. The new bounds equal those of the cell (4,1) in Theorem 2 there, which a referee has confirmed. So if this note holds, the column maxima at t=992 and t=1056 are 844 and 888, reached in both (5,0) and (4,1). The next cell is (5,1), at 828 and 872.
 
 ## What changes, for merging
 
@@ -25,7 +25,7 @@ The certificate is top11_gap.json with one part replaced. Everything else is reu
 * **Rows added.** Two families, both valid in case I of (5,0) at e=0 only: the 16-digit rows and the ζ-level rows below. A tree may also split the two 16-digit boxes, and it may close a box that no pair of forms realizes.
 * **Rows not touched.** The record leaves, the case II leaves, and the plain leaves are those of top11_gap.json. Their largest bounds stay 810.71 and 824.46 (record), and 822.57 and 868.71 (case II).
 
-The new rows do not depend on the level gap. If the gap rises, as eleven-gap is trying, only the row 'Anon' changes, and the generator reads it from top11_gap_gen.py. The sensitivity table at the end shows what to expect.
+The new rows do not depend on the level gap. If the gap rises, as is being tried in parallel, only the row 'Anon' changes, and the generator reads it from top11_gap_gen.py. The sensitivity table at the end shows what to expect.
 
 ## The 16-digit lemma
 
@@ -114,3 +114,6 @@ So a gap to h=90 at t=992 and h=86 at t=1056 would give about 840 and 876 with b
 * **Other cells.** The lift in Lemma 1 needs only that 4c_I(λ) and 8c_I(ρ) are divisible by 32 for |I|≥5. A quadratic λ of half-rank r has 2^{r+1}λ equal to the transform of an integer function, so 4c_I(λ) is divisible by 2^{|I|+1−r}. So the lemma holds whenever m+q has half-rank at most one and ζ is quadratic. This includes a side with quadratic ζ in the cells (4,1) and (5,1), where ζ is cubic by Lemma A. Not tried yet.
 * **The quartic part of s₁₆.** The lift also gives the fourth part: Θ+Γ(R+Q) on the X side and Θ+Γ(R) on the Z side, with Θ common to both sides. Splitting on whether s₁₆ is cubic gave nothing in floating point.
 * **The 32-digit.** When S≡0 modulo 32 on a side, the same lift gives ⌊S/32⌋ mod 2 of degree at most five. No gain found in floating point.
+* **Sign rows for ζ.** The rows Σ D(−1)^R≤1024·2^k and 2^k Σ D(−1)^R≤Σ D² of r10pairs.md also hold for R=ζ+ρ in case I, with k read from the class table. In floating point they lower the two leaves of t=1056 with wt L=528 from 890.67 to 882.20, but the two with wt L=496 stay at 888.00. So the bounds do not move. With 'Anon' at 94 and 90 they give 841.82 and 876.49, again no better after rounding.
+* **Combined zero character.** For each sign s, exactly one of X₀+sX₁ and Z₀+sZ₁ has a nonzero coefficient at the zero character (r10pairs.md), so |Σ_X(x+sy)|+|Σ_Z(x+sy)|=1024. These four rows per sign are valid and are not in r10lp.md. In floating point they change nothing, in these trees or in the plain programs of (5,0), (4,1), (5,1), (3,2), and (5,2), even when branching on which side carries the coefficient.
+* **Extra cells.** The cells {q=b₁, ζ+m=b₂} and {m=b₁, ζ+q=b₂} have the same top QR. They change nothing in floating point.

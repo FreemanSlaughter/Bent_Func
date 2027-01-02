@@ -421,13 +421,16 @@ def controls(facts, cert, scan, brute, paths):
     expect_failure('active row 11000, below the pair value 11136', below_pair)
 
     def act_g_high():
-        # the row G and the item both raised to 32: the leaf stays valid, only the coverage can reject it
+        # the item raised to G>=32 (its certificate does not use the row G): the leaf stays valid, only the coverage
+        # can reject it
         bad = json.loads(json.dumps(c))
         it = act_item(bad, 480)
-        renamed(it, "('G', 30)", "('G', 32)")
+        setup(not any(t.startswith("('G'") for t in it['cert']['mult']), 'the active item uses the row G')
         it['G'] = 32
+        check_leaf(list(old.states(0)), (496, 4, 1, new.floors()[4, 1], {'k0': 256, 'm0': 480}), it['cert'],
+                   f41.cell_floors((0, 0, 0), 0), {'fib': None, 'G': 32, 'act': it['act']})
         check_cell(facts, key, bad)
-    expect_failure('active item with G>=32 (row and item), where three equal sections give 30', act_g_high)
+    expect_failure('active item raised to G>=32, where three equal sections give 30', act_g_high)
 
     def high_rest():
         bad = json.loads(json.dumps(c))
@@ -476,8 +479,9 @@ def controls(facts, cert, scan, brute, paths):
 
     def wrong_floor():
         bad = json.loads(json.dumps(c))
+        setup(any(t.endswith(", 0, 0, 30)") for it in node(bad, 480) for t in it['cert']['mult']),
+              'no fibre row on the cell (0,0)')
         for it in node(bad, 480):
-            setup(any(t.endswith(", 0, 0, 30)") for t in it['cert']['mult']), 'no fibre row on the cell (0,0)')
             it['cert']['mult'] = {t.replace(", 0, 0, 30)", ", 0, 0, 36)"): v for t, v in it['cert']['mult'].items()}
         check_cell(facts, key, bad)
     expect_failure('fibre floor 12 on levels of 136 points', wrong_floor)

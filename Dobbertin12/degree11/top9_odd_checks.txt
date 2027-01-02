@@ -1,13 +1,15 @@
-Part A: fibre identities of the second projection
-  k=3: 6 cubics of rank 6 with odd spectrum, 2 words v each, all identities exact (61 tries)
-  k=4: 4 cubics of rank 8 with odd spectrum, 2 words v each, all identities exact (63 tries)
-  k=5: 3 cubics of rank 10 with odd spectrum, 2 words v each, all identities exact (4 tries)
+Part A: fibre identities of the second projection, for every coset of V
+  k=2: 4 cubics of rank 4 with odd spectrum, 2 words v each, all identities exact for all 128 cosets (28 tries); bent cosets per cubic: [64, 0, 64, 64], all divisible by 4
+  k=3: 6 cubics of rank 6 with odd spectrum, 2 words v each, all identities exact for all 32 cosets (105 tries)
+  k=4: 4 cubics of rank 8 with odd spectrum, 2 words v each, all identities exact for all 8 cosets (71 tries)
+  k=5: 3 cubics of rank 10 with odd spectrum, 2 words v each, all identities exact for all 2 cosets (6 tries)
+  control: the flat next to W violates the formula for T' in every case
 Part B: residue lemma at k=3
-  pattern ((0, 32), (16, 32)) occurred 1085 times
-  pattern ((0, 64),) occurred 368 times
-  pattern ((8, 28), (24, 36)) occurred 715 times
-  pattern ((8, 36), (24, 28)) occurred 720 times
-  pattern ((16, 64),) occurred 112 times
+  pattern ((0, 32), (16, 32)) occurred 1124 times
+  pattern ((0, 64),) occurred 346 times
+  pattern ((8, 28), (24, 36)) occurred 711 times
+  pattern ((8, 36), (24, 28)) occurred 700 times
+  pattern ((16, 64),) occurred 119 times
   all 3000 random exception sets follow the lemma; all five patterns occur
 Part C: fibre dynamic program against brute force
   N=1: 192 reachable cells, all equal to brute force
@@ -29,8 +31,14 @@ Part D: exact certificates
 Part E: weight arithmetic and slack per unit of |x|
   least D: (912,k=3) 408, (904,k=3) 404, (904,k=4) 404, (896,k=5) 404, (888,k=5) 400
   k=3, w=912: total slack 15872, each W state costs at least 512|x|, so L1 <= 31
-all checks passed in 5 s
+Part F: the case k=2 at w=880 is rigid
+  c=94, D=392, total slack 64/112; nonzero slacks are at least 64
+  s=-1 costs at least 224 on every state, and the only states of cost 64 are (rho,s)=(-3,1) and
+  (t,j) in [(-11, -1), (-7, 0), (-3, 1), (1, -1), (5, 0), (9, 1)]
+  free spectral states [(-7, -1), (-3, -1), (-3, 0), (1, 0), (1, 1), (5, 1)] are those with (1-t+4j)/4 in {0,1}
+  control: raising the coefficient of c by 1/112 breaks the frequency inequality
+all checks passed in 8 s
 
-real	0m5.270s
-user	0m5.457s
-sys	0m0.028s
+real	0m7.771s
+user	0m7.820s
+sys	0m0.056s
