@@ -92,9 +92,9 @@ int residual(int n,int np){
 }
 // The model has degree four, and its fourth part is the divided square of the polar of q.
 void family(){
- static int a[1024],c[1024];
+ static int a[1024],c[1024],tb[1024],tq[1024];
  int wB=0,wq=0;
- for(int x=0;x<1024;x++){a[x]=B(x);c[x]=q(x);wB+=a[x];wq+=c[x];}
+ for(int x=0;x<1024;x++){a[x]=tb[x]=B(x);c[x]=tq[x]=q(x);wB+=a[x];wq+=c[x];}
  assert(wB==M.weight&&(wq==496||wq==528));
  for(int p=1;p<1024;p*=2)for(int i=0;i<1024;i++)if(i&p){a[i]^=a[i^p];c[i]^=c[i^p];}
  for(int i=0;i<1024;i++){
@@ -106,6 +106,14 @@ void family(){
    int pf=(c[b[0]|b[1]]&c[b[2]|b[3]])^(c[b[0]|b[2]]&c[b[1]|b[3]])^(c[b[0]|b[3]]&c[b[1]|b[2]]);
    assert(a[i]==pf);
   }
+ }
+ // Translation: B(x+u)+B(x)+q(x)Q(u,x) is quadratic or lower for every u,
+ // where Q is the polar of q. So the translates of the coset are the cosets B+q*linear.
+ for(int u=1;u<1024;u++){
+  static int t[1024];
+  for(int x=0;x<1024;x++)t[x]=tb[x^u]^tb[x]^(tq[x]&(tq[x^u]^tq[x]^tq[u]^tq[0]));
+  for(int p=1;p<1024;p*=2)for(int i=0;i<1024;i++)if(i&p)t[i]^=t[i^p];
+  for(int i=0;i<1024;i++)if(pc(i)>2)assert(!t[i]);
  }
  // The polar is nonsingular.
  int row[10]={};
@@ -124,6 +132,7 @@ struct Result{
  int zero=0,minh=INT_MAX,zeroMargin=INT_MAX;   // L=0
  int light=0;                                  // corrections with h=66
  int lightTotal=INT_MAX;                       // least wt(B+V+T*lambda) over those, lambda affine
+ int witness=0;                                // those with an explicit word of weight 232 in the coset
  int aff=0,trials=0,affMargin=INT_MAX;         // nonconstant L, D'=0
 };
 // np is the weight of the quadratic whose zero level carries the counted ones.
@@ -139,6 +148,7 @@ Result ten(int np){
   S.Y[i]=v*(1-2*B(x));
   T[i]=v;
  }
+ const Wide T0=T;      // indicator of T=1 in index order
  wh(T);assert(T[0]==np);
  int zeroCap=(ceiling(np)-80*np-1024)/224;
  int affCap=max(residual(496,np),residual(528,np))/224;
@@ -160,10 +170,29 @@ Result ten(int np){
   r.zero++;
   if(h==66){
    // The word B+V+T*lambda has h ones on T=0 and (np-|W(lambda)|)/2 or more on T=1.
-   int top=0;
-   for(int a:W)top=max(top,abs(a));
+   int top=0,arg=0;
+   for(int i=0;i<1024;i++)if(abs(W[i])>top){top=abs(W[i]);arg=i;}
    r.light++;
    r.lightTotal=min(r.lightTotal,h+(np-top)/2);
+   // Explicit check. The word f=B+V+T*(lambda+eps) at the largest transform value has
+   // weight h+(np-top)/2, and some translate of f differs from B by a quadratic or lower word.
+   static int f[1024],t[1024];
+   int eps=W[arg]<0,wf=0;
+   for(int i=0;i<1024;i++){
+    assert(d[i^arg]==(d[i]^d[arg]));             // the index map is linear
+    int x=d[i];
+    f[x]=B(x)^(g[i]<0)^(T0[i]&(__builtin_parity(i&arg)^eps));
+    wf+=f[x];
+   }
+   assert(wf==h+(np-top)/2);
+   bool found=false;
+   for(int u=0;u<1024&&!found;u++){
+    for(int x=0;x<1024;x++)t[x]=f[x^u]^B(x);
+    for(int p=1;p<1024;p*=2)for(int i=0;i<1024;i++)if(i&p)t[i]^=t[i^p];
+    found=true;
+    for(int i=0;i<1024;i++)if(pc(i)>2&&t[i]){found=false;break;}
+   }
+   r.witness+=found;
   }
   int cost=144*np+224*h;
   for(int a:W)cost-=4*max(0,abs(a)-16);
@@ -211,12 +240,12 @@ void run(int weight,int id){
   need=max(need,max(threshold(r.zeroMargin),threshold(r.affMargin)));
   if(np==496){
    // A correction K with h=66 occurs only when K+T*lambda has weight 232 for some affine
-   // lambda. That word lies in a translate of the coset, so the coset itself contains a
-   // word of weight 232, which is the minimum model.
+   // lambda. A translate of that word lies in the coset itself, which is checked
+   // explicitly above. A word of weight 232 is the minimum model.
    minimum=r.light>0;
    assert(minimum||weight!=232);
    if(minimum){
-    assert(r.zero==2&&r.light==2&&r.aff==2&&r.trials==4092&&r.lightTotal==232);
+    assert(r.zero==2&&r.light==2&&r.aff==2&&r.trials==4092&&r.lightTotal==232&&r.witness==2);
     if(weight==232){cost232=r.zeroMargin+ceiling(496);aff232=r.affMargin;}
     else assert(r.zeroMargin+ceiling(496)==cost232&&r.affMargin==aff232);
     minimal.push_back(to_string(weight)+"."+to_string(id));

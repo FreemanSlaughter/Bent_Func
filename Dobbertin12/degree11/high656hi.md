@@ -2,7 +2,7 @@
 
 We apply the [phase machinery at 640](high640.md) to the [five classes](class656hi.md) of weight 656 with minimum section at least 224. The labels b0, t0, t1, t2, t3 are those of the classification.
 
-**Result.** The boundary class b0 is excluded. Hence at weight 656 the smallest hyperplane weight of T is 128, 192, or 224, and in the last case T is one of the four disjoint-triples words. For those four the same tests exclude all but 728 of the 1,554,296 phase records that pass the first spectral test. The remaining records are [listed](high656hi_survivors.txt). They are not excluded in this note. A [joint comparison](joint656hi.md) of the eight sections then excludes t0 and t1 entirely, and leaves 128 records of t2 and 6 records of t3.
+**Result.** The boundary class b0 is excluded. Hence at weight 656 the smallest hyperplane weight of T is 128, 192, or 224, and in the last case T is one of the four disjoint-triples words. For those four the same tests exclude all but 728 of the 1,554,296 phase records that pass the first spectral test. The remaining records are [listed](high656hi_survivors.txt). They are not excluded in this note. A [joint comparison](joint656hi.md) of the eight sections is applied to them. Its status is stated there. At present it does not establish the exclusion of any of the four classes.
 
 | Model | Cuts | Cover | After spectrum | After pairs | High caps | Direct | Certified | Rows | Left |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -69,7 +69,7 @@ contradicts this, by the [same proof as at 624](last624e.md). Unlike at 640 the 
 
 Each line of the [list](high656hi_survivors.txt) gives a model, the quadratic part g of the phase, and the budget steps b:e that are not settled. Bit i(i−1)/2+j of g is the coefficient of the product of coordinates i>j, with the core first, then the paired free bits, then the coupled ones. Each step shown is the one with largest b among steps with the same floors, with its caps on b and e.
 
-For t0 the sixteen records have the single step 114:483, and for t1 the six records have the single step 96:532. For t2 the 1057 remaining steps have e between 480 and 603, and for t3 the 152 steps have e between 480 and 688. In exploratory runs the linear program had value 112 on the t0 steps and values from 92 to 96 on the t1 steps. The [joint comparison](joint656hi.md) excludes these steps.
+For t0 the sixteen records have the single step 114:483, and for t1 the six records have the single step 96:532. For t2 the 1057 remaining steps have e between 480 and 603, and for t3 the 152 steps have e between 480 and 688. In exploratory runs the linear program had value 112 on the t0 steps and values from 92 to 96 on the t1 steps. A listed step stands for the whole run of budget steps with its floors. The earlier steps of the run have smaller caps on b and larger caps on e.
 
 ## Controls
 

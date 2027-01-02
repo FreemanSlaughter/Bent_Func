@@ -77,7 +77,7 @@ The words of weight at most 300 with fourth part Γ(Q) are classified: weights [
 
 Every L=0 margin is positive. Every affine margin is positive except for the minimum model and for class 1 at weight 300. Their margin −768 becomes positive at β=296.
 
-Class 1 at weight 300 lies in the coset of the minimum model. Indeed the checker finds for it a correction K with h=66 and an affine λ such that K+Tλ has weight 232. By the next section that word lies in a translate of the coset, so the coset itself contains a word of weight 232, and [that word is the minimum model](quartic10.md). The two rows agree in every column, as they must.
+Class 1 at weight 300 lies in the coset of the minimum model. Indeed the checker finds for it a correction K with h=66 and an affine λ such that K+Tλ has weight 232. By the next section that word lies in a translate of the coset. The checker confirms this directly: it builds the word, counts its weight, and finds a vector u such that the translate by u differs from the representative by a quadratic or lower word. So the coset itself contains a word of weight 232, and [that word is the minimum model](quartic10.md). The two rows agree in every column, as they must.
 
 *Proof of part 3.* Let the coset of B contain a word B⁰ of weight at most 300. If β=292 take B⁰=B, one of the twenty-six classes at 292, all with positive margins. If β≥296 take any such B⁰. Its row has both margins positive at β. Either way the requirement for L=0 and the requirement for nonconstant L fail. ∎
 
@@ -89,13 +89,13 @@ For a vector u put ℓ_u(x)=Q(u,x). The derivative of Γ(Q) in direction u is q�
 
     B(x+u) ≡ B(x)+q(x)ℓ_u(x)    modulo RM(2,10).
 
-So the cosets B+qℓ+RM(2,10) with ℓ linear are the translates of the coset of B, and each has the same weights as the coset of B.
+So the cosets B+qℓ+RM(2,10) with ℓ linear are the translates of the coset of B, and each has the same weights as the coset of B. The checker verifies the displayed congruence for each of the 255 models and every u.
 
 Let K lie in the coset of B, let T′ be a quadratic with polar Q and n′=wt T′, let h be the weight of K on T′=0, and let W be the transform of T′(−1)^K. For an affine λ the word K+T′λ has h ones on T′=0 and (n′−W(λ))/2 ones on T′=1. It lies in a translate of the coset, so its weight is at least μ. The same holds for λ+1. Therefore
 
     |W(λ)| ≤ n′+2h−2μ    for every λ.
 
-Every W(λ) is [four modulo eight](genzero.md), and Σ W(λ)²=1024n′ over the 1024 linear λ. Since n′≥496>20², some |W(λ)| is at least 28. Hence
+Every W(λ) is four modulo eight. This is the [uniform congruence](genzero.md) after a translation that brings T′ to the model quadratic or its complement, which changes W by signs only. The checker also asserts it for every correction it meets. Moreover Σ W(λ)²=1024n′ over the 1024 linear λ. Since n′≥496>20², some |W(λ)| is at least 28. Hence
 
     h ≥ μ+14−n′/2.                                                    (∗)
 
@@ -134,6 +134,6 @@ From the degree11 directory, with GNU C++17 and assertions enabled:
 
     g++ -O3 -march=native -std=c++17 -DWITH300 check_fixedrad_cosets.cpp -o /tmp/cosets && /tmp/cosets
 
-This takes about 75 seconds beside check_aff528.cpp and the model headers from 272 through 300. It prints two lines for each of the 255 cosets, the two excesses of part 2, the control, the arithmetic of part 4, the classes with a correction of level weight 66, and the classes with threshold above 292. The last two lists consist of the minimum model and class 1 at weight 300, both with threshold 296. With -DWITH296 it covers the 120 classes through 296, and without either option the 59 classes through 292.
+This takes about 80 seconds and 14 MB beside check_aff528.cpp and the model headers from 272 through 300. It prints two lines for each of the 255 cosets, the two excesses of part 2, the control, the arithmetic of part 4, the classes with a correction of level weight 66, and the classes with threshold above 292. The last two lists consist of the minimum model and class 1 at weight 300, both with threshold 296. With -DWITH296 it covers the 120 classes through 296, and without either option the 59 classes through 292.
 
 [The combined script](verify_fixedrad.sh) also runs the classification at 296, with [recorded output](fixedrad_checks.txt). The classification at 300 has [its own script](verify_600f.sh) and [recorded output](fixed600f_checks.txt).
