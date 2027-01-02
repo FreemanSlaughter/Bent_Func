@@ -97,7 +97,7 @@ Problems, none of which affects the result.
 7. The table [top11_table.md](top11_table.md) gave stale column maxima. This is repaired.
 8. The stated running time is about 25 s. A rerun took 16.6 s.
 
-The author is repairing points 1 to 6 and 8.
+*Repairs after the review.* The author repaired points 1 to 6 and 8, without changing the certificates or the generator. The checker asserts the two entries and the bounds 848 and 896. verify_top11_gap.sh now passes the output of the enumeration to the checker, which computes the record limit and the largest L1 for each t from it, using one table of level limits {528 points: 86, 496 points: 82} from fixedrad_end.md, and asserts that they equal the constants of the certificates. The checker asserts the 343 states and pins each new row family to its level on every state, and it counts the Dickson points of every case I tree. The note writes the record row on q=0, says that the record leaves use only the active transform row, calls top11_rows.md confirmed, and marks the asides of point 5 as heuristic and unused. The checker now has 15 negative controls, all rejected, and the four mutations of point 6 are caught. I reran the verification, which passes in 13 seconds and reproduces its transcript, and checked that a file with one entry is rejected.
 
 ## A remark on the type at 920 in the joint spectral bounds
 

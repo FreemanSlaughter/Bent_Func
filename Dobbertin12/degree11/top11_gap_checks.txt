@@ -5,12 +5,16 @@ n' 528 h 82 records 48779 L1 min 13880 max 13880
   n' 496 h 86 L1 13376 count 43578
   n' 528 h 82 L1 13880 count 48779
 record absolute sums as used in check_top11_gap.py
+local states: 343, bits and objective agree with independent formulas
+new row families pinned to their levels: 10976 checks
+record constants of t=992 from the enumeration: n'=496, level of 528 points, limit h<=86 (fixedrad_end.md), records (h, count) [(66, 264), (86, 43578)], largest L1 13376; equal to the certificate's
+record constants of t=1056 from the enumeration: n'=528, level of 496 points, limit h<=82 (fixedrad_end.md), records (h, count) [(82, 48779)], largest L1 13880; equal to the certificate's
 weight-232 model, q=s2: level weight on q=0 66, active transform peak 164, absolute sum 11296
 Fourier identity for the active row: 20 random trials passed
 local active inequality cost >= 8(18-(-1)^A O) at M=1: holds, equality for (-1)^A O in [-14, 18]
-  direct count for the records, n=496, h=66: active 26240, with the level 41024, w<=800
-  direct count for the records, n=496, h=86: active 17920, with the level 37184, w<=832
-  direct count for the records, n=528, h=82: active 20512, with the level 38880, w<=856
+  heuristic count (not proved, not used), n=496, h=66: active 26240, with the level 41024, w<=800
+  heuristic count (not proved, not used), n=496, h=86: active 17920, with the level 37184, w<=832
+  heuristic count (not proved, not used), n=528, h=82: active 20512, with the level 38880, w<=856
 cell (5,0), level-gap split of top11_gap.md (with the cubic split of top11_rows.md)
    t  leaves  largest leaf bound  record  case II  case I  bound on w  top11_rows.md  r10lp.md
   992      23            848.3636   810.7    822.6   848.4         848            896       948
@@ -19,13 +23,20 @@ negative controls (each must be rejected):
   control passed (rejected): record leaf without the active transform row: ('pointwise check failed', (0, 1, -18, -14, 1, 0, 1, 1))
   control passed (rejected): active row with the generic absolute sum 22806: ('the leaves do not prove the stated bound', 1104, 848)
   control passed (rejected): non-record leaf starting at 94, leaving h=90 uncovered: ('non-record limit is not the next admissible level weight', ('Anon', 94))
-  control passed (rejected): active row with the sign of O reversed: ('pointwise check failed', (0, 1, -18, -14, 1, 0, 1, 1))
+  control passed (rejected): active row with the sign of O reversed (valid in either sign; this tests only that the certificate depends on the sign): ('pointwise check failed', (0, 1, -18, -14, 1, 0, 1, 1))
   control passed (rejected): case I tree with one child removed: ('the leaves do not prove the stated bound', 1824, 848)
   control passed (rejected): claimed bound lowered by four: ('the leaves do not prove the stated bound', 848, 844)
   control passed (rejected): one weight leaf removed: ('uncovered', {'m0': 496, 'k0': 0, 'm1': 496, 'k1': 0})
   control passed (rejected): certificate used in the cell (4,1): the split is proved only for the cell (5,0) with e=0
+  control passed (rejected): certificate file with the entry t=992 only: ('certificate entries', ['992,5,0'])
+  control passed (rejected): split that skips a Dickson weight, seen by the count of Dickson points alone: ('case I tree does not cover D13^8 exactly once', 752982204)
+  control passed (rejected): local states with |x|=18 dropped: 323
+  control passed (rejected): objective counting only the J one at z=0: ('objective', (0, 0, -16, -12, 0, 1, 1, 1))
+  control passed (rejected): row 'Arec' on the level q=1: ('Arec', (0, 0, -12, -16, 1, 0, 1, 0))
+  control passed (rejected): L1=12000 at t=992, changed consistently in code and file: ('record constants differ from the enumeration', 992, (86, 13376), (86, 12000))
+  control passed (rejected): record limit 86 on the level of 496 points (t=1056): ('record constants differ from the enumeration', 1056, (82, 13880), (86, 13880))
 all certificates verified in exact arithmetic, time 2 s
 
-real	0m15.205s
-user	0m14.779s
-sys	0m0.357s
+real	0m15.403s
+user	0m14.981s
+sys	0m0.395s

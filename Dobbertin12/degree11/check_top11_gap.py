@@ -8,21 +8,28 @@ r10lp.md, imported from check_r10pairs.py and r10lp_check.py.  New row families,
   'Anon' (h'):  sum over X states with q=0 of f is at least h'=h+4.    Non-record leaf.
   'II', 'hi', 'lo':  the rows of the cubic split of top11_rows.md (case II floors 128, case I Dickson boxes).
 
-The record constants (h, L1) are (86, 13376) at t=992 and (82, 13880) at t=1056.  They are the level-gap bound of
-fixedrad_end.md and the largest absolute sum of the active transform over its records, recomputed by
-top11_gap_l1.cpp (run by verify_top11_gap.sh).  This script also recomputes h=66 and L1=11296 for the
-weight-232 model directly, and tests the Fourier identity behind 'act' on random data.
+The record constants (h, L1) are (86, 13376) at t=992 and (82, 13880) at t=1056.  h is the level bound of
+fixedrad_end.md (table LEVEL_LIMIT), and L1 is the largest absolute sum of the active transform over its records.
+With --l1 PATH (as verify_top11_gap.sh runs it), PATH is the output of top11_gap_l1.cpp on the rerun enumeration,
+and the script recomputes (h, L1) for each t from it, from the records with n'=t/2, and asserts that they are the
+constants of the certificates.  Without --l1 the certificates are still checked, but the constants are not tied.
+This script also recomputes h=66 and L1=11296 for the weight-232 model directly, tests the Fourier identity behind
+'act' on random data, pins the 343 local states, the objective, and the level of every new row family against
+independent formulas, and counts the Dickson points covered by each case I tree.
 
-Run python3 check_top11_gap.py from the degree11 directory.  Standard library only (plus the archive files).
+Run python3 check_top11_gap.py [--l1 PATH] from the degree11 directory.  Standard library only (plus the archive
+files).
 """
 import json
 import random
+import re
 import sys
 import time
 from ast import literal_eval
+from collections import Counter
 from fractions import Fraction
 from itertools import product
-from math import comb
+from math import comb, prod
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -36,6 +43,17 @@ OLD_KINDS = {'o', 'P', 'n', 'q', 'm', 'k', 'w', 'F', 'O'}
 CUBIC_FLOOR = 128                          # minimum distance of RM(3,10)
 GAP = {992: (86, 13376), 1056: (82, 13880)}  # level-gap record limit and largest active L1 (top11_gap_l1.cpp)
 TARGET = {992: 848, 1056: 896}
+# The level bound of fixedrad_end.md ("Level bound"): n'=496 and h<=86, or n'=528 and h<=82.  Keyed by the number
+# 1024-n' of points of the level T'=0.  The enumeration there is complete exactly up to these limits.
+LEVEL_LIMIT = {528: 86, 496: 82}
+STATE_COUNTS = {(0, 0): 81, (0, 1): 100, (1, 0): 81, (1, 1): 81}   # local states of old.states(0), 343 in all
+OBJECTIVE_SUM = 144                                                 # sum of the objective over the 343 states
+
+
+def objective(state):
+    """w counts the ones of F and J on the Z side, as in r10lp_check.check_leaf."""
+    phase, q, x, y, f, g, m, u = state
+    return phase * (f + g)
 
 
 def zeta(state):
@@ -95,7 +113,7 @@ def check_leaf(states, ctx, leaf, box, allowed, gap, sign=1):
             v, w = coef(tag, st, ctx, box, allowed, gap, sign)
             a += mult * v
             b += mult * w
-        assert a >= scale * st[0] * (st[4] + st[5]), ('pointwise check failed', st)
+        assert a >= scale * objective(st), ('pointwise check failed', st)
         if limit is None:
             limit = b
         assert limit == b, 'right side depends on the state'
@@ -118,6 +136,17 @@ def check_tree(states, ctx, node, box, out, gap):
     out.append(check_leaf(states, ctx, node, box, {'hi', 'lo', 'Anon'}, gap))
 
 
+def tree_cover(node, box):
+    """Second, independent coverage check of a case I tree: the number of points of D13^8 in its leaf boxes.
+    The leaves of a correct tree partition the root box, so the count is 13^8 exactly.  A skipped Dickson weight
+    lowers it and an overlap raises it, whatever the local assertions of check_tree do."""
+    if 'split' not in node:
+        return prod(sum(1 for d in D13 if box[k][0] <= d <= box[k][1]) for k in WORDS)
+    k, a, b = node['split']
+    lo, hi = box[k]
+    return tree_cover(node['low'], {**box, k: (lo, a)}) + tree_cover(node['high'], {**box, k: (b, hi)})
+
+
 def check_cell(key, cert, sign=1, override=None):
     t, i, j = map(int, key.split(','))
     assert (i, j) == (5, 0) and t in (992, 1056), 'the split is proved only for the cell (5,0) with e=0'
@@ -125,6 +154,7 @@ def check_cell(key, cert, sign=1, override=None):
     assert gap == (override or GAP[t]), ('level-gap constants differ', gap, GAP[t])
     bounds = new.floors()[i, j]
     states = list(old.states(0))
+    assert len(states) == sum(STATE_COUNTS.values()) == 343, len(states)
     vals, kinds = [], {'plain': [], 'rec': [], 'II': [], 'I': []}
     for leaf in cert['leaves']:
         fix = leaf['fix']
@@ -145,6 +175,8 @@ def check_cell(key, cert, sign=1, override=None):
         kinds['II'].append(v)
         tree = []
         check_tree(states, ctx, leaf['non']['I'], {k: (0, 1024) for k in WORDS}, tree, gap)
+        cover = tree_cover(leaf['non']['I'], {k: (0, 1024) for k in WORDS})
+        assert cover == len(D13) ** len(WORDS), ('case I tree does not cover D13^8 exactly once', cover)
         vals.extend(tree)
         kinds['I'].extend(tree)
     for full in product(new.allowed(i), new.allowed(j), new.allowed(i), new.allowed(j)):
@@ -155,6 +187,118 @@ def check_cell(key, cert, sign=1, override=None):
     assert bound <= cert['target'], ('the leaves do not prove the stated bound', bound, cert['target'])
     top = {k: max([float(v) for v in s if v is not None], default=None) for k, s in kinds.items()}
     return max(live), bound, len(vals), top
+
+
+def check_file(cert):
+    """The certificate file must hold exactly the two cells of the note, with the stated bounds."""
+    assert set(cert) == {f'{t},5,0' for t in TARGET}, ('certificate entries', sorted(cert))
+    for t, b in TARGET.items():
+        assert cert[f'{t},5,0']['target'] == b, ('claimed bound', t, cert[f'{t},5,0']['target'])
+
+
+# ---------------------------------------------------------------------------------------------------------
+# The record constants, tied to the enumeration
+
+L1_LINE = re.compile(r"^n' (\d+) h (\d+) records (\d+) L1 min (\d+) max (\d+)$")
+
+
+def read_l1(path):
+    """Parse the summary lines of top11_gap_l1.cpp: {(n', h): (records, least L1, largest L1)}."""
+    recs = {}
+    for line in Path(path).read_text().splitlines():
+        mt = L1_LINE.match(line)
+        if mt:
+            n, h, c, lo, hi = map(int, mt.groups())
+            assert (n, h) not in recs and c > 0 and 0 < lo <= hi, ('bad record line', line)
+            recs[n, h] = (c, lo, hi)
+    assert recs, ('no record lines in', path)
+    return recs
+
+
+def tie_constants(recs, gap=None):
+    """For each t, the level limit from LEVEL_LIMIT (fixedrad_end.md) and the largest L1 over the enumerated
+    records with n'=t/2 and h at most that limit.  Asserts that they are the constants gap[t] of the certificates.
+    Records above the limit are reported and not used: the enumeration is complete only up to the limit."""
+    gap = GAP if gap is None else gap
+    out = {}
+    for t in sorted(TARGET):
+        n = t // 2
+        limit = LEVEL_LIMIT[1024 - n]
+        hs = sorted(h for nn, h in recs if nn == n)
+        assert hs and all(h % 4 == 2 for h in hs), ('record weights', t, hs)
+        inside = [h for h in hs if h <= limit]
+        assert inside, ('no records within the level limit', t)
+        l1 = max(recs[n, h][2] for h in inside)
+        assert (limit, l1) == tuple(gap[t]), ('record constants differ from the enumeration', t, (limit, l1), gap[t])
+        out[t] = (n, limit, l1, [(h, recs[n, h][0]) for h in inside], [h for h in hs if h > limit])
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------------
+# Pins of the local model: independent formulas from the raw integers of each state
+
+def raw_bits(state):
+    """f, g, m, u recomputed from (phase, q, x, y) for e=0, following the definitions of check_r10pairs.states."""
+    phase, q, x, y = state[:4]
+    if phase:
+        r = 1 - 2 * q
+        f, g = ((r * x - 1) // 4) % 2, ((r * y - 1) // 4) % 2
+    else:
+        f, g = ((x - 2 * q) // 4) % 2, ((y - 2 * q) // 4) % 2
+    m = f ^ g
+    assert (x - y - 4 * m) % 8 == 0
+    return f, g, m, ((x - y - 4 * m) // 8) % 2
+
+
+def pin_states(states, objective_fn=None):
+    """The 343 local states of e=0 and the objective.  objective_fn replaces the objective in a negative control."""
+    objective_fn = objective if objective_fn is None else objective_fn
+    assert len(states) == len(set(states)) == 343, len(states)
+    assert Counter((st[0], st[1]) for st in states) == STATE_COUNTS
+    for phase, q in STATE_COUNTS:
+        xs = {st[2] for st in states if st[:2] == (phase, q)}
+        ys = {st[3] for st in states if st[:2] == (phase, q)}
+        if phase == 0:
+            assert xs == ys == set(range(-16 - 2 * q, 19, 4)), ('X side range', q)   # |x|=18 occurs at q=1
+        else:
+            assert xs == ys == {(1 - 2 * q) * a for a in range(-15, 18, 4)}, ('Z side range', q)
+    for st in states:
+        assert st[4:] == raw_bits(st), ('state bits', st)
+        assert objective_fn(st) == st[0] * (raw_bits(st)[0] + raw_bits(st)[1]), ('objective', st)
+    assert sum(objective_fn(st) for st in states) == OBJECTIVE_SUM
+    return len(states)
+
+
+def pin_rows(states, coef_fn=None):
+    """Each new row family against a formula in the raw integers, on every state.  'Arec' and 'Anon' live on the
+    X side at q=0, where f=1 exactly when x=4 mod 8.  'act' lives on the X side at q=1, where (-1)^f=-1 exactly when
+    x=6 mod 8.  'II', 'hi' and 'lo' are the zeta words of top11_rows.md on their side.  coef_fn replaces coef in a
+    negative control."""
+    coef_fn = coef if coef_fn is None else coef_fn
+    box = {k: (D13[1], D13[-2]) for k in WORDS}
+    allowed = {'Arec', 'Anon', 'act', 'II', 'hi', 'lo'}
+    count = 0
+    for t, (hrec, l1) in GAP.items():
+        for st in states:
+            phase, q, x, y = st[:4]
+            f, g, m, u = raw_bits(st)
+            level0 = int(phase == 0 and q == 0 and x % 8 == 4)
+            assert coef_fn(('Arec', hrec), st, None, box, allowed, (hrec, l1)) == (level0, hrec), ('Arec', st)
+            assert coef_fn(('Anon', hrec + 4), st, None, box, allowed, (hrec, l1)) == (-level0, -hrec - 4), \
+                ('Anon', st)
+            act = (-1 if x % 8 == 6 else 1) * (x - y) // 2 if phase == 0 and q == 1 else 0
+            assert coef_fn(('act', l1), st, None, box, allowed, (hrec, l1)) == (act, l1 // 2), ('act', st)
+            z = f ^ u ^ (q & m)
+            for side, r, c in product((0, 1), ('', 'q', 'm', 'qm'), (0, 1)):
+                extra = {'': 0, 'q': q, 'm': m, 'qm': q ^ m}[r]
+                val = int(phase == side) * (z ^ extra)
+                assert coef_fn(('II', side, r, c), st, None, box, allowed, (hrec, l1)) == \
+                    (-int(phase == side) * (z ^ extra ^ c), -CUBIC_FLOOR), ('II', st)
+                k = ('X', 'Z')[side] + r
+                assert coef_fn(('hi', k), st, None, box, allowed, (hrec, l1)) == (val, D13[-2]), ('hi', st)
+                assert coef_fn(('lo', k), st, None, box, allowed, (hrec, l1)) == (-val, -D13[1]), ('lo', st)
+                count += 1
+    return count
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -202,7 +346,8 @@ def local_active():
 
 
 def record_arithmetic():
-    """The direct count for the records: active level at least 144n-4 L1, inactive F ones 224 each."""
+    """Heuristic only, not proved and not used by the certificates: the direct count for the records with the
+    allowance 136n+63232-112w, active level at least 144n-4 L1, inactive F ones 224 each (top11_gap.md)."""
     out = []
     for n, h, l1 in ((496, 66, 11296), (496, 86, 13376), (528, 82, 13880)):
         cost = 144 * n - 4 * l1 + 224 * h
@@ -236,10 +381,11 @@ def expect_failure(label, fn):
     raise SystemExit(f'NEGATIVE CONTROL FAILED: {label} was accepted')
 
 
-def controls(cert):
+def controls(cert, recs=None):
     print('negative controls (each must be rejected):')
     key = '992,5,0'
     c = cert[key]
+    states = list(old.states(0))
 
     def split_leaf(bad):
         return next(l for l in bad['leaves'] if 'rec' in l)
@@ -274,7 +420,8 @@ def controls(cert):
 
     def flipped_sign():
         check_cell(key, c, sign=-1)
-    expect_failure('active row with the sign of O reversed', flipped_sign)
+    expect_failure('active row with the sign of O reversed (valid in either sign; this tests only that the '
+                   'certificate depends on the sign)', flipped_sign)
 
     def drop_child():
         bad = json.loads(json.dumps(c))
@@ -299,9 +446,61 @@ def controls(cert):
         check_cell('992,4,1', c)
     expect_failure('certificate used in the cell (4,1)', other_cell)
 
+    def one_entry():
+        check_file({key: c})
+    expect_failure('certificate file with the entry t=992 only', one_entry)
+
+    def skipped_weight():
+        bad = json.loads(json.dumps(c))
+        node = next(l for l in bad['leaves'] if 'non' in l and 'split' in l['non']['I'])['non']['I']
+        k, a, b = node['split']
+        node['split'] = [k, a, D13[D13.index(b) + 1]]
+        cover = tree_cover(node, {w: (0, 1024) for w in WORDS})
+        assert cover == len(D13) ** len(WORDS), ('case I tree does not cover D13^8 exactly once', cover)
+    expect_failure('split that skips a Dickson weight, seen by the count of Dickson points alone', skipped_weight)
+
+    def no_x18():
+        pin_states([st for st in states if abs(st[2]) != 18])
+    expect_failure('local states with |x|=18 dropped', no_x18)
+
+    def j_only():
+        pin_states(states, objective_fn=lambda st: (1 - st[0]) * st[5])
+    expect_failure('objective counting only the J one at z=0', j_only)
+
+    def arec_level1(tag, st, *args, **kw):
+        if tag[0] == 'Arec':
+            return int(st[0] == 0 and st[1] == 1) * st[4], tag[1]
+        return coef(tag, st, *args, **kw)
+    expect_failure("row 'Arec' on the level q=1", lambda: pin_rows(states, coef_fn=arec_level1))
+
+    if recs is None:
+        print('  (the two controls of the record constants need --l1 and were skipped)')
+        return
+
+    def l1_12000():
+        tie_constants(recs, {992: (86, 12000), 1056: (82, 13880)})
+    expect_failure('L1=12000 at t=992, changed consistently in code and file', l1_12000)
+
+    def limit86():
+        tie_constants(recs, {992: (86, 13376), 1056: (86, 13880)})
+    expect_failure('record limit 86 on the level of 496 points (t=1056)', limit86)
+
 
 def main():
     t0 = time.time()
+    recs = None
+    if '--l1' in sys.argv:
+        recs = read_l1(sys.argv[sys.argv.index('--l1') + 1])
+    states = list(old.states(0))
+    print(f'local states: {pin_states(states)}, bits and objective agree with independent formulas')
+    print(f'new row families pinned to their levels: {pin_rows(states)} checks')
+    if recs is None:
+        print('record constants NOT tied to the enumeration (run with --l1 PATH, as verify_top11_gap.sh does)')
+    else:
+        for t, (n, limit, l1, inside, above) in tie_constants(recs).items():
+            print(f"record constants of t={t} from the enumeration: n'={n}, level of {1024 - n} points, limit h<={limit} "
+                  f"(fixedrad_end.md), records (h, count) {inside}, largest L1 {l1}; equal to the certificate's"
+                  + (f'; records above the limit ignored: h in {above}' if above else ''))
     h, l1, peak = model232()
     print(f'weight-232 model, q=s2: level weight on q=0 {h}, active transform peak {peak}, absolute sum {l1}')
     assert (h, l1, peak) == (66, 11296, 164) and l1 <= GAP[992][1]
@@ -310,8 +509,9 @@ def main():
     assert tight == {18, -14}, tight
     print(f'local active inequality cost >= 8(18-(-1)^A O) at M=1: holds, equality for (-1)^A O in {sorted(tight)}')
     for n, h, act, cost, w in record_arithmetic():
-        print(f'  direct count for the records, n={n}, h={h}: active {act}, with the level {cost}, w<={w}')
+        print(f'  heuristic count (not proved, not used), n={n}, h={h}: active {act}, with the level {cost}, w<={w}')
     cert = json.loads((HERE / 'top11_gap.json').read_text())
+    check_file(cert)
     print('cell (5,0), level-gap split of top11_gap.md (with the cubic split of top11_rows.md)')
     print('   t  leaves  largest leaf bound  record  case II  case I  bound on w  top11_rows.md  r10lp.md')
     prior = {992: (896, 948), 1056: (944, 984)}
@@ -322,7 +522,7 @@ def main():
         print(f'{t:5d}  {n:6d}  {float(best):18.4f}  {top["rec"]:6.1f}  {top["II"]:7.1f}  {top["I"]:6.1f}  '
               f'{bound:10d}  {prior[t][0]:13d}  {prior[t][1]:8d}')
     if '--no-controls' not in sys.argv:
-        controls(cert)
+        controls(cert, recs)
     print(f'all certificates verified in exact arithmetic, time {time.time() - t0:.0f} s')
 
 
