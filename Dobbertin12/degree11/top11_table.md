@@ -1,6 +1,6 @@
 # Current upper bounds on w at rank ten, top down
 
-**Work in progress. Not refereed.** The table is that of [r10lp.md](r10lp.md) with the entries changed by [top11_rows.md](top11_rows.md) and [top11_gap.md](top11_gap.md) in bold. Every entry has an exact integer certificate. The bold entries are in [top11_gap.json](top11_gap.json), checked by [check_top11_gap.py](check_top11_gap.py), which improve the values 896 and 944 of [top11.json](top11.json), checked by [check_top11.py](check_top11.py). The others are in r10lp.json, checked by r10lp_check.py.
+**Work in progress.** The entries from top11_rows.md are confirmed by a referee. Those from top11_gap.md are not yet refereed. The table is that of [r10lp.md](r10lp.md) with the entries changed by [top11_rows.md](top11_rows.md) and [top11_gap.md](top11_gap.md) in bold. Every entry has an exact integer certificate. The bold entries are in [top11_gap.json](top11_gap.json), checked by [check_top11_gap.py](check_top11_gap.py), which improve the values 896 and 944 of [top11.json](top11.json), checked by [check_top11.py](check_top11.py). The others are in r10lp.json, checked by r10lp_check.py.
 
 | i | j | 992 | 1024 | 1056 |
 |---:|---:|---:|---:|---:|

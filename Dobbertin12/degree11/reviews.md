@@ -51,6 +51,29 @@ Of 36 mutants of the checker, 33 were detected.
 
 *Repairs after the review.* All five points were repaired in the note and [checker](check_top9_even920.py). The checker now counts the nontrivial instances, 558 of the rank-two forms and 22 of the 60 images, and asserts a floor. One table of coefficients serves the pointwise checks and the summation, with an assertion that ties the fibre brackets to the even-x spectral terms as the projection requires. The constants 24 and 28 are computed as exact minima and used in the costs, the function h enters the costs through the same code as the pointwise check, and the 5000 visits of the positive-product branch are asserted. Nineteen mutants of the repaired checker were run, including the four that passed before. Eighteen fail an assertion, and the last one, a change in the nontrivial count, changes the transcript. The output is unchanged apart from the new line with the nontrivial counts.
 
+## The cubic split in the cell (5,0)
+
+[top11_rows.md](top11_rows.md) proves two lemmas on the ζ words of rank ten in degree eleven, splits the rank-pair cell (5,0) by their cubic parts, and certifies w≤896 at t=992 and w≤944 at t=1056. It also shows that at t=992 the top of that cell has M=q.
+
+**Verdict: confirmed.** Lemma A, Lemma B for e=0, the remark extending Lemma B to e=1, the exhaustiveness of the split, the two bounds, the claim M=q at t=992, and the table [top11_table.md](top11_table.md) as it stood then.
+
+* Every step of both lemmas was rederived. The split is exhaustive because P=Q makes M+q and L+q affine, so ζ_X+ζ_Z is quadratic and the two ζ words are either both quadratic or both at distance at least 128 from every quadratic.
+* The lemmas were tested on 6,014 functions, among them 182 in the cell (5,0) from a family over GF(1024) invariant under multiplication by an element of order 33 or 11, with 102 in case I and 80 in case II and both values of e. Every row of the program was checked on 96 actual functions in the cell with e=0, 80,832 inequalities in all.
+* An independent verifier, importing no archive code, recomputed the 343 states, the rows, the floors 232 and 66, the Dickson weights, the coverage, and the trees, and confirmed the largest leaf bounds 6290/7 and 6630/7. Its states, floors, and coefficients agree with the archive on 841,722 combinations. top11_gen.py regenerates top11.json byte for byte.
+* The claim M=q at t=992 is certified by four plain Farkas leaves that use only rows of r10lp.md. It does not depend on Lemmas A and B or on the simultaneous normal forms. The archive already had an independent certificate in r10lp_branches.json, checked by `python3 r10lp_check.py --branches`, which r10lp.md does not describe and verify_r10lp.sh does not run.
+* Of 481 multiplier and scale mutations, the two verifiers never disagreed, and the 98 accepted ones are valid certificates. All 115 structural mutations and 12 removals of a row family were rejected. Branching on all eight Dickson words gives 898.33 and 944.33 in floating point, so 896 and 944 are the limit of this split with these rows.
+
+Problems, none of which affects the claims.
+
+1. check_top11.py did not check that the certificate file holds both cells with the stated bounds, so a file with one entry passed.
+2. check_top11.py did not assert the claim M=q itself, only that the largest live leaf was within the target.
+3. check_top11_lemmas.py never samples the cell (5,0). Its twelve samples lie in (4,4), (4,5), (5,4), and (5,5).
+4. Two citations were loose: the character expansion of C comes from the normalization of linear11.md, and the fourth part of f from allranks.md.
+5. The dependencies paragraph overstated the reliance on all rows of r10lp.md and on the simultaneous normal forms, which are vacuous in (5,0) since P=Q.
+6. The control that uses the certificate in the cell (5,1) only exercises the guard on the cell.
+
+*Repairs after the review.* Points 1, 2, 4, 5, and 6 are repaired. The checker asserts the two entries and the bounds 896 and 944, and it checks the claim M=q at t=992 directly, together with the statement at t=1056, with three new negative controls that are rejected. The note cites the right sources, states the dependencies accurately, and the control for (5,1) says that it tests the guard. Point 3 is open: the shipped lemma test does not yet include the symmetric family over GF(1024).
+
 ## A remark on the type at 920 in the joint spectral bounds
 
 In the section "A second projection and the remaining type at 920" of [upper712.md](upper712.md), the text says that at 920 "the nonconstant second difference on V and the lower bound of four on all nonzero contraction ranks still apply". Both statements were proved in the section on 928 under the hypothesis that the double contraction of A along the image V of Ξ is nonzero. The lemma of [top9_even920.md](top9_even920.md), not yet refereed, shows that for rank two this double contraction is always zero. So these statements should not be reused as general facts. The type at 920 is closed by that note in any case, and the subsections of the 928 section that treat a nonzero double contraction at rank two concern a case that cannot occur. They are not wrong. This remark comes from the author of top9_even920.md and has not been checked by a referee.

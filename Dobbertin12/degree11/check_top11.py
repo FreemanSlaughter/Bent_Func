@@ -107,7 +107,9 @@ def check_tree(states, ctx, node, box, out, variant=0):
     out.append(check_leaf(states, ctx, node, box, {'hi', 'lo'}, variant))
 
 
-def check_cell(key, cert, variant=0, floor=CUBIC_FLOOR):
+def check_cell(key, cert, variant=0, floor=CUBIC_FLOOR, plain_out=None):
+    """Checks every leaf and the coverage. If plain_out is a list, the outcome of each plain leaf is
+    appended to it as (fix, value), with value None for a Farkas certificate."""
     t, i, j = map(int, key.split(','))
     assert (i, j) == (5, 0) and t in (992, 1056), 'the new rows are proved only for the cell (5,0) with e=0'
     bounds = new.floors()[i, j]
@@ -120,6 +122,8 @@ def check_cell(key, cert, variant=0, floor=CUBIC_FLOOR):
         if 'plain' in leaf:
             assert set(leaf) == {'fix', 'plain'}
             vals.append(check_leaf(states, ctx, leaf['plain'], {}, set()))
+            if plain_out is not None:
+                plain_out.append((fix, vals[-1]))
             continue
         assert set(leaf) == {'fix', 'I', 'II'}
         vals.append(check_leaf(states, ctx, leaf['II'], {}, {'II'}, variant, floor))
@@ -131,6 +135,41 @@ def check_cell(key, cert, variant=0, floor=CUBIC_FLOOR):
     bound = 4 * (max(live) // 4)
     assert bound <= cert['target'], ('the leaves do not prove the stated bound', bound, cert['target'])
     return max(live), bound, len(vals)
+
+
+CLAIMED = {992: 896, 1056: 944}    # the bounds on w stated in top11_rows.md
+
+
+def check_file(cert):
+    """The certificate file must hold exactly the two cells of the note, with the stated bounds."""
+    assert set(cert) == {'992,5,0', '1056,5,0'}, ('certificate entries', sorted(cert))
+    for t, b in CLAIMED.items():
+        assert cert[f'{t},5,0']['target'] == b, ('claimed bound', t, cert[f'{t},5,0']['target'])
+
+
+def matches(d, fix):
+    return all(d[k] == v for k, v in fix.items())
+
+
+def check_branches(t, plain):
+    """Claim 4 of top11_rows.md. At t=992 every weight assignment with wt(q+M)!=0 lies in a plain leaf
+    with a Farkas certificate, which uses the rows of r10lp.md only, so M=q. At t=1056 this holds for
+    wt(q+M)=1024, and the assignments with wt(q+M)=512 lie in plain leaves with bound at most 652."""
+    farkas = [fix for fix, v in plain if v is None]
+    count = 0
+    for full in product(new.allowed(5), new.allowed(0), new.allowed(5), new.allowed(0)):
+        d = dict(zip(new.KEYS, full))
+        if d['k0'] == 0:
+            continue
+        count += 1
+        if t == 992 or d['k0'] == 1024:
+            assert any(matches(d, fix) for fix in farkas), ('branch with q+M nonzero not refuted', t, d)
+        else:
+            assert d['k0'] == 512
+            low = [fix for fix, v in plain if v is None or 4 * (v // 4) <= 652]
+            assert any(matches(d, fix) for fix in low), ('branch above 652', t, d)
+    assert count == 24
+    return count
 
 
 def expect_failure(label, fn):
@@ -193,7 +232,25 @@ def controls(cert):
 
     def other_cell():
         check_cell('992,5,1', c)
-    expect_failure('certificate used in the cell (5,1)', other_cell)
+    expect_failure('certificate used in the cell (5,1), caught by the cell guard', other_cell)
+
+    def missing_entry():
+        check_file({k: v for k, v in cert.items() if k != '1056,5,0'})
+    expect_failure('certificate file without the entry for t=1056', missing_entry)
+
+    def wrong_claim():
+        bad = json.loads(json.dumps(cert))
+        bad['1056,5,0']['target'] = 948
+        check_file(bad)
+    expect_failure('stated bound at t=1056 changed to 948', wrong_claim)
+
+    def farkas_replaced():
+        plain = []
+        check_cell(key, c, plain_out=plain)
+        i = next(n for n, (fix, v) in enumerate(plain) if v is None and fix.get('k0', 0) != 0)
+        plain[i] = (plain[i][0], Fraction(600))
+        check_branches(992, plain)
+    expect_failure('M=q at t=992 with one Farkas leaf replaced by a bounded leaf', farkas_replaced)
 
     def corrupt_multiplier():
         bad = json.loads(json.dumps(c))
@@ -211,11 +268,17 @@ def main():
     print('cell (5,0), cubic split of top11_rows.md')
     print('   t   leaves   largest leaf bound   bound on w   published (r10lp.md)')
     published = {992: 948, 1056: 984}
+    check_file(cert)
+    branches = {}
     for key in sorted(cert, key=lambda s: int(s.split(',')[0])):
-        best, bound, n = check_cell(key, cert[key])
+        plain = []
+        best, bound, n = check_cell(key, cert[key], plain_out=plain)
         t = int(key.split(',')[0])
-        assert bound == cert[key]['target'], (bound, cert[key]['target'])
+        assert bound == cert[key]['target'] == CLAIMED[t], (bound, cert[key]['target'])
+        branches[t] = check_branches(t, plain)
         print(f'{t:5d}   {n:6d}   {float(best):18.4f}   {bound:10d}   {published[t]:8d}')
+    print(f'M=q at t=992: all {branches[992]} weight assignments with wt(q+M)!=0 refuted by Farkas leaves.',
+          'At t=1056 those with wt(q+M)=1024 are refuted and those with wt(q+M)=512 are at most 652.')
     if '--no-controls' not in sys.argv:
         controls(cert)
     print(f'all certificates verified in exact arithmetic, time {time.time() - t0:.0f} s')

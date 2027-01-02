@@ -1,6 +1,6 @@
 # Top-down rows in degree eleven: a cubic split at (5,0)
 
-**Work in progress. Not refereed.** Proved here: Lemmas A and B, and the bounds w≤896 (t=992) and w≤944 (t=1056) in the cell (5,0), with exact integer certificates. The section "Experiments" is scratch and proves nothing.
+**Refereed: confirmed**, see the [review page](reviews.md#the-cubic-split-in-the-cell-50). Proved here: Lemmas A and B, and the bounds w≤896 (t=992) and w≤944 (t=1056) in the cell (5,0), with exact integer certificates. The section "Experiments" is scratch and proves nothing.
 
 Notation is that of [r10pairs.md](r10pairs.md) and [r10lp.md](r10lp.md): t=wt T, w=wt J, T=q+ez, F=A+zM, J=B+zL, P is the common polar of M and L, Q is the polar of q, i=rank(P)/2, and j=rank(P+Q)/2. The local states and the labels q, f, g, m, u on the X side and the Z side are those of r10pairs.md. On the X side m=M, and on the Z side m=L.
 
@@ -18,7 +18,7 @@ No cell closes. The current table is in [top11_table.md](top11_table.md).
 
 ## Proof of Lemma A
 
-By r10pairs.md, f is a quartic or lower word with fourth part Γ(Q), u is a quartic or lower word with fourth part Γ(P) (section "A further quartic on each side"), and qm has fourth part QP with exterior multiplication. So ζ has degree at most four and fourth part Γ(Q)+Γ(P)+QP.
+By [allranks.md](allranks.md), f is a quartic or lower word with fourth part Γ(Q). By [r10pairs.md](r10pairs.md), u is a quartic or lower word with fourth part Γ(P) (section "A further quartic on each side"), and qm has fourth part QP with exterior multiplication. So ζ has degree at most four and fourth part Γ(Q)+Γ(P)+QP.
 
 Over the binary field the divided square satisfies Γ(P+Q)=Γ(P)+Γ(Q)+PQ. Indeed, in coordinates the coefficient of Γ(R) on a four-set {a,b,c,d} is the sum, over the three splittings into two pairs, of r_ab·r_cd. Expanding (p+q)_ab·(p+q)_cd gives the two divided squares and the coefficient of PQ. Thus the fourth part of ζ is Γ(P+Q).
 
@@ -26,7 +26,7 @@ If j≤1 then P+Q has rank at most two. In suitable coordinates it is zero or x�
 
 ## Proof of Lemma B
 
-**Quarter functions.** Write frequencies as a=(a′,z) with a′ in F₂¹⁰. By allranks.md, C=X+Z is a signed character times half the Walsh transform of an eleven-variable Boolean function f₀. For a Boolean function on eleven bits, half the sum or difference of its Walsh values at (a′,0) and (a′,1) is the Walsh transform at a′ of its restriction to one of the two cosets of a hyperplane. Therefore C(a′,0)−C(a′,1) is a signed character on ten bits times the Walsh transform W_g of a ten-variable Boolean function g.
+**Quarter functions.** Write frequencies as a=(a′,z) with a′ in F₂¹⁰. By the normalization of [linear11.md](linear11.md), C=X+Z is a signed character times half the Walsh transform of an eleven-variable Boolean function f₀. For a Boolean function on eleven bits, half the sum or difference of its Walsh values at (a′,0) and (a′,1) is the Walsh transform at a′ of its restriction to one of the two cosets of a hyperplane. Therefore C(a′,0)−C(a′,1) is a signed character on ten bits times the Walsh transform W_g of a ten-variable Boolean function g.
 
 Expand (−1)^(a′·y) as the product of the factors 1−2a′ᵢyᵢ. Then
 
@@ -72,7 +72,7 @@ Let (i,j)=(5,0) and e=0. Then P=Q, so M+q and L+q are affine, and (M+q)(L+q) is 
 
 At both t the largest leaf is in case I, in the branch M=q, with ζ_X=q (so f_X=u_X) and wt ζ_Z=256. In case II the program gives 854.71 at t=992 and 888.71 at t=1056.
 
-**Dependencies.** The certificates use every row of r10lp.md, including the weight floors. These rest on the simultaneous normal forms of (Q,P) cited there, which I have not re-derived. Lemma A uses the fourth parts of f and u from r10pairs.md. Lemma B uses the character expansion of C from allranks.md.
+**Dependencies.** The certificates use a subset of the rows of r10lp.md, including weight floors. Some rows of r10lp.md rest on the simultaneous normal forms of (Q,P) cited there, but in the cell (5,0) we have P=Q, so that dependence is vacuous here. Lemma A uses the fourth part of f from allranks.md and that of u from r10pairs.md. Lemma B uses the character expansion of C from the normalization of linear11.md. A referee confirmed all results of this note, see the [review page](reviews.md).
 
 ## Experiments (scratch, no bounds)
 
