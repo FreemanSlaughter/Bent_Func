@@ -43,8 +43,8 @@ python3 check_dual584v.py
 
 echo "All 584v checks for class I at t=992 and t=1056 passed."
 
-# Appended section: classes II and III at t=1024, the digit H' on L=1. See close584v.md. About ten seconds.
-echo "== Classes II and III at t=1024, scenarios of H' on L=1: check_close584v.py =="
+# Appended section: classes II and III at t=1024. See close584v.md. About ten seconds.
+echo "== Classes II and III at t=1024, the digit H' on L=1 and the label of P: check_close584v.py =="
 python3 check_close584v.py
 
-echo "All 584v checks for the scenarios of classes II and III at t=1024 passed."
+echo "All 584v checks of close584v.md for classes II and III at t=1024 passed."

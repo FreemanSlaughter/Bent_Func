@@ -1,18 +1,19 @@
 # Status of weight 584 with varying radical
 
-This page only collects the current state of the three classes of [the classification](vary584v.md). It supersedes the status table at the end of that note, which was written before the biased case of class I was done.
+This page only collects the current state of the three classes of [the classification](vary584v.md). It supersedes the status table at the end of that note, which was written before the later cases were done.
 
 | class | t=992 | t=1024 | t=1056 |
 |---|---|---|---|
 | I: core 232, L=x₁(1+x₂+x₃+x₄+x₅) | excluded, [biased584v.md](biased584v.md) | excluded, [balanced584v.md](balanced584v.md) | excluded, [biased584v.md](biased584v.md) |
-| II: core 232, rank pair (2,3) | open | open | open |
+| II: core 232, rank pair (2,3) | open | excluded, [close584v.md](close584v.md) | open |
 | III: core 260, rank pair (2,3) | open | open | open |
 
-For classes II and III at t=1024 the following necessary conditions are proved with integer certificates.
+The exclusion of class II at t=1024 uses the reduction in [balanced584v.md](balanced584v.md), where P is the indicator of one label and H is an odd set of labels inside L=1, and the two steps of [close584v.md](close584v.md), with integer certificates.
 
-* [balanced584v.md](balanced584v.md): P is the indicator of one label and H is an odd set of labels inside L=1.
-* [close584v.md](close584v.md): the digit H′ on L=1 is one of eight explicit words in class II and one explicit word in class III. In particular the affine part of q is not constant along the radical of pol L.
+For class III at t=1024 the same notes prove necessary conditions only: P is one label, H is an odd set of labels inside L=1, and the digit H′ on L=1 is the single word H′+q₀=x₁+x₂+x₃+x₄+x₅+[x₁=x₂=x₃=x₄=x₅]. This word is not excluded.
 
-The remaining words are not excluded, and nothing is claimed beyond these conditions. The biased cases of classes II and III have not been started.
+The biased cases t=992 and t=1056 of classes II and III have not been started.
 
 All programs are run by `verify_584v.sh`. Its recorded output is `quartic584v_checks.txt`.
+
+Note for reuse at other weights. In `check_vary584v.py`, function `higher_ranks()`, the line `assert s.sum() == 0` for a non-bent quadratic sign holds at weight 584 but fails at 576 and 580, as the referee of this suite found. A copy of that function for another weight must replace the assertion by a plain discard.

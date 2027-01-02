@@ -1,0 +1,383 @@
+Ten-bit classes at weight 304
+Classes 64 and 91 share the invariant 434233344 and are separated by exhaustive search
+Classes 37 and 92 share the invariant 452861952 and are separated by exhaustive search
+Classes 57 and 103 share the invariant 365568000 and are separated by exhaustive search
+Classes 284 and 313 share the invariant 331898880 and are separated by exhaustive search
+Classes 44 and 314 share the invariant 363454464 and are separated by exhaustive search
+Classes 105 and 320 share the invariant 322412544 and are separated by exhaustive search
+Split 0, candidates 132963
+Split 1, candidates 322892
+Split 2, candidates 200056
+Split 3, candidates 603076
+Parameter sets with a section through 66: 65112 107372 57108 133438
+Covered 363030 parameter sets by 79 section scans
+Section scans started in the four normal forms: 76 3 0 0
+Class 1, records 10928
+Class 2, records 7272
+Class 3, records 37202
+Class 4, records 36737
+Class 5, records 27251
+Class 6, records 26716
+Class 7, records 118510
+Class 8, records 61024
+Class 9, records 80581
+Class 10, records 144548
+Class 11, records 29420
+Class 12, records 45544
+Class 13, records 41338
+Class 14, records 26186
+Class 15, records 10800
+Class 16, records 13510
+Class 17, records 6168
+Class 18, records 18780
+Class 19, records 65049
+Class 20, records 6267
+Class 21, records 16705
+Class 22, records 57869
+Class 23, records 33155
+Class 24, records 40272
+Class 25, records 33168
+Class 26, records 28107
+Class 27, records 15226
+Class 28, records 13129
+Class 29, records 62831
+Class 30, records 123429
+Class 31, records 111902
+Class 32, records 85708
+Class 33, records 53306
+Class 34, records 100002
+Class 35, records 29717
+Class 36, records 70197
+Class 37, records 64387
+Class 38, records 77299
+Class 39, records 67085
+Class 40, records 67592
+Class 41, records 58919
+Class 42, records 50948
+Class 43, records 119987
+Class 44, records 108278
+Class 45, records 22320
+Class 46, records 25418
+Class 47, records 36300
+Class 48, records 51321
+Class 49, records 35405
+Class 50, records 67370
+Class 51, records 119625
+Class 52, records 16535
+Class 53, records 95832
+Class 54, records 104432
+Class 55, records 22583
+Class 56, records 69180
+Class 57, records 58928
+Class 58, records 108913
+Class 59, records 23062
+Class 60, records 570
+Class 61, records 505
+Class 62, records 47993
+Class 63, records 13701
+Class 64, records 59262
+Class 65, records 55353
+Class 66, records 51973
+Class 67, records 19776
+Class 68, records 26312
+Class 69, records 32337
+Class 70, records 15641
+Class 71, records 37747
+Class 72, records 34012
+Class 73, records 36795
+Class 74, records 30210
+Class 75, records 31966
+Class 76, records 79182
+Class 77, records 36586
+Class 78, records 116525
+Class 79, records 80830
+Class 80, records 49896
+Class 81, records 37583
+Class 82, records 17407
+Class 83, records 85855
+Class 84, records 61545
+Class 85, records 10924
+Class 86, records 69811
+Class 87, records 33941
+Class 88, records 45002
+Class 89, records 63249
+Class 90, records 38610
+Class 91, records 20107
+Class 92, records 20004
+Class 93, records 63429
+Class 94, records 32967
+Class 95, records 6348
+Class 96, records 48313
+Class 97, records 44068
+Class 98, records 84995
+Class 99, records 25280
+Class 100, records 31812
+Class 101, records 53898
+Class 102, records 15278
+Class 103, records 25478
+Class 104, records 54903
+Class 105, records 15099
+Class 106, records 28025
+Class 107, records 14237
+Class 108, records 52931
+Class 109, records 49578
+Class 110, records 42299
+Class 111, records 22131
+Class 112, records 34489
+Class 113, records 15473
+Class 114, records 12165
+Class 115, records 33323
+Class 116, records 37849
+Class 117, records 91828
+Class 118, records 96349
+Class 119, records 59210
+Class 120, records 58705
+Class 121, records 52796
+Class 122, records 97777
+Class 123, records 15999
+Class 124, records 25178
+Class 125, records 36669
+Class 126, records 59246
+Class 127, records 23043
+Class 128, records 61226
+Class 129, records 32401
+Class 130, records 36094
+Class 131, records 23721
+Class 132, records 22101
+Class 133, records 37730
+Class 134, records 25196
+Class 135, records 55078
+Class 136, records 25733
+Class 137, records 32454
+Class 138, records 21133
+Class 139, records 25499
+Class 140, records 25768
+Class 141, records 57838
+Class 142, records 2438
+Class 143, records 36200
+Class 144, records 60447
+Class 145, records 26891
+Class 146, records 28040
+Class 147, records 20480
+Class 148, records 27586
+Class 149, records 32501
+Class 150, records 56814
+Class 151, records 25981
+Class 152, records 20366
+Class 153, records 60409
+Class 154, records 12157
+Class 155, records 15251
+Class 156, records 31394
+Class 157, records 19728
+Class 158, records 29092
+Class 159, records 45349
+Class 160, records 23161
+Class 161, records 62608
+Class 162, records 37288
+Class 163, records 26016
+Class 164, records 43435
+Class 165, records 35670
+Class 166, records 25835
+Class 167, records 58297
+Class 168, records 16449
+Class 169, records 31771
+Class 170, records 21425
+Class 171, records 17002
+Class 172, records 17057
+Class 173, records 5398
+Class 174, records 17199
+Class 175, records 32554
+Class 176, records 6753
+Class 177, records 8078
+Class 178, records 34870
+Class 179, records 51110
+Class 180, records 30313
+Class 181, records 3084
+Class 182, records 14297
+Class 183, records 53914
+Class 184, records 28111
+Class 185, records 77442
+Class 186, records 10927
+Class 187, records 6999
+Class 188, records 10839
+Class 189, records 48104
+Class 190, records 11811
+Class 191, records 6236
+Class 192, records 19792
+Class 193, records 16129
+Class 194, records 4340
+Class 195, records 6803
+Class 196, records 19184
+Class 197, records 51565
+Class 198, records 54683
+Class 199, records 62366
+Class 200, records 37385
+Class 201, records 19578
+Class 202, records 52480
+Class 203, records 58888
+Class 204, records 69769
+Class 205, records 7053
+Class 206, records 9345
+Class 207, records 27860
+Class 208, records 65547
+Class 209, records 18989
+Class 210, records 45170
+Class 211, records 13844
+Class 212, records 24277
+Class 213, records 8929
+Class 214, records 7561
+Class 215, records 11408
+Class 216, records 49957
+Class 217, records 74930
+Class 218, records 8538
+Class 219, records 32516
+Class 220, records 38883
+Class 221, records 77419
+Class 222, records 20800
+Class 223, records 24342
+Class 224, records 52402
+Class 225, records 20864
+Class 226, records 32643
+Class 227, records 26721
+Class 228, records 36276
+Class 229, records 6139
+Class 230, records 42115
+Class 231, records 17757
+Class 232, records 11543
+Class 233, records 12881
+Class 234, records 16301
+Class 235, records 22994
+Class 236, records 16059
+Class 237, records 21927
+Class 238, records 34265
+Class 239, records 16810
+Class 240, records 20476
+Class 241, records 38193
+Class 242, records 16016
+Class 243, records 23505
+Class 244, records 7396
+Class 245, records 5262
+Class 246, records 5411
+Class 247, records 14980
+Class 248, records 56337
+Class 249, records 13453
+Class 250, records 10826
+Class 251, records 6976
+Class 252, records 8158
+Class 253, records 4909
+Class 254, records 5875
+Class 255, records 6807
+Class 256, records 22871
+Class 257, records 25244
+Class 258, records 37899
+Class 259, records 10942
+Class 260, records 55913
+Class 261, records 12110
+Class 262, records 7275
+Class 263, records 32253
+Class 264, records 18535
+Class 265, records 38248
+Class 266, records 53024
+Class 267, records 38498
+Class 268, records 39602
+Class 269, records 12076
+Class 270, records 19552
+Class 271, records 46329
+Class 272, records 18650
+Class 273, records 18365
+Class 274, records 18886
+Class 275, records 53586
+Class 276, records 10121
+Class 277, records 23724
+Class 278, records 11031
+Class 279, records 25426
+Class 280, records 49727
+Class 281, records 51760
+Class 282, records 12859
+Class 283, records 14042
+Class 284, records 23614
+Class 285, records 2468
+Class 286, records 11147
+Class 287, records 18627
+Class 288, records 14612
+Class 289, records 31732
+Class 290, records 4036
+Class 291, records 4815
+Class 292, records 21988
+Class 293, records 10031
+Class 294, records 4620
+Class 295, records 7188
+Class 296, records 6230
+Class 297, records 8090
+Class 298, records 4668
+Class 299, records 47101
+Class 300, records 55354
+Class 301, records 32272
+Class 302, records 20501
+Class 303, records 35590
+Class 304, records 31634
+Class 305, records 49081
+Class 306, records 30286
+Class 307, records 17902
+Class 308, records 31519
+Class 309, records 20942
+Class 310, records 49189
+Class 311, records 56816
+Class 312, records 41287
+Class 313, records 35265
+Class 314, records 19679
+Class 315, records 12770
+Class 316, records 34104
+Class 317, records 51866
+Class 318, records 20586
+Class 319, records 18509
+Class 320, records 17720
+Class 321, records 30689
+Class 322, records 9735
+Class 323, records 10646
+Class 324, records 11996
+Class 325, records 11957
+Class 326, records 41330
+Class 327, records 35695
+Class 328, records 31048
+Class 329, records 29287
+Class 330, records 4571
+Class 331, records 18418
+Class 332, records 1731
+Class 333, records 6726
+Class 334, records 16555
+Class 335, records 16385
+Independent check of the representatives, summary lines
+335
+classes [37, 92] share the invariant and differ in the sorted signed values
+classes [44, 314] share the invariant and differ in the sorted signed values
+classes [57, 103] share the invariant and differ in the sorted signed values
+classes [64, 91] share the invariant and differ in the sorted signed values
+classes [105, 320] share the invariant and differ in the sorted signed values
+classes [284, 313] share the invariant and differ in the sorted signed values
+335 representatives verified, signed value lists pairwise distinct
+Negative control: the list at 304 without class 1
+Unknown invariant 730202112
+Uniform tests on the cosets of all classes through 304, table by weight
+weight 232: classes 1, least h 66 on 528 points and 110 on 496 points, least L=0 margin 3264, classes within the affine limit 1, least affine margin -768, largest threshold 296
+weight 260: classes 1, least h 86 on 528 points and 90 on 496 points, least L=0 margin 6208, classes within the affine limit 1, least affine margin 1728, largest threshold 292
+weight 264: classes 1, least h 90 on 528 points and 86 on 496 points, least L=0 margin 6944, classes within the affine limit 1, least affine margin 2496, largest threshold 292
+weight 268: classes 1, least h 90 on 528 points and 86 on 496 points, least L=0 margin 6944, classes within the affine limit 1, least affine margin 2496, largest threshold 292
+weight 272: classes 3, least h 86 on 528 points and 82 on 496 points, least L=0 margin 6208, classes within the affine limit 3, least affine margin 1728, largest threshold 292
+weight 276: classes 2, least h 94 on 528 points and 82 on 496 points, least L=0 margin 6272, classes within the affine limit 2, least affine margin 4320, largest threshold 292
+weight 280: classes 3, least h 90 on 528 points and 86 on 496 points, least L=0 margin 6944, classes within the affine limit 2, least affine margin 2496, largest threshold 292
+weight 284: classes 5, least h 98 on 528 points and 102 on 496 points, least L=0 margin 8144, classes within the affine limit 1, least affine margin 4352, largest threshold 292
+weight 288: classes 16, least h 86 on 528 points and 90 on 496 points, least L=0 margin 6208, classes within the affine limit 2, least affine margin 1728, largest threshold 292
+weight 292: classes 26, least h 102 on 528 points and 90 on 496 points, least L=0 margin 6560, classes within the affine limit 0, least affine margin none, largest threshold 292
+weight 296: classes 61, least h 98 on 528 points and 94 on 496 points, least L=0 margin 6560, classes within the affine limit 2, least affine margin 4352, largest threshold 292
+weight 300, in the minimum coset: classes 1, least h 66 on 528 points and 110 on 496 points, least L=0 margin 3264, classes within the affine limit 1, least affine margin -768, largest threshold 296
+weight 300: classes 134, least h 86 on 528 points and 90 on 496 points, least L=0 margin 6208, classes within the affine limit 4, least affine margin 1728, largest threshold 292
+weight 304: classes 335, least h 98 on 528 points and 94 on 496 points, least L=0 margin 7104, classes within the affine limit 3, least affine margin 4352, largest threshold 292
+cosets tested: 590
+D' nonzero at core weight 292: least excess 5760
+D' nonzero at core weight 296: least excess 6272
+control: minimum coset, L=0, least cost 68544 against 78720 at w=464 and 65280 at w=584
+transform bound: L=0 needs mu+beta<=635 for n=496 and mu+beta<=659 for n=528
+classes with a correction of level weight 66, all in the minimum coset: 232.1; 300.1;
+classes with threshold above 292: 232.1 from 296; 300.1 from 296;
+largest threshold 296

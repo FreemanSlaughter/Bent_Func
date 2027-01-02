@@ -375,6 +375,11 @@ From the degree11 directory, with GNU C++17 and assertions enabled:
 
 The first command takes about fifteen minutes and 0.9 GB of memory. It also asserts that every listed class occurs among the records. The second takes about three minutes. It rebuilds the 335 words from the monomial lists with NumPy and checks the weight, the degree and fourth part, the three facts, a nonsingular eight-flat of weight at most 66, and that the sorted signed values are pairwise distinct. The third is a negative control. It leaves class 1 out of the list and must abort with an unknown invariant. The fourth takes about three minutes and prints the table by weight for all 590 classes through 304. Without the argument it prints two lines for each coset.
 
-The list was produced by the same program compiled with -DDISCOVER, which reads no model file. That run took twenty minutes and found the same 335 classes with the same counts of records. The regression of the program with cutoff 66 and four normal forms is [the run at total 296](check_regress296.cpp) described in form300.md. [The combined script](verify_608f.sh) runs the four commands above. Its output is not recorded yet. The first, second, and fourth commands have been run separately with the results stated here. The control at 304 has not been run yet.
+The list was produced by the same program compiled with -DDISCOVER, which reads no model file. That run took twenty minutes and found the same 335 classes with the same counts of records. [A short script](make_model292.py) copies its rows into the header:
+
+    g++ -O3 -march=native -std=c++17 -DDISCOVER -DCAP292=304 check_form300.cpp -o /tmp/disc304 && /tmp/disc304 > /tmp/disc304.txt
+    python3 make_model292.py /tmp/disc304.txt 304 | cmp - model304.hpp
+
+The regression of the program with cutoff 66 and four normal forms is [the run at total 296](check_regress296.cpp) described in form300.md. [The combined script](verify_608f.sh) runs the four commands above, with [recorded output](fixed608f_checks.txt).
 
 Reproducing the run checks the finite enumeration. It does not check the reductions above and in the cited notes, which are the proof.
