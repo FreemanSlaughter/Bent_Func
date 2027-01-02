@@ -17,7 +17,8 @@ rows of top11_gap.md (the old rows, the row 'Anon', and the Dickson boxes of the
 
 Run python3 top11_rigid_gen.py [t ...] from the degree11 directory.  Needs NumPy, SciPy and highspy (as
 r10lp_gen.py).  Floating point only finds the certificates.  They are exact integers, and check_top11_rigid.py
-checks them in exact arithmetic.
+checks them in exact arithmetic.  The constants (targets, 16-digit gaps, levels, word types) and the local labels
+are imported from check_top11_rigid.py, so they are typed once.
 """
 import json
 import sys
@@ -29,54 +30,16 @@ import numpy as np
 
 sys.dont_write_bytecode = True
 import check_r10pairs as old   # noqa: E402
-import r10lp_check as new      # noqa: E402
 import top11_gap_gen as TG     # noqa: E402
+import check_top11_rigid as CK  # noqa: E402
 
 HERE = Path(__file__).parent
 D13 = TG.D13
 WORDS = TG.WORDS
-TARGET = {992: 844, 1056: 888}
-S16 = ('SX', 'SZ')
-S16_GAPS = ((0, 64), (960, 1024))
-# ('z',b): zeta=b.  ('zq',b): zeta+q=b.  ('zm',b): zeta+m=b.  ('zqm',b): zeta+q+m=b.
-# ('cq',b1,b2): q=b1 and zeta=b2.  ('cm',b1,b2): m=b1 and zeta=b2.
-LEVELS = ([('z', b) for b in (0, 1)] + [('zq', b) for b in (0, 1)] + [('zm', b) for b in (0, 1)]
-          + [('zqm', b) for b in (0, 1)] + [('cq', b1, b2) for b1 in (0, 1) for b2 in (0, 1)]
-          + [('cm', b1, b2) for b1 in (0, 1) for b2 in (0, 1)])
-LEVEL_K = {'z': 2, 'zqm': 2, 'zq': 3, 'zm': 3, 'cq': 4, 'cm': 4}
-HTYPES = (1, 2, 5, 6)      # f, u, f+qm, u+qm: fourth part Gamma(Q) when P=Q
-FL = new.floors()
-
-
-def zeta(st):
-    return st[4] ^ st[7] ^ (st[1] & st[6])
-
-
-def inlevel(lev, st):
-    q, m, z = st[1], st[6], zeta(st)
-    k = lev[0]
-    if k == 'z':
-        return int(z == lev[1])
-    if k == 'zq':
-        return int(z ^ q == lev[1])
-    if k == 'zm':
-        return int(z ^ m == lev[1])
-    if k == 'zqm':
-        return int(z ^ q ^ m == lev[1])
-    if k == 'cq':
-        return int(q == lev[1] and z == lev[2])
-    if k == 'cm':
-        return int(m == lev[1] and z == lev[2])
-    raise ValueError(lev)
-
-
-def hword(h, bq, bm, c, st):
-    phase, q, x, y, f, g, m, u = st
-    return (f * (h & 1)) ^ (u * ((h >> 1) & 1)) ^ (q * m * (h >> 2)) ^ (bq * q) ^ (bm * m) ^ c
-
-
-def s16(st):
-    return ((st[2] + st[3]) // 16) % 2
+assert D13 == CK.D13 and WORDS == CK.WORDS
+TARGET, S16, S16_GAPS = CK.TARGET, CK.S16, CK.S16_GAPS
+LEVELS, LEVEL_K, HTYPES, FL = CK.LEVELS, CK.LEVEL_K, CK.HTYPES, CK.FL
+inlevel, hword, s16 = CK.inlevel, CK.hword, CK.s16
 
 
 def fwht(v):

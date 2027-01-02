@@ -1,6 +1,6 @@
 # Even types at 912, continued
 
-Work in progress. Not refereed. Proved here, with exact checks: a lemma on rank four, the exclusion of c=100 for the type k=2, p=768, D=408 at w=912, the exclusion of c=96 when g=x−2v vanishes off the odd quadric and when a residue ε equals 4, and for k=0 the exclusion of c=80 with z₁≤15. Still open: c=96 with ε=0 and g nonzero somewhere off the quadric, and c=80 with z₁≥16. For the first of these a floating-point reduction is recorded as scratch, without certificates yet.
+Work in progress. Not refereed. Proved here, with exact checks: a lemma on rank four, the **exclusion of the type k=2, p=768, D=408 at w=912** (both c=100 and c=96), and for k=0 the exclusion of c=80 with z₁≤15. Still open in this note: c=80 with z₁≥16 for k=0, and the other even types listed at the end.
 
 Notation is that of [upper712.md](upper712.md) and [top9_even912.md](top9_even912.md). The type in question has rank Ξ=4, p=768, D=408 and c in {96, 100}, with e=3c+4z₁ and wt v=m=1024+D/2=1228.
 
@@ -92,19 +92,38 @@ Let ε=4. Then every coset of R outside Ω carries an odd number of entries g �
 
 The checker lists all fibre patterns with values in A0 and such a spectrum off Ω̄. The 120 linear maps fixing Ω̄, the translations of V and the change of sign act on the spectra with 12 orbits, and the patterns number 5479552 in all. This agrees with a direct enumeration without symmetry in scratch. Then it checks an exact integer combination of the aggregated identities of the section on fibres, summed over Ω̄ and over its complement, together with #Ω=768, Σ|v|=1228 and Σxv−e=1760. In the combination every fibre term is nonnegative on every pattern, and every point term is nonnegative on every pair (x,v) with (x−2v)²−[x odd]≤48. The total is −1414103040. Thus **ε=4 is excluded**. The combination does not use c.
 
-## What remains at rank four
+## The case ε=0
 
-Only **c=96 with ε=0, z₁≤2 and g≠0 at some a∉Ω** is left. The number of bent fibres is the weight of a quadratic function on the 128 cosets, so it lies in {0, 32, 48, 56, 64, 72, 80, 96, 128}, and bent fibres have odd c'. A linear program that allows every fibre pattern with one character off Ω̄ is feasible, so the column structure must be used: for β off Ω̄ the column Y_·(β) is twice the transform of g on the coset β, with at most twelve nonzero entries in total. For example, one pair of entries ±2 in one coset makes Y_F(β)=±8 on 64 fibres and in-span fibres elsewhere. The linear program is then infeasible.
+Now ε=0, so every value Y_F(β) is divisible by eight. We show that **c=96 is impossible**. The proof is a finite computation with exact certificates, in the checker [check_top9_even2_eps0.py](check_top9_even2_eps0.py).
 
-**Scratch, floating point only, not yet certified.** The following reduction has been run with floating-point linear programs. It is not a proof until exact certificates are attached.
+**Coordinates.** Fix a complement C of V. The complement C^⊥ of R=V^⊥ picks one frequency in each coset β of R, so every frequency is a=(ρ,β) with ρ∈R. For a fibre with representative t∈C we get a·t=ρ·t, hence
 
-* Write h=g/2 off Ω. Then Σh²≤12−4z₁, and by ε=0 every coset off Ω̄ carries an even number of odd h. On every fibre the vector of the ten values Y_F(β), β∉Ω̄, has entries in 8ℤ and ℓ¹-norm at most 4Σ|h|≤48. Up to the stabilizer of Ω̄, twists, and sign there are 158 such vectors, and the fibre patterns for each were enumerated.
-* If every entry has absolute value at most 24, a linear program with a free distribution of these vectors, the counts of points with |g|=2, 4 and 6 fixed, and the aggregated energy identities is infeasible. This covers z₁=2 completely, and z₁=0 and z₁=1 unless some coset β₁ has |Y_F(β₁)|≥32 for some F.
-* Otherwise the restriction of h to β₁ has a Walsh value of absolute value at least 8. Up to a character and sign its weights are one of ten multisets: eight, ten or twelve values ±1, or one or two values 2 with ±1. The point sets were enumerated up to affine equivalence, giving all column histograms. For z₁=1 only eight values 1 occur, with twelve histograms, all infeasible.
-* For z₁=0 the column of β₁ is fixed exactly and the other columns are fixed by their own histograms with a free joint distribution. This is infeasible except when the core contains an aligned three-flat or is close to one.
-* In those cases a first-moment identity is added. For a subspace U of the coset coordinates and the fibres t∈U^⊥, Σ R_F(β)Y_F(β) = (|U^⊥|/2)·Σ_C X_C G_C, where C runs over the cosets of U in β and X_C, G_C are the sums of x and g over C. For an aligned three-flat this bounds the average of R_F(β₁) over its sixteen fibres by 8, while the relaxation wants 16. With these identities every remaining configuration is infeasible.
+    R_F(β) = (1/4)·Σ_{a∈β} x(a)(−1)^{ρ·t},   Y_F(β) = 2·Σ_{a∈β} g(a)(−1)^{ρ·t}.
 
-If the certificates confirm this, c=96 and with it the type k=2, p=768, D=408 at 912 are excluded.
+Another complement translates the coordinates ρ on the coset β by L(β), for a linear map L from V^* to R, and multiplies each fibre spectrum by a character of V. Fibre types are taken up to these characters, so such translations are free.
+
+**Points off Ω.** Off Ω the word x is even, so g is even. Put h=g/2. The slack identity gives Σ_{a∉Ω} g² + Σ_{a∈Ω}(g²−1) = 48−16z₁, so Σh² ≤ 12−4z₁. Since Y_F(β)≡0 modulo 8, every coset off Ω̄ carries an even number of odd values of h. For β off Ω̄ we have Y_F(β)=4·W_β(t), where W_β is the Walsh transform of h on the coset β, a function of seven bits. The ℓ¹-norm of the ten off values of a fibre is at most 4Σ|h|≤48.
+
+**Fibre types.** The vectors in (8ℤ)^10 with ℓ¹-norm at most 48 fall into 158 orbits under the stabilizer of Ω̄, the characters of V, and sign. For each orbit the checker lists all fibre words y with values r(4G−1), G≠2, and the given ten off values, leaving the six values on Ω̄ free. For z₁≥1 it also allows G=2, with ℓ¹-norm at most 32. The counts in the span, 2112 and 23340, agree with Part C of the first checker. Each word is reduced to its aggregates: the sums of R², Y² and RY on Ω̄ and off it, c', e', and the number of entries G=2.
+
+**Linear programs.** The unknowns are the numbers of fibres in each aggregate class and the numbers of spectral positions in each state (x,v). The rows are the fibre counts, c=96, z₁, the point counts, the slack budget on Ω, the six aggregated energy identities of [the fibres](#the-slack-and-the-fibres), wt v=1228, and Σxv=1760+e. A certificate is a vector y that makes every column nonnegative and the right side negative. The file stores only the multipliers of the global rows. The checker recomputes those of the count rows as exact minima over their columns.
+
+**Step 1. All off values at most 24.** For every vector of counts of |g| in {2, 4, 6} allowed by the budget and the parity, and z₁ in {0, 1, 2}, the program with a free distribution of fibre types whose entries are at most 24 is infeasible. This takes 28 certificates. It settles z₁=2, since there Σ|h|≤Σh²≤4.
+
+**Step 2. A big coset.** Otherwise some |Y_F(β₁)|≥32, so |W_{β₁}(t)|≥8 for some t. A translation of time and the complement f↦f+1 move a largest value to t=0 with W_{β₁}(0)=Σh≥8. Then Σ_{β₁}h²≥8, and the weights on β₁ form one of ten multisets: eight, ten or twelve values ±1, one value 2 with six or eight values ±1, or two values 2 with four values 1. The checker enumerates the point sets up to affine equivalence, confirms completeness by counting orbits with their stabilizers, and lists the histograms of |Y_·(β₁)|. For z₁=1 the budget allows only eight values 1 and no other point. Its twelve histograms are excluded by three certificates.
+
+**Step 3. The other points.** For z₁=0 the rest of the budget is 0, 2 or 4 units. It holds nothing, a pair ±1 in a second coset, four values ±1 in one coset, two pairs in two cosets, or one value ±2. The columns of these cosets have four possible histograms. A program fixes the histogram of each column and leaves their joint distribution free. Running over the two orbits of a second coset and the orbits of a third, 42 certificates cover all 733 cases except 28. These are the three-flat with four extra points, two cores close to a three-flat with a pair, and twelve histograms of a single coset.
+
+**Step 4. A moment identity.** Let U be a subspace of R and P=U^⊥ in C. The formulas above give
+
+    Σ_{t∈P} R_F(β)·Y_F(β) = (|P|/2)·Σ_C X_C·G_C,
+
+where C runs over the cosets of U in β and X_C, G_C are the sums of x and g over C. Summing over β off Ω̄ gives an identity for the off part of Σ RY over the fibres in P. If g=2 on a flat C then X_C≤4|C|, since x=g+2v. For a three-flat this bounds the average of R_F(β₁) over its sixteen fibres by 8, while the relaxed programs put 16 there. These identities settle the 28 cases.
+
+* For the three-flat with four extra points, one extra point in each coset is moved to ρ=0, and the stabilizer of the flat moves the configuration into span(e₁,…,e₆). Over all placements there are 164 joint histograms. Two certificates cover them, and 20 of them need the identity.
+* The other cases are 7063 explicit configurations. They use the identity for the flat where the big coset aligns, or for all flats of dimension two and three on which g is constant. Twenty certificates cover them.
+
+Hence c=96 is impossible. With c=100 this **excludes the type k=2, p=768, D=408 at w=912**.
 
 ## The pairs with c=80 for k=0
 

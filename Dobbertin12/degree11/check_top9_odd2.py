@@ -403,6 +403,63 @@ def part_E(cmp, costs):
     # negative control: at k=3, D=400, c=94 the slack allows z1=10, so the criterion fails there
     assert cmp[3].slack(400, 94) // cmp[3].rho1 == 10
     print('  control: at k=3, D=400, c=94 up to ten positions with rho=1 are affordable, so the test is not applied')
+    assert [(D, c) for D, c, *_, ex in results[(2, 864)] if not ex] == [(384, 98), (388, 98), (384, 102)]
+    assert [(D, c) for D, c, *_, ex in results[(3, 896)] if not ex and c == 94] == [(400, 94)]
+
+
+# ---------------------------------------------------------------- Part F
+def decompositions(total, items):
+    """all multisets (as sorted tuples of labels) of the given (label, cost) items with costs summing
+    exactly to total; items with cost 0 or above total are ignored"""
+    items = sorted((c, l) for l, c in items if 0 < c <= total)
+    out = []
+    def rec(i, left, acc):
+        if left == 0:
+            out.append(tuple(acc)); return
+        if i == len(items):
+            return
+        c, l = items[i]
+        for m in range(left // c + 1):
+            rec(i + 1, left - m * c, acc + [l] * m)
+    rec(0, total, [])
+    return out
+
+
+def part_F(cmp):
+    import json, os
+    print('Part F: the pair (D,c)=(404,102) at k=3 and w=904')
+    c3 = cmp[3]
+    lam = c3.slack(404, 102)
+    assert lam == 2688
+    # frequency states on W (s != 0) and off W (s = 0), and spectral states, each with its slack
+    items = [(('W', rho, s), v) for (rho, s), v in c3.fslack.items() if s != 0]
+    items += [(('off', rho, 0), v) for (rho, s), v in c3.fslack.items() if s == 0]
+    items += [(('spec', t, j), v) for (t, j), v in c3.sslack.items()]
+    # on W the slack is 512|x| with |x| = |rho-1+8s|/4 unless rho=1
+    for (rho, s), v in c3.fslack.items():
+        if s != 0 and rho != 1:
+            assert v == 512 * abs(rho - 1 + 8 * s) // 4
+    dec = decompositions(lam, items)
+    assert len(dec) == 2
+    for d in dec:
+        assert all(l[0] == 'spec' for l in d)          # no frequency state pays, so x=0 on W and z1=0
+    print('  total slack 2688 splits in exactly %d ways, %s, none with a frequency item, so L1=0 and z1=0'
+          % (len(dec), [tuple(c3.sslack[(l[1], l[2])] for l in d) for d in dec]))
+    # negative control: at (404,98) the slack 19584 allows W items
+    dec98 = decompositions(c3.slack(404, 98), [it for it in items if it[1] <= 4000])
+    assert any(any(l[0] == 'W' for l in d) for d in dec98)
+    print('  control: at (404,98) the slack 19584 has %d splits into items below 4000, some with W items' % len(dec98))
+    # the certificate k3a of top9_odd.md (class (a), any L1), stored exactly and verified by check_top9_odd.py
+    here = os.path.dirname(os.path.abspath(__file__))
+    certs = json.load(open(os.path.join(here, 'top9_odd_certs.json')))
+    k3a = [c for c in certs if c['name'] == 'k3a'][0]
+    assert k3a['k'] == 3 and k3a['classes'] == [[32, 0, 64]] and k3a['lam_hi'] is None
+    assert k3a['eCmin'] == 0 and k3a['eZmin'] == 0 and k3a['lam_lo'] == 0
+    K = Fr(*k3a['K']); ac = Fr(*k3a['ac'])
+    assert ac > 0 and ac == Fr(k3a['a']['c'], k3a['Q'])
+    Dmax = K - 102 * ac
+    assert Dmax < 394.43 and Dmax < 404
+    print('  certificate k3a: D + %s c <= %s, so D <= %.5f at c=102' % (ac, K, float(Dmax)))
 
 
 if __name__ == '__main__':
@@ -413,4 +470,5 @@ if __name__ == '__main__':
     costs = part_C(cmp)
     part_D()
     part_E(cmp, costs)
+    part_F(cmp)
     print('all checks passed in %.0f s' % (time.time() - t0))
