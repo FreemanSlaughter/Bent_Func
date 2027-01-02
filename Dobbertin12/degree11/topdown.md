@@ -8,7 +8,7 @@ The open weights are attacked from both ends. The [bottom-up guide](progress712.
 
 In the [cubic reduction](../spectral/cubic.md) T is a cubic on eleven bits and w=wt T. The [joint spectral bounds](upper712.md) give w≤920. The open weights are 720 and the multiples of eight from 736 through 920.
 
-*Even spectra.* The last type at 920 had rank two for Ξ, p=512, D=412, c=100, and b equal to 4 or 8. It is now claimed closed, see below, so the top would be **912**. [top9_even912.md](top9_even912.md) lists the even types that remain at 912 and 904, using c≡0 modulo four for even spectra from the first [congruence](differences712.md).
+*Even spectra.* The last type at 920 had rank two for Ξ, p=512, D=412, c=100, and b equal to 4 or 8. It is now closed, see below, so the top is **912**. [top9_even912.md](top9_even912.md) lists the even types that remain at 912 and 904, using c≡0 modulo four for even spectra from the first [congruence](differences712.md).
 
 | w | k=0 | k=1, p=512 | k=2, p=768 |
 |---:|---|---|---|
@@ -25,7 +25,7 @@ The exclusions in the table use a test modulo eight on the residue H=hat T/8, ch
 
 The bound 904 at k=4 uses the second projection onto the fibres along the radical of Ξ. The first target is k=3, so that every odd spectrum has w≤904. Notes: top9_odd*.
 
-*Claimed: the last type at 920 is excluded, so w≤912.* [top9_even920.md](top9_even920.md) proves that when Ξ has rank two, the double contraction of A along its image vanishes, so the second difference of the phase along that plane is a constant κ. Every fibre of the comparison for p=512 then has the same sign product. [upper712.md](upper712.md) already prices a constant product: κ=0 costs at least 2400 and κ=1 at least 1400, and both exceed the total slack of 1296 in the type at 920. The [check](verify_top9_even.sh) runs in a second and passes. The lemma has not been refereed, and until it is, the bound 920 stands.
+*The last type at 920 is excluded, so w≤912. Confirmed by a referee.* [top9_even920.md](top9_even920.md) proves that when Ξ has rank two, the double contraction of A along its image vanishes, so the second difference of the phase along that plane is a constant κ. Every fibre of the comparison for p=512 then has the same sign product. [upper712.md](upper712.md) already prices a constant product: κ=0 costs at least 2400 and κ=1 at least 1400, and both exceed the total slack of 1296 in the type at 920. The [check](verify_top9_even.sh) runs in a second and passes. A referee read the proof line by line, tested the lemma on thousands of random and structured cubics and by an exhaustive search over forms made of up to eight coordinate triples, and recomputed every constant of the slack count. Its report is on the [review page](reviews.md).
 
 *Earlier scratch findings on that type.* These were found before the lemma and are not needed for it.
 
@@ -56,6 +56,6 @@ The program uses only coding-theoretic floors, and the four floors are sharp. Fa
 
 | Note | Claim | Check | Referee |
 |---|---|---|---|
-|[top9_even920.md](top9_even920.md)|last type at 920 excluded, w≤912|[verify_top9_even.sh](verify_top9_even.sh), passes|in progress|
+|[top9_even920.md](top9_even920.md)|last type at 920 excluded, w≤912|[verify_top9_even.sh](verify_top9_even.sh), passes|confirmed, see [reviews](reviews.md)|
 |[top9_even912.md](top9_even912.md)|even types at 912 and 904, with partial exclusions|[verify_top9_even.sh](verify_top9_even.sh), passes in 14 s|not yet|
 |[top11_rows.md](top11_rows.md)|cell (5,0): w≤896 at t=992 and w≤944 at t=1056|[verify_top11.sh](verify_top11.sh), passes|not yet|

@@ -28,6 +28,27 @@ Not reached: the eight-bit table of [quartic8.md](quartic8.md) beyond a rerun of
 
 [linsys656.md](linsys656.md) replaces the period test for four budget steps of class t3 in [the proof at 656](finish656.md). The count of 13 points of R on the certifying five-flat was recomputed independently for both masks. The note has not yet been refereed.
 
+## The rank-two lemma and the last type at 920
+
+[top9_even920.md](top9_even920.md) proves that when Ξ has rank two with image V, the double contraction of A along V vanishes, so the second difference of q on V is a constant κ. With the pricing of a constant sign product in [upper712.md](upper712.md), this excludes the last type at 920, so w≤912.
+
+**Verdict: confirmed**, conditional on upper712.md and its sources, of which the referee checked the parts used.
+
+* The proof of the lemma was read line by line and is complete. The derivation rule, the power rule i_w(A^[k])=(i_wA)A^[k−1], and the chain P_jA^[2]=0, ℓA^[2]+P₁P₂A=0, ℓ·i_wA^[3]=0, ℓ=0 were checked.
+* Ξ computed from the Walsh second digit agrees with the dual of A^[3] in 19,573 instances. In 8,410 random rank-two instances, 3,765 of them nontrivial, the double contraction is zero and Δ²q is constant on the truth table. An exhaustive search over the forms made of at most eight coordinate triples on eleven bits, 8.7·10⁸ forms with 1.5·10⁸ nontrivial of rank two, found no counterexample.
+* The total slack 12(41216−84D−65c) equals 1296 at D=412 and c=100. The costs 2400 for κ=0 and 1400 for κ=1, the constants 24 and 28, and the domains of the two pointwise checks were recomputed exactly. The value of b does not enter, so b=4 and b=8 are both covered. The case arithmetic of upper712.md at 920 was redone, and nothing else remains there.
+* The two uniform inequalities of the note are equivalent to the two price comparisons.
+
+Problems, none of which affects the claims.
+
+1. The random test of the lemma in the checker counts 1,688 rank-two samples, of which only 558 are nontrivial. In the others some direction of V annihilates A. The checker should count nontrivial instances and assert a floor.
+2. The pointwise checks and the summation in the checker type their constants separately. Four mutants pass undetected: 256 or 284 changed in the spectral slack, h=x²/4 changed to x²/5, and the positive-product cost 24 changed to 13. One coefficient table should serve both, with 24 and 28 computed as exact minima.
+3. Nothing counts the positive-product branch of the fibre loop. The checker should assert its 5,000 visits.
+4. "Tested on 120 random dense forms" should read 40 dense forms with three choices of (w,h₁,h₂) each.
+5. The proof of the power rule skips the vanishing terms and does not say that the exchange is a fixed-point-free involution. The derivation rule omits the disjoint case. One sentence each, with no gap.
+
+Of 36 mutants of the checker, 33 were detected.
+
 ## A remark on the type at 920 in the joint spectral bounds
 
 In the section "A second projection and the remaining type at 920" of [upper712.md](upper712.md), the text says that at 920 "the nonconstant second difference on V and the lower bound of four on all nonzero contraction ranks still apply". Both statements were proved in the section on 928 under the hypothesis that the double contraction of A along the image V of Ξ is nonzero. The lemma of [top9_even920.md](top9_even920.md), not yet refereed, shows that for rank two this double contraction is always zero. So these statements should not be reused as general facts. The type at 920 is closed by that note in any case, and the subsections of the 928 section that treat a nonzero double contraction at rank two concern a case that cannot occur. They are not wrong. This remark comes from the author of top9_even920.md and has not been checked by a referee.
