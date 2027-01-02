@@ -141,7 +141,7 @@ Problems, none of which affects the bounds.
 6. Minor points of the checker: extra keys in a leaf are ignored, two membership tests are always true, and one count is redundant.
 7. One sentence of the note about (4,1) would become false if Theorem 3 of top11_gap.md is confirmed.
 
-The author has been asked to repair them.
+**Repairs, all made by the author and rechecked by the coordinator.** The certificate top11_rigid.json is unchanged and the generator still writes it byte for byte. A new control raises an X-side floor in a box of 15 classes and is rejected, and replacing the minimum by a maximum now fails that control. The note states the referee's observation as Lemma 3, that the class table and the empty boxes follow from Dickson and Arf, and the checker asserts that the normal-form table equals the Lemma 3 table, 93 weight pairs for each weight of q. Only the floors rest on twisted8.md, which the note now cites with the remark that its proof does not use the dimension. The proof of Lemma 2 covers the levels of ζ+q+m. The generator imports its constants from the checker, and the weight gap is derived as 2^(10−4). Extra keys are rejected at every level. The author also found and fixed a silent failure in its own controls: a control that could not find its target raised an AssertionError, which counted as a rejection. Now such a control stops the script, and each control must fail with its intended message. There are 18 controls. [verify_top11_rigid.sh](verify_top11_rigid.sh) passes in nine seconds and matches its transcript apart from timings.
 
 ## A remark on the type at 920 in the joint spectral bounds
 

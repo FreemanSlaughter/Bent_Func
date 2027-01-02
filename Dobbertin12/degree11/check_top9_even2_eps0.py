@@ -202,6 +202,8 @@ def point_columns(z1, Soff, gcount, desig):
         for v in (-1, 0, 1):
             cols.append((('cntD', i), g + 2 * v, v, 'E', cf))
     return cols
+# (x-2v)^2-1 <= 48 gives |x| <= 9, so the range |x| <= 15 of odd states is not binding
+assert max(abs(x) for cnt, x, v, grp, cf in point_columns(0, 0, {}, ()) if grp == 'O') == 9
 AGGN = ['R2O', 'R2E', 'Y2O', 'Y2E', 'RYO', 'RYE']
 class LP:
     def __init__(self, z1, groups, gcount, desig=(), Soff=None, nmom=0, extra_rhs=None):
@@ -421,6 +423,82 @@ def family_X(tag, config, mode):
     return LP(0, groups, dict(gcount), desig=desig, Soff=Soff, nmom=len(Us))
 
 # ---------------------------------------------------------------------------
+# H.3b The coordinate formulas and the moment identity, on random data. V is a random
+# four-space of F_2^11, C a complement, and the frequency a has coordinates (rho, beta)
+# with a = rho + c_beta, rho in R = V^perp and c_beta in C^perp. For t in C:
+#   128 R_F(beta) = sum_{a in beta} hat r(a) (-1)^{a.t}      (x = hat r / 32)
+#   128 Y_F(beta) = sum_{a in beta} hat y(a) (-1)^{a.t}      (g = hat y / 256)
+# and for U in R, P = U^perp in C, integer functions X, G on the coset beta:
+#   sum_{t in P} S_X(t) S_G(t) = |P| sum_{cosets K of U} X(K) G(K),  S_X(t) = sum X(rho)(-1)^{rho.t}
+# ---------------------------------------------------------------------------
+rng = np.random.default_rng(20270102)
+N11 = 1 << 11
+PAR11 = np.array([bin(i).count('1') & 1 for i in range(N11)], dtype=np.int64)
+H11 = 1 - 2 * PAR11[np.bitwise_and.outer(np.arange(N11), np.arange(N11))]
+def rank2(vs):
+    rows = []
+    for v in vs:
+        for r in rows:
+            v = min(v, v ^ r)
+        if v:
+            rows.append(v)
+    return len(rows)
+for trial in range(3):
+    while True:
+        Vb = [int(v) for v in rng.integers(1, N11, 4)]
+        if rank2(Vb) == 4:
+            break
+    Cb = []
+    for cand in rng.permutation(N11):
+        if rank2(Vb + Cb + [int(cand)]) == len(Vb) + len(Cb) + 1:
+            Cb.append(int(cand))
+        if len(Cb) == 7:
+            break
+    V16 = [0]
+    for b in Vb:
+        V16 += [u ^ b for u in V16]
+    C128 = [0]
+    for b in Cb:
+        C128 += [u ^ b for u in C128]
+    Rset = [a for a in range(N11) if all(PAR11[a & u] == 0 for u in Vb)]
+    Cperp = [a for a in range(N11) if all(PAR11[a & u] == 0 for u in Cb)]
+    assert len(Rset) == 128 and len(Cperp) == 16 and len(set(Rset) & set(Cperp)) == 1
+    r = 1 - 2 * rng.integers(0, 2, N11)
+    y = rng.integers(-15, 16, N11)
+    rh, yh = H11 @ r, H11 @ y
+    for cb in Cperp[1:4]:
+        beta = [cb ^ rr for rr in Rset]                 # a coset of R, rho = rr
+        chi_beta = [1 - 2 * PAR11[cb & h] for h in V16]
+        for t in C128[:8]:
+            RF = sum(int(r[t ^ h]) * chi_beta[i] for i, h in enumerate(V16))
+            YF = sum(int(y[t ^ h]) * chi_beta[i] for i, h in enumerate(V16))
+            assert 128 * RF == sum(int(rh[a]) * (1 - 2 * PAR11[a & t]) for a in beta)
+            assert 128 * YF == sum(int(yh[a]) * (1 - 2 * PAR11[a & t]) for a in beta)
+            assert all(PAR11[a & t] == PAR11[rr & t] for a, rr in zip(beta, Rset))
+for trial in range(20):
+    k = int(rng.integers(1, 5))
+    while True:
+        Ub = [int(v) for v in rng.integers(1, 128, k)]
+        if rank2(Ub) == k:
+            break
+    U = span(Ub)
+    P = perp(U)
+    Xf = rng.integers(-5, 6, 128)
+    Gf = rng.integers(-5, 6, 128)
+    S = lambda f, t: sum(int(f[q]) * (1 - 2 * par(q & t)) for q in range(128))
+    lhs = sum(S(Xf, t) * S(Gf, t) for t in P)
+    reps_U = sorted({min(q ^ u for u in U) for q in range(128)})
+    rhs = len(P) * sum(sum(int(Xf[q ^ u]) for u in U) * sum(int(Gf[q ^ u]) for u in U) for q in reps_U)
+    assert lhs == rhs
+    # control: over a translate of P the identity fails in general
+    tstar = next(t for t in range(128) if t not in set(P))
+    lhs2 = sum(S(Xf, t ^ tstar) * S(Gf, t ^ tstar) for t in P)
+    if trial == 0:
+        assert lhs2 != rhs
+print('H.3b: coordinate formulas on 3 random fibrations and the moment identity on 20 random subspaces;'
+      ' control with a translate of P fails')
+
+# ---------------------------------------------------------------------------
 # H.4 All entries of the off spectra at most 24 in absolute value: relaxation with a
 # free distribution of fibre types, for every vector of counts of |g| in {2,4,6} with
 # sum g^2 <= 48-16 z1 and an even number of |g| in {2,6} (eps=0 in every coset).
@@ -637,6 +715,7 @@ for name, w in CORE_W.items():
             nM += 1
             if not any(reduced_check(lp, y)[0] for y in m['certs']):
                 survivors.append((name, ename, h))
+assert nM == 733
 print('H.7: %d marginal programs; not certified: %d' % (nM, len(survivors)))
 H1 = ((0, 48), (8, 64), (32, 16)); H2 = ((0, 32), (8, 64), (16, 16), (32, 16)); H3 = ((0, 80), (16, 32), (32, 16))
 FLAT3 = ((0, 112), (32, 16))
@@ -731,6 +810,7 @@ for name, targets, withpair, mode in jobs:
             lp = family_X('A0', cfg, mode)
             assert any(reduced_check(lp, y)[0] for y in CERTS['X']), (name, h, pts, w, cfg[len(core):])
             nX += 1
+assert nX == 7063
 print('H.9: %d explicit configurations certified by %d certificates' % (nX, len(CERTS['X'])))
 # control: without the moment multipliers the certificates fail on a three-flat-like core
 h, pts, w = next(c for c in CORES['d3'] if c[0] == H2)

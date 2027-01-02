@@ -446,7 +446,7 @@ def table_use(cert, table, weak):
     and the leaves with a zeta-level row whose floor exceeds the least floor under that table.  For each
     zeta-level row it also asks whether its floor is the least floor of its box, and whether that least floor is
     attained at a class of WITT.  Returns the counts and the classes of WITT where the least floors are attained."""
-    out = {'empty': 0, 'zl_leaves': 0, 'rows': 0, 'least': 0, 'witt': 0}
+    out = {'empty': 0, 'zl_leaves': 0, 'with_rows': 0, 'rows': 0, 'least': 0, 'witt': 0}
     attained = set()
     for tr in cert['trees']:
         for lf, box in walk(tr['I'], root_box()):
@@ -454,6 +454,7 @@ def table_use(cert, table, weak):
                 out['empty'] += bool(classes(weak, box, lf['empty']))
                 continue
             need = False
+            out['with_rows'] += any(literal_eval(tag)[0] == 'zl' for tag in lf['mult'])
             for tag in lf['mult']:
                 tt = literal_eval(tag)
                 if tt[0] != 'zl':
@@ -521,15 +522,19 @@ def controls(gapcert, cert, tables):
     # The least floor over the classes of a box.  The first control above meets a box with the single class
     # (1,5).  Here the box allows 10 to 15 classes on the X side, whose floors for a level of zeta+q range from
     # 40 to at least 42, and the row uses 40.  A checker that took the largest floor would accept 42.
-    bad = copy()
-    found = next(((lf, tag, fls) for tr in bad['trees'] for lf, box in walk(tr['I'], root_box())
-                  for tag in lf.get('mult', {}) if is_zl(tag) and literal_eval(tag)[1] == 0
-                  and literal_eval(tag)[6:] == (('zq', 1), 40)
-                  for fls in [sorted(FL[cl][1, 3] for cl in classes(tables[1], box, 0))]
-                  if 10 <= len(fls) <= 15 and fls[0] == 40 and fls[-1] >= 42), None)
-    if found is None:
+    def least_floor_target(bad):
+        for tr in bad['trees']:
+            for lf, box in walk(tr['I'], root_box()):
+                for tag in lf.get('mult', {}):
+                    tt = literal_eval(tag)
+                    if tt[0] == 'zl' and tt[1] == 0 and tt[6:] == (('zq', 1), 40):
+                        fls = sorted(FL[cl][1, 3] for cl in classes(tables[1], box, 0))
+                        if 10 <= len(fls) <= 15 and fls[0] == 40 and fls[-1] >= 42:
+                            return lf, tag, fls
         inapplicable('an X-side floor 40 of a level of zeta+q in a box with 10 to 15 classes')
-    lf, tag, fls = found
+
+    bad = copy()
+    lf, tag, fls = least_floor_target(bad)
     lf['mult'][repr(literal_eval(tag)[:-1] + (42,))] = lf['mult'].pop(tag)
     expect(f'X-side floor 40 of a level of zeta+q raised to 42, in a box with {len(fls)} classes whose floors '
            f'range from {fls[0]} to {fls[-1]}', lambda: check_cell(key, gapcert[key], bad, tables),
@@ -684,7 +689,8 @@ def main():
     print('where the tables are used (a report):')
     for t, (out, attained) in report.items():
         print(f'  t={t}: leaves that need the sign relation (c) of Lemma 3: {out["empty"]} empty, {out["zl_leaves"]} '
-              f'with zeta-level rows.  zeta-level rows: {out["rows"]}, with the least floor of the box: '
+              f'with zeta-level rows.  Leaves with zeta-level rows: {out["with_rows"]}.  zeta-level rows: '
+              f'{out["rows"]}, with the least floor of the box: '
               f'{out["least"]}, with that floor attained at a single-orbit class: {out["witt"]}')
     attained = sorted(set().union(*(a for _, a in report.values())))
     print(f'  single-orbit classes where these least floors are attained: {attained}')
