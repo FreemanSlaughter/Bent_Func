@@ -1,0 +1,42 @@
+# Top-down work in degrees nine and eleven
+
+**Work in progress. Not refereed.** This page collects the attack on the largest open weights. It is updated with every push. Statements marked scratch are findings of the agents that have not yet been written up or checked. The unrestricted question remains open.
+
+The open weights are attacked from both ends. The [bottom-up guide](progress712.md) classifies the residue at the least open weight and excludes the classes by phase tests. Its cost follows the number of classes, which grows toward the middle of the range. The work here needs no classification. Joint spectral inequalities force the largest weights into a few rigid spectral types, which are then excluded one at a time.
+
+## Degree nine
+
+In the [cubic reduction](../spectral/cubic.md) T is a cubic on eleven bits and w=wt T. The [joint spectral bounds](upper712.md) give w≤920. The open weights are 720 and the multiples of eight from 736 through 920.
+
+*Even spectra.* At 920 only one type remains: rank two for Ξ, p=512, D=412, c=100, and b equal to 4 or 8. It is the first target. Then come the even types at 912 and 904, with k=1 and p=512 or k=2 and p=768. Notes: top9_even*.
+
+*Odd spectra.* The [joint inequalities](upper712.md#odd-spectrum-localizing-both-correlations) bound w separately for each k, where 2k is the rank of Ξ.
+
+| k | 0 | 1 | 2 | 3 | 4 | 5 |
+|---|---:|---:|---:|---:|---:|---:|
+| w at most | 856 | 840 | 880 | 912 | 904 | 896 |
+
+The bound 904 at k=4 uses the second projection onto the fibres along the radical of Ξ. The first target is k=3, so that every odd spectrum has w≤904. Notes: top9_odd*.
+
+*Scratch findings on the last type at 920.* These are not yet written up.
+
+* A point with Y₁=r costs at least 1040 in the fibre slack, so z₁≤1.
+* An empty nine-flat is impossible. The restricted transform is 8S with S a signed sum of four values of x, so S is divisible by sixteen and ΣS²=4096, while |x|≤5 and each position with |x|≥4 costs at least 496.
+* Hence every hyperplane contains at least 24 points of C, and at least 32 with Kasami-Tokura.
+* A linear program with these facts and the split identities for each character is still feasible, and it forces z₁=0. So these facts alone do not close 920.
+
+## Degree eleven
+
+In the [rank-ten normalization](allranks.md) t=wt T is 992, 1024, or 1056, and w=wt J. The [rank-pair program](r10lp.md) bounds w in each cell (i,j)=(rank P/2, rank(P+Q)/2) with exact certificates. The column maxima are 948, 800, and 984, all in the column i=5.
+
+| t | Largest cells |
+|---:|---|
+| 992 | (5,0) 948, (4,1) 872, (5,1) 828, (3,2) 808 |
+| 1024 | (5,2) 800, (5,1) 768, (5,3) 756, (5,0) 748 |
+| 1056 | (5,0) 984, (4,1) 912, (5,1) 872, (3,2) 844 |
+
+The program uses only coding-theoretic floors, and the four floors are sharp. Facts proved since then are not in it. In particular the correction must [vary along the radical](fixedrad_end.md), so L≠0. The lead is the step that lowered the degree-nine bound: keep the same signed variable in two correlations instead of bounding each by its absolute value. Notes: top11*.
+
+## Status of the notes
+
+No note of this page has been written yet.
