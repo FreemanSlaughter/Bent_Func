@@ -294,8 +294,12 @@ def fac(g,d):
   h=g>>(i*(i-1)//2)&((1<<i)-1)
   if h and h<(1<<d):v.append(h)
  return span(v)[1:]
-def join(n,r,x,need):
- R=np.loadtxt('c'+n,int)
+def join(n,r,x,need,R=None):
+ # Join each point of a rank-six section of a selected cut with its translates along the
+ # radical of the polar.  The polar is written in the direction basis u of the cut, so the
+ # radical code c stands for the binary sum of the u[e] with bit e of c.  (An integer sum was
+ # used here before January 2027.  It differs when basis vectors overlap, see join_control.)
+ if R is None:R=np.loadtxt('c'+n,int)
  edges={}
  X=np.arange(2048)
  first=None
@@ -305,13 +309,16 @@ def join(n,r,x,need):
   u=[]
   for y in np.flatnonzero(h==0):
    if y not in span(u):u.append(int(y))
-  order=X[np.argsort(h)]
+  assert len(u)==8
   if first is None:first=h
   for l,g in enumerate(b):
    v=np.flatnonzero(h==l)
    if len(rad(int(g)))!=3:continue
    for code in rad(int(g))[:2]:
-    z=sum(y for e,y in enumerate(u)if code>>e&1)
+    z=0
+    for e,y in enumerate(u):
+     if code>>e&1:z^=y
+    assert z and h[z]==0
     if z not in edges:edges[z]=np.zeros(2048,bool)
     edges[z][v]=True
  A=np.arange(2048)
@@ -373,16 +380,36 @@ def mixed_x11(x,r,e,Y,coupled):
    Y[j,e<=536]=np.maximum(Y[j,e<=536],28)
   elif max(Counter(rad(int(q)) for q in Q).values())<=2:
    Y[j,e<528]=np.maximum(Y[j,e<528],28)
+def join_control():
+ # Known answer.  The normals x0+x1+x2, x8, x9 give the direction basis 3,5,8,16,32,64,128,1024
+ # of section 0, whose first two vectors overlap.  The polar with pairs (3,0),(3,1),(5,4),(7,6)
+ # has radical codes 3,4,7, that is, the directions 3^5=6 and 8.  Each point of section 0 must
+ # join exactly its translates by 6, 8, and 14.  The integer sum 3+5=8 would lose the direction 6.
+ R=np.array([[7,256,512,0]])
+ p=sum(1<<(i*(i-1)//2+j) for i,j in ((3,0),(3,1),(5,4),(7,6)))
+ assert rad(p)==(3,4,7) and 3+5!=3^5
+ P,h,l=join('',None,np.array([[p]+[0]*7]),np.array([True]),R)
+ X=np.arange(2048)
+ v=np.flatnonzero(h==0)
+ assert l==2 and all(np.all(P[v]==P[v^t]) for t in (6,8,14))
+ assert len(set(P.tolist()))==2048-256+64
 def verify_period(n,g,x,r,need):
- # Every rank-six section in each selected cut is invariant along its radical.
+ # Every rank-six section in each selected cut is invariant along its radical, so C is constant
+ # on the classes of join.  A period t of the classes is then a period of C.  Since C+R has
+ # degree at most four, the derivative of R along t would have degree at most three.  One period
+ # whose derivative of R has degree at least four is a contradiction.
  P,t,l=join(n,r,x,need)
  X=np.arange(2048)
- assert np.all(P==P[X^2])
  d,k,*a=map(int,Path('gen'+n+'.in').read_text().split())
  M=set(a[:k])
  M^={int((1<<int(i))|(1<<int(j))) for z,(i,j)in enumerate(zip(*np.tril_indices(11,-1)))if g>>z&1}
  B=sum(((X&(a|b))==(a|b)).astype(int)for a,b in combinations(M,2))%2
- assert max(i.bit_count()for i in anf(B^B[X^2]))>=4
+ per=[s for s in range(1,2048) if np.all(P==P[X^s])]
+ good=[s for s in per if max([i.bit_count()for i in anf(B^B[X^s])]+[0])>=4]
+ print("Period",n,g,"cuts",int(np.sum(need)),"classes",len(set(P.tolist())),"periods",len(per),
+       "with derivative of degree at least four",len(good),"least",min(good) if good else None,
+       "mask 2 is a period",2 in per,flush=True)
+ assert good
 
 def seven(x,r):
  a=(r==3).sum(1)==7
@@ -521,6 +548,7 @@ if __name__=='__main__':
  certs=[] if building else json.loads(certfile.read_text())
  cursor=0
  lib=ct.CDLL("./pair.so");lib.setup()
+ join_control()
  boundary()
  C=classify()
  assert len(C)==11

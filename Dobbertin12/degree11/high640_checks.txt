@@ -24,6 +24,8 @@ Tests 2 115 5616 18 [18, 0] 2
 Cover 3 all cases 1049 727
 Tests 3 95 727 18 [14, 0] 18
 Cover 4 all cases 2510 1865
+Period 4 18014400757661904 cuts 80 classes 64 periods 31 with derivative of degree at least four 31 least 4 mask 2 is a period False
+Period 4 18014400757729472 cuts 80 classes 64 periods 31 with derivative of degree at least four 31 least 4 mask 2 is a period False
 Tests 4 95 1865 15 [13, 2] 31
 Cover 5 all cases 3272 2338
 Tests 5 63 2338 27 [22, 0] 4
@@ -32,6 +34,8 @@ Tests 6 98 14320 1 [0, 0] 0
 Cover 7 all cases 3706 2778
 Tests 7 117 2778 29 [29, 0] 21
 Cover 8 all cases 13560 10754
+Period 8 563096116527112 cuts 48 classes 32 periods 63 with derivative of degree at least four 63 least 4 mask 2 is a period False
+Period 8 563115443879944 cuts 48 classes 32 periods 63 with derivative of degree at least four 63 least 4 mask 2 is a period False
 Tests 8 63 10754 72 [60, 2] 121
 Cover 9 all cases 25635 18397
 Tests 9 77 18397 18 [0, 0] 8
@@ -44,5 +48,6 @@ Tests x10 100 119717 50 [11, 0] 61
 Cover x11 all cases 162436 130190
 Tests x11 71 130190 135 [13, 0] 127
 Cover x6 all cases 49628 49029
+Period x6 334390182281216 cuts 72 classes 21 periods 7 with derivative of degree at least four 7 least 128 mask 2 is a period False
 Tests x6 91 49029 136 [8, 1] 104
 Strict integer inequalities 524
