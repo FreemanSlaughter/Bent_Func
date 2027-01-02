@@ -12,14 +12,14 @@ Use the [rank-ten normalization](allranks.md) and the notation of [r10pairs.md](
 
 **Theorem 3 (computer-verified, not refereed).** In the cell (i,j)=(4,1) we have w≤832 at t=992 and w≤872 at t=1056.
 
-The previous bounds were 948 and 984 for (5,0) and 872 and 912 for (4,1) in [r10lp.md](r10lp.md), and 896 and 944 for (5,0) in [top11_rows.md](top11_rows.md). After the three theorems the largest entries of the [current table](top11_table.md), without the unrefereed [top11_rigid.md](top11_rigid.md), are
+The previous bounds were 948 and 984 for (5,0) and 872 and 912 for (4,1) in [r10lp.md](r10lp.md), and 896 and 944 for (5,0) in [top11_rows.md](top11_rows.md). Since then [top11_rigid.md](top11_rigid.md), confirmed by a referee, has lowered (5,0) to 844 and 888. With it and the three theorems, the largest entries of the [current table](top11_table.md) are
 
 | t | Largest cells |
 |---:|---|
-| 992 | (5,0) 848, (4,1) 832, (5,1) 828, (3,2) 808 |
-| 1056 | (5,0) 896, (4,1) 872, (5,1) 872, (3,2) 844 |
+| 992 | (5,0) 844, (4,1) 832, (5,1) 828, (3,2) 808 |
+| 1056 | (5,0) 888, (4,1) 872, (5,1) 872, (3,2) 844 |
 
-So the column maxima become **848 at t=992 and 896 at t=1056**, in (5,0) alone. The column t=1024 is unchanged at 800. If the bounds 844 and 888 of top11_rigid.md for (5,0) hold, (4,1) no longer reaches them, and the next cells are (4,1) and (5,1).
+So the column maxima are **844 at t=992 and 888 at t=1056**. Without Theorem 3 they are reached in both (5,0) and (4,1), with it in (5,0) alone, and the next cells are (4,1) and (5,1). The column t=1024 is unchanged at 800.
 
 All three arguments follow [fixedrad_end.md](fixedrad_end.md): a refereed enumeration of light sections, and a test that every light configuration fails. In (5,0) the sections live on a ten-bit level, in (4,1) on eight-bit fibres. The test is new. It uses the odd quarter of X, which the fixed radical never needed.
 
@@ -133,7 +133,7 @@ The plain leaves are lower, except the node wt M=480 at t=1056, a plain leaf wit
 
 Theorem 3 replaces S2 by lists of sections in all four cosets of S1, and the aligned leaf by a leaf that also covers two equal sections.
 
-**S3.** Let V₁, V₂, V₃, V₄ be the four lift solutions of S1, with least sections 10 on 136 points and 12, 14, 14 on 120 points. For each j and each level of Q, S3 lists every section of weight at most 28 of the coset V_j+RM(2,8) on that level. [top11_gap_secscan.cpp](top11_gap_secscan.cpp) computes the lists with the polar scan of fixedrad_end.md, in three seconds. [top11_gap_secbrute.cpp](top11_gap_secbrute.cpp) computes them again by brute force over all 2²⁷ quadratic parts modulo Q and all 2⁸ linear parts, in twenty minutes. The two lists are identical. They hold 10585 sections:
+**S3.** Let V₁, V₂, V₃, V₄ be the four lift solutions of S1, with least sections 10 on 136 points and 12, 14, 14 on 120 points. For each j and each level of Q, S3 lists every section of weight at most 28 of the coset V_j+RM(2,8) on that level. [top11_gap_secscan.cpp](top11_gap_secscan.cpp) computes the lists with the polar scan of fixedrad_end.md, in three seconds. [top11_gap_secbrute.cpp](top11_gap_secbrute.cpp) computes them again by brute force over all 2²⁷ quadratic parts modulo Q and all 2⁸ linear parts, in nineteen minutes. The two lists are identical. They hold 10585 sections:
 
 | Coset | Level of 136 points | Level of 120 points |
 |---|---|---|
@@ -156,14 +156,31 @@ and L1(ĝ)=6·L1(T) when the three sections are equal. The checker computes ever
 
 **Configurations and leaves.** At each split node the checker lists every configuration of the three good sections with G<48, where G is the sum of their weights (30 for an unlisted section). It counts them a second time from the weight counts alone. Every configuration with G<48 has two or three equal sections. At each node the value L1(ĝ) turns out to depend only on the weights of the three sections, so the table gives the number of configurations for each pair (G, L1).
 
-| t | wt M | κ on good; E | G, L1 (configurations) | Active leaf | Leaf G≥48 |
-|---:|---:|---|---|---:|---:|
-| 992 | 480 | 0, 0, 0; 0 | V₁: 30, 8640 (1); 44, 11136 (360); 46, 10240 (378) | 805.07 | 834.21 |
-| 992 | 512 | 0, 0, 1; 1 | V₁: 40, 11376 (126); 42, 10064 (120). V₃: 46, 10848 (1) | 765.07 | 826.21 |
-| 1056 | 512 | 0, 1, 1; 0 | V₂: 42, 11104 (3). V₃: 44, 11784 (1); 46, 10208 (2) | 801.93 | 873.07 |
-| 1056 | 544 | 1, 1, 1; 1 | V₂: 36, 11760 (1). V₃: 42, 9696 (1). V₄: 42, 11712 (1) | 784.50 | 865.07 |
+| t | wt M | κ on the good fibres | κ on E | Coset | G | L1(ĝ) | Configurations |
+|---:|---:|---|---:|---|---:|---:|---:|
+| 992 | 480 | 0, 0, 0 | 0 | V₁ | 30 | 8640 | 1 |
+| 992 | 480 | 0, 0, 0 | 0 | V₁ | 44 | 11136 | 360 |
+| 992 | 480 | 0, 0, 0 | 0 | V₁ | 46 | 10240 | 378 |
+| 992 | 512 | 0, 0, 1 | 1 | V₁ | 40 | 11376 | 126 |
+| 992 | 512 | 0, 0, 1 | 1 | V₁ | 42 | 10064 | 120 |
+| 992 | 512 | 0, 0, 1 | 1 | V₃ | 46 | 10848 | 1 |
+| 1056 | 512 | 0, 1, 1 | 0 | V₂ | 42 | 11104 | 3 |
+| 1056 | 512 | 0, 1, 1 | 0 | V₃ | 44 | 11784 | 1 |
+| 1056 | 512 | 0, 1, 1 | 0 | V₃ | 46 | 10208 | 2 |
+| 1056 | 544 | 1, 1, 1 | 1 | V₂ | 36 | 11760 | 1 |
+| 1056 | 544 | 1, 1, 1 | 1 | V₃ | 42 | 9696 | 1 |
+| 1056 | 544 | 1, 1, 1 | 1 | V₄ | 42 | 11712 | 1 |
 
-The active leaf has the fibre rows, the row G≥G₀ with G₀ the least G of the node, and the row (1) restricted to the good fibres with the largest L1 of the node. It covers every configuration with G<48. The leaf G≥48 covers the rest. At wt(q+M)=256 the nodes wt M=544 at t=992 and wt M=480 at t=1056 are Farkas leaves. They have no pattern of κ either. The branches wt(q+M)=512 and 768 are those of Theorem 2, with bounds at most 697.68. So w≤832 at t=992 and w≤872 at t=1056.
+At each node the *active leaf* has the fibre rows, the row G≥G₀ with G₀ the least G of the node, and the row (1) restricted to the good fibres with the largest L1 of the node. It covers every configuration with G<48. The leaf G≥48 has the fibre rows and the row G≥48, and covers the rest. Their exact bounds are:
+
+| t | wt M | Active leaf: G₀, L1 | Its bound | Leaf G≥48 |
+|---:|---:|---|---:|---:|
+| 992 | 480 | 30, 11136 | 805.07 | 834.21 |
+| 992 | 512 | 40, 11376 | 765.07 | 826.21 |
+| 1056 | 512 | 42, 11784 | 801.93 | 873.07 |
+| 1056 | 544 | 36, 11760 | 784.50 | 865.07 |
+
+At wt(q+M)=256 the nodes wt M=544 at t=992 and wt M=480 at t=1056 are Farkas leaves. They have no pattern of κ either. The branches wt(q+M)=512 and 768 are those of Theorem 2, with bounds at most 697.68. So w≤832 at t=992 and w≤872 at t=1056.
 
 **Dependencies of Theorem 3.** Those of Theorem 2, with S3 (computed twice here) in place of S2, and the formula for L1(ĝ) above, which the checker also tests against direct transforms. The split leaves use one row 'w' of r10lp.md, the weight of u on the cell (1,0) with the floor 10. It coincides with a fibre row, so the split leaves do not depend on the normal forms of twisted8.md. The plain and Farkas leaves do, as in Theorem 2. Their largest bound is 697.68, and the two Farkas leaves at wt(q+M)=256 are also empty by the pattern of κ.
 
@@ -214,7 +231,7 @@ For Theorem 3:
 
     bash verify_top11_gap41r.sh
 
-This takes about TIME41R, almost all of it the brute force of S3. It reruns the support and lift steps of fixedrad_end.md and asserts the four least sections of S1. It runs [top11_gap_secscan.cpp](top11_gap_secscan.cpp) and [top11_gap_secbrute.cpp](top11_gap_secbrute.cpp) with the cap 28 and compares their outputs as sets of lines. Then [check_top11_gap41r.py](check_top11_gap41r.py) runs on the lift output and the two lists. It imports the rows, the patterns of κ, and the fibre floors from check_top11_gap41.py, and asserts that those floors are the least weights of S1. It asserts that the two lists agree and recomputes the weight of every listed section. It asserts that each coset holds exactly one section of weight at most 14. It enumerates the configurations of every split node, counts them again from the weight counts (also up to G<56, where unlisted sections occur), and checks that the items of the node cover them. It computes each value L1(ĝ) by the formula and again by direct ten-bit transforms. It pins the 343 local states and the objective, asserts that the file holds exactly the two cells with the bounds 832 and 872, and verifies [top11_gap41r.json](top11_gap41r.json) in exact integer arithmetic.
+This takes about nineteen minutes (18m52s in the transcript), almost all of it the brute force of S3. It reruns the support and lift steps of fixedrad_end.md and asserts the four least sections of S1. It runs [top11_gap_secscan.cpp](top11_gap_secscan.cpp) and [top11_gap_secbrute.cpp](top11_gap_secbrute.cpp) with the cap 28 and compares their outputs as sets of lines. Then [check_top11_gap41r.py](check_top11_gap41r.py) runs on the lift output and the two lists. It imports the rows, the patterns of κ, and the fibre floors from check_top11_gap41.py, and asserts that those floors are the least weights of S1. It asserts that the two lists agree and recomputes the weight of every listed section. It asserts that each coset holds exactly one section of weight at most 14. It enumerates the configurations of every split node, counts them again from the weight counts (also up to G<56, where unlisted sections occur), and checks that the items of the node cover them. It computes each value L1(ĝ) by the formula and again by direct ten-bit transforms. It pins the 343 local states and the objective, asserts that the file holds exactly the two cells with the bounds 832 and 872, and verifies [top11_gap41r.json](top11_gap41r.json) in exact integer arithmetic.
 
 Twenty-nine negative controls must be rejected:
 * the active item without the row (1), with the value 6·1440 where two sections are equal, and with 11135, one below the pair value 11136 (its leaf stays valid)
@@ -235,6 +252,6 @@ I also ran 38 code mutants of the checker. All are rejected, by the checks or by
 
 ## Outlook (scratch)
 
-Both tops now sit in (5,0) again, at the non-record leaf of case I. There the row h≥90 at t=992 (h≥86 at t=1056) carries the bound, with multiplier about 1.27. Each further step of four in h gains about five. The next step is to extend the level-gap enumeration of fixedrad_end.md by one level weight, to h=90 on 528 points and h=86 on 496 points, and to compute the absolute sums of the active transforms of the new sections. Its small-section lemma has to be redone for these h. It fails there as it stands: at h=90 on 528 points and at h=86 on 496 points the moments of the lemma force a nonsingular 8-flat of weight at most 16, so the enumeration needs supports of 16 points, which level8_support does not reach.
+Both tops sit in (5,0), at the case I leaves of the non-record branch, now with the rows of top11_rigid.md. There the row h≥90 at t=992 (h≥86 at t=1056) carries the bound. By top11_rigid.md, one more step of the level gap, to h=90 on 528 points and h=86 on 496 points, would give about 840 and 876. That needs the level-gap enumeration of fixedrad_end.md one level weight further, and the absolute sums of the active transforms of the new sections. Its small-section lemma fails there as it stands: at h=90 on 528 points and at h=86 on 496 points the moments of the lemma force a nonsingular 8-flat of weight at most 16, not 14. So the enumeration needs eight-bit supports of 16 points (r=6, 64 column labels), which level8_support does not reach.
 
 In (4,1) the leaves G≥48 now carry the bounds, 834.21 at t=992 and 873.07 at t=1056. In floating point, fibre floors of 16 per level for the words of type f on all cells do not move them. Floors for the words of type u do: the coset of u is independent of that of f, and splitting it into the other cosets and the four lines gives at most 869.64 at t=1056 (so w≤868), while at t=992 the case u in the coset of V₁ stays at 834.21. Going below 48 for f, or handling u in the coset of V₁, needs the sections of weight 16 outside the four cosets, or an analogue of the row (1) for u.

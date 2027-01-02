@@ -1,0 +1,79 @@
+10 0 10 14 48 50 52 56 194 196 200 208 224
+12 1 0
+14 1 3 3 7 11
+14 1 15 3 11 12 20 36 68 84 96 112 132 144 164 176 208 224
+total 1 0 247
+total 1 1 4026
+total 2 0 115
+total 2 1 2413
+total 3 0 152
+total 3 1 2130
+total 4 0 32
+total 4 1 1470
+total 1 0 247
+total 1 1 4026
+total 2 0 115
+total 2 1 2413
+total 3 0 152
+total 3 1 2130
+total 4 0 32
+total 4 1 1470
+the two section lists are identical as sets of lines
+S1: the level8 lift gives the four lines of fixedrad_end.md (10 on 136 points, 12, 14, 14 on 120 points); the fibre floors 10 and 12 of check_top11_gap41.py agree
+S3: the section lists of methods 1 and 2 agree, 10585 sections of weight <= 28
+local states: 343, bits and objective pinned
+sections by line and level, weight: count and absolute sums of the opposite transform (up to 26), then the counts at 28
+  line 1, level of 136 points: 10: 1 [1440]; 24: 120 [1872]; 26: 126 [1760]
+  line 1, level of 120 points: 20: 126 [1944]; 22: 120 [1744]; 28: 3780
+  line 2, level of 136 points: 18: 3 [1632]; 28: 112
+  line 2, level of 120 points: 12: 1 [1960]; 24: 144 [2120, 2152]; 26: 432 [1872, 2000]; 28: 1836
+  line 3, level of 136 points: 16: 1 [1904]; 18: 2 [1632]; 24: 9 [1944]; 26: 30 [1760]; 28: 110
+  line 3, level of 120 points: 14: 1 [1616]; 22: 51 [1888, 1904]; 24: 160 [2016, 2056, 2200]; 26: 450 [1776, 1808, 1840, 1856, 1920]; 28: 1468
+  line 4, level of 136 points: 24: 10 [2032]; 26: 12 [1856]; 28: 10
+  line 4, level of 120 points: 14: 1 [1952]; 22: 15 [1888, 1936]; 26: 258 [1888, 1952, 2048]; 28: 1196
+the enumeration of configurations agrees with the count from the weights at every pattern of kappa, up to G<56 (where unlisted sections occur)
+cell (4,1), refined fibre split of top11_gap.md (Theorem 3)
+   t   leaves   largest leaf bound   bound on w   Theorem 2   r10lp.md
+  992       11             834.2143          832         844        872
+ 1056       11             873.0714          872         888        912
+  t=992 wt M=544, wt(q+M)=256: Farkas leaf (no fibre pattern: True)
+  t=1056 wt M=480, wt(q+M)=256: Farkas leaf (no fibre pattern: True)
+  t=992 wt M=480: kappa (0, 0, 0), E 0; 739 configurations with G<48, all with two or three equal sections, least G 30, largest L1 11136; 834 direct ten-bit transforms agree
+  t=992 wt M=512: kappa (0, 0, 1), E 1; 247 configurations with G<48, all with two or three equal sections, least G 40, largest L1 11376; 342 direct ten-bit transforms agree
+  t=1056 wt M=512: kappa (0, 1, 1), E 0; 6 configurations with G<48, all with two or three equal sections, least G 42, largest L1 11784; 101 direct ten-bit transforms agree
+  t=1056 wt M=544: kappa (1, 1, 1), E 1; 3 configurations with G<48, all with two or three equal sections, least G 36, largest L1 11760; 98 direct ten-bit transforms agree
+negative controls (each must be rejected):
+  control passed (rejected): item with the active row, the row removed: ('pointwise check failed', (0, 1, -18, 18, 1, 0, 1, 1))
+  control passed (rejected): active row with the value 6*1440 of three equal sections, where two are equal: ('configuration not covered', 992, 480, 44, 11136, 'line 1, weights [10, 10, 24], two equal sections
+  control passed (rejected): active row 11135, one below the pair value 11136 (the leaf itself stays valid): ('configuration not covered', 992, 480, 44, 11136, 'line 1, weights [10, 10, 24], two equal sections
+  control passed (rejected): active item raised to G>=32, where three equal sections give 30: ('configuration not covered', 992, 480, 30, 8640, 'line 1, three equal sections')
+  control passed (rejected): item G>=50 without the active row, above the other cosets at 48: ('configuration not covered', 992, 480, 48, None, 'other coset')
+  control passed (rejected): node wt M=480 with the active item alone: a split node needs an item without the active row
+  control passed (rejected): node wt M=480 declared empty: ('node with a fibre pattern declared empty', 992, 480)
+  control passed (rejected): fibre split at a node with wt(q+M)=512: ('fibre split only at a node with wt(q+M)=256', {'k0': 512, 'm0': 480})
+  control passed (rejected): node (wt M=544, wt(q+M)=512) declared empty: ('fibre split only at a node with wt(q+M)=256', {'k0': 512, 'm0': 544})
+  control passed (rejected): Farkas leaf with no rows: Farkas certificate does not give a contradiction
+  control passed (rejected): fibre floor 12 on levels of 136 points: ('fibre floor differs from the derived one', ('fib', 1, 0, 0, 0, 0, 0, 36), 30)
+  control passed (rejected): one multiplier lowered by one (fails at one state by exactly one): ('pointwise check failed', (0, 1, -18, -18, 1, 1, 0, 0))
+  control passed (rejected): split of the node wt M=512 used for wt M=480: ('configuration not covered', 992, 480, 30, 8640, 'line 1, three equal sections')
+  control passed (rejected): weight leaves with wt(q+M)=512 removed: ('uncovered', {'m0': 480, 'k0': 512, 'm1': 480, 'k1': 256})
+  control passed (rejected): state list cut to the X side: ('the local states of e=0 are 343', 181)
+  control passed (rejected): cell guard on the key 992,5,0: the split is proved only for the cell (4,1) with e=0
+  control passed (rejected): claimed bound lowered by four: ('the leaves do not prove the stated bound', 832, 828)
+  control passed (rejected): claimed bound raised by four: ('bound, stated target, and TARGET differ', 832, 836)
+  control passed (rejected): certificate file with the entry t=992 only: ('certificate entries', ['992,4,1'])
+  control passed (rejected): bound 832 claimed from a largest leaf of 836.5: ('the leaves do not prove the stated bound', 836, 832)
+  control passed (rejected): fibre floor 14 on levels of 120 points, against S1: ('fibre floors differ from S1', {136: 10, 120: 14}, {120: 12, 136: 10})
+  control passed (rejected): one configuration of the node wt M=480 dropped: ('configurations missed', (0, 0, 0), 48)
+  control passed (rejected): alignment value off by eight: ('alignment value differs from the direct transform', 'line 1, weights [10, 10, 24], two equal secti
+  control passed (rejected): a listed section weight lowered by two: ('listed weight differs', 1, 0, 8, '0x0', 0, 10)
+  control passed (rejected): the bound 16 for the other cosets raised to 18 (line 3 has a section of weight 16): ('sections below 16 in the coset of line', 3, [16, 14])
+  control passed (rejected): list of method 1 with one section line deleted, its total kept: ('total differs', 1, 0)
+  control passed (rejected): lift output with the third line changed: ('the lift output differs from the four lines of fixedrad_end.md', ((10, 0, 10, 14, 48, 50, 52, 56, 
+  control passed (rejected): direct alignment value with two fibres on one label: 
+  control passed (rejected): one section of weight 24 dropped from the list of method 1: ('the two section lists differ', 1)
+all certificates verified in exact arithmetic, time 9 s
+
+real	18m51.883s
+user	18m50.008s
+sys	0m0.319s
