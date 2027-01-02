@@ -99,6 +99,28 @@ Problems, none of which affects the result.
 
 *Repairs after the review.* The author repaired points 1 to 6 and 8, without changing the certificates or the generator. The checker asserts the two entries and the bounds 848 and 896. verify_top11_gap.sh now passes the output of the enumeration to the checker, which computes the record limit and the largest L1 for each t from it, using one table of level limits {528 points: 86, 496 points: 82} from fixedrad_end.md, and asserts that they equal the constants of the certificates. The checker asserts the 343 states and pins each new row family to its level on every state, and it counts the Dickson points of every case I tree. The note writes the record row on q=0, says that the record leaves use only the active transform row, calls top11_rows.md confirmed, and marks the asides of point 5 as heuristic and unused. The checker now has 15 negative controls, all rejected, and the four mutations of point 6 are caught. I reran the verification, which passes in 13 seconds and reproduces its transcript, and checked that a file with one entry is rejected.
 
+## The fibres of the cell (4,1)
+
+Theorem 2 of [top11_gap.md](top11_gap.md) certifies w≤844 at t=992 and w≤888 at t=1056 in the cell (4,1), using the fibres along the radical of P+Q, two facts S1 and S2 on eight-bit sections, and an active transform row in the aligned configuration.
+
+**Verdict: confirmed with corrections.** The bounds hold. None of the problems affects them.
+
+* The fibre structure was rederived by hand: q+M is a product of two independent affine forms, V=rad(P+Q) has dimension eight and meets rad P only in zero, P|V is nonsingular, and M=m₈+κ with κ affine and wt m₈=120. The table of κ patterns holds, including the two pairs without a pattern. On 15 random actual instances, all 720 fibre restrictions had quartic part Γ₂(P₈), and all 1080 differences of restrictions had degree at most two.
+* S1 is exactly what the support and lift steps of fixedrad_end.md prove, under the same hypotheses. S2 was recomputed by an independent brute force over all 2²⁷ quadratic parts, with other representatives, another Gray order, and another transform. On 136 points the section of weight 10 is the only one of weight at most 20, and the next weight is 24. On 120 points the minimum is 20, reached 126 times.
+* The configurations, the alignment, and the value 8640=6·1440 were confirmed, the factor 6 for every sign pattern. An independent exact verifier, written from the note, accepts every certificate, with largest leaves 11847/14 and 24967/28.
+
+Problems.
+
+1. check_top11_gap41.py accepts a certificate file with one of its two entries missing.
+2. Of 44 mutants of the checker, 22 still accept the genuine certificate, and 10 of those get past all eight negative controls although each guard matters. The genuine checker rejects every unsound certificate the referee built, so this concerns the strength of the controls. The number of states is not asserted.
+3. "Only one configuration has G<40" contradicts the note's own table, which gives G=36 at t=1056 with wt M=544. The fibre rows alone handle that node.
+4. The dependencies of Theorem 2 omit the simultaneous normal forms of twisted8.md. In (4,1) the weight floors of the plain leaves depend on them, and the binding leaf at t=1056 uses such floors. The split leaves do not.
+5. The side branches are stated loosely: the values are 654.25 and 697.68, two branches sit inside unsplit leaves, and infeasibility at wt(q+M)=768 is certified by Farkas leaves at four of the six nodes.
+6. verify_top11_gap41.sh does not compare the checker's first lift line with the enumeration, only h and e.
+7. The alignment step should say that a quadratic vanishing on a level of 136 points is 0 or m₈, and "with the same affine correction" should read "up to a constant".
+
+*Improvements found by the referee.* Since the next weight in S2 is 24, the leaf at t=992 with wt M=480 can use G≥44, which gives an exact certificate for w≤840 at t=992. Four further changes probably give w≤884 at t=1056, in floating point only. The author has been asked to make the repairs and to take up these improvements.
+
 ## A remark on the type at 920 in the joint spectral bounds
 
 In the section "A second projection and the remaining type at 920" of [upper712.md](upper712.md), the text says that at 920 "the nonconstant second difference on V and the lower bound of four on all nonzero contraction ranks still apply". Both statements were proved in the section on 928 under the hypothesis that the double contraction of A along the image V of Ξ is nonzero. The lemma of [top9_even920.md](top9_even920.md), not yet refereed, shows that for rank two this double contraction is always zero. So these statements should not be reused as general facts. The type at 920 is closed by that note in any case, and the subsections of the 928 section that treat a nonzero double contraction at rank two concern a case that cannot occur. They are not wrong. This remark comes from the author of top9_even920.md and has not been checked by a referee.

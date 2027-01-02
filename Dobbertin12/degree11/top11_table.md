@@ -1,6 +1,6 @@
 # Current upper bounds on w at rank ten, top down
 
-**Work in progress.** The entries of (5,0) are confirmed by referees, both those of top11_rows.md and those of Theorem 1 of top11_gap.md. The entries of (4,1), from the section "The cell (4,1)" of top11_gap.md, are not yet refereed. The table is that of [r10lp.md](r10lp.md) with the entries changed by [top11_rows.md](top11_rows.md) and [top11_gap.md](top11_gap.md) in bold. Every entry has an exact integer certificate. The bold entries of (5,0) are in [top11_gap.json](top11_gap.json), checked by [check_top11_gap.py](check_top11_gap.py), which improve the values 896 and 944 of [top11.json](top11.json), checked by [check_top11.py](check_top11.py). Those of (4,1) are in [top11_gap41.json](top11_gap41.json), checked by [check_top11_gap41.py](check_top11_gap41.py). The others are in r10lp.json, checked by r10lp_check.py.
+**Work in progress.** Every entry is confirmed by a referee: those of (5,0) from top11_rows.md and Theorem 1 of top11_gap.md, and those of (4,1) from Theorem 2 of top11_gap.md. The table is that of [r10lp.md](r10lp.md) with the entries changed by [top11_rows.md](top11_rows.md) and [top11_gap.md](top11_gap.md) in bold. Every entry has an exact integer certificate. The bold entries of (5,0) are in [top11_gap.json](top11_gap.json), checked by [check_top11_gap.py](check_top11_gap.py), which improve the values 896 and 944 of [top11.json](top11.json), checked by [check_top11.py](check_top11.py). Those of (4,1) are in [top11_gap41.json](top11_gap41.json), checked by [check_top11_gap41.py](check_top11_gap41.py). The others are in r10lp.json, checked by r10lp_check.py.
 
 | i | j | 992 | 1024 | 1056 |
 |---:|---:|---:|---:|---:|
@@ -26,6 +26,6 @@
 | 5 | 4 | excluded | 676 | 616 |
 | 5 | 5 | excluded | excluded | excluded |
 
-Column maxima over the live cells: 848 (was 948), 800, and 896 (was 984), in the cell (5,0). Without the unrefereed entries of (4,1) they are 872 and 912, in (4,1). No cell closes. The bottom-up bounds are w≥588 (balanced) and w≥584 (biased).
+Column maxima over the live cells: 848 (was 948), 800, and 896 (was 984), in the cell (5,0). No cell closes. The bottom-up bounds are w≥588 (balanced) and w≥584 (biased).
 
 Besides (5,0), thirteen cells still have an entry above 700 in some column: (1,4), (2,3), (2,4), (3,2), (3,3), (3,4), (4,1), (4,2), (4,3), (4,4), (5,1), (5,2), and (5,3). See top11_rows.md and top11_gap.md for what was tried on them.

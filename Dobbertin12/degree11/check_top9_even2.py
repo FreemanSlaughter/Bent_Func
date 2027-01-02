@@ -419,4 +419,149 @@ assert c80_left == [(400, z) for z in range(16, 21)] + [(404, 16)], c80_left
 # control: the Parseval comparison alone would not exclude z1=25
 assert not 80 * 80 * 25 < 2048 * 80 - 80 ** 2
 print('Part F: k=0, p=0, c=80 excluded for z1<=15; left (D,z1):', c80_left)
+
+# ---------------------------------------------------------------------------
+# Part G. The case epsilon=4 of the rank-four type at c=96. Then z1=0, g lies in
+# {0,+-2} off Omega, and every fibre has Y=+-4 at the ten characters off Omega-bar,
+# except that one character may carry +-12 (three points in one coset). We list
+# all fibre patterns with values in A0, such spectra off Omega-bar, and Y=4 mod 8
+# on Omega-bar, up to the symmetries of Omega-bar, and check an exact certificate.
+# ---------------------------------------------------------------------------
+OMB = TYPE_I
+OFF = [b for b in range(16) if b not in OMB]
+POSI = {b: i for i, b in enumerate(OFF)}
+STAB = [M for M in GL4 if {apply(M, b) for b in OMB} == set(OMB)]
+assert len(STAB) == 120
+SPERM = [[POSI[apply(M, b)] for b in OFF] for M in STAB]
+TWIST = [[int(CHI[b, h]) for b in OFF] for h in range(16)]
+
+def orbit_reps(vectors):
+    index = {v: i for i, v in enumerate(vectors)}
+    parent = list(range(len(vectors)))
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    for i, v in enumerate(vectors):
+        images = []
+        for p in SPERM:
+            w = [0] * 10
+            for k in range(10):
+                w[p[k]] = v[k]
+            images.append(tuple(w))
+        for h in (1, 2, 4, 8):
+            images.append(tuple(TWIST[h][k] * v[k] for k in range(10)))
+        images.append(tuple(-x for x in v))
+        for w in images:
+            a, b = find(i), find(index[w])     # KeyError would mean the set is not closed
+            if a != b:
+                parent[a] = b
+    orbits = {}
+    for i in range(len(vectors)):
+        orbits.setdefault(find(i), []).append(vectors[i])
+    rep = {v: o[0] for o in orbits.values() for v in o}
+    return [(o[0], len(o)) for o in orbits.values()], rep
+
+# information set for the span of the six characters of Omega-bar
+SUBO = CHI[list(OMB)].T
+for INFO in combinations(range(16), 6):
+    if round(abs(np.linalg.det(SUBO[list(INFO)]))):
+        break
+INFO = list(INFO)
+INV = exact_inverse(SUBO[INFO].tolist())
+DENO = 1
+for row in INV:
+    for x in row:
+        DENO = DENO * x.denominator // np.gcd(DENO, x.denominator)
+PO = SUBO @ np.array([[int(x * DENO) for x in row] for row in INV], dtype=np.int64)
+A0ARR = np.array(A0, dtype=np.int64)
+YINFO = A0ARR[np.array(list(product(range(8), repeat=6)), dtype=np.int64)]
+
+def patterns_off(offvec):
+    """All y with values in A0 whose transform equals offvec off Omega-bar."""
+    off = np.array(offvec, dtype=np.int64)
+    yoff16 = CHI[OFF].T @ off                     # 16 * (part of y spanned off Omega-bar)
+    yon = (16 * YINFO - yoff16[INFO][None, :]) @ PO.T
+    yon = yon[np.all(yon % DENO == 0, axis=1)] // DENO
+    y16 = yon + yoff16[None, :]
+    y = y16[np.all(y16 % 16 == 0, axis=1)] // 16
+    y = y[np.all(np.isin(y, A0ARR), axis=1)]
+    F = y @ CHI.T
+    assert np.all(F[:, OFF] == off[None, :])
+    return y
+
+def aggregate(y):
+    r, G, R, YF = invariants(y)
+    O, E = list(OMB), OFF
+    return np.stack([(R[:, O] ** 2).sum(1), (YF[:, O] ** 2).sum(1), (R[:, O] * YF[:, O]).sum(1),
+                     (R[:, E] ** 2).sum(1), (YF[:, E] ** 2).sum(1), (R[:, E] * YF[:, E]).sum(1),
+                     (G % 2).sum(1), (G * (4 - G)).sum(1)], axis=1)
+
+# certificate: multipliers of the identities
+#   sum_F R2_O = 8 sum_Omega x^2,  sum_F Y2_O = 512 sum_Omega g^2,  sum_F RY_O = 64 sum_Omega xg,
+#   the same off Omega, #Omega = 768, sum |v| = 1024+D/2, sum xv - e = 128+4D.
+CERT = dict(cntO=774144, R2O=-85200, Y2O=1585, RYO=-22190, R2E=-149712, Y2E=3097,
+            RYE=-183470, m=6342656, xv=-5566720)
+
+def fibre_value(agg, C):
+    return (C['R2O'] * agg[:, 0] + C['Y2O'] * agg[:, 1] + C['RYO'] * agg[:, 2]
+            + C['R2E'] * agg[:, 3] + C['Y2E'] * agg[:, 4] + C['RYE'] * agg[:, 5] - C['xv'] * agg[:, 7])
+
+def point_value(x, v, onomega, C):
+    g = x - 2 * v
+    if onomega:
+        base = C['cntO'] - 8 * C['R2O'] * x * x - 512 * C['Y2O'] * g * g - 64 * C['RYO'] * x * g
+    else:
+        base = -8 * C['R2E'] * x * x - 512 * C['Y2E'] * g * g - 64 * C['RYE'] * x * g
+    return base + C['m'] * abs(v) + C['xv'] * x * v
+
+eps4_vectors = []
+for signs in product((4, -4), repeat=10):
+    eps4_vectors.append(tuple(signs))
+    for j in range(10):
+        eps4_vectors.append(tuple(3 * s if k == j else s for k, s in enumerate(signs)))
+assert len(eps4_vectors) == 1024 * 11
+reps, rep_map = orbit_reps(eps4_vectors)
+total = 0
+agg_all = []
+agg_of = {}
+for rep, size in reps:
+    y = patterns_off(rep)
+    assert len(y) > 0
+    F = y @ CHI.T
+    assert np.all(F % 8 == 4)                   # epsilon=4 holds automatically
+    total += size * len(y)
+    agg = aggregate(y)
+    assert np.all(fibre_value(agg, CERT) >= 0)
+    agg_all.append(agg)
+    agg_of[rep] = {tuple(a) for a in agg}
+# the unreduced enumeration in scratch found 723712 + 4755840 patterns
+assert total == 723712 + 4755840, total
+# cross-check the reduction: direct enumeration for random spectra gives the
+# aggregates of their orbit representatives
+rng = random.Random(912)
+for _ in range(6):
+    v = rng.choice(eps4_vectors)
+    assert {tuple(a) for a in aggregate(patterns_off(v))} == agg_of[rep_map[v]]
+# points: every state with slack (x-2v)^2-[x odd] <= 48, i.e. |g| <= 7
+npts = 0
+for x in range(-15, 16):
+    for v in (-1, 0, 1):
+        if (x - 2 * v) ** 2 - (x % 2) > 48:
+            continue
+        npts += 1
+        assert point_value(x, v, x % 2 == 1, CERT) >= 0
+assert npts > 0
+D = 408
+rhs = 768 * CERT['cntO'] + (1024 + D // 2) * CERT['m'] + (128 + 4 * D) * CERT['xv']
+assert rhs < 0
+# controls: the fibre inequality fails on patterns with epsilon=0, and a weaker
+# multiplier for Y2 off Omega-bar breaks it on some epsilon=4 pattern
+inspan = aggregate(patterns(OMB, A0))
+assert np.any(fibre_value(inspan, CERT) < 0)
+weak = dict(CERT, Y2E=CERT['Y2E'] - 1)
+assert any(np.any(fibre_value(a, weak) < 0) for a in agg_all)
+print('Part G: epsilon=4 has', total, 'fibre patterns in', len(reps), 'orbits of spectra;',
+      'certificate holds on all of them and on', npts, 'point states, sum', rhs)
 print('All checks passed')

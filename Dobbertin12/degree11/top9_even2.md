@@ -1,6 +1,6 @@
 # Even types at 912, continued
 
-Work in progress. Not refereed. Proved here, with exact checks: a lemma on rank four, the exclusion of c=100 for the type k=2, p=768, D=408 at w=912, the exclusion of c=96 whenever g=x−2v vanishes off the odd quadric, and for k=0 the exclusion of c=80 with z₁≤15. Still open: c=96 with g nonzero somewhere off the quadric, and c=80 with z₁≥16.
+Work in progress. Not refereed. Proved here, with exact checks: a lemma on rank four, the exclusion of c=100 for the type k=2, p=768, D=408 at w=912, the exclusion of c=96 when g=x−2v vanishes off the odd quadric and when a residue ε equals 4, and for k=0 the exclusion of c=80 with z₁≤15. Still open: c=96 with ε=0 and g nonzero somewhere off the quadric, and c=80 with z₁≥16.
 
 Notation is that of [upper712.md](upper712.md) and [top9_even912.md](top9_even912.md). The type in question has rank Ξ=4, p=768, D=408 and c in {96, 100}, with e=3c+4z₁ and wt v=m=1024+D/2=1228.
 
@@ -76,12 +76,25 @@ Off Ω we have x=2v, so the r-energy off Ω̄ is
 
 On every pattern this energy is at most 64c'+96[bent], so 14720≤64·96+96N₄ and N₄≥90. If N₄=128 then c≥128. If N₄=96 then c=96 forces c'=1 on the bent fibres and c'=0 on the 32 affine ones. The checker shows that the affine patterns with c'=0 are of three kinds, with Y_F²=256, 57600 or 12544 at the concentration character (the last with 16384 at one other character of Ω̄), while the bent ones have Y_F²=64 at all six. The coset slack s_β is a multiple of eight. Reducing the identity for ΣY_F(β)² modulo 4096 shows that the number of affine fibres concentrated at β is 8 modulo 16. Six characters would need 48 of the 32 affine fibres. This excludes the case.
 
+## A residue modulo eight
+
+Now let g be nonzero somewhere off Ω. Every such position costs at least four in slack, so there are at most twelve of them.
+
+**Lemma.** The residue of Y_F(β) modulo 8 is the same number ε in {0, 4} for all fibres F and all characters β.
+
+*Proof.* Up to sign, Y_F(β)=2Σ g(a)(−1)^{a·t} over the coset β of R, for a representative t of F. The terms have a common parity on each coset, and changing the sign of an even number of odd terms, or of any even term, changes the sum by a multiple of 4. For every t the functional a↦a·t is constant or balanced on the coset, so the number of sign changes is even. Hence Y_F(β) ≡ 2Σ_{a∈β} g(a) modulo 8, independent of F. On the other hand y=r(4G−1) gives Y_F=4U_F−R_F with U_F the transform of rG on the fibre, and U_F(β) ≡ c' modulo 2. So Y_F(β) ≡ 4c'−R_F(β) modulo 8. Since r is quadratic on the fibre, R_F(β) ≡ 4 modulo 8 for all β if the fibre is bent and ≡ 0 for all β otherwise. So the residue is also independent of β. ∎
+
+In particular bent fibres have c' ≡ 1+ε/4 and the other fibres c' ≡ ε/4 modulo 2. Fibres in the span have ε=0. Fibres of rank two are never in the span, since patterns in the span are bent or affine.
+
+## The case ε=4
+
+Let ε=4. Then every coset of R outside Ω carries an odd number of entries g ≡ 2 modulo 4. This costs at least 40 of the slack 48−16z₁, so z₁=0, and off Ω the values of g are 0 and ±2. Either each of the ten cosets carries one entry ±2, and then one entry of g on Ω is ±3, or one coset carries three and the others one. A single entry ±2 in the coset β gives |Y_F(β)|=4 on every fibre. Three entries give |Y_F(β)| in {4, 12}. So every fibre has Y_F=±4 at the ten characters off Ω̄, except possibly for one value ±12, and Y_F ≡ 4 modulo 8 on Ω̄.
+
+The checker lists all fibre patterns with values in A0 and such a spectrum off Ω̄. The 120 linear maps fixing Ω̄, the translations of V and the change of sign act on the spectra with 12 orbits, and the patterns number 5479552 in all. This agrees with a direct enumeration without symmetry in scratch. Then it checks an exact integer combination of the aggregated identities of the section on fibres, summed over Ω̄ and over its complement, together with #Ω=768, Σ|v|=1228 and Σxv−e=1760. In the combination every fibre term is nonnegative on every pattern, and every point term is nonnegative on every pair (x,v) with (x−2v)²−[x odd]≤48. The total is −1414103040. Thus **ε=4 is excluded**. The combination does not use c.
+
 ## What remains at rank four
 
-Only **c=96 with z₁≤2 and g≠0 at some a∉Ω** is left. There every such position costs at least four in slack, so there are at most twelve of them, and the fibres through the corresponding characters leave the span. Two facts proved above constrain this case and are not yet exploited.
-
-* For each character β, the residue of Y_F(β) modulo 8 does not depend on F, since g has constant parity on each coset of R. As Y_F ≡ −R_F+4c' modulo 8 and r is quadratic on each fibre, this residue is a constant ε for all β, bent fibres have c' ≡ 1+ε/4 and the others c' ≡ ε/4 modulo 2. If ε=4, every coset of R outside Ω contains an odd number of entries g ≡ 2 modulo 4, which costs at least 40.
-* The number of bent fibres is the weight of a quadratic function on the 128 cosets, so it lies in {0, 32, 48, 56, 64, 72, 80, 96, 128}.
+Only **c=96 with ε=0, z₁≤2 and g≠0 at some a∉Ω** is left. The number of bent fibres is the weight of a quadratic function on the 128 cosets, so it lies in {0, 32, 48, 56, 64, 72, 80, 96, 128}, and bent fibres have odd c'. A linear program that allows every fibre pattern with one character off Ω̄ is feasible, so the column structure must be used: for β off Ω̄ the column Y_·(β) is twice the transform of g on the coset β, with at most twelve nonzero entries in total. For example, one pair of entries ±2 in one coset makes Y_F(β)=±8 on 64 fibres and in-span fibres elsewhere. The linear program is then infeasible. Scratch experiments indicate that configurations with a coset carrying eight entries in a three-flat are the hardest.
 
 ## The pairs with c=80 for k=0
 
@@ -105,10 +118,11 @@ which fails for z₁≤24. For larger z₁ the argument breaks at hyperplanes wi
 
 ## Verification
 
-Run `python3 -B check_top9_even2.py` with assertions enabled, or `bash verify_top9_even2.sh` to compare with the [transcript](top9_even2_checks.txt). It takes about eight seconds and imports nothing from the repository.
+Run `python3 -B check_top9_even2.py` with assertions enabled, or `bash verify_top9_even2.sh` to compare with the [transcript](top9_even2_checks.txt). It takes about fifteen seconds and imports nothing from the repository.
 
 * Part A tests the two contraction identities on random dense forms and the lemma on 880 random cubics of rank four. As a control, a random four-space carries a nonzero restriction of A in 814 of them.
 * Part B lists the 448 six-point supports and their two orbits.
 * Part C enumerates the fibre patterns for both representatives and checks every statement of the section on fibres, directly on each pattern.
 * Parts D and E do the arithmetic of the sections on the rank-four type. The anisotropy bound is checked over all pairs and triples of nondegenerate forms. As a control, if the coset slack could be 4 modulo 8, fewer than eight affine fibres per character would be possible.
 * Part F checks the arithmetic for c=80 over all D and z₁ and lists what is left. As a control, the final comparison does not exclude z₁=25.
+* Part G lists the patterns for ε=4, cross-checks the symmetry reduction on random spectra, and checks the certificate on all patterns and point states. As controls, the fibre inequality fails on some patterns in the span, which have ε=0, and it fails on some pattern for ε=4 when one multiplier is lowered by one.

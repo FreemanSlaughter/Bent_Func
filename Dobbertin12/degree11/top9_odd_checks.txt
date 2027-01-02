@@ -1,0 +1,36 @@
+Part A: fibre identities of the second projection
+  k=3: 6 cubics of rank 6 with odd spectrum, 2 words v each, all identities exact (61 tries)
+  k=4: 4 cubics of rank 8 with odd spectrum, 2 words v each, all identities exact (63 tries)
+  k=5: 3 cubics of rank 10 with odd spectrum, 2 words v each, all identities exact (4 tries)
+Part B: residue lemma at k=3
+  pattern ((0, 32), (16, 32)) occurred 1085 times
+  pattern ((0, 64),) occurred 368 times
+  pattern ((8, 28), (24, 36)) occurred 715 times
+  pattern ((8, 36), (24, 28)) occurred 720 times
+  pattern ((16, 64),) occurred 112 times
+  all 3000 random exception sets follow the lemma; all five patterns occur
+Part C: fibre dynamic program against brute force
+  N=1: 192 reachable cells, all equal to brute force
+  N=2: 635 reachable cells, all equal to brute force
+  N=3: 1330 reachable cells, all equal to brute force
+  N=2: 635 of 635 cells reachable
+  N=8: 8585 of 8585 cells reachable
+  N=32: 131105 of 131105 cells reachable
+Part D: exact certificates
+  k3a        k=3 c>=94 L1 in [0,None]: D + 0.85714 c <= 481.8523, so D <= 401.2808 < 404
+  k3c6       k=3 c>=94 L1 in [0,6]: D + 0.83422 c <= 486.1642, so D <= 407.7471 < 408
+  k4c98L4    k=4 c>=98 L1 in [0,4]: D + 0.81723 c <= 477.2676, so D <= 397.1786 < 404
+  k4c98L8    k=4 c>=98 L1 in [5,8]: D + 0.83813 c <= 485.4901, so D <= 403.3537 < 404
+  k4c102L16  k=4 c>=102 L1 in [0,16]: D + 0.82561 c <= 487.6094, so D <= 403.3976 < 404
+  k5c98      k=5 c>=98 L1 in [0,None]: D + 0.83721 c <= 482.2507, so D <= 400.2042 < 404
+  control: the k3a multipliers without the residue class give only D <= 429.76 (not below 404)
+  control: the k4c98L8 multipliers without the bound on |X| give only D <= 3848.09
+  control: the k5c98 multipliers without the three fibre rows give only D <= 622.46
+Part E: weight arithmetic and slack per unit of |x|
+  least D: (912,k=3) 408, (904,k=3) 404, (904,k=4) 404, (896,k=5) 404, (888,k=5) 400
+  k=3, w=912: total slack 15872, each W state costs at least 512|x|, so L1 <= 31
+all checks passed in 5 s
+
+real	0m5.270s
+user	0m5.457s
+sys	0m0.028s
