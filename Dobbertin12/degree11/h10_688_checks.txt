@@ -1,0 +1,11 @@
+10 unused stages 1085692 683497 13 0
+10 coupled stages 2259205 2259205 2259125 4043
+10 nonzero derivative candidates {40: 4, 52: 51, 56: 492, 60: 1144}
+10 moment 1421 after b floor 1421 largest b 60 translation tests 1990 left 0
+11 unused stages 1086280 680565 9 0
+11 coupled stages 2253001 2253001 2252921 3905
+11 nonzero derivative candidates {48: 24, 52: 48, 56: 144, 60: 2584}
+11 moment 1433 after b floor 1433 largest b 58 translation tests 1170 left 0
+12 all stages 84187 75157 75157 75157
+12 nonzero derivative candidates {}
+12 moment 678 after b floor 496 largest b 42 translation tests 0 left 0

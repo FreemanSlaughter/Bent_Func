@@ -1,0 +1,4 @@
+b210, 20 full fibres, at most 28 nonzero labels in a four-space, 4 minimum sections
+dimension 4, lower bound on b/2 is 24
+dimension 5, lower bound on b/2 is 28
+degree 2, 220 coefficients, budget 11, 24836066 nodes, no solution

@@ -1,0 +1,4 @@
+3 Counter({'D': 52, 'PL': 1})
+0 Counter({'D': 71})
+1 Counter({'D': 204, 'PL': 4})
+2 Counter({'PL': 18, 'D': 12})

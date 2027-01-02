@@ -1,0 +1,4 @@
+weights 256 256 minimum D 370 maximum c 165
+weights 288 256 minimum D 382 maximum c 151
+weights 288 288 minimum D 394 maximum c 137
+P=0 cap 344 P>=1024 cap 285

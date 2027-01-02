@@ -1,0 +1,234 @@
+== Classification: check_vary584v.py ==
+Seventeen cores through weight 284 have the stated weights and fourth part
+Product floors {2: 32, 4: 42, 6: 42, 8: 40, 10: 50}
+Admissible (rank, wt L, wt B(1+L)): [(2, 256, 164), (2, 512, 36), (4, 384, 100), (6, 448, 68), (8, 480, 52)]
+Rank eight, floor at most 52: complementary ranks {2: 9, 4: 21, 6: 5} radical nondegenerate, section Gram rank 8
+Rank eight, last case: 5355 of 10795 planes keep Q nonsingular, weights of B12 on L=0: [(64, 3150), (96, 630), (104, 1575)]
+Rank two, core 232 model 1 required D(0) 120 matches by peak {120: 13860} minimal 13860
+Rank two, core 260 model 1 required D(0) 64 matches by peak {} minimal 0
+Rank two, core 264 model 1 required D(0) 56 matches by peak {} minimal 0
+Rank two, core 268 model 1 required D(0) 48 matches by peak {120: 30} minimal 0
+Rank two, core 272 model 1 required D(0) 40 matches by peak {120: 21} minimal 0
+Rank two, core 272 model 2 required D(0) 40 matches by peak {120: 3} minimal 0
+Rank two, core 272 model 3 required D(0) 40 matches by peak {} minimal 0
+Rank two, core 276 model 1 required D(0) 32 matches by peak {} minimal 0
+Rank two, core 276 model 2 required D(0) 32 matches by peak {} minimal 0
+Rank two, core 280 model 1 required D(0) 24 matches by peak {} minimal 0
+Rank two, core 280 model 2 required D(0) 24 matches by peak {120: 2} minimal 0
+Rank two, core 280 model 3 required D(0) 24 matches by peak {} minimal 0
+Rank two, core 284 model 1 required D(0) 16 matches by peak {120: 1} minimal 0
+Rank two, core 284 model 2 required D(0) 16 matches by peak {} minimal 0
+Rank two, core 284 model 3 required D(0) 16 matches by peak {120: 4} minimal 0
+Rank two, core 284 model 4 required D(0) 16 matches by peak {} minimal 0
+Rank two, core 284 model 5 required D(0) 16 matches by peak {} minimal 0
+Rank two: the 13860 minimal flats at 232 are one orbit of the twelve-point permutations
+Core 232 model 1 rank 4 target 360 spaces 23892 quadratic signs 9240 bent 9240 by peak of D {120: 9240}
+Core 232 model 1 rank 6 target 1000 spaces 14652 quadratic signs 13860 bent 0 by peak of D {}
+Core 260 model 1 rank 4 target 500 spaces 274 quadratic signs 147 bent 147 by peak of D {120: 126, 64: 21}
+Core 260 model 1 rank 6 target 1252 spaces 1373 quadratic signs 0 bent 0 by peak of D {}
+Core 264 model 1 rank 4 target 520 spaces 137 quadratic signs 0 bent 0 by peak of D {}
+Core 264 model 1 rank 6 target 1288 spaces 282 quadratic signs 0 bent 0 by peak of D {}
+Core 268 model 1 rank 4 target 540 spaces 95 quadratic signs 20 bent 20 by peak of D {120: 20}
+Core 268 model 1 rank 6 target 1324 spaces 602 quadratic signs 0 bent 0 by peak of D {}
+Core 272 model 1 rank 4 target 560 spaces 64 quadratic signs 21 bent 21 by peak of D {120: 21}
+Core 272 model 1 rank 6 target 1360 spaces 161 quadratic signs 0 bent 0 by peak of D {}
+Core 272 model 2 rank 4 target 560 spaces 63 quadratic signs 6 bent 6 by peak of D {120: 6}
+Core 272 model 2 rank 6 target 1360 spaces 231 quadratic signs 0 bent 0 by peak of D {}
+Core 272 model 3 rank 4 target 560 spaces 11 quadratic signs 0 bent 0 by peak of D {}
+Core 272 model 3 rank 6 target 1360 spaces 107 quadratic signs 0 bent 0 by peak of D {}
+Core 276 model 1 rank 4 target 580 spaces 36 quadratic signs 3 bent 3 by peak of D {120: 2, 64: 1}
+Core 276 model 1 rank 6 target 1396 spaces 162 quadratic signs 0 bent 0 by peak of D {}
+Core 276 model 2 rank 4 target 580 spaces 1 quadratic signs 1 bent 1 by peak of D {64: 1}
+Core 276 model 2 rank 6 target 1396 spaces 106 quadratic signs 0 bent 0 by peak of D {}
+Core 280 model 1 rank 4 target 600 spaces 13 quadratic signs 1 bent 1 by peak of D {120: 1}
+Core 280 model 1 rank 6 target 1432 spaces 51 quadratic signs 0 bent 0 by peak of D {}
+Core 280 model 2 rank 4 target 600 spaces 36 quadratic signs 0 bent 0 by peak of D {}
+Core 280 model 2 rank 6 target 1432 spaces 160 quadratic signs 0 bent 0 by peak of D {}
+Core 280 model 3 rank 4 target 600 spaces 1 quadratic signs 0 bent 0 by peak of D {}
+Core 280 model 3 rank 6 target 1432 spaces 37 quadratic signs 0 bent 0 by peak of D {}
+Rank four at 232: the 9240 minimal pairs are one orbit of the twelve-point permutations
+Rank four at 260: the 21 minimal pairs are one orbit of the seven-point block permutations
+Class I sections (232, 352) rank pol L 2 rank pol L + Q 10 wt L 256 number of sections of minimum weight 4
+   |D| histogram ((0, 320), (8, 420), (16, 168), (24, 60), (40, 28), (48, 24), (120, 4))
+Class II sections (232, 352) rank pol L 4 rank pol L + Q 6 wt L 384 number of sections of minimum weight 2
+   |D| histogram ((0, 200), (8, 450), (16, 228), (24, 30), (32, 36), (40, 30), (48, 12), (64, 36), (120, 2))
+Class III sections (260, 324) rank pol L 4 rank pol L + Q 6 wt L 384 number of sections of minimum weight 54
+   |D| histogram ((0, 802), (32, 168), (64, 54))
+== Exhaustive scan of four-spaces and six-spaces: check_spaces584v.cpp ==
+Exhaustive scan of 53743987 four-spaces and 53743987 six-spaces
+Core 232 model 1: rank 4 spaces 23892 signs 9240 bent 9240, rank 6 spaces 14652 signs 13860 bent 0
+Core 260 model 1: rank 4 spaces 274 signs 147 bent 147, rank 6 spaces 1373 signs 0 bent 0
+Core 264 model 1: rank 4 spaces 137 signs 0 bent 0, rank 6 spaces 282 signs 0 bent 0
+Core 268 model 1: rank 4 spaces 95 signs 20 bent 20, rank 6 spaces 602 signs 0 bent 0
+Core 272 model 1: rank 4 spaces 64 signs 21 bent 21, rank 6 spaces 161 signs 0 bent 0
+Core 272 model 2: rank 4 spaces 63 signs 6 bent 6, rank 6 spaces 231 signs 0 bent 0
+Core 272 model 3: rank 4 spaces 11 signs 0 bent 0, rank 6 spaces 107 signs 0 bent 0
+Core 276 model 1: rank 4 spaces 36 signs 3 bent 3, rank 6 spaces 162 signs 0 bent 0
+Core 276 model 2: rank 4 spaces 1 signs 1 bent 1, rank 6 spaces 106 signs 0 bent 0
+Core 280 model 1: rank 4 spaces 13 signs 1 bent 1, rank 6 spaces 51 signs 0 bent 0
+Core 280 model 2: rank 4 spaces 36 signs 0 bent 0, rank 6 spaces 160 signs 0 bent 0
+Core 280 model 3: rank 4 spaces 1 signs 0 bent 0, rank 6 spaces 37 signs 0 bent 0
+All counts agree with the projection search
+== Class I at t=1024: check_balanced584v.py ==
+Counts of (e,B,G): [((0, 0, 1), 208), ((0, 1, -3), 48), ((1, 0, 1), 184), ((1, 1, -3), 68), ((1, 1, 5), 4), ((2, 0, 1), 212), ((2, 1, -3), 42), ((2, 1, 5), 2), ((3, 0, 1), 188), ((3, 1, -3), 62), ((3, 1, 5), 6)]
+Triples of H0 counts at G=1,-3,5 with multiplicities: [((56, 56, 0), 4), ((76, 30, 6), 12), ((80, 28, 4), 60), ((82, 45, 1), 24), ((84, 26, 2), 180), ((84, 44, 0), 16), ((90, 33, 5), 168), ((92, 32, 4), 240), ((94, 31, 3), 640), ((96, 30, 2), 240), ((98, 29, 1), 168), ((104, 18, 6), 16), ((104, 36, 4), 180), ((106, 17, 5), 24), ((108, 34, 2), 60), ((112, 32, 0), 12), ((132, 6, 6), 4)]
+P <= 91 required below 128
+N <= 47 required below 64
+outside H <= 83 required below 128
+outside N1 <= 29 required below 64
+(56, 56, 0) E <= 17 required below 20
+(56, 56, 0) -D <= -364 required below -348
+(56, 56, 0) D <= 510 required below 676
+(76, 30, 6) energy <= 1044521 required below 1048576
+(80, 28, 4) energy <= 1043401 required below 1048576
+(82, 45, 1) energy <= 1048157 required below 1048576
+(84, 26, 2) energy <= 1041933 required below 1048576
+(84, 44, 0) energy <= 1047370 required below 1048576
+(90, 33, 5) energy <= 1043229 required below 1048576
+(92, 32, 4) energy <= 1042445 required below 1048576
+(94, 31, 3) energy <= 1041661 required below 1048576
+(96, 30, 2) energy <= 1040877 required below 1048576
+(98, 29, 1) energy <= 1040093 required below 1048576
+(104, 18, 6) energy <= 1035949 required below 1048576
+(104, 36, 4) energy <= 1041389 required below 1048576
+(106, 17, 5) energy <= 1035165 required below 1048576
+(108, 34, 2) energy <= 1039821 required below 1048576
+(112, 32, 0) energy <= 1038250 required below 1048576
+(132, 6, 6) energy <= 1026829 required below 1048576
+Survivor (56, 56, 0) : wt E <= 17 and 364 <= wt D <= 510 avoid the reconstructed weights {12: (232, 792), 16: (288, 348, 676, 736)}
+All comparisons hold. Class I is excluded at t=1024.
+== Classes II and III at t=1024, necessary conditions: check_bal23_584v.py ==
+Class II label sections (L, wt B): [(0, 8), (0, 8), (0, 8), (0, 8), (0, 8), (0, 8), (0, 8), (0, 8), (0, 8), (0, 28), (1, 22), (1, 22), (1, 22), (1, 22), (1, 22), (1, 22)]
+Class III label sections (L, wt B): [(0, 10), (0, 10), (0, 10), (0, 10), (0, 10), (0, 10), (0, 10), (0, 10), (0, 10), (0, 10), (1, 24), (1, 24), (1, 24), (1, 24), (1, 24), (1, 40)]
+Class II wt P <= 129 required below 130
+Class II h <= 73 required below 74
+Class II wt pi <= 56 required below 57
+Class II h if wt P>=128 <= 22 required below 32
+Class II h if wt P=64 and overlap<=28 <= 58 required below 64
+Class III wt P <= 129 required below 130
+Class III h <= 79 required below 80
+Class III wt pi <= 56 required below 57
+Class III h if wt P>=128 <= 22 required below 32
+Class III h if wt P=64 and overlap<=10 <= 52 required below 64
+All comparisons hold.
+== Orthogonal rank-two family on the minimum core at t=1024: check_family584v.py ==
+w 600 first case (1, 2, 0, 0, 0) : wt P <= 80 , wt N <= 43 , 11 triples, energy at most 1046548
+w 656 first case (1, 2, 0, 1, 0) : wt P <= 28 , wt N <= 33 , wt E <= -1492, below the floor twelve
+w 600 first case (1, 2, 0, 1, 1) : wt P <= 80 , wt N <= 43 , 11 triples, energy at most 1046773
+w 600 first case (1, 3, 1, 0, 1) : wt P <= 80 , wt N <= 43 , 11 triples, energy at most 1046548
+w 656 first case (1, 3, 1, 1, 0) : wt P <= 28 , wt N <= 33 , wt E <= -1492, below the floor twelve
+w 600 first case (1, 3, 1, 1, 1) : wt P <= 80 , wt N <= 43 , 11 triples, energy at most 1046773
+w 624 first case (1, 4, 0, 1, 0) : wt P <= 70 , wt N <= 53 , wt E <= 11, below the floor twelve
+w 632 first case (1, 4, 0, 1, 1) : wt P <= 60 , wt N <= 48 , wt E <= 8, below the floor twelve
+w 624 first case (1, 5, 1, 1, 0) : wt P <= 70 , wt N <= 53 , wt E <= 11, below the floor twelve
+w 632 first case (1, 5, 1, 1, 1) : wt P <= 60 , wt N <= 48 , wt E <= 8, below the floor twelve
+w 616 first case (3, 3, 1, 0, 0) : wt P <= 82 , wt N <= 34 , 17 triples, energy at most 1037015
+w 600 first case (3, 3, 1, 0, 1) : wt P <= 81 , wt N <= 43 , 13 triples, energy at most 1043695
+w 600 first case (3, 3, 1, 1, 0) : wt P <= 81 , wt N <= 43 , 13 triples, energy at most 1043695
+w 600 first case (3, 3, 1, 1, 1) : wt P <= 81 , wt N <= 43 , 13 triples, energy at most 1043695
+w 608 first case (3, 4, 0, 0, 0) : wt P <= 127 , wt N <= 38 , 13 triples, energy at most 1040439
+w 608 first case (3, 4, 0, 0, 1) : wt P <= 127 , wt N <= 38 , 13 triples, energy at most 1040439
+w 592 first case (3, 4, 0, 1, 0) : wt P <= 90 , wt N <= 48 , 5 triples, energy at most 1046951
+w 608 first case (3, 4, 0, 1, 1) : wt P <= 127 , wt N <= 38 , 13 triples, energy at most 1040439
+w 608 first case (3, 5, 1, 0, 0) : wt P <= 127 , wt N <= 38 , 19 triples, energy at most 1041012
+w 600 first case (3, 5, 1, 1, 0) : wt P <= 81 , wt N <= 43 , 15 triples, energy at most 1044301
+w 632 first case (3, 5, 3, 0, 1) : wt P <= 60 , wt N <= 48 , wt E <= 8, below the floor twelve
+w 624 first case (3, 5, 3, 1, 0) : wt P <= 70 , wt N <= 54 , wt E <= 11, below the floor twelve
+w 632 first case (3, 9, 3, 0, 0) : wt P <= 59 , wt N <= 48 , wt E <= 8, below the floor twelve
+w 624 first case (3, 9, 3, 1, 0) : wt P <= 70 , wt N <= 53 , wt E <= 11, below the floor twelve
+w 600 first case (5, 5, 1, 0, 0) : wt P <= 81 , wt N <= 43 , 15 triples, energy at most 1044301
+w 608 first case (5, 5, 1, 0, 1) : wt P <= 127 , wt N <= 38 , 19 triples, energy at most 1041012
+w 600 first case (5, 7, 3, 0, 0) : wt P <= 81 , wt N <= 43 , 15 triples, energy at most 1044301
+w 608 first case (5, 7, 3, 0, 1) : wt P <= 127 , wt N <= 38 , 19 triples, energy at most 1040920
+w 632 first case (5, 7, 5, 0, 1) : wt P <= 60 , wt N <= 48 , wt E <= 8, below the floor twelve
+w 624 first case (5, 7, 5, 1, 0) : wt P <= 70 , wt N <= 54 , wt E <= 11, below the floor twelve
+w 632 first case (5, 9, 5, 0, 0) : wt P <= 59 , wt N <= 48 , wt E <= 8, below the floor twelve
+w 624 first case (5, 9, 5, 1, 0) : wt P <= 70 , wt N <= 54 , wt E <= 11, below the floor twelve
+w 600 first case (7, 9, 7, 0, 0) : wt P <= 80 , wt N <= 43 , 11 triples, energy at most 1046773
+w 600 first case (7, 9, 7, 0, 1) : wt P <= 80 , wt N <= 43 , 11 triples, energy at most 1046773
+w 656 first case (7, 9, 7, 1, 0) : wt P <= 28 , wt N <= 33 , wt E <= -1492, below the floor twelve
+Cases with orthogonal normals by weight: [(560, 14), (576, 27), (584, 27), (592, 5), (600, 86), (608, 43), (616, 10), (624, 27), (632, 27), (656, 14)] total 280
+Every case of weight at least 592 is excluded at t=1024, with 35 distinct row sets.
+All 584v checks passed.
+
+---- Appended section: class I at t=992 and t=1056 (biased584v.md) ----
+Output of the appended section of verify_584v.sh, run on its own on 2027-01-01 (UTC).
+== Class I, biased T, template and restrictions: check_low584v.py ==
+template: nonzero coefficients 16 all of magnitude 1024
+B label weights [44, 48, 68, 72] Gram rank 6 six-flats 43180 maximum intersection 34
+== Class I, biased T, level scans: check_scan584v.cpp ==
+light n 496 mask 0 u 528 cap 49 words 0 room 13056 least cost -1
+light n 496 mask 1 u 496 cap 63 words 8 room 16128 least cost 22784
+light n 496 mask 30 u 496 cap 63 words 4 room 16128 least cost 23424
+light n 496 mask 31 u 496 cap 63 words 4 room 16128 least cost 20736
+light n 528 mask 0 u 496 cap 85 words 2072 room 20992 least cost 23104
+light n 528 mask 1 u 528 cap 71 words 0 room 17920 least cost -1
+light n 528 mask 30 u 528 cap 71 words 40 room 17920 least cost 27936
+light n 528 mask 31 u 528 cap 71 words 40 room 17920 least cost 26320
+level alpha 0 u 496 cap 108 words 2 late 92 gap 320 hist 66:2
+level alpha 32 u 496 cap 108 words 6 late 0 gap -4576 hist 90:4 98:2
+level alpha 96 u 496 cap 108 words 4 late 0 gap -5696 hist 98:2 102:2
+level alpha 224 u 496 cap 108 words 6 late 0 gap -6624 hist 102:2 106:4
+level alpha 480 u 496 cap 108 words 4 late 0 gap -5696 hist 98:2 102:2
+level alpha 992 u 496 cap 108 words 6 late 0 gap -4576 hist 90:4 98:2
+level alpha 2 u 496 cap 108 words 6 late 0 gap -3648 hist 86:2 94:4
+level alpha 34 u 496 cap 108 words 4 late 0 gap -6720 hist 98:2 102:2
+level alpha 98 u 496 cap 108 words 4 late 0 gap -7120 hist 102:2 106:2
+level alpha 226 u 496 cap 108 words 6 late 0 gap -7840 hist 106:6
+level alpha 482 u 496 cap 108 words 4 late 0 gap -7120 hist 102:2 106:2
+level alpha 994 u 496 cap 108 words 4 late 0 gap -6720 hist 98:2 102:2
+level alpha 6 u 496 cap 108 words 8 late 0 gap -5568 hist 94:2 106:6
+level alpha 38 u 496 cap 108 words 6 late 0 gap -7520 hist 102:2 106:4
+level alpha 102 u 496 cap 108 words 6 late 0 gap -7904 hist 106:6
+level alpha 230 u 496 cap 108 words 6 late 0 gap -7392 hist 106:6
+level alpha 486 u 496 cap 108 words 6 late 0 gap -7904 hist 106:6
+level alpha 998 u 496 cap 108 words 6 late 0 gap -7520 hist 102:2 106:4
+level alpha 0 u 528 cap 94 words 0 late 0 gap 0 hist
+level alpha 32 u 528 cap 94 words 2 late 0 gap -6784 hist 86:2
+level alpha 96 u 528 cap 94 words 0 late 0 gap 0 hist
+level alpha 224 u 528 cap 94 words 0 late 0 gap 0 hist
+level alpha 480 u 528 cap 94 words 0 late 0 gap 0 hist
+level alpha 992 u 528 cap 94 words 2 late 0 gap -6784 hist 86:2
+level alpha 2 u 528 cap 94 words 2 late 0 gap -7424 hist 90:2
+level alpha 34 u 528 cap 94 words 0 late 0 gap 0 hist
+level alpha 98 u 528 cap 94 words 0 late 0 gap 0 hist
+level alpha 226 u 528 cap 94 words 0 late 0 gap 0 hist
+level alpha 482 u 528 cap 94 words 0 late 0 gap 0 hist
+level alpha 994 u 528 cap 94 words 0 late 0 gap 0 hist
+level alpha 6 u 528 cap 94 words 0 late 0 gap 0 hist
+level alpha 38 u 528 cap 94 words 0 late 0 gap 0 hist
+level alpha 102 u 528 cap 94 words 0 late 0 gap 0 hist
+level alpha 230 u 528 cap 94 words 0 late 0 gap 0 hist
+level alpha 486 u 528 cap 94 words 0 late 0 gap 0 hist
+level alpha 998 u 528 cap 94 words 0 late 0 gap 0 hist
+survivors with d=0: C=66, u=496, n=528, masks of M: 1 with m=256 and 45 with m=512
+== Class I, biased T, m=512 and large W': check_masks584v.py, check_sw584v.cpp ==
+mask 2 constant 0 least k 44 quadratic parts 1196 slope choices 88432 least left side 19808
+mask 7 constant 0 least k 46 quadratic parts 202 slope choices 123328 least left side 20608
+mask 32 constant 0 least k 44 quadratic parts 1196 slope choices 88432 least left side 19808
+mask 34 constant 0 least k 24 quadratic parts 2396 slope choices 108964 least left side 19520
+mask 47 constant 0 least k 38 quadratic parts 1136 slope choices 78412 least left side 19872
+mask 62 constant 0 least k 30 quadratic parts 5756 slope choices 122776 least left side 19872
+mask 97 constant 0 least k 38 quadratic parts 560 slope choices 88592 least left side 19584
+mask 102 constant 0 least k 30 quadratic parts 1482 slope choices 46364 least left side 19456
+mask 110 constant 0 least k 30 quadratic parts 2066 slope choices 39500 least left side 19616
+mask 127 constant 0 least k 38 quadratic parts 588 slope choices 82840 least left side 20256
+mask 227 constant 0 least k 32 quadratic parts 1418 slope choices 35866 least left side 19328
+mask 230 constant 0 least k 30 quadratic parts 1748 slope choices 34020 least left side 19328
+mask 6 constant 1 least k 32 quadratic parts 610 slope choices 122216 least left side 20480
+mask 14 constant 1 least k 30 quadratic parts 5756 slope choices 122776 least left side 19872
+mask 35 constant 1 least k 36 quadratic parts 1146 slope choices 76428 least left side 19456
+mask 38 constant 1 least k 32 quadratic parts 1736 slope choices 45048 least left side 19552
+mask 46 constant 1 least k 38 quadratic parts 1136 slope choices 78412 least left side 19872
+mask 96 constant 1 least k 24 quadratic parts 1400 slope choices 96704 least left side 19200
+mask 98 constant 1 least k 32 quadratic parts 1556 slope choices 38844 least left side 19392
+mask 103 constant 1 least k 32 quadratic parts 1332 slope choices 24626 least left side 19392
+mask 126 constant 1 least k 40 quadratic parts 552 slope choices 57112 least left side 20224
+mask 224 constant 1 least k 32 quadratic parts 1784 slope choices 42172 least left side 19584
+mask 226 constant 1 least k 30 quadratic parts 1592 slope choices 37780 least left side 19360
+masks 23 room 16896 least left side 19200
+== Class I, biased T, last comparison: check_dual584v.py ==
+local cases 181
+Certificates 60 minimum scaled excess 28228 weights of M [256, 512, 768] zero mask best -122880
+All 584v checks for class I at t=992 and t=1056 passed.
+real	1m50.327s

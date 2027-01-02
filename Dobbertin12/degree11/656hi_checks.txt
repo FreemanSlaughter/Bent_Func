@@ -1,0 +1,57 @@
+first variance comparison allows m in [256, 264, 272, 280, 288, 296, 304, 312]
+m=256 r=96 factor: 3r exceeds m
+m=256 r=112 factor: 3r exceeds m
+m=256 r=112 triples: peak 64 is below 96
+m=256 r=120 factor: 3r exceeds m
+m=264 r=96 factor: 3r exceeds m
+m=264 r=112 factor: 3r exceeds m
+m=264 r=112 triples: peak 80 is below 96
+m=272 r=96 factor: 3r exceeds m
+m=272 r=112 factor: 3r exceeds m
+m=272 triples: second sum 192 impossible, options [(0, 1, 24)]
+m=280 r=96 factor: 3r exceeds m
+m=280 r=112 factor: 3r exceeds m
+m=280 triples: second sum 176 impossible, options []
+m=280 r=120 factor: 3r exceeds m
+m=288 r=112 factor: 3r exceeds m
+m=288 triples: other section weight 368 is not 8 times a multiple of four
+m=288 r=120 factor: 3r exceeds m
+m=296 r=120 factor: 3r exceeds m
+m=296 third cut r=128 P=80: empty
+m=304 third cut r=128 P=96: empty
+m=304 third cut r=132 P=80: empty
+triples: candidates {(1, ()): 6, (1, (9,)): 32} within the peak bound {(1, ()): 6, (1, (9,)): 32}
+triples without coupling, all quadratic corrections: 73472 words in three orbits of sizes [6272, 56448, 10752]
+boundary: completions 67584 distinct words within the peak bound 9216 classes 1
+Model b0 core 9 weight 656 m 256 r 64 automorphisms 768 [0, 1, 2, 3, 4, 5, 6, 7, 152, 160, 161, 264, 266, 352, 392, 416]
+Model t0 core 9 weight 656 m 224 r 64 automorphisms 27648 [1, 2, 3, 4, 5, 6, 7, 8, 16, 24, 32, 40, 48, 56, 65, 73, 448]
+Model t1 core 9 weight 656 m 224 r 64 automorphisms 1536 [1, 2, 3, 4, 5, 6, 7, 8, 16, 24, 32, 40, 48, 56, 66, 72, 73, 82, 448]
+Model t2 core 9 weight 656 m 224 r 64 automorphisms 8064 [1, 2, 3, 4, 5, 6, 7, 8, 16, 24, 32, 40, 48, 56, 64, 73, 82, 100, 448]
+Model t3 core 10 weight 656 m 224 r 64 automorphisms 442368 [1, 2, 3, 4, 5, 6, 7, 8, 16, 24, 32, 40, 48, 56, 193, 200, 832]
+Five classes at weight 656 with minimum section at least 224
+Model b0 9 768 [0, 1, 2, 3, 4, 5, 6, 7, 152, 160, 161, 264, 266, 352, 392, 416]
+Model t0 9 27648 [1, 2, 3, 4, 5, 6, 7, 8, 16, 24, 32, 40, 48, 56, 65, 73, 448]
+Model t1 9 1536 [1, 2, 3, 4, 5, 6, 7, 8, 16, 24, 32, 40, 48, 56, 66, 72, 73, 82, 448]
+Model t2 9 8064 [1, 2, 3, 4, 5, 6, 7, 8, 16, 24, 32, 40, 48, 56, 64, 73, 82, 100, 448]
+Model t3 10 442368 [1, 2, 3, 4, 5, 6, 7, 8, 16, 24, 32, 40, 48, 56, 193, 200, 832]
+Cover b0 all cases 1267969 1057728
+Tests b0 cuts 36 cover 1057728 after pairs 6307 high 7 direct 5756 certified 6621 multipliers 8 records left 0
+Cover t0 all cases 78343 67843
+Tests t0 cuts 91 cover 67843 after pairs 152 high 16 direct 455 certified 31 multipliers 11 records left 16
+Cover t1 all cases 828773 684035
+Tests t1 cuts 61 cover 684035 after pairs 2397 high 60 direct 6125 certified 1044 multipliers 18 records left 6
+Cover t2 all cases 131109 109327
+Tests t2 cuts 49 cover 109327 after pairs 766 high 238 direct 1982 certified 219 multipliers 41 records left 564
+Cover t3 all cases 696851 693091
+Tests t3 cuts 55 cover 693091 after pairs 1662 high 108 direct 3755 certified 976 multipliers 24 records left 142
+Multipliers 102
+Records left by model {'b0': 0, 't0': 16, 't1': 6, 't2': 564, 't3': 142} budget pairs 1231
+The boundary class b0 is excluded
+t0 {'closed': 32, 'direct': 16, 'ends': 16, 'incidence': 49, 'masks': 16, 'steps': 81} rows 7 / 7
+t1 {'closed': 9, 'direct': 6, 'ends': 6, 'incidence': 33, 'masks': 6, 'steps': 42} rows 9 / 9
+t2 {'closed': 5181, 'direct': 431, 'ends': 1057, 'incidence': 2947, 'masks': 564, 'stationary': 133, 'steps': 8128} rows 113 / 113
+  all volumes 36292490493952 cut 13 cap 552
+  all volumes 36292624711680 cut 13 cap 552
+t3 {'closed': 412, 'direct': 136, 'ends': 152, 'incidence': 602, 'masks': 142, 'period': 4, 'stationary': 4, 'steps': 1018, 'volumes': 2} rows 39 / 39
+Total {'closed': 5634, 'direct': 589, 'ends': 1231, 'incidence': 3631, 'masks': 728, 'period': 4, 'stationary': 137, 'steps': 9269, 'volumes': 2}
+No phase mask remains in t0, t1, t2 or t3 at weight 656.

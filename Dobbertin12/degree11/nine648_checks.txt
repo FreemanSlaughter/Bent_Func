@@ -1,0 +1,40 @@
+six-bit coset of two disjoint triples: sign sums [-36, -28, -20, -12, -4, 4, 12, 20, 28, 36]
+direct sums observed: 24 21 16 values, all predicted
+RM(3,6) weights below 16: [8, 12, 14] with counts [11160, 1749888, 22855680]
+six-bit analogue of the third cut holds on 4220 words of weight 16
+control 640 model 0 weight 640 m 256 r 64
+control 640 model 4 weight 640 m 256 r 64
+control 592 factor weight 592 m 128 r 0
+control 592 triples weight 592 m 224 r 64
+affine factor: 16 does not divide 648
+disjoint triples: sign sum 176 is not attained
+first variance comparison allows m in [256, 264, 272, 280, 288, 296]
+m=256 r=64: no weight triple, unattained weights [200]
+m=256 r=96 factor: 3r exceeds m
+m=256 r=112 factor: 3r exceeds m
+m=256 r=112 triples: peak 64 is below 96
+m=256 r=120 factor: 3r exceeds m
+m=264 r=96 factor: 3r exceeds m
+m=264 r=112 factor: 3r exceeds m
+m=264 r=112 triples: peak 80 is below 96
+m=272 r=96 factor: 3r exceeds m
+m=272 r=112 factor: 3r exceeds m
+m=272 triples: second sum 192 impossible, options [(0, 1, 24)]
+m=280 r=96 factor: 3r exceeds m
+m=280 r=112 factor: 3r exceeds m
+m=280 triples: second sum 176 impossible, options []
+m=280 r=120 factor: 3r exceeds m
+m=288 r=112 factor: 3r exceeds m
+m=288 triples: other section weight 360 is not 8 times a multiple of four
+m=288 r=120 factor: 3r exceeds m
+m=296 r=120 factor: 3r exceeds m
+m=296 third cut r=128 P=80: empty
+weight 648 survivors []
+controls: survivors remain at 592, 608, 624, 640, 656 and none at 600, 616, 632
+No cubic of weight 648 on eleven bits is nonconstant on every affine hyperplane
+Control at 640
+first variance comparison allows m in [256, 264, 272, 280, 288]
+weight 640 survivors [('factor', 128), ('factor', 192), ('triples', 224, [(0, 0, 12), (0, 1, 12), (0, 2, 12), (1, 1, 24)]), ('boundary', 256, 64, [(192, 192, 192)]), ('triples9', 288, 112)]
+Remaining types at 656
+first variance comparison allows m in [256, 264, 272, 280, 288, 296, 304, 312]
+weight 656 survivors [('factor', 128), ('factor', 192), ('triples', 224, [(1, 0, 20), (1, 1, 20)]), ('boundary', 256, 64, [(192, 192, 208)])]

@@ -1,0 +1,18 @@
+P02 projections 44705 masks 1258144 exact spectra 0 section 0
+P02 masks 0 A32-only 0 full volume 0 distinct tests 0 left 0
+P04 projections 1127368 masks 8959024 exact spectra 7848 section 7848
+P04 masks 7848 A32-only 6812 full volume 1036 distinct tests 924 left 0
+P05 projections 50504 masks 1034096 exact spectra 0 section 0
+P05 masks 0 A32-only 0 full volume 0 distinct tests 0 left 0
+P06 projections 55173 masks 1337640 exact spectra 0 section 0
+P06 masks 0 A32-only 0 full volume 0 distinct tests 0 left 0
+P08 projections 44981 masks 401174 exact spectra 4 section 4
+P08 masks 4 A32-only 0 full volume 4 distinct tests 2 left 0
+P24 projections 54294 masks 2960288 exact spectra 0 section 0
+P24 masks 0 A32-only 0 full volume 0 distinct tests 0 left 0
+P25 projections 308229 masks 10772480 exact spectra 0 section 0
+P25 masks 0 A32-only 0 full volume 0 distinct tests 0 left 0
+P29 projections 56263 masks 1378288 exact spectra 1484 section 1484
+P29 masks 1484 A32-only 1404 full volume 80 distinct tests 50 left 0
+P30 projections 749034 masks 6660984 exact spectra 10 section 10
+P30 masks 10 A32-only 6 full volume 4 distinct tests 4 left 0

@@ -1,0 +1,145 @@
+Ten-bit classes at weight 292
+Split 0, candidates 12535
+Split 1, candidates 11584
+Split 2, candidates 3614
+Parameter sets with a section through 62: 11971 9920 3160
+Covered 25051 parameter sets by 16 section scans
+Section scans started in the three normal forms: 16 0 0
+Class 1, records 3958
+Class 2, records 9893
+Class 3, records 9946
+Class 4, records 18315
+Class 5, records 5900
+Class 6, records 9282
+Class 7, records 26416
+Class 8, records 6280
+Class 9, records 10669
+Class 10, records 5636
+Class 11, records 7013
+Class 12, records 13261
+Class 13, records 9004
+Class 14, records 3886
+Class 15, records 8045
+Class 16, records 2909
+Class 17, records 4567
+Class 18, records 3731
+Class 19, records 5600
+Class 20, records 1116
+Class 21, records 2029
+Class 22, records 5069
+Class 23, records 5520
+Class 24, records 1871
+Class 25, records 939
+Class 26, records 196
+Independent check of the representatives
+class 1: weight 292, monomials 21, invariant 644530176, D range [-88,72], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 2: weight 292, monomials 25, invariant 610566144, D range [-80,72], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 3: weight 292, monomials 23, invariant 547700736, D range [-88,64], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 4: weight 292, monomials 27, invariant 397787136, D range [-72,56], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 5: weight 292, monomials 28, invariant 391200768, D range [-80,56], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 6: weight 292, monomials 29, invariant 432390144, D range [-72,72], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 7: weight 292, monomials 28, invariant 360333312, D range [-72,56], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 8: weight 292, monomials 30, invariant 598474752, D range [-80,72], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 9: weight 292, monomials 34, invariant 386285568, D range [-72,72], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120]
+class 10: weight 292, monomials 45, invariant 313393152, D range [-64,56], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120]
+class 11: weight 292, monomials 41, invariant 511721472, D range [-72,88], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 12: weight 292, monomials 42, invariant 608993280, D range [-80,88], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 13: weight 292, monomials 46, invariant 551239680, D range [-72,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 14: weight 292, monomials 47, invariant 685080576, D range [-80,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 15: weight 292, monomials 49, invariant 470777856, D range [-72,80], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 16: weight 292, monomials 37, invariant 492552192, D range [-80,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 17: weight 292, monomials 48, invariant 586924032, D range [-80,88], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 18: weight 292, monomials 49, invariant 819068928, D range [-72,104], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 19: weight 292, monomials 45, invariant 495747072, D range [-72,88], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 20: weight 292, monomials 47, invariant 543080448, D range [-72,104], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 21: weight 292, monomials 58, invariant 929169408, D range [-72,104], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136, 144]
+class 22: weight 292, monomials 40, invariant 643842048, D range [-80,96], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 23: weight 292, monomials 48, invariant 711376896, D range [-72,104], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 24: weight 292, monomials 48, invariant 623788032, D range [-88,88], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+class 25: weight 292, monomials 46, invariant 361021440, D range [-64,56], lightest nonsingular eight-flat 46, hyperplane pair counts [0, 64, 96, 112, 120, 128]
+class 26: weight 292, monomials 42, invariant 768000000, D range [-64,112], lightest nonsingular eight-flat 54, hyperplane pair counts [0, 64, 96, 112, 120, 128, 136]
+26 representatives verified, invariants pairwise distinct
+Discovery without a model file
+Discovery at 292 reproduces the 26 listed representatives
+Regression at weight 288 with the three normal forms
+Split 0, candidates 12535
+Split 1, candidates 11584
+Split 2, candidates 3614
+Parameter sets with a section through 62: 11971 9920 3160
+Covered 25051 parameter sets by 16 section scans
+Section scans started in the three normal forms: 16 0 0
+Class 1, records 7739
+Class 2, records 13143
+Class 3, records 12858
+Class 4, records 1386
+Class 5, records 2417
+Class 6, records 10248
+Class 7, records 7399
+Class 8, records 10680
+Class 9, records 8751
+Class 10, records 1168
+Class 11, records 950
+Class 12, records 4885
+Class 13, records 5203
+Class 14, records 107
+Class 15, records 335
+Class 16, records 363
+Discovery at 288 reproduces the 16 representatives of model288.hpp
+Negative control: the list at 292 without class 26
+Unknown invariant 768000000
+Fixed radical, weight 584
+control at w=464, minimum model, core weight 496: corrections 2, not excluded 2, least cost 68544 <= 78720
+model 1, core weight 496, least level weight 102, L=0 count 6, least cost 74944 > 65280, affine count 0, hyperplanes 0
+model 1, core weight 528, least level weight 110, L=0 count 8, least cost 80128 > 69632, affine count 0, hyperplanes 0
+model 2, core weight 496, least level weight 106, L=0 count 6, least cost 75168 > 65280, affine count 0, hyperplanes 0
+model 2, core weight 528, least level weight 110, L=0 count 12, least cost 79392 > 69632, affine count 0, hyperplanes 0
+model 3, core weight 496, least level weight 102, L=0 count 4, least cost 74656 > 65280, affine count 0, hyperplanes 0
+model 3, core weight 528, least level weight 106, L=0 count 12, least cost 78576 > 69632, affine count 0, hyperplanes 0
+model 4, core weight 496, L=0 count 0, affine count 0, hyperplanes 0
+model 4, core weight 528, least level weight 114, L=0 count 2, least cost 79328 > 69632, affine count 0, hyperplanes 0
+model 5, core weight 496, least level weight 106, L=0 count 2, least cost 74832 > 65280, affine count 0, hyperplanes 0
+model 5, core weight 528, least level weight 114, L=0 count 2, least cost 79440 > 69632, affine count 0, hyperplanes 0
+model 6, core weight 496, L=0 count 0, affine count 0, hyperplanes 0
+model 6, core weight 528, least level weight 110, L=0 count 4, least cost 77376 > 69632, affine count 0, hyperplanes 0
+model 7, core weight 496, L=0 count 0, affine count 0, hyperplanes 0
+model 7, core weight 528, L=0 count 0, affine count 0, hyperplanes 0
+model 8, core weight 496, least level weight 106, L=0 count 6, least cost 76064 > 65280, affine count 0, hyperplanes 0
+model 8, core weight 528, least level weight 110, L=0 count 12, least cost 80800 > 69632, affine count 0, hyperplanes 0
+model 9, core weight 496, L=0 count 0, affine count 0, hyperplanes 0
+model 9, core weight 528, least level weight 110, L=0 count 8, least cost 79424 > 69632, affine count 0, hyperplanes 0
+model 10, core weight 496, L=0 count 0, affine count 0, hyperplanes 0
+model 10, core weight 528, least level weight 114, L=0 count 4, least cost 80592 > 69632, affine count 0, hyperplanes 0
+model 11, core weight 496, L=0 count 0, affine count 0, hyperplanes 0
+model 11, core weight 528, least level weight 102, L=0 count 12, least cost 78192 > 69632, affine count 0, hyperplanes 0
+model 12, core weight 496, least level weight 106, L=0 count 2, least cost 75200 > 65280, affine count 0, hyperplanes 0
+model 12, core weight 528, least level weight 102, L=0 count 8, least cost 78752 > 69632, affine count 0, hyperplanes 0
+model 13, core weight 496, L=0 count 0, affine count 0, hyperplanes 0
+model 13, core weight 528, least level weight 98, L=0 count 12, least cost 77248 > 69632, affine count 0, hyperplanes 0
+model 14, core weight 496, least level weight 106, L=0 count 2, least cost 74752 > 65280, affine count 0, hyperplanes 0
+model 14, core weight 528, least level weight 98, L=0 count 8, least cost 78720 > 69632, affine count 0, hyperplanes 0
+model 15, core weight 496, L=0 count 0, affine count 0, hyperplanes 0
+model 15, core weight 528, least level weight 106, L=0 count 12, least cost 79008 > 69632, affine count 0, hyperplanes 0
+model 16, core weight 496, least level weight 106, L=0 count 2, least cost 76144 > 65280, affine count 0, hyperplanes 0
+model 16, core weight 528, least level weight 98, L=0 count 10, least cost 77184 > 69632, affine count 0, hyperplanes 0
+model 17, core weight 496, least level weight 106, L=0 count 2, least cost 75248 > 65280, affine count 0, hyperplanes 0
+model 17, core weight 528, least level weight 102, L=0 count 10, least cost 78560 > 69632, affine count 0, hyperplanes 0
+model 18, core weight 496, L=0 count 0, affine count 0, hyperplanes 0
+model 18, core weight 528, least level weight 94, L=0 count 10, least cost 76192 > 69632, affine count 0, hyperplanes 0
+model 19, core weight 496, L=0 count 0, affine count 0, hyperplanes 0
+model 19, core weight 528, least level weight 102, L=0 count 12, least cost 79264 > 69632, affine count 0, hyperplanes 0
+model 20, core weight 496, L=0 count 0, affine count 0, hyperplanes 0
+model 20, core weight 528, least level weight 94, L=0 count 10, least cost 77904 > 69632, affine count 0, hyperplanes 0
+model 21, core weight 496, L=0 count 0, affine count 0, hyperplanes 0
+model 21, core weight 528, least level weight 94, L=0 count 10, least cost 77904 > 69632, affine count 0, hyperplanes 0
+model 22, core weight 496, least level weight 106, L=0 count 2, least cost 75888 > 65280, affine count 0, hyperplanes 0
+model 22, core weight 528, least level weight 98, L=0 count 8, least cost 78480 > 69632, affine count 0, hyperplanes 0
+model 23, core weight 496, L=0 count 0, affine count 0, hyperplanes 0
+model 23, core weight 528, least level weight 94, L=0 count 8, least cost 76736 > 69632, affine count 0, hyperplanes 0
+model 24, core weight 496, least level weight 102, L=0 count 2, least cost 75040 > 65280, affine count 0, hyperplanes 0
+model 24, core weight 528, least level weight 102, L=0 count 4, least cost 79536 > 69632, affine count 0, hyperplanes 0
+model 25, core weight 496, L=0 count 0, affine count 0, hyperplanes 0
+model 25, core weight 528, least level weight 114, L=0 count 6, least cost 79776 > 69632, affine count 0, hyperplanes 0
+model 26, core weight 496, L=0 count 0, affine count 0, hyperplanes 0
+model 26, core weight 528, least level weight 90, L=0 count 2, least cost 76752 > 69632, affine count 0, hyperplanes 0
+model 232, core weight 496, least level weight 66, affine count 2, hyperplanes 2046, least excess 5760
+model 232, core weight 528, affine count 0, hyperplanes 0

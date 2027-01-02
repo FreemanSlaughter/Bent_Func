@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=.9in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{163E54}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\NL}{\operatorname{NL}}
+\newcommand{\head}[1]{\par\medskip\noindent{\large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\topline}[1]{\noindent{\small\color{ink}\textsc{Dobbertin's conjecture}\hfill #1}\par\vspace{2pt}\hrule\vspace{10pt}}
+\linespread{1.10}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\begin{document}
+\topline{Research draft $\cdot$ Twelve variables}
+{\LARGE\bfseries\color{ink} Weight 648 and the next auxiliary weights\par}
+{\small Freeman Slaughter $\cdot$ University of South Florida $\cdot$ \texttt{fslaughter@usf.edu}}\par
+\medskip
+A balanced Boolean function on twelve bits with nonlinearity at least $2012$ would have absolute Walsh peak at most $72$.
+The construction in these notes attains $2010$.
+This stage removes further auxiliary weights in degrees nine and eleven by computer-assisted arguments.
+The unrestricted problem remains open.
+
+\head{Degree nine \enspace$\cdot$\enspace Weight 648 by a statement about cubics alone}
+Split $Y=W_f/8$ by parity into $Y_0,Y_1$ on eleven bits and put $T=Y_0/2\bmod 2$.
+The earlier reductions make $T$ a cubic each level of which meets every affine hyperplane.
+
+\textbf{Theorem.} Every word of degree at most three and weight $648$ on eleven bits vanishes on an affine hyperplane.
+
+Hence $\wt(T)=648$ is impossible, and no Walsh condition beyond the reduction is needed.
+Let $m$ be the least weight of a hyperplane section.
+The proof combines the low-weight forms of Kasami and Tokura with a variance comparison.
+The comparison rests on the fact that the autocorrelation of a cubic along a direction is a quadratic sign sum, so it avoids an open interval of values.
+Three successive hyperplane cuts then leave no admissible section weights.
+
+\head{Degree nine \enspace$\cdot$\enspace Weight 656}
+A zero nine-flat exists exactly when $m$ is $128$ or $192$.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{crl}
+$m$ & Classes & Outcome\\\hline
+128 & 3 & All fail the phase conditions\\
+192 & 4 & All fail the phase conditions\\
+224 & 4 & Leave $728$ phase records, open\\
+256 & 1 & Fails the phase conditions
+\end{tabular}
+\end{center}
+The four classes with $m=224$ are disjoint-triples words.
+The phase conditions used so far exclude all but $728$ of their $1{,}554{,}296$ phase records.
+A comparison of all eight parallel sections of a cut through the common fourth part is being developed for these records.
+A first version had a gap, since it treated only the last budget step of each run, and no class with $m=224$ is excluded yet.
+
+\head{Degree nine \enspace$\cdot$\enspace The upper end}
+Let $q=(Y_1-1)/2\bmod 2$ and $r=(-1)^q$.
+When the Walsh coefficients of $r$ are all $16$ modulo $32$, their next digit is a quadratic form $\xi$,
+\[
+ \widehat r(x)\equiv \widehat r(0)+32\,\xi(x) \pmod{64},
+\]
+whose polar form is dual to the third divided power of the cubic part.
+This ties the sign of each coefficient to its magnitude.
+Two correlation bounds against $(-1)^{\xi}$ enter the linear program for $\wt(T)$ and give $\wt(T)\leq 1008$ in every case.
+Together with the lower end,
+\[
+ \boxed{\quad\wt(T)\in\{656,664,\ldots,1008\}.\quad}
+\]
+\newpage
+\topline{Degree eleven $\cdot$ Rank ten}
+{\LARGE\bfseries\color{ink} Fixed radical at 584 and 592, and two classifications\par}
+\medskip
+In degree eleven use the normalized signed halves $X,Z$ of $W_f/4$, with
+\[
+ T=X/2\bmod 2,\qquad J=\frac{Z-(-1)^T}{4}\bmod 2,\qquad t=\wt(T),\quad w=\wt(J).
+\]
+The polar $Q$ of the quadratic $T$ has rank ten, the fourth part of $J$ is the divided square $\Gamma(Q)$, and $J=B(x)+zL(x)$ with ten coordinates $x$ and the radical coordinate $z$.
+
+\head{Fixed radical \enspace$\cdot$\enspace 26 and 61 classes}
+If $L=0$, then $J$ descends to a ten-bit quartic of weight $w/2$.
+There are exactly $26$ affine classes of such quartics at weight $292$ and $61$ at weight $296$.
+For $t=992$ and $t=1056$ the channel conditions depend on $w$ only through an allowance that decreases with $w$, so a coset of $B$ modulo quadratics that fails at one weight fails at every larger weight.
+Scanning the $120$ classes of weight at most $296$ shows that the coset of $B$ contains none of them.
+
+Hence with a fixed radical $w=584$ and $w=592$ are impossible for both biases, and for $t=992$ and $w\geq 608$ the second digit of $X$ is also constant on the radical cosets.
+
+\head{Varying radical \enspace$\cdot$\enspace Two classes at 580 and three at 584}
+Let $\sigma_i$ be the elementary symmetric polynomial of degree $i$ in $x$.
+On the core $B=1+\sigma_3+\sigma_4$ of weight $232$ one family gives a class at each of the last three weights,
+\[
+ L=x_1(1+x_2+\cdots+x_{k+1}),\qquad w=576,\ 580,\ 584\quad\text{for}\quad k=6,\ 5,\ 4.
+\]
+The other classes are one at $580$ on the core of weight $260$, and two at $584$ on the cores of weight $232$ and $260$ with the polar of $L$ of rank four.
+\begin{center}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{llccc}
+$w$ & Class & $t=992$ & $t=1024$ & $t=1056$\\\hline
+580 & core 232, $k=5$ & open & excluded & open\\
+580 & core 260 & open & excluded & open\\
+584 & core 232, $k=4$ & excluded & excluded & excluded\\
+584 & core 232, rank four & open & open & open\\
+584 & core 260, rank four & open & open & open
+\end{tabular}
+\end{center}
+
+\head{Remaining degree-eleven ranges}
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{ccc}
+$t$ & $w$ in steps of four & Fixed radical in steps of eight\\\hline
+992 & $580$--$948$ & $600$--$648$\\
+1024 & $584$--$800$ & none\\
+1056 & $580$--$984$ & $600$--$664$
+\end{tabular}
+\end{center}
+These are necessary ranges, and existence at the endpoints is unknown.
+A sharper linear program over pairs of ranks closes no cell, and a framework for all seventeen cases of degree ten excludes no new one.
+The \href{https://github.com/FreemanSlaughter/Bent_Func/blob/main/Dobbertin12/degree11/progress648.md}{\textcolor{ink}{\underline{proof guide}}} lists the open cases and says which pieces a second reader has recomputed.
+\end{document}

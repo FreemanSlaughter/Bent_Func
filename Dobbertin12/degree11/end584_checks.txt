@@ -1,0 +1,38 @@
+Class II label sections (L, wt B): [(0, 8), (0, 8), (0, 8), (0, 8), (0, 8), (0, 8), (0, 8), (0, 8), (0, 8), (0, 28), (1, 22), (1, 22), (1, 22), (1, 22), (1, 22), (1, 22)]
+2 N outside P 219022704 < 320000000
+2 N inside P 618065732 < 640000000
+2 bad 200840886 < 220000000
+2 V 1223575352 < 1660000000
+2 exclude template 0/1 -519441 < 0
+2 exclude template 0/2 -519441 < 0
+Class III label sections (L, wt B): [(0, 10), (0, 10), (0, 10), (0, 10), (0, 10), (0, 10), (0, 10), (0, 10), (0, 10), (0, 10), (1, 24), (1, 24), (1, 24), (1, 24), (1, 24), (1, 40)]
+3 N outside P 219022704 < 320000000
+3 N inside P 618065732 < 640000000
+3 bad 210840886 < 220000000
+3 V 1650399433 < 1660000000
+3 pi outside 75687947 < 80000000
+3 negative D at seven -4539348736 < -4400000000
+3 negative D at zero -2999348736 < -2500000000
+3 negative sign sum at 20 -223520000000 < -197120000000
+3 negative sign sum at 28 -289172887063 < -206080000000
+3 exclude template 1/0 -668500 < 0
+3 exclude template 1/1 -561108 < 0
+3 exclude template 1/2 -561108 < 0
+2 J 0 slope 1 signs 0/3 polars 0/0 cost 18
+2 J 0 slope 2 signs 3/0 polars 0/0 cost 18
+2 J 32767 slope 1 signs 3/0 polars 32767/32767 cost 18
+2 J 32767 slope 2 signs 0/3 polars 32767/32767 cost 18
+Class 2 zero-cost forms 2 unit-cost forms 112 floors 10 and 34 lists 88 templates 2
+3 J 0 slope 1 signs 1/0 polars 0/0 cost 5
+3 J 1 slope 1 signs 1/0 polars 0/0 cost 19
+3 J 32 slope 1 signs 1/0 polars 0/0 cost 19
+3 J 33 slope 1 signs 0/5 polars 16417/16417 cost 19
+3 J 16384 slope 1 signs 1/0 polars 0/0 cost 19
+3 J 16385 slope 1 signs 0/5 polars 16417/16417 cost 19
+3 J 16416 slope 1 signs 0/5 polars 16417/16417 cost 19
+3 J 16417 slope 1 signs 0/5 polars 16417/16417 cost 5
+Class 3 zero-cost forms 8 unit-cost forms 432 floors 5 and 27 lists 296 templates 4
+Ordinary D weight 12 masks 3 absolute sum at most 304
+Ordinary D weight 20 masks 81 absolute sum at most 352
+Ordinary D weight 28 masks 82 absolute sum at most 368
+Mixed total D at most 350

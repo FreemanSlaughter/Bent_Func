@@ -1,0 +1,6 @@
+d=48 multiplicities by magnitude {0: 896, 16: 120, 48: 8}
+c 94 bounds without and with nonexceptional large coefficient 7872 22272 required 73728
+c 96 bounds without and with nonexceptional large coefficient 26736 48336 required 73728
+c 98 bounds without and with nonexceptional large coefficient 57888 70496 required 73728
+Final affine coefficient patterns checked 512
+Remaining type restrictions at weight 960 passed.

@@ -1,0 +1,143 @@
+All parity ranks (allranks10.md)
+A. normal forms: weights and the Gamma identities (17 cases)
+   weights, digits of q, u Gamma_2 = Gamma_3, u Gamma_4 = Gamma_5: ok
+B/C. random samples: structure theorem, identities, L1 principle, slices
+   samples per case: 8 adapted, all 17 cases, plus 8 per rank in random coordinates: ok
+   Lemma 9 (second digit on slices): 6784 slices ok, and without the divided-square term the fourth parts vary in 88 samples
+   negative controls (odd weight, weight 2 mod 4 on 4 samples, degree eleven, wrong carry): flagged
+D. local states
+   even costs {8: 0, 6: 28, 4: 48, 2: 60, 0: 64}
+   odd costs, level 0 {9: 0, 7: 32, 5: 56, 3: 72, 1: 80}  level 1 {9: 0, 7: 0, 5: 48, 3: 48, 1: 64}
+E. Gram pairing bounds
+   Gamma_3, k=3: section blocks [1] sum 1, twelve variables sum 64
+   Gamma_3, k=4: section blocks [1, 8, 1] sum 10, twelve variables sum 160
+   Gamma_3, k=5: section blocks [1, 10, 44, 10, 1] sum 66, twelve variables sum 264
+   Gamma_3, k=6: section blocks [1, 12, 65, 208, 65, 12, 1] sum 364, twelve variables sum 364
+   Gamma_5, k=5: blocks [1, 2, 1] sum 4
+   Gamma_5, k=6: blocks [1, 12, 1] sum 14
+   Gamma_2 on 4 variables: blocks [1] sum 1
+   Gamma_2 on 6 variables: blocks [1, 6, 1] sum 8
+   Gamma_2 on 8 variables: blocks [1, 8, 28, 8, 1] sum 46
+   Gamma_2 on 10 variables: blocks [1, 10, 45, 120, 45, 10, 1] sum 232
+   six-variable cross-check on 300 cubics: ok (1 tight), degree hypothesis control: flagged
+F. table of cases: weight, zeros, t0 range, odd nonextremal lower bound, N_9 lower bound
+   k type  wtQ  zeros  t0_low  t0_up  w_odd>=  N9>=
+   1  H   1024  3072      0    619     0     482
+   1  E   3072  1024      0   1024     0    1442
+   1  B   2048  2048      0   1241     0     962
+   2  H   1536  2560      0    930     0     722
+   2  E   2560  1536      0   1536     0    1202
+   2  B   2048  2048      0   1241     0     962
+   3  H   1792  2304     64   1085     0     842
+   3  E   2304  1792     64   1396     0    1082
+   3  B   2048  2048     64   1241     0     962
+   4  H   1920  2176    160   1163     0     902
+   4  E   2176  1920    160   1318     0    1022
+   4  B   2048  2048    160   1241     0     962
+   5  H   1984  2112    264   1202     4     932
+   5  E   2112  1984    264   1280     4     992
+   5  B   2048  2048    264   1241     4     962
+   6  H   2016  2080    364   1221    14     947
+   6  E   2080  2016    364   1260    14     977
+G. level-one test on model first digits (slack = 2 S_max - wt Q - 28 t0 - 64, negative = excluded)
+   pencil: D_1 = Gamma_2 + c0 + ell beta, ell = e_1+...+e_2k (+ z_1) + const, beta of full rank on the other bits
+   k type   Y=q mod 4    Y=q+2 mod 4   bent radical   random cubic   best pencil (const, z_1 in ell, c0)
+            t0  slack     t0  slack     t0  slack      t0  slack      t0  slack
+   1  H       0    -64   3072 -86080   1488 -24320   1528 -25440    496   3456  (1, 0, 0)
+   1  E    1024 -30272      0  -1600    496  32128    520  27168      0  30624  (0, 0, 0)
+   1  B     512 -14912   1536 -43584    960  -4416   1048   5008    240  16672  (1, 1, 0)
+   2  H     256  -6464   2304 -63808   1216  -8000   1264  -9344    480   4416  (0, 0, a1b1)
+   2  E    1536 -43584      0   -576    720   9984    768  16992    240  19840  (1, 0, 0)
+   2  B     896 -24000   1152 -31168    912  -2048   1008   6224    336   6208  (0, 1, a1b1(1+z1))
+   3  H     576 -13824   1728 -46080   1080    160   1180  -2640    584   2784  (1, 0, a1b1)
+   3  E    1728 -46720     64   -128    792   7712    864  11840    400  10048  (0, 0, 0)
+   3  B    1152 -28480    896 -21312    848  -2304   1052   5296    440   4784  (1, 1, a1b1(1+z1))
+   4  H     864 -18496   1312 -31040   1032   -160   1068   2672    688   2816  (0, 0, a1b1)
+   4  E    1728 -42784    192    224    768   7616    928   9480    480  10560  (1, 0, 0)
+   4  B    1296 -27696    752 -12464    776  -2432   1048   5136    496   4584  (0, 1, a1b1(1+z1))
+   5  H    1080 -17560   1032 -16216   1068  -2496   1076   3536    788   4096  (1, 0, a1b1)
+   5  E    1624 -34184    360   1208    676   5824    976   7472    516  11080  (1, 0, 0)
+   5  B    1352 -19720    696  -1352    720  -2024   1036   5744    584   1488  (0, 0, a1b1)
+   6  H    1216  -8984    864    872   1216  -8984   1016   5760    900  -1960  (0, 0, a1b1)
+   6  E    1476 -17824    540   8384    540   8384   1032   6400    528  10292  (0, 0, a1b1)
+   the model Y = q mod 4 fails level one in all 17 cases
+   explicit level-one survivors (model, t0, slack):
+      (1, 'H') [('pencil', 496, 3456)]
+      (1, 'E') [('bent radical', 496, 32128), ('pencil', 0, 30624)]
+      (1, 'B') [('pencil', 240, 16672)]
+      (2, 'H') [('pencil', 480, 4416)]
+      (2, 'E') [('bent radical', 720, 9984), ('pencil', 240, 19840)]
+      (2, 'B') [('pencil', 336, 6208)]
+      (3, 'H') [('bent radical', 1080, 160), ('pencil', 584, 2784)]
+      (3, 'E') [('bent radical', 792, 7712), ('pencil', 400, 10048)]
+      (3, 'B') [('pencil', 440, 4784)]
+      (4, 'H') [('pencil', 688, 2816)]
+      (4, 'E') [('Y=q+2', 192, 224), ('bent radical', 768, 7616), ('pencil', 480, 10560)]
+      (4, 'B') [('pencil', 496, 4584)]
+      (5, 'H') [('pencil', 788, 4096)]
+      (5, 'E') [('Y=q+2', 360, 1208), ('bent radical', 676, 5824), ('pencil', 516, 11080)]
+      (5, 'B') [('pencil', 584, 1488)]
+      (6, 'H') [('Y=q+2', 864, 872)]
+      (6, 'E') [('Y=q+2', 540, 8384), ('bent radical', 540, 8384), ('pencil', 528, 10292)]
+H. cubics vanishing on {Q = 0} and on {Q = 1} (dimension, against the gauge space)
+   1 H  vanishing on Q=0:  11 (Q Aff: 11)   vanishing on Q=1: 123 ((1+Q) Aff: 13)
+   1 E  vanishing on Q=0: 123 (Q Aff: 13)   vanishing on Q=1:  11 ((1+Q) Aff: 11)
+   1 B  vanishing on Q=0:  31 (Q Aff: 13)   vanishing on Q=1:  31 ((1+Q) Aff: 13)
+   2 H  vanishing on Q=0:  13 (Q Aff: 13)   vanishing on Q=1:  49 ((1+Q) Aff: 13)
+   2 E  vanishing on Q=0:  49 (Q Aff: 13)   vanishing on Q=1:  13 ((1+Q) Aff: 13)
+   2 B  vanishing on Q=0:  17 (Q Aff: 13)   vanishing on Q=1:  17 ((1+Q) Aff: 13)
+   3 H  vanishing on Q=0:  13 (Q Aff: 13)   vanishing on Q=1:  21 ((1+Q) Aff: 13)
+   3 E  vanishing on Q=0:  21 (Q Aff: 13)   vanishing on Q=1:  13 ((1+Q) Aff: 13)
+   3 B  vanishing on Q=0:  13 (Q Aff: 13)   vanishing on Q=1:  13 ((1+Q) Aff: 13)
+   4 H  vanishing on Q=0:  13 (Q Aff: 13)   vanishing on Q=1:  13 ((1+Q) Aff: 13)
+   4 E  vanishing on Q=0:  13 (Q Aff: 13)   vanishing on Q=1:  13 ((1+Q) Aff: 13)
+   4 B  vanishing on Q=0:  13 (Q Aff: 13)   vanishing on Q=1:  13 ((1+Q) Aff: 13)
+   5 H  vanishing on Q=0:  13 (Q Aff: 13)   vanishing on Q=1:  13 ((1+Q) Aff: 13)
+   5 E  vanishing on Q=0:  13 (Q Aff: 13)   vanishing on Q=1:  13 ((1+Q) Aff: 13)
+   5 B  vanishing on Q=0:  13 (Q Aff: 13)   vanishing on Q=1:  13 ((1+Q) Aff: 13)
+   6 H  vanishing on Q=0:  13 (Q Aff: 13)   vanishing on Q=1:  13 ((1+Q) Aff: 13)
+   6 E  vanishing on Q=0:  13 (Q Aff: 13)   vanishing on Q=1:  13 ((1+Q) Aff: 13)
+   T0 determines D_1 up to gauge exactly in the cases [(1, 'H'), (2, 'H'), (3, 'H'), (3, 'B'), (4, 'H'), (4, 'E'), (4, 'B'), (5, 'H'), (5, 'E'), (5, 'B'), (6, 'H'), (6, 'E')]
+all checks passed
+Hyperbolic parity rank four (rank4.md)
+1. the quadric Q = a1 b1 + a2 b2 on F_2^4
+   |Ev| = 10, |O| = 6, O = ['1100', '1110', '1101', '0011', '1011', '0111']
+   restriction to Ev: degree <= 3 onto with kernel Q Aff(e), degree <= 2 onto with kernel {0, Q}, degree <= 1 injective
+   restriction to O: degree <= 1 injective
+2. cubics vanishing on {Q = 0} in twelve variables
+   rank of the 299 monomials on the 2560 zeros of Q: 286 = 299 - 13, and Q Aff has dimension 13
+3. Theorem A: the ground state T0 = 0
+   D_1 = Gamma_2 + a1 b1: t0 = 0, g = a2 b2 - a1 b1, L = 6144, S <= 768, budget 2S - 1536 <= 0 < 64
+4. joint L1 norms on subsets of O
+   values of Lambda by size of the subset: {1: [16], 2: [16], 3: [24], 4: [24], 5: [30], 6: [36]}
+   largest Lambda(O') + Lambda(O - O') over all splittings of O into two classes: 48
+5. Theorem B, case ell = 0: all slices affine
+   the 20 configurations with exactly one even slice not T-free: t0 = 128, largest slack -2112
+   300 random affine configurations: largest slack -64
+6. Theorem B, nonconstant ell: the thirty affine functions on F_2^4
+   15 of type I (ell = 0 on 6 even and 2 odd slices), 15 of type II (4 and 4)
+   type I, slopes zero on the six affine even slices: equal slopes on the two affine odd slices,
+   and the slopes on the four odd R-slices are the sums of three of the four even R-slopes, up to a common shift
+   quadratics of rank 2h on eight variables: weights, transform supports, and divided squares as stated
+   Gamma(R) o L = Gamma(L^T R L) modulo cubics on 20 random pairs
+7. Theorem B: the accounting
+   uniform polar: t0 >= 10 (128 - 2^(7-h)) = [640, 960, 1120, 1200] against 930 and, for h = 1, budget 10752 < 17984
+   type II, h=1: cost >= 10816 > budget 6656
+   type II, h=2: cost >= 16192 > budget 10752
+   type II, h=3: cost >= 18880 > budget 11776
+   type II, h=4: cost >= 20224 > budget 11776
+   type I, h=1: cost 7232, budget 8704, slack 1472, after D != 0: -4672, D = 0: 1472, equal slopes on the affine odd pair: 448, at most 0 heavier even R-slices, shared coset: -4672
+   type I, h=2: cost 10816, budget 16896, slack 6080, after D != 0: -64, D = 0: 3008, equal slopes on the affine odd pair: 1984, at most 2 heavier even R-slices, shared coset: -2112
+   type I, h=3: cost 12608, budget 18944, slack 6336, after D != 0: 192, D = 0: 192, equal slopes on the affine odd pair: -832
+   type I, h=4: cost 13504, budget 18944, slack 5440, after D != 0: -704, D = 0: -3392
+   two nonzero values: cost exceeds budget for all 16 pairs of ranks, by at least 2368
+   canonical pencils D_1 = Gamma_2 + a1 b1 + ell beta_h and 100 random type I pencils per h:
+     h=1: canonical t0 = 256, level-one slack -5184, largest slack over the samples -4928, level-two cost at least 0
+     h=2: canonical t0 = 384, level-one slack -5440, largest slack over the samples 2368, level-two cost at least 3072
+     h=3: canonical t0 = 448, level-one slack -960, largest slack over the samples 3392, level-two cost at least 6144
+     h=4: canonical t0 = 480, level-one slack 4416, largest slack over the samples 4416, level-two cost at least 6144
+   the pencil with h = 4 passes level one with slack 4416 and fails level two: 4 * 48 * 46 = 8832 or 8 * 48 * 16 = 6144
+8. exploration: polar forms with four values, fibers of an affine map onto F_2^2
+   fibers with (even, odd) slices ((1, 3), (3, 1), (3, 1), (3, 1)): 103 of 625 assignments of half ranks pass the crude count
+   fibers with (even, odd) slices ((2, 2), (2, 2), (2, 2), (4, 0)): 65 of 625 assignments of half ranks pass the crude count
+all checks passed

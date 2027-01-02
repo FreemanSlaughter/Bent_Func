@@ -1,0 +1,37 @@
+pair count 0 slopes (1,) completions 6776 representatives 5
+ model 0 dimension 8 correction [0, 2, 4, 6, 10]
+ model 1 dimension 8 correction [2, 4, 6, 10, 16]
+ model 2 dimension 8 correction [0, 6, 12, 18]
+ model 3 dimension 8 correction [2, 4, 6, 12, 18, 32]
+pair count 1 slopes (1,) completions 336 representatives 1
+ model 4 dimension 10 correction [0, 4, 6, 10]
+pair count 0 slopes (9,) completions 6912 representatives 4
+ model 5 dimension 8 correction [6]
+ model 6 dimension 8 correction [6, 18]
+ model 7 dimension 8 correction [0, 4, 6, 18]
+ model 8 dimension 8 correction [0, 1, 6, 20, 34]
+pair count 1 slopes (9,) completions 320 representatives 2
+ model 9 dimension 10 correction [0, 2, 4, 6]
+ model 10 dimension 10 correction [0, 1, 4, 5, 6, 18]
+pair count 0 slopes (1, 2) completions 112 representatives 1
+ model 11 dimension 9 correction [0, 12]
+pair count 0 slopes (1, 8) completions 140 representatives 4
+ model 12 dimension 9 correction [0, 2, 4, 6]
+ model 13 dimension 9 correction [0, 4, 6, 18]
+ model 14 dimension 9 correction [0, 20, 34]
+ model 15 dimension 9 correction [0, 4, 6, 18, 32, 48]
+pair count 1 slopes (1, 8) completions 1 representatives 1
+ model 16 dimension 11 correction [2, 4, 6, 16, 32, 48]
+pair count 0 slopes (1, 10) completions 112 representatives 2
+ model 17 dimension 9 correction []
+ model 18 dimension 9 correction [0, 2, 20]
+pair count 0 slopes (9, 18) completions 112 representatives 2
+ model 19 dimension 9 correction [4, 5]
+ model 20 dimension 9 correction [0, 1, 2, 3, 36]
+pair count 0 slopes (1, 2, 8) completions 1 representatives 1
+ model 21 dimension 10 correction [4, 16, 32, 48]
+pair count 0 slopes (1, 8, 18) completions 1 representatives 1
+ model 22 dimension 10 correction [4, 6, 32, 34]
+pair count 0 slopes (9, 18, 36) completions 1 representatives 1
+ model 23 dimension 10 correction []
+total candidates 14824 representatives 24 distinct spectra 23 distinct signatures 24
