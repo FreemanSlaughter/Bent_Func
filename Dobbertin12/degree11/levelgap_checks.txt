@@ -1,0 +1,39 @@
+10 column multisets in orbits 1
+12 column multisets in orbits 35
+14 column multisets in orbits 1797376
+10 0 204 206 205 199 203 227 211 115 179 51
+12 1 252 254 253 243 251 247 207 239 223 127 191 63
+14 1 252 254 253 247 251 83 147 19 99 67 163 131 35 3
+14 1 12 14 13 7 107 155 251 83 19 67 163 131 35 3
+14 0 246 244 111 101 115 81 235 65 33 161 9 137 129 1
+10 0 10 14 48 50 52 56 194 196 200 208 224
+12 1 0
+14 1 3 3 7 11
+14 1 15 3 11 12 20 36 68 84 96 112 132 144 164 176 208 224
+1 level 0 cap 33 viable 5736 polars 3397
+1 level 1 cap 33 viable 82542 polars 53250
+2 level 0 cap 31 viable 1970 polars 493
+2 level 1 cap 31 viable 38279 polars 8861
+3 level 0 cap 29 viable 251 polars 152
+3 level 1 cap 29 viable 12861 polars 2130
+4 level 0 cap 29 viable 508 polars 32
+4 level 1 cap 29 viable 5043 polars 1470
+1 level 0 records 3397
+1 level 1 records 61650
+1 n 496 trials 155083 66@256 86@43320
+1 n 528 trials 45396 82@45360
+2 level 0 records 493
+2 level 1 records 8861
+2 n 496 trials 345 66@6 86@120
+2 n 528 trials 4256 82@2428
+3 level 0 records 152
+3 level 1 records 2130
+3 n 496 trials 315 66@2 86@78
+3 n 528 trials 4388 82@971
+4 level 0 records 32
+4 level 1 records 1470
+4 n 496 trials 100 86@60
+4 n 528 trials 521 82@20
+n 496 h 66 peak 164 count 264
+n 496 h 86 peak 148 count 43578
+n 528 h 82 peak 148 count 48779

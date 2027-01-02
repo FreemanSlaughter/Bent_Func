@@ -1,0 +1,16 @@
+all cases 108716
+screen 108716 24 22
+Six-bit quadratic distance 16, no linear factor
+69 linear maps preserve X, k and the four-bit fibres
+Phase polar ranks [((2, 2), 1), ((4, 4), 21)]
+Fifth-part ranks [((1, 10, 25), 2), ((1, 10, 31), 30), ((1, 10, 35), 12)]
+Odd fibres cost at least 200, rank-four even fibres at least 192
+Rank-two mask 4503874775878166 needs D <= 344 and b <= 46
+No surviving phase
+Weight, moment rank, D floor before b210 argument, occurrences
+704 10 326 1
+736 10 352 1
+752 10 348 1
+768 5 346 1
+768 10 354 5
+784 10 362 8

@@ -1,0 +1,6 @@
+Rank-four base polars 5622036
+Score at least 1424, rank-six count 4 occurrences 6736
+Score at least 1424, rank-six count 5 occurrences 39744
+Score at least 1424, rank-six count 6 occurrences 102816
+Weight 16 forms 200787 needing radical test 457
+Weight 24 forms 196771260 needing radical test 120

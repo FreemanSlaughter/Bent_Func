@@ -1,0 +1,3 @@
+h80, ten zero labels, at most 10 nonzero values in a four-space
+degree 3, 120 coefficients, budget 11, 86601 nodes, no solution
+degree 2, 240 coefficients, budget 5, 59864 nodes, no solution

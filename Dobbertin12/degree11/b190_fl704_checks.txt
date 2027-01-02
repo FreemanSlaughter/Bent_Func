@@ -1,0 +1,7 @@
+Quadratic masks 848405
+All terms in the weight range admit a nine-flat of weight 64.
+712 count 0
+720 count 1
+728 count 0
+736 count 2
+744 count 0

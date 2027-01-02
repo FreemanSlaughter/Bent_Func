@@ -1,0 +1,10 @@
+Couplings 16777216 masks 66840
+phase masks 66840 after first budget 66803
+One class with minimum section 224. Six-bit words of weight 14: 64
+Independent spectrum comparison passed for all 66840 masks.
+After pairs 1 mask 52810918136064 budget steps 4
+b 40 e 577 floors {0: 9, 16: 4, 28: 36} required 1072 available 640
+b 43 e 570 floors {0: 3, 16: 10, 32: 36} required 1312 available 688
+b 46 e 563 floors {0: 3, 16: 10, 32: 36} required 1312 available 736
+b 48 e 556 floors {0: 3, 16: 10, 32: 36} required 1312 available 768
+No phase remains at weight 664.

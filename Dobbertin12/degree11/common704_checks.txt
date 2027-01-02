@@ -1,0 +1,7 @@
+high 24 minimum distance bound 344 minimum Gram floor 84
+boundary 37 Gram 56 quartic rank and syndrome count 375 226129
+boundary 73 Gram 64 quartic rank and syndrome count 374 226129
+boundary 260 Gram 64 quartic rank and syndrome count 374 226129
+boundary 109 minimum distance bound 312 minimum Gram floor 56
+Odd branch at c=172 138816 required 139328
+High models 24 odd slopes 9216 even slopes 15336

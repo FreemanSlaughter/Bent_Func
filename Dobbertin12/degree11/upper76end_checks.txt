@@ -1,0 +1,5 @@
+abc xyz xef centroid dimension 2
+abc xyz xef degree 4 solution dimension 12
+xbc yac zab aef centroid dimension 2
+xbc yac zab aef degree 4 solution dimension 12
+uxbc uyac uzab uaef vabc degree 5 solution dimension 14

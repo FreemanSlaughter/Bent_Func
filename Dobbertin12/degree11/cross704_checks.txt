@@ -1,0 +1,6 @@
+minimum N wt(K) D cap(c) cap(c) if divided square vanishes
+128 256 320 394 137 114
+112 288 312 390 142 120
+96 320 304 388 144 122
+minimum 112 squared comparison 142884 > 131072
+minimum 96 squared comparison 132496 > 131072

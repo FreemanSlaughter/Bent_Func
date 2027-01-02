@@ -1,0 +1,5 @@
+b362 beta 12
+b363 beta 8
+h101 beta 10
+b363 polars 10796 2 ranks 0 2 4 6 4 6 4 6 slope orbits 4 weights 704 720
+h101 polars 2668 5 ranks 0 2 2 4 2 4 4 6 2 4 4 6 4 6 4 6 slope orbits 2 weights 696 704

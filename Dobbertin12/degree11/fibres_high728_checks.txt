@@ -1,0 +1,11 @@
+Mask, full, affine min, kernel dim, full cost 330 37 10 5 44
+Mask, full, affine min, kernel dim, full cost 338 38 11 7 46
+Mask, full, affine min, kernel dim, full cost 340 37 10 6 44
+Mask, full, affine min, kernel dim, full cost 354 38 11 7 46
+Mask, full, affine min, kernel dim, full cost 356 37 10 6 44
+Mask, full, affine min, kernel dim, full cost 404 37 10 5 44
+Mask, full, affine min, kernel dim, full cost 420 37 10 5 44
+Row 9 unique equality support [704, 960, 1344, 1472, 1732, 1761, 1765, 1868, 1888, 1900]
+Replacement 404
+Replacement 356
+3 vars 133 ok 0 nodes 105692628

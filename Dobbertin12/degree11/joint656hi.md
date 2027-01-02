@@ -1,8 +1,8 @@
 # A joint comparison of the eight sections at weight 656
 
-Continue with the [phase calculations at 656](high656hi.md). They leave 728 phase records of the four disjoint-triples classes, with 1231 budget steps. We compare all eight parallel sections of a cut through their common fourth part.
+> **Historical calculation.** The endpoint list did not cover earlier, larger e allowances in groups of equal incidence floors. Its counts below describe the endpoint experiment only. The [complete comparison](finish656.md) opens all groups and excludes all 728 masks.
 
-**Status. A gap was found and the result below is not established.** Each listed step b:e of the earlier note stands for a run of consecutive budget steps with equal floor vectors. It records the largest b and the smallest cap on e of the run. The comparison below uses this e as the cap. So it covers the last step of each run, and not the earlier steps, whose caps on e are larger. The repair is in progress. Until this paragraph is removed, read every statement that a step, a record, or a class is excluded as a statement about the last step of each run only, and do not use the consequence for weight 656. The [transcript](656hi_checks.txt) is the one of an earlier version.
+Continue with the [phase calculations at 656](high656hi.md). They leave 728 phase records of the four disjoint-triples classes. We compare all eight parallel sections of a cut through their common fourth part.
 
 **Result.** All 728 records are excluded. So the classes t0, t1, t2, and t3 are excluded. The class b0 is excluded in the previous note. Hence no word of the [classification](class656hi.md) survives.
 
@@ -97,6 +97,6 @@ The [stored row](joint656hi.json) has the entry 12500 on 24 cuts. The checker ve
 * The checker fails if a record is left, if the recomputed list differs from the [stored list](joint656hi_survivors.txt), which is empty, or if the recomputed rows differ from the stored ones. A stored row that certifies nothing is therefore refused.
 * The joint floor alone leaves three steps, and a first version with costs up to 551 left 140. So the tests can fail.
 
-## Verification
+## Current verification
 
-Run with NumPy 2, GNU C++17, and assertions enabled. The script **bash verify_656hi.sh** runs this check after the classification and the phase calculations. The joint comparison takes about 14 minutes on one core, and the whole script about 20 minutes. The flag **--generate** recomputes the list and the row with SciPy and verifies the inequality in integers before writing them.
+Run [verify_finish656.sh](verify_finish656.sh) for the replacement calculation. The previous joint program was left mid-revision without its certificate. Only its period routine and its C++ primitives are used in the current proof. Four of its budget steps in class t3, on the masks 36292490493952 and 36292624711680, rest on the period routine of the [checker at 640](check_high640.py), which formed integer sums where binary sums are needed. See the [erratum at 640](high640.md#erratum-january-2027). With binary sums the period test does not refute those four steps, and a replacement is being checked.

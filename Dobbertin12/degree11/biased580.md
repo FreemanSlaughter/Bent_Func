@@ -1,5 +1,7 @@
 # Biased parity at weight 580: setup only
 
+> **Update.** The [completed comparison](b580.md) uses the templates below and excludes both biased cases in each class.
+
 **Status.** The values t=992 and t=1056 are **open** for both classes of [the classification at 580](vary580.md). Nothing below excludes a case. This note records the facts that a comparison on the lines of [the biased argument at 572](b572.md) would start from. The [checker](check_biased580.py) verifies them.
 
 ## Ranks and budget

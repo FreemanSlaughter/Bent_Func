@@ -1,0 +1,4 @@
+109 models, 111507 hyperplane directions, 44 models with nonzero third power
+Aligned parameter lists after collapsing duplicates: 130
+Tests after the scalar caps and transverse inequality: [('pair', 177), ('polar cancellation', 18), ('support', 2100), ('twist', 6)]
+No surviving aligned parameters.

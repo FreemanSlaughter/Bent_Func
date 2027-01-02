@@ -4,12 +4,22 @@
 
 Research notes and finite checks. The general existence question remains open in these notes. The arguments are drafts for mathematical review. The scripts verify the finite calculations only.
 
+## Current results
+
+[New proof guide and verification](degree11/progress712.md) · [Joint spectral bounds](degree11/upper712.md) · [Family rank argument](degree11/family712.md) · [Earlier summary](Progress664.pdf)
+
+* **Degree nine.** The **25** remaining auxiliary weights are **720** and the multiples of eight from **736 through 920**. Four budget steps of the proof at 656 still depend on a period test with a [bug](degree11/high640.md#erratum-january-2027), and a replacement is being checked. The [new calculation](degree11/progress712.md) excludes all 16 classes at 712 and all 73 at 728. [Spectral inequalities](degree11/upper712.md) exclude every weight above 920. At 920 only rank two with p=512, D=412, c=100 and b equal to 4 or 8 remains. The [low-section calculation](degree11/lowodd712.md) and [phase comparison](degree11/family712.md) also exclude 2,388 classes across sixteen weights. See the earlier [692-class proof at 704](degree11/progress704.md) and [balanced examples](degree11/lift704.md).
+* **Degree eleven.** The correction must [vary along the radical](degree11/fixedrad_end.md). The [balanced exclusion at 584](degree11/end584.md) raises the balanced minimum to **588**. The [biased cases](degree11/status584v.md) still require at least **584**.
+* **Degree ten.** Sixteen parity types remain open in the [rank framework](degree10/allranks10.md).
+
+The sections below record earlier stages. Statements of open cases in those sections refer to the stage in question.
+
 ## Weight 648 in degree nine and the next weights in degree eleven
 
 [Two-page summary](Progress648.pdf) · [LaTeX](Progress648.tex) · [Proof guide, open cases, and verification status](degree11/progress648.md) · [Run the calculations](degree11/verify_progress648.sh)
 
-* In degree nine the [residue weight 648 is impossible](degree11/nine648.md): every cubic of that weight on eleven bits vanishes on an affine hyperplane. At 656 [seven classes with a light section](degree11/progress656lo.md) fail, and among the [five other classes](degree11/class656hi.md) one fails and four leave [728 phase records](degree11/high656hi.md). A joint comparison meant to remove these is under repair after a gap was found in it. A [second-digit bound](degree11/nineup.md) lowers the upper end from 1016 to 1008.
-* In degree eleven the fixed-radical weights [584 and 592 are excluded for both biases](degree11/fixedrad_uniform.md), using the [26 classes at 292](degree11/form292.md) and the [61 classes at 296](degree11/form296.md). With a varying radical there are [two classes at 580](degree11/vary580.md) and [three at 584](degree11/vary584v.md). Balanced parity fails for both classes at 580, the first class at 584 fails for every parity weight, and the [second fails for balanced parity](degree11/close584v.md). The biased cases at 580, the biased cases of the second class at 584, and the third class at 584 are open.
+* In degree nine the [residue weight 648 is impossible](degree11/nine648.md): every cubic of that weight on eleven bits vanishes on an affine hyperplane. At 656 [seven classes with a light section](degree11/progress656lo.md) fail, and among the [five other classes](degree11/class656hi.md) one fails and four leave [728 phase records](degree11/high656hi_survivors.txt). The [corrected comparison](degree11/finish656.md) subsequently excluded all 728, but four of its budget steps in class t3 rest on the period test whose bug is described in the [erratum at 640](degree11/high640.md#erratum-january-2027). A replacement for those four steps is being checked. A [second-digit bound](degree11/nineup.md) lowers the upper end from 1016 to 1008.
+* In degree eleven the fixed-radical weights [584 and 592 are excluded for both biases](degree11/fixedrad_uniform.md), using the [26 classes at 292](degree11/form292.md) and the [61 classes at 296](degree11/form296.md). With a varying radical there are [two classes at 580](degree11/vary580.md) and [three at 584](degree11/vary584v.md). Balanced parity fails for both classes at 580, the first class at 584 fails for every parity weight, and the [second fails for balanced parity](degree11/close584v.md). At this stage the biased cases at 580, the biased cases of the second class at 584, and the third class at 584 were open.
 * The [rank-pair linear program](degree11/r10lp.md) now has a generator and a sharper table. No cell closes.
 * In degree ten the [framework for all seventeen parity ranks and types](degree10/allranks10.md) is set up, with [first results for hyperbolic rank four](degree10/rank4.md). No new case is excluded.
 

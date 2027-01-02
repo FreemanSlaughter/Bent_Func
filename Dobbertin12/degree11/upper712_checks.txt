@@ -1,0 +1,29 @@
+Even p=512, all 1875 fibre states and 387 signed spectral states checked
+Rank two w=928, z0 1 full, hyperplane, final exclusions: 1972 136 12
+Rank two w=928, z0 2 full, hyperplane, final exclusions: 152 16 0
+Rank two w=928, z0 3 full, hyperplane, final exclusions: 20 0 0
+Rank eight fibre totals 8585 bound 16379D + 13332c <= 7978752
+w=920 D=408 rank 2 exceptional lists excluded 188
+w=920 D=408 rank 4 exceptional lists excluded 11
+w=920 D=412 b=10 z0 1 lists excluded 13794 minimum bound 30592
+w=920 D=412 b=10 z0 2 lists excluded 538 minimum bound 32640
+Odd k 0 scale 56 coefficients -63 3 1 -1 -2 -480 2 -8 48
+D + 6/7 c <= 3132/7 ; c >= 76 gives D <= 380 and w <= 856
+c ceilings at D >= 320,338,340: 148 126 124
+Odd k 1 scale 56 coefficients -63 3 1 -1 -2 -240 1 -4 48
+D + 6/7 c <= 456 ; c >= 94 gives D <= 372 and w <= 840
+c ceilings at D >= 320,338,340: 158 136 134
+Odd k 2 scale 112 coefficients -126 6 2 -2 -4 -240 1 -4 96
+D + 6/7 c <= 3312/7 ; c >= 94 gives D <= 392 and w <= 880
+c ceilings at D >= 320,338,340: 178 156 154
+Odd k 3 scale 5152 coefficients -5544 124 88 -116 -176 -1024 1 -32 4224
+D + 132/161 c <= 78592/161 ; c >= 94 gives D <= 408 and w <= 912
+c ceilings at D >= 320,338,340: 204 182 180
+Odd k 4 scale 8512 coefficients -9648 216 144 -136 -224 -512 5 -32 7168
+D + 16/19 c <= 9472/19 ; c >= 96 gives D <= 416 and w <= 928
+c ceilings at D >= 320,338,340: 212 190 188
+Odd k 5 scale 1344 coefficients -1575 48 23 -16 -32 -16 1 -4 1112
+D + 139/168 c <= 10208/21 ; c >= 96 gives D <= 404 and w <= 896
+c ceilings at D >= 320,338,340: 200 178 176
+Derivative and Parseval exclusions checked
+Empty section inequalities and symplectic pair contradictions checked

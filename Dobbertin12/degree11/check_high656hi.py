@@ -37,7 +37,7 @@ def prepare(n):
     X = np.arange(2048)
     T = sum(((X & v) == v).astype(int) for v in a[:r]) % 2
     assert T.sum() == W
-    R = np.loadtxt(f'c{n}', int)
+    R = np.loadtxt(f'c{n}', int, ndmin=2)
     A = []; bases = []; pts = []
     for a_, b_, c_, i in R:
         h = par(X & a_) + 2 * par(X & b_) + 4 * par(X & c_)
