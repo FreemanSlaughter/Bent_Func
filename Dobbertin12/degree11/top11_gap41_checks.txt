@@ -45,8 +45,8 @@ negative controls (each must be rejected):
   control passed (rejected): claimed bound lowered by four: ('the leaves do not prove the stated bound', 844, 840)
   control passed (rejected): weight leaves with wt(q+M)=512 removed: ('uncovered', {'m0': 480, 'k0': 512, 'm1': 480, 'k1': 256})
   control passed (rejected): certificate used in the cell (5,0) (rejected by the cell guard, and without it by the weights of r10lp_check.row): the split is proved only for the cell (4,1) with e=0
-all certificates verified in exact arithmetic, time 3 s
+all certificates verified in exact arithmetic, time 6 s
 
-real	4m50.708s
-user	4m48.859s
-sys	0m0.425s
+real	4m52.905s
+user	4m51.877s
+sys	0m0.258s

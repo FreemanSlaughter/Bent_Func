@@ -50,6 +50,7 @@ TARGET = {992: 832, 1056: 872}
 PRIOR = {992: 844, 1056: 888}       # Theorem 2 of top11_gap.md (top11_gap41.json)
 R10LP = {992: 872, 1056: 912}       # r10lp.md
 CAP = 28                            # the section lists are complete up to this weight
+UNLISTED = 30                       # a section missing from the lists has weight at least CAP+2 (weights are even)
 LINES = ((10, 0, 10, 14, 48, 50, 52, 56, 194, 196, 200, 208, 224),        # the output of level8_lift.py
          (12, 1, 0),
          (14, 1, 3, 3, 7, 11),
@@ -131,16 +132,25 @@ def read_sections(path):
     for (j, t), n in totals.items():
         assert n == sum(1 for s in secs if s[:2] == (j, t)), ('total differs', j, t)
     assert len({(s[0], s[1], s[3], s[4]) for s in secs}) == len(secs), 'a section listed with two weights'
+    assert max(s[2] for s in secs) == CAP, ('the lists were not made with the cap', CAP)
     return secs
+
+
+def compare_lists(scan, brute):
+    assert scan == brute, ('the two section lists differ', len(scan ^ brute))
 
 
 def read_valid(path):
     lines = tuple(tuple(map(int, l.split())) for l in Path(path).read_text().splitlines() if l.strip())
     assert lines == LINES, ('the lift output differs from the four lines of fixedrad_end.md', lines)
-    # the section floors of the fibre rows (check_top11_gap41.SECTION) are the least weights of S1 on each level
-    least = {(136, 120)[l[1]]: l[0] for l in sorted(lines, reverse=True)}
-    assert f41.SECTION == least == {136: 10, 120: 12}, ('fibre floors differ from S1', f41.SECTION, least)
+    tie_floors(lines, f41.SECTION)
     return lines
+
+
+def tie_floors(lines, section):
+    """The section floors of the fibre rows (check_top11_gap41.SECTION) are the least weights of S1 on each level."""
+    least = {(136, 120)[l[1]]: l[0] for l in sorted(lines, reverse=True)}
+    assert section == least == {136: 10, 120: 12}, ('fibre floors differ from S1', section, least)
 
 
 class Facts:
@@ -192,7 +202,8 @@ def configurations(facts, good, gmax):
     # the coset contains no section of weight <= 14: every section has weight >= 16
     if 3 * OTHER < gmax:
         out.append((3 * OTHER, None, 'other coset', None))
-    wt = lambda s: s.weight if s else CAP + 2
+    assert UNLISTED == CAP + 2
+    wt = lambda s: s.weight if s else UNLISTED
     for j in range(1, 5):
         lists = [facts.by[j, t] + [None] for t in levels]      # None: a section of weight >= CAP+2, sorted last
         low = [min(wt(s) for s in l) for l in lists]
@@ -221,6 +232,26 @@ def configurations(facts, good, gmax):
             out.append((G, l1, f'line {j}, weights {[s.weight if s else "30+" for s in combo]}'
                                 + (', two equal sections' if l1 is not None else ''), combo))
     return out
+
+
+def count_configurations(facts, good, gmax):
+    """The number of configurations with G < gmax, counted from the weight counts alone (a second method)."""
+    total = int(3 * OTHER < gmax)
+    for j in range(1, 5):
+        hist = []
+        for t in good:
+            h = {}
+            for s in facts.by[j, t]:
+                h[s.weight] = h.get(s.weight, 0) + 1
+            h[UNLISTED] = h.get(UNLISTED, 0) + 1
+            hist.append(h)
+        total += sum(hist[0][a] * hist[1][b] * hist[2][c] for a in hist[0] for b in hist[1] for c in hist[2]
+                     if a + b + c < gmax)
+    return total
+
+
+def check_count(confs, facts, good, gmax):
+    assert len(confs) == count_configurations(facts, good, gmax), ('configurations missed', good, gmax)
 
 
 def direct_l1(combo, good, labels, signs, shift):
@@ -254,10 +285,14 @@ def check_alignment(confs, good, rng, everything=False):
             choices = [(tuple(rng.sample(range(4), 3)), tuple(rng.choice((1, -1)) for _ in range(3)),
                         rng.randrange(256))]
         for labs, sg, shift in choices:
-            d = direct_l1(combo, good, labs, sg, shift)
-            assert d == l1, ('alignment value differs from the direct transform', what, l1, d, labs, sg, shift)
+            check_direct(combo, good, labs, sg, shift, l1, what)
             n += 1
     return n
+
+
+def check_direct(combo, good, labs, sg, shift, l1, what=''):
+    d = direct_l1(combo, good, labs, sg, shift)
+    assert d == l1, ('alignment value differs from the direct transform', what, l1, d, labs, sg, shift)
 
 
 # ---------------------------------------------------------------------------------------------------------
@@ -294,6 +329,7 @@ def check_split(facts, t, m0, items, report=None, rng=None):
     assert plain, 'a split node needs an item without the active row'
     g0 = min(plain)
     confs = configurations(facts, good, g0)
+    check_count(confs, facts, good, g0)
     for G, l1, what, _ in confs:
         assert G >= floors[0, 0]
         assert any(it['act'] is not None and it['G'] <= G and l1 is not None and l1 <= it['act'] for it in items), \
@@ -342,9 +378,14 @@ def check_cell(facts, key, cert, report=None, states=None):
         d = dict(zip(new.KEYS, full))
         assert any(all(d[k] == v for k, v in leaf['fix'].items()) for leaf in cert['leaves']), ('uncovered', d)
     live = [v for v in vals if v is not None]
+    return max(live), prove_bound(live, cert['target']), len(vals)
+
+
+def prove_bound(live, target):
+    """w is a multiple of four, so the largest leaf bound x gives w <= 4 floor(x/4)."""
     bound = 4 * (max(live) // 4)
-    assert bound <= cert['target'], ('the leaves do not prove the stated bound', bound, cert['target'])
-    return max(live), bound, len(vals)
+    assert bound <= target, ('the leaves do not prove the stated bound', bound, target)
+    return bound
 
 
 def check_entry(facts, key, entry, report=None):
@@ -415,10 +456,12 @@ def controls(facts, cert, scan, brute, paths):
     def below_pair():
         bad = json.loads(json.dumps(c))
         it = act_item(bad, 480)
-        renamed(it, "('act', 11136)", "('act', 11000)")
-        it['act'] = 11000
+        renamed(it, "('act', 11136)", "('act', 11135)")
+        it['act'] = 11135
+        check_leaf(list(old.states(0)), (496, 4, 1, new.floors()[4, 1], {'k0': 256, 'm0': 480}), it['cert'],
+                   f41.cell_floors((0, 0, 0), 0), {'fib': None, 'G': it['G'], 'act': 11135})
         check_cell(facts, key, bad)
-    expect_failure('active row 11000, below the pair value 11136', below_pair)
+    expect_failure('active row 11135, one below the pair value 11136 (the leaf itself stays valid)', below_pair)
 
     def act_g_high():
         # the item raised to G>=32 (its certificate does not use the row G): the leaf stays valid, only the coverage
@@ -530,6 +573,24 @@ def controls(facts, cert, scan, brute, paths):
         check_file({key: c})
     expect_failure('certificate file with the entry t=992 only', one_entry)
 
+    def rounding():
+        prove_bound([Fraction(8365, 10)], 832)
+    expect_failure('bound 832 claimed from a largest leaf of 836.5', rounding)
+
+    def section_floor():
+        tie_floors(LINES, {136: 10, 120: 14})
+    expect_failure('fibre floor 14 on levels of 120 points, against S1', section_floor)
+
+    def missed():
+        check_count(configurations(facts, (0, 0, 0), 48)[1:], facts, (0, 0, 0), 48)
+    expect_failure('one configuration of the node wt M=480 dropped', missed)
+
+    def direct_off():
+        confs = configurations(facts, (0, 0, 0), 48)
+        G, l1, what, combo = next(x for x in confs if x[1] is not None and 'two equal' in x[2])
+        check_direct(combo, (0, 0, 0), (0, 1, 2), (1, 1, 1), 0, l1 + 8, what)
+    expect_failure('alignment value off by eight', direct_off)
+
     def wrong_weight():
         s = sorted(scan)[0]
         Facts((scan - {s}) | {(s[0], s[1], s[2] - 2, s[3], s[4])})
@@ -567,13 +628,7 @@ def controls(facts, cert, scan, brute, paths):
         k = next(k for k in range(3) if combo[k].id != combo[(k + 1) % 3].id and combo[k].id != combo[(k + 2) % 3].id)
         labs = [0, 1, 2]
         labs[k] = labs[(k + 1) % 3]                       # the odd fibre shares a label: not three distinct fibres
-        setup(direct_l1(combo, (0, 0, 0), (0, 1, 2), (1, 1, 1), 0) == l1, 'the direct value with distinct labels')
-        F = [0] * 1024
-        for s, lab, sg in zip(combo, labs, (1, 1, 1)):
-            for y in range(256):
-                if LEVEL[1] >> y & 1:
-                    F[lab << 8 | y] += sg * (1 - 2 * (s.vals >> y & 1))
-        assert sum(abs(v) for v in f41.fwt(F)) == l1, 'the direct value with a repeated label differs'
+        check_direct(combo, (0, 0, 0), tuple(labs), (1, 1, 1), 0, l1, what)
     expect_failure('direct alignment value with two fibres on one label', equal_labels)
 
     if brute is None:
@@ -582,7 +637,7 @@ def controls(facts, cert, scan, brute, paths):
 
     def dropped():
         s = next(x for x in sorted(scan) if x[:3] == (1, 0, 24))
-        assert scan - {s} == brute, 'the two section lists differ'
+        compare_lists(scan - {s}, brute)
     expect_failure('one section of weight 24 dropped from the list of method 1', dropped)
 
 
@@ -599,7 +654,7 @@ def main():
     if brute is None:
         print('S3: section lists of method 1 only (run with --brute for the second method)')
     else:
-        assert scan == brute, ('the two section lists differ', len(scan ^ brute))
+        compare_lists(scan, brute)
         print(f'S3: the section lists of methods 1 and 2 agree, {len(scan)} sections of weight <= {CAP}')
     facts = Facts(scan)
     states = list(old.states(0))
@@ -609,6 +664,10 @@ def main():
     for j, size, ws, more in facts.table():
         print(f'  line {j}, level of {size} points: ' + '; '.join(f'{w}: {c} {l}' for w, (c, l) in ws.items())
               + ''.join(f'; {w}: {c}' for w, c in more.items()))
+    for good in ((0, 0, 0), (0, 0, 1), (0, 1, 1), (1, 1, 1)):
+        check_count(configurations(facts, good, 56), facts, good, 56)
+    print('the enumeration of configurations agrees with the count from the weights at every pattern of kappa, '
+          'up to G<56 (where unlisted sections occur)')
     cert = json.loads((HERE / 'top11_gap41r.json').read_text())
     check_file(cert)
     report = []

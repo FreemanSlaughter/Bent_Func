@@ -278,6 +278,15 @@ def tie_sections(valid_path, fib_path):
     return lines, fib
 
 
+class SetupError(Exception):
+    """A control whose own setup went wrong: it must not count as a rejection."""
+
+
+def setup(cond, what):
+    if not cond:
+        raise SetupError(what)
+
+
 def expect_failure(label, fn):
     try:
         fn()
@@ -298,6 +307,7 @@ def controls(cert, lam, tied=None):
     def no_active():
         bad = json.loads(json.dumps(c))
         n = next(n for n in split_node(bad, 480) if n['kind'] and n['kind'][0] == 'act')
+        setup(any(t.startswith("('act'") for t in n['cert']['mult']), 'no active row in the aligned leaf')
         n['cert']['mult'] = {t: v for t, v in n['cert']['mult'].items() if not t.startswith("('act'")}
         check_cell(key, bad, lam)
     expect_failure('aligned leaf without the active row', no_active)
@@ -311,6 +321,7 @@ def controls(cert, lam, tied=None):
         # a lower right side), so only the coverage of the configurations can reject it
         bad = json.loads(json.dumps(c))
         n = next(n for n in split_node(bad, 480) if n['kind'] and n['kind'][0] == 'G')
+        setup("('G', 42)" in n['cert']['mult'], 'no row G>=42 in the leaf')
         n['kind'] = ['G', 44]
         n['cert']['mult'] = {t.replace("('G', 42)", "('G', 44)"): v for t, v in n['cert']['mult'].items()}
         check_cell(key, bad, lam)
@@ -346,7 +357,7 @@ def controls(cert, lam, tied=None):
     def lowered_multiplier():
         bad = json.loads(json.dumps(cert['1056,4,1']))
         leaf = bad['leaves'][0]['plain']
-        assert leaf['mult']["('q', 0, 1)"] == 880
+        setup(leaf['mult'].get("('q', 0, 1)") == 880, 'multiplier of the row q')
         leaf['mult']["('q', 0, 1)"] = 879
         check_cell('1056,4,1', bad, lam)
     expect_failure('one multiplier lowered by one (fails at one state by exactly one)', lowered_multiplier)
@@ -386,6 +397,8 @@ def controls(cert, lam, tied=None):
 
     def wrong_floor():
         bad = json.loads(json.dumps(c))
+        setup(any(t.endswith(", 0, 0, 30)") for n in split_node(bad, 480) for t in n['cert']['mult']),
+              'no fibre row on the cell (0,0)')
         for n in split_node(bad, 480):
             n['cert']['mult'] = {t.replace(", 0, 0, 30)", ", 0, 0, 36)"): v for t, v in n['cert']['mult'].items()}
         check_cell(key, bad, lam)

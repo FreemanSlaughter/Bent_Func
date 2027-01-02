@@ -121,6 +121,28 @@ Problems.
 
 *Improvements found by the referee.* Since the next weight in S2 is 24, the leaf at t=992 with wt M=480 can use G≥44, which gives an exact certificate for w≤840 at t=992. Four further changes probably give w≤884 at t=1056, in floating point only. *Repairs after the review.* The author repaired all seven points without changing the bounds or the certificates. The checker asserts the two entries and their bounds, runs a guard on the cell first, asserts the 343 states, and uses the objective of the level-gap checker for the pointwise check. It has 18 negative controls, all rejected, including ten new ones for the guards the referee found untested, and the referee's 44 code mutants are rejected apart from six that it judged equivalent. The verification passes the enumeration output to the checker, which derives the first lift line and the section facts from it. The note corrects the statement about the configurations, lists the simultaneous normal forms as a dependency of the plain leaves, states the six side branches exactly, and makes the alignment step precise. I reran the verification, which passes in four minutes and reproduces its transcript. The author is now turning the referee's improvement into a revised certificate for the cell (4,1).
 
+## The rigid case I of the cell (5,0)
+
+[top11_rigid.md](top11_rigid.md) replaces the case I trees of the non-record leaves of the level-gap certificate in (5,0), adding rows for a 16-digit word (Lemma 1) and rows that treat the quadratic ζ as a level (Lemma 2). It certifies w≤844 at t=992 and w≤888 at t=1056.
+
+**Verdict: confirmed.** The bounds were recomputed exactly.
+
+* Lemma 1 was read line by line. It needs only P=Q, case I, and e=0, not M=q. On 247 actual functions, among them 151 new ones from a family over GF(32)², each normalized twice, the sums S have coefficients in {0,±1}, the digit formulas hold at every position, and s₁₆ has degree exactly four on all 828 case I sides, with weights between 364 and 960. On all 160 case II sides it has degree six, so the lemma needs case I.
+* Lemma 2 was confirmed: the tops of the words were checked on about 26,000 products, and independent code gives the same floors in all 21 classes. The class table and its 19 empty boxes follow from Dickson and Arf alone. The table lies inside the Dickson-only table and differs from it at 12 weight pairs per weight of q, all with i′+j′=5, which an Arf argument on the Q-orthogonal splitting excludes. Only the floors need the simultaneous normal forms, and the referee checked the proof in twisted8.md line by line and found that it does not use the dimension. The 512 forms were regenerated independently and agree.
+* An independent verifier, with its own states, rows, floors, class table, and tree semantics, rechecked every reused leaf of top11_gap.json and the coverage, and found the largest leaves 9320/11 and 6241/7. Its row values agree with the checker on 398,909 pairs. The generator reproduces the certificate byte for byte.
+
+Problems, none of which affects the bounds.
+
+1. No negative control pins the minimum over the allowed classes in a ζ-level row. Replacing it by a maximum passes every check.
+2. The note states the dependence on the normal forms too broadly. Only the floors need them.
+3. One clause of the proof of Lemma 2 is wrong as written for the levels of ζ+q+m, which are unions of cells {q=b, ζ+m=b′} of the same top. The doubling never binds.
+4. twisted8.md is written for eight bits and should be cited with the remark that its proof does not use the dimension.
+5. Several constants are typed in both the checker and the generator, and the weight gap (0,64) is typed rather than derived.
+6. Minor points of the checker: extra keys in a leaf are ignored, two membership tests are always true, and one count is redundant.
+7. One sentence of the note about (4,1) would become false if Theorem 3 of top11_gap.md is confirmed.
+
+The author has been asked to repair them.
+
 ## A remark on the type at 920 in the joint spectral bounds
 
 In the section "A second projection and the remaining type at 920" of [upper712.md](upper712.md), the text says that at 920 "the nonconstant second difference on V and the lower bound of four on all nonzero contraction ranks still apply". Both statements were proved in the section on 928 under the hypothesis that the double contraction of A along the image V of Ξ is nonzero. The lemma of [top9_even920.md](top9_even920.md), not yet refereed, shows that for rank two this double contraction is always zero. So these statements should not be reused as general facts. The type at 920 is closed by that note in any case, and the subsections of the 928 section that treat a nonzero double contraction at rank two concern a case that cannot occur. They are not wrong. This remark comes from the author of top9_even920.md and has not been checked by a referee.

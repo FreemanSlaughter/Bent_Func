@@ -1,6 +1,6 @@
 # Even types at 912, continued
 
-Work in progress. Not refereed. Proved here, with exact checks: a lemma on rank four, the exclusion of c=100 for the type k=2, p=768, D=408 at w=912, the exclusion of c=96 when g=x−2v vanishes off the odd quadric and when a residue ε equals 4, and for k=0 the exclusion of c=80 with z₁≤15. Still open: c=96 with ε=0 and g nonzero somewhere off the quadric, and c=80 with z₁≥16.
+Work in progress. Not refereed. Proved here, with exact checks: a lemma on rank four, the exclusion of c=100 for the type k=2, p=768, D=408 at w=912, the exclusion of c=96 when g=x−2v vanishes off the odd quadric and when a residue ε equals 4, and for k=0 the exclusion of c=80 with z₁≤15. Still open: c=96 with ε=0 and g nonzero somewhere off the quadric, and c=80 with z₁≥16. For the first of these a floating-point reduction is recorded as scratch, without certificates yet.
 
 Notation is that of [upper712.md](upper712.md) and [top9_even912.md](top9_even912.md). The type in question has rank Ξ=4, p=768, D=408 and c in {96, 100}, with e=3c+4z₁ and wt v=m=1024+D/2=1228.
 
@@ -94,7 +94,17 @@ The checker lists all fibre patterns with values in A0 and such a spectrum off �
 
 ## What remains at rank four
 
-Only **c=96 with ε=0, z₁≤2 and g≠0 at some a∉Ω** is left. The number of bent fibres is the weight of a quadratic function on the 128 cosets, so it lies in {0, 32, 48, 56, 64, 72, 80, 96, 128}, and bent fibres have odd c'. A linear program that allows every fibre pattern with one character off Ω̄ is feasible, so the column structure must be used: for β off Ω̄ the column Y_·(β) is twice the transform of g on the coset β, with at most twelve nonzero entries in total. For example, one pair of entries ±2 in one coset makes Y_F(β)=±8 on 64 fibres and in-span fibres elsewhere. The linear program is then infeasible. Scratch experiments indicate that configurations with a coset carrying eight entries in a three-flat are the hardest.
+Only **c=96 with ε=0, z₁≤2 and g≠0 at some a∉Ω** is left. The number of bent fibres is the weight of a quadratic function on the 128 cosets, so it lies in {0, 32, 48, 56, 64, 72, 80, 96, 128}, and bent fibres have odd c'. A linear program that allows every fibre pattern with one character off Ω̄ is feasible, so the column structure must be used: for β off Ω̄ the column Y_·(β) is twice the transform of g on the coset β, with at most twelve nonzero entries in total. For example, one pair of entries ±2 in one coset makes Y_F(β)=±8 on 64 fibres and in-span fibres elsewhere. The linear program is then infeasible.
+
+**Scratch, floating point only, not yet certified.** The following reduction has been run with floating-point linear programs. It is not a proof until exact certificates are attached.
+
+* Write h=g/2 off Ω. Then Σh²≤12−4z₁, and by ε=0 every coset off Ω̄ carries an even number of odd h. On every fibre the vector of the ten values Y_F(β), β∉Ω̄, has entries in 8ℤ and ℓ¹-norm at most 4Σ|h|≤48. Up to the stabilizer of Ω̄, twists, and sign there are 158 such vectors, and the fibre patterns for each were enumerated.
+* If every entry has absolute value at most 24, a linear program with a free distribution of these vectors, the counts of points with |g|=2, 4 and 6 fixed, and the aggregated energy identities is infeasible. This covers z₁=2 completely, and z₁=0 and z₁=1 unless some coset β₁ has |Y_F(β₁)|≥32 for some F.
+* Otherwise the restriction of h to β₁ has a Walsh value of absolute value at least 8. Up to a character and sign its weights are one of ten multisets: eight, ten or twelve values ±1, or one or two values 2 with ±1. The point sets were enumerated up to affine equivalence, giving all column histograms. For z₁=1 only eight values 1 occur, with twelve histograms, all infeasible.
+* For z₁=0 the column of β₁ is fixed exactly and the other columns are fixed by their own histograms with a free joint distribution. This is infeasible except when the core contains an aligned three-flat or is close to one.
+* In those cases a first-moment identity is added. For a subspace U of the coset coordinates and the fibres t∈U^⊥, Σ R_F(β)Y_F(β) = (|U^⊥|/2)·Σ_C X_C G_C, where C runs over the cosets of U in β and X_C, G_C are the sums of x and g over C. For an aligned three-flat this bounds the average of R_F(β₁) over its sixteen fibres by 8, while the relaxation wants 16. With these identities every remaining configuration is infeasible.
+
+If the certificates confirm this, c=96 and with it the type k=2, p=768, D=408 at 912 are excluded.
 
 ## The pairs with c=80 for k=0
 
