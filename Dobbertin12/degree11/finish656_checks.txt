@@ -3,6 +3,6 @@ t1 {'closed': 9, 'direct': 6, 'ends': 6, 'incidence': 33, 'masks': 6, 'steps': 4
 t2 {'closed': 5181, 'direct': 431, 'ends': 1057, 'incidence': 2947, 'masks': 564, 'stationary': 133, 'steps': 8128} rows 113 / 113
   all volumes 36292490493952 cut 13 cap 552
   all volumes 36292624711680 cut 13 cap 552
-t3 {'closed': 412, 'direct': 136, 'ends': 152, 'incidence': 602, 'masks': 142, 'period': 4, 'stationary': 4, 'steps': 1018, 'volumes': 2} rows 39 / 39
-Total {'closed': 5634, 'direct': 589, 'ends': 1231, 'incidence': 3631, 'masks': 728, 'period': 4, 'stationary': 137, 'steps': 9269, 'volumes': 2}
+t3 {'closed': 412, 'direct': 136, 'ends': 152, 'incidence': 602, 'linear': 4, 'masks': 142, 'stationary': 4, 'steps': 1018, 'volumes': 2} rows 39 / 39
+Total {'closed': 5634, 'direct': 589, 'ends': 1231, 'incidence': 3631, 'linear': 4, 'masks': 728, 'stationary': 137, 'steps': 9269, 'volumes': 2}
 No phase mask remains in t0, t1, t2 or t3 at weight 656.

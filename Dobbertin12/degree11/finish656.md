@@ -56,7 +56,7 @@ Try the eight K=Gᵢ first. For the other candidates the first minimum above for
 
 ## Two exceptional masks
 
-When b<16 the inactive weight on each eight-flat must vanish, forcing K=0. On cuts of polar ranks at most six the basic charge is 96 per rank-six section and 48 per rank-four section. If less than 36 remains, each rank-six word weighs less than 44 and [ignores its radical](last448.md). Join the resulting pairs as in [the period test](high640.md). A forced period of C is impossible if the derivative of the binary sum of pair products of distinct phase monomials has degree at least four, since this sum agrees with C above degree four. The checker uses the period routine from the earlier joint work.
+When b<16 the inactive weight on each eight-flat must vanish, forcing K=0. On cuts of polar ranks at most six the basic charge is 96 per rank-six section and 48 per rank-four section. If less than 36 remains, each rank-six word weighs less than 44 and [ignores its radical](last448.md). Join the resulting pairs along the radicals, with binary sums of the direction vectors. The binary sum R of pair products of distinct phase monomials agrees with C above degree four, so C+R has degree at most four, and C is constant on the joined classes. An earlier version excluded the four steps with b<16 by the period test of [the pair comparison at 640](high640.md). That test joined the points with integer sums where binary sums are needed, see its [erratum](high640.md#erratum-january-2027), and with binary sums the classes have no period. The four steps are instead excluded by [a linear system over F₂](linsys656.md) for the coefficients of C. For each of them the linear five-flat spanned by 1, 2, 8, 128, and 1028 meets every class in an even number of points, so C and C+R both have even weight on it, while R has 13 points on it. The checker calls that note's routine in place of the period test.
 
 This settles the large caps on masks 36292490493952 and 36292624711680 of t3. At the remaining cap 552, some word must have weight below 24, since 8·24·3=576. On cut 13 (zero based), try all K=Gᵢ and K=Gᵢ+V for all 200,787 four-volumes in eight dimensions. The sum of the eight individual cost floors always exceeds 552.
 
@@ -64,7 +64,7 @@ This settles the large caps on masks 36292490493952 and 36292624711680 of t3. At
 
 [Recorded checks](finish656_checks.txt) · [Driver](check_finish656.py) · [Section tests](finish656.cpp)
 
-Of the 9,269 budget steps, incidence excludes 3,631 and the period test excludes four. For the other 5,634 steps we test each mask at its largest surviving cap. The first two comparison columns below count masks settled by the two H cases together, with or without the longer stationary enumeration.
+Of the 9,269 budget steps, incidence excludes 3,631 and [the linear system](linsys656.md) excludes four, counted as linear in the [transcript](finish656_checks.txt). For the other 5,634 steps we test each mask at its largest surviving cap. The first two comparison columns below count masks settled by the two H cases together, with or without the longer stationary enumeration.
 
 | Model | Masks | Recovered steps | Direct | Stationary enumeration | All volumes |
 |---|---:|---:|---:|---:|---:|
