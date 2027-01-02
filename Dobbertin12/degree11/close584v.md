@@ -92,7 +92,7 @@ For the nine scenarios fix also the label e* of P, so P=1_{e*}. Recall M=Δ_z F=
 
 and when m≠0 also |Σχ_k(−1)^t v′|+|Σχ_{k+k₁} r₀l|=1024. The rows are the four inequalities ±Σ±Σ≤1024 for each of these 16 or 32 frequencies.
 
-**The character k₁.** The coefficients of C=X+Z of order k are divisible by 2^k. This is stated for the normalized X and Z in the [balanced proof](bal10.md), section "Aligning the halves". The sum of the two slices is twice one slice plus the difference along z. So C₀+C₁=v+Z₀+Z₁ has all multilinear coefficients of order at least three divisible by sixteen, in any linear coordinates. This is the fact used at [544](close544.md) and [548](bal548.md). Take coordinates that contain the four label forms. By the definitions of P and H,
+**The character k₁.** The sum C₀+C₁=v+Z₀+Z₁ of the two slices of C=X+Z has all multilinear coefficients of order at least three divisible by sixteen, in any linear coordinates. This is the fact used at [544](close544.md) and [548](bal548.md). Indeed C₀+C₁ at x is one quarter of the sum of the transform of the sign function over the four frequencies above x, which is the transform of its restriction to a ten-dimensional subspace. The coefficient of a monomial of order k is (−2)^k times the sum of the signs over a flat of dimension 10−k. So it is divisible by 2^(k+1) for k<10 and by 2^10 for k=10. The normalization of X and Z preserves these divisibilities, as stated in the [balanced proof](bal10.md), section "Aligning the halves". Take coordinates that contain the four label forms. By the definitions of P and H,
 
     v+Z₀+Z₁ ≡ 2−4M+4L+8·1_{e*}+8·1_A    modulo sixteen,
 
