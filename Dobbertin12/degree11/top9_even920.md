@@ -1,6 +1,6 @@
 # Rank two forces a constant second difference, closing 920
 
-Work in progress. Not refereed. Proved here: the lemma on rank two and the exclusion of the last type at 920, so **w≤912**. Still scratch: the analysis of 912 and below, summarized in the last section.
+Proved here: the lemma on rank two and the exclusion of the last type at 920, so **w≤912**. **Refereed: confirmed**, see the [review page](reviews.md#the-rank-two-lemma-and-the-last-type-at-920), which also lists the repairs made after the review. Still scratch: the analysis of 912 and below, summarized in the last section.
 
 **If Ξ has rank two, the double contraction of A along its image vanishes.** In the notation of [upper712.md](upper712.md) the second difference of the phase q along the plane V=im Ξ is therefore constant. This excludes the last type at 920, with even spectrum, rank two, p=512, D=412, c=100 and b equal to 4 or 8. Hence the auxiliary cubic residue has **weight at most 912**. The lemma also shows that the nonzero double contraction studied in the 928 section of [upper712.md](upper712.md#excluding-simple-contractions-of-a) never occurs. It gives two uniform inequalities for rank two with p=512.
 
@@ -10,13 +10,13 @@ Work in the squarefree algebra over F₂ on eleven bits, where a product of mono
 
     i_w(fg) = (i_w f)g + f(i_w g).
 
-For monomials sharing two or more variables both sides vanish. For monomials sharing exactly one variable the two terms on the right are equal and cancel.
+For disjoint monomials this is the usual product rule, since each variable of w in fg lies in exactly one factor. For monomials sharing two or more variables both sides vanish. For monomials sharing exactly one variable the two terms on the right are equal and cancel.
 
 For a three-form A and k≥1 we have
 
     i_w(A^[k]) = (i_w A) A^[k−1].
 
-Expand the right side over pairs of a triple m of A and a set of k−1 disjoint triples of A. If m is disjoint from the set we obtain exactly the terms on the left. Otherwise m meets exactly one triple m' of the set, in the contracted variable. Exchanging m and m' gives the same monomial, so these terms cancel in pairs.
+Expand the right side over triples (m,v,S), where m is a triple of A, v is a variable of w in m, and S is a set of k−1 disjoint triples of A. The term is the product of m with v removed and the triples of S. It vanishes unless m meets the union of S in at most the variable v. If m is disjoint from the union we obtain exactly the terms on the left. Otherwise m meets exactly one triple m' of S, in the variable v. Exchanging m and m' gives the same monomial. This exchange is an involution on the remaining terms without fixed points, since m' lies in S and m does not, so these terms cancel in pairs.
 
 **Lemma.** Let A be a three-form on eleven bits whose third divided power A^[3] is the product of nine independent covectors a₁,…,a₉, and let h₁,h₂ span their common kernel V. Then the linear form ℓ=i_{h₂}i_{h₁}A vanishes.
 
@@ -66,12 +66,12 @@ The first is 12(41216−84D−65c)≥24c. The second is 12(41216−84D−65c)≥
 
 Run `python3 -B check_top9_even920.py` with assertions enabled, or `bash verify_top9_even.sh` to compare with the [transcript](top9_even920_checks.txt). It takes about two seconds. The checker imports nothing from the repository.
 
-* The derivation rule, the contraction rule for A^[2] and A^[3], and the two displayed identities of the proof are tested on 120 random dense forms. This is a sanity check of the algebra, which is proved above in general.
-* Among 6000 random sparse three-forms it finds 1688 with rank Ξ two and checks ℓ=0 along the radical. It repeats this after 60 random linear changes of coordinates, giving dense forms. As a control, a second direction outside the radical gives a nonzero double contraction in 794 cases.
+* The derivation rule, the contraction rule for A^[2] and A^[3], and the two displayed identities of the proof are tested on 40 random dense forms, with three choices of w, h₁, and h₂ for each. This is a sanity check of the algebra, which is proved above in general.
+* Among 6000 random sparse three-forms it finds 1688 with rank Ξ two and checks ℓ=0 along the radical. It repeats this after 60 random linear changes of coordinates, giving dense forms. Of the 1688 forms, 558 are nontrivial, in the sense that no nonzero vector of V annihilates A, and so are 22 of the 60 images. In the other cases ℓ=0 for a trivial reason, and the checker asserts a floor on the nontrivial counts. As a control, a second direction outside the radical gives a nonzero double contraction in 794 cases.
 * For 150 random R on nine bits with R^[3] the full volume and random P with PR^[2]=0 it solves the linear system PQR+ℓR^[2]=0, QR^[2]=0 over all pairs (Q,ℓ). Every solution has ℓ=0. As a control, dropping the condition QR^[2]=0 allows ℓ≠0 in all 150 cases.
-* All 16·625 fibre states satisfy the fibre inequality, with slack at least 24c' on positive products. The constant 25 fails on some positive fibre.
-* All x with |x|≤64 and v in {−1,0,1} satisfy the spectral inequality with slack at least 28(h−|v|). The constant 29 fails somewhere. The range is complete since Σx²=4096.
-* The summed slack equals 12(41216−84D−65c) identically, and the numbers 1296, 2400 and 1400 are recomputed in exact arithmetic. The projection identity used for Σ_L x² is tested exactly on random functions.
+* All 16·625 fibre states satisfy the fibre inequality. The least ratio of slack to c' over the 5000 positive products with c'>0 is computed exactly and equals 24, so the constant 25 fails.
+* All x with |x|≤64 and v in {−1,0,1} satisfy the spectral inequality. The least ratio of slack to h−|v| over the states with h>|v| is computed exactly and equals 28, so the constant 29 fails. The range is complete since Σx²=4096.
+* The summed slack equals 12(41216−84D−65c) identically, and the numbers 1296, 2400 and 1400 are recomputed in exact arithmetic. The pointwise checks and the summation use one table of coefficients, and the costs use the two computed minima and the same function h. The checker asserts that the fibre brackets and the even-x spectral terms are tied as the projection requires. The projection identity used for Σ_L x² is tested exactly on random functions.
 
 ## Scratch findings for the lower weights
 

@@ -210,6 +210,10 @@ rank2 = 0
 control_hits = 0
 nonzero_A3 = 0
 dense_rank2 = 0
+# An instance is nontrivial when no nonzero vector of V annihilates A. Otherwise
+# l=0 for a trivial reason (i_h i_h A=0 and contraction is linear in h).
+nontrivial = 0
+nontrivial_images = 0
 for trial in range(6000):
     k = rng.randint(3, 14)
     A = frozenset(rng.sample(TRIPLES, k))
@@ -226,6 +230,8 @@ for trial in range(6000):
     h1, h2 = rad
     ell = contract(h2, contract(h1, A))
     assert ell == frozenset()
+    if all(contract(h, A) for h in (h1, h2, h1 ^ h2)):
+        nontrivial += 1
     # control: a second direction outside the radical usually gives l != 0
     w = rng.getrandbits(N)
     if w not in (0, h1, h2, h1 ^ h2) and contract(w, contract(h1, A)):
@@ -237,12 +243,17 @@ for trial in range(6000):
         assert xi_rank(B3) == 2
         g1, g2 = radical(B3)
         assert contract(g2, contract(g1, B)) == frozenset()
+        if all(contract(g, B) for g in (g1, g2, g1 ^ g2)):
+            nontrivial_images += 1
         if len(B) > 20:
             dense_rank2 += 1
 assert rank2 >= 1000 and dense_rank2 >= 20 and control_hits >= 100
+assert nontrivial >= 400 and nontrivial_images >= 15
 print("L1 nonzero third powers", nonzero_A3, "rank two", rank2,
       "and", dense_rank2, "dense images: double contraction zero in all;",
       "control with one direction outside the radical nonzero in", control_hits)
+print("L1 nontrivial (no nonzero vector of V annihilates A):", nontrivial,
+      "of the rank-two forms and", nontrivial_images, "of the 60 images")
 
 # (L2) Full solution spaces. For R on nine bits with R^[3] nonzero and P with
 # P R^[2]=0, solve P Q R + l R^[2] = 0 for all (Q,l) with Q R^[2]=0 and check
@@ -327,6 +338,15 @@ print("L2 tested", tested, "pairs (R,P): l=0 on solution spaces of dimension",
 # Part 2. Pointwise inequalities of the p=512 comparison (upper712.md).
 # ---------------------------------------------------------------------------
 
+# One table of coefficients serves the pointwise checks here and the summation
+# in Part 3, so a change in one place changes both.
+K_RR, K_YY, K_YR, K_E, K_C = 14, 2, 12, 284, 780      # fibre slack
+K_V, K_L, K_XX, K_XV = 256, 43, 71, 284               # spectral slack
+K_EX, K_EG, K_EXG = 7, 64, 48                         # spectral, even x
+# Projection (upper712.md): sum[r,r]=sum o x^2/2, sum[y,y]=32 sum o g^2 and
+# sum[y,r]=4 sum o xg. So the fibre brackets cancel the even-x spectral terms.
+assert 2 * K_EX == K_RR and K_EG == 32 * K_YY and K_EXG == 4 * K_YR
+
 def fibre_slack4(sig, G):
     """Four times the fibre slack -(14[r,r]-2[y,y]+12[y,r]-284e'+780c')."""
     y = [s * (4 * g - 1) for s, g in zip(sig, G)]
@@ -334,21 +354,25 @@ def fibre_slack4(sig, G):
         return 4 * sum(i * j for i, j in zip(a, b)) - sum(a) * sum(b)
     c = sum(g % 2 for g in G)
     e = sum(g * (4 - g) for g in G)
-    return -(14 * br4(sig, sig) - 2 * br4(y, y) + 12 * br4(y, sig) - 4 * 284 * e + 4 * 780 * c), c
+    return -(K_RR * br4(sig, sig) - K_YY * br4(y, y) + K_YR * br4(y, sig)
+             - 4 * K_E * e + 4 * K_C * c), c
 
 states = 0
-pos_min_excess = None
+pos_visits = 0
+FIB = None       # exact minimum of slack/c' over positive fibres with c'>0
 for sig in product((1, -1), repeat=4):
     prod_sign = sig[0] * sig[1] * sig[2] * sig[3]
     for G in product(range(5), repeat=4):
         s4, c = fibre_slack4(sig, G)
         assert s4 >= 0
         if prod_sign == 1:
-            assert s4 >= 4 * 24 * c
-            ex = s4 - 4 * 24 * c
-            pos_min_excess = ex if pos_min_excess is None else min(pos_min_excess, ex)
+            pos_visits += 1
+            if c > 0:
+                r = Fr(s4, 4 * c)
+                FIB = r if FIB is None else min(FIB, r)
         states += 1
-assert states == 16 * 625
+assert states == 16 * 625 and pos_visits == 8 * 625
+assert FIB == 24
 # negative control: 25 per odd entry fails on some positive fibre
 assert any(fibre_slack4(sig, G)[0] < 4 * 25 * fibre_slack4(sig, G)[1]
            for sig in product((1, -1), repeat=4) if sig[0] * sig[1] * sig[2] * sig[3] == 1
@@ -359,20 +383,30 @@ print("Fibres:", states, "states; slack >= 0, and >= 24c' on positive products;"
 def spec_slack(x, v):
     g = x - 2 * v
     o = int(x % 2 == 0)
-    b = o * (-7 * x * x + 64 * g * g - 48 * x * g) + 43 * (1 - o) - 71 * x * x + 284 * x * v
-    return 256 * abs(v) - b
+    b = (o * (-K_EX * x * x + K_EG * g * g - K_EXG * x * g) + K_L * (1 - o)
+         - K_XX * x * x + K_XV * x * v)
+    return K_V * abs(v) - b
 
 def hval4(x):
     """Four times h: h=1 for odd x (on L) and h=x^2/4 for even x."""
     return 4 if x % 2 else x * x
 
+# h is x^2/4 off L, so hval4 must be exactly x^2 there (it enters Part 3).
+H_EVEN = Fr(hval4(2), 4)
+assert all(hval4(x) == H_EVEN * x * x for x in range(-64, 65, 2))
 spos = 0
+SPEC = None      # exact minimum of slack/(h-|v|) over states with h>|v|
 for x, v in product(range(-64, 65), (-1, 0, 1)):
     s = spec_slack(x, v)
     assert s >= 0
-    assert 4 * s >= 28 * (hval4(x) - 4 * abs(v))
+    d4 = hval4(x) - 4 * abs(v)
+    if d4 > 0:
+        r = Fr(4 * s, d4)
+        SPEC = r if SPEC is None else min(SPEC, r)
+    # if h<=|v| the bound s>=28(h-|v|) follows from s>=0
     spos += 1
 assert spos == 129 * 3
+assert SPEC == 28
 assert any(4 * spec_slack(x, v) < 29 * (hval4(x) - 4 * abs(v))
            for x, v in product(range(-64, 65), (-1, 0, 1)))
 print("Spectral:", spos, "states with |x|<=64; slack >= 28(h-|v|); constant 29 fails (control)")
@@ -386,16 +420,16 @@ def total_slack(D, c, e):
     # 284e-780c + 256*sum|v| - 43*|L| + 71*sum x^2 - 284*sum xv
     sumv = Fr(1024) + Fr(D, 2)
     sumxv = 128 + 4 * D + e
-    return 284 * e - 780 * c + 256 * sumv - 43 * 512 + 71 * 4096 - 284 * sumxv
+    return K_E * e - K_C * c + K_V * sumv - K_L * 512 + K_XX * 4096 - K_XV * sumxv
 
 for D, c, e in product(range(380, 440, 4), range(76, 130, 2), range(200, 420, 7)):
     assert total_slack(D, c, e) == 12 * (41216 - 84 * D - 65 * c)
 slack = total_slack(412, 100, 300)
 assert slack == 1296
-pos_cost = 24 * 100
-sum_h = 512 * 1 + Fr(4096 - 1024, 4)
-neg_cost = 28 * (sum_h - (1024 + Fr(412, 2)))
-assert sum_h == 1280 and neg_cost == 1400
+pos_cost = FIB * 100
+sum_h = 512 * Fr(hval4(1), 4) + H_EVEN * Fr(4096 - 1024, 4)
+neg_cost = SPEC * (sum_h - (1024 + Fr(412, 2)))
+assert sum_h == 1280 and pos_cost == 2400 and neg_cost == 1400
 assert pos_cost > slack and neg_cost > slack
 print("Total slack at D=412,c=100:", slack, "; positive products cost >=", pos_cost,
       "; negative products cost >=", neg_cost)
