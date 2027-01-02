@@ -2,7 +2,7 @@
 
 [Verification](#verification-and-scope) · [Previous guide](progress640.md)
 
-**Result.** In degree nine the residue weight 648 is impossible, the weight 656 is reduced to two classes with 134 phase records, and the upper end drops from 1016 to 1008. In degree eleven the fixed-radical weights 584 and 592 are excluded for both biases, the weights 580 and 584 with a varying radical are classified, and several of their cases are excluded. The unrestricted question remains open.
+**Result.** In degree nine the residue weight 648 is impossible, the weight 656 is reduced to four classes with 728 phase records, and the upper end drops from 1016 to 1008. In degree eleven the fixed-radical weights 584 and 592 are excluded for both biases, the weights 580 and 584 with a varying radical are classified, and several of their cases are excluded. The unrestricted question remains open.
 
 A balanced function on twelve bits with nonlinearity at least 2012 would have absolute Walsh peak at most 72. A [construction](../lower_bound.py) attains 2010. All weights below count entries of auxiliary words, as in the [previous guide](progress640.md).
 
@@ -14,14 +14,14 @@ Use the [degree-nine reduction](models.md), with T the cubic residue on eleven b
 
 * **Weight 648.** [Every word of degree at most three and weight 648 on eleven bits vanishes on an affine hyperplane](nine648.md). So 648 is impossible. The proof uses the Kasami–Tokura forms below 256, two variance comparisons, and a third cut at section weight 296. No phase enters.
 * **Weight 656, m at most 192.** A zero nine-flat exists exactly when m is 128 or 192. There are [three classes with m=128](small656lo.md) and [four with m=192](pencil656lo.md). [All seven fail the phase conditions](medium656lo.md). The [status note](progress656lo.md) lists the files.
-* **Weight 656, m at least 224.** There are [exactly five classes](class656hi.md), one with m=256 and four disjoint-triples words t0, t1, t2, t3 with m=224. The [phase calculation](high656hi.md) excludes the class with m=256 and leaves 728 phase records of the four others out of 1,554,296. A [joint comparison of the eight sections of a cut](joint656hi.md) excludes t0 and t1 and leaves [128 records of t2 and six of t3](joint656hi_survivors.txt). These are open.
+* **Weight 656, m at least 224.** There are [exactly five classes](class656hi.md), one with m=256 and four disjoint-triples words t0, t1, t2, t3 with m=224. The [phase calculation](high656hi.md) excludes the class with m=256 and leaves 728 phase records of the four others out of 1,554,296. These [records](high656hi_survivors.txt) are open. A [joint comparison of the eight sections of a cut](joint656hi.md) was applied to them, and an earlier version of this guide reported from it that t0 and t1 are excluded. **That statement is withdrawn.** Its author found that the comparison treated only the last budget step of each run of steps with equal floors, so the earlier steps of each run were not covered. A repair that lists every step is in progress, and no class among the four is excluded until it is finished and checked.
 * **Upper end.** A [second-digit refinement of the odd case](nineup.md) gives wt T≤1008 in every case, which removes 1016.
 
 Together with the [earlier exclusions](progress640.md),
 
     wt T ∈ {656,664,…,1008},
 
-and at 656 only the two disjoint-triples classes t2 and t3 with the listed phase records remain.
+and at 656 only the four disjoint-triples classes with the listed phase records remain.
 
 ## Degree eleven
 
@@ -58,7 +58,7 @@ The [framework for every parity rank and type](../degree10/allranks10.md) gives 
 The files of two pieces are ahead of the verified statements above. They are recorded as partial results and have not been rerun or read by a second person.
 
 * **Fixed radical at 600.** A [classification at ten-bit weight 300](form300.md) lists 135 classes, and the [uniform test](fixedrad_uniform.md) is being extended to them. If it holds, w=600 is impossible for both biases and the fixed-radical intervals start at 608. Its [script](verify_600f.sh) exists, but the combined transcript is still a placeholder.
-* **Weight 656 in degree nine.** The [joint comparison](joint656hi.md) is being extended to cuts of cost up to 611 with a further test. The statements in that note are those of the first version. The list of remaining records on disk may already be the shorter one.
+* **Weight 656 in degree nine.** The [joint comparison](joint656hi.md) is being repaired after the gap described above, and extended to cuts of cost up to 611 with a further test. Its note carries a status paragraph that says which statements are not established. The programs, lists, and transcript for it in this directory are intermediate.
 
 ## Verification and scope
 
@@ -68,7 +68,7 @@ Run from this directory with GNU C++17, Python 3.10 or later, and NumPy 2 or lat
 |---|---|---:|---|---|
 |648|bash verify_nine648.sh|2|identical to [transcript](nine648_checks.txt)|proof checked by hand|
 |656, m≤192|bash verify_656lo.sh|693|identical to [transcript](656lo_checks.txt)|not yet|
-|656, m≥224|bash verify_656hi.sh|337|identical to [transcript](656hi_checks.txt)|not yet|
+|656, m≥224|bash verify_656hi.sh|337|identical to [transcript](656hi_checks.txt) for the classification and the phase calculation. The joint stage is under repair|not yet|
 |Upper end in degree nine|bash nineup_verify.sh|2|identical to [transcript](nineup_checks.txt)|the two new rows and the checker read by hand|
 |Fixed radical 292, 584|bash verify_584f.sh|110|identical to [transcript](fixed584f_checks.txt)|not yet|
 |Fixed radical 296, uniform test|bash verify_fixedrad.sh|185|identical to [transcript](fixedrad_checks.txt) up to one reworded label|not yet|
