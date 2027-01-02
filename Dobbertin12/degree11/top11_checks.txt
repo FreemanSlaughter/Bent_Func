@@ -27,8 +27,8 @@ negative controls (each must be rejected):
   control passed (rejected): one weight leaf removed: ('uncovered', {'m0': 496, 'k0': 0, 'm1': 496, 'k1': 0})
   control passed (rejected): certificate used in the cell (5,1): the new rows are proved only for the cell (5,0) with e=0
   control passed (rejected): largest multiplier of a case II leaf halved: ('pointwise check failed', (1, 0, -15, -15, 0, 0, 0, 0))
-all certificates verified in exact arithmetic, time 2 s
+all certificates verified in exact arithmetic, time 3 s
 
-real	0m2.619s
-user	0m2.798s
-sys	0m0.031s
+real	0m3.390s
+user	0m3.568s
+sys	0m0.044s

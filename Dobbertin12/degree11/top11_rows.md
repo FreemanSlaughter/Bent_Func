@@ -12,6 +12,8 @@ Notation is that of [r10pairs.md](r10pairs.md) and [r10lp.md](r10lp.md): t=wt T,
 
 3. **The cell (5,0) (computer-verified, exact integer certificates).** In the cell (i,j)=(5,0) we have w≤896 at t=992 and w≤944 at t=1056. The published bounds in r10lp.md are 948 and 984. The column maxima over the live cells become 896, 800, and 944. The largest remaining entries at t=992 and t=1056 are still in the cell (5,0), followed by (4,1) with 872 and 912.
 
+4. **M=q at t=992 (computer-verified).** In the cell (5,0) at t=992 every weight leaf with wt(q+M)≠0 is infeasible, with a Farkas certificate in top11.json using only the rows of r10lp.md. So M=q there. At t=1056 the leaves with wt(q+M)=1024 are infeasible and those with wt(q+M)=512 are bounded by 652.
+
 No cell closes. The current table is in [top11_table.md](top11_table.md).
 
 ## Proof of Lemma A
@@ -76,7 +78,7 @@ At both t the largest leaf is in case I, in the branch M=q, with ζ_X=q (so f_X=
 
 All values below are floating-point optima of linear programs. They only show where the program does or does not move.
 
-- **Joint signed correlations.** At each frequency exactly one of the two quarter transforms is ±1. Rows of the form ε₁ΣD_X^s+ε₂ΣD_Z^s≤1024, rows ΣD((−1)^q+ε(−1)^m)≤32768, and the rows |corr_q±corr_m|≤64(512+2^(9−j)) in the column i=5 leave every tested optimum unchanged: 992 (5,0) 950.71, (4,1) 875.96, (5,1) 830.82, (5,2) 719.39; 1024 (5,1) 769.29, (5,2) 802.18, (5,3) 758.04; 1056 (5,0) 984.71, (4,1) 914.82, (5,1) 872.54, (5,2) 762.82.
+- **Joint signed correlations.** At each frequency exactly one of the two quarter transforms is ±1. Rows of the form ε₁ΣD_X^s+ε₂ΣD_Z^s≤1024, rows ΣD((−1)^q+ε(−1)^m)≤32768, and the rows |corr_q±corr_m|≤64(512+2^(9−j)) in the column i=5 leave every tested optimum unchanged. At t=992 these are (5,0) 950.71, (4,1) 875.96, (5,1) 830.82, and (5,2) 719.39. At t=1024 they are (5,1) 769.29, (5,2) 802.18, and (5,3) 758.04. At t=1056 they are (5,0) 984.71, (4,1) 914.82, (5,1) 872.54, and (5,2) 762.82.
 - **Joint positions.** Pairing the X and Z states at each position (3681 joint states in the branch M=L=q of (5,0) at t=992), the cross Parseval identities ΣD_X^s D_Z^s=0, and 6144 floors for words in f_X, u_X, f_Z, u_Z, qM, qL, f_X+f_Z, and u_X+u_Z+ML leave 950.71 unchanged.
 - **Branches.** At t=992 in the cell (5,0), only M=q survives on the X side. At t=1056 the branches with M≠q have optima 653.68 and 649.11.
 - **The cells with j=1.** Lemma A makes ζ cubic in (4,1) and (5,1) as well. But there ζ_X+ζ_Z is quadratic only when M+L is constant, and the case with both sides not quadratic keeps the root optimum (875.96 and 914.82 for (4,1), 830.82 and 872.54 for (5,1)). The optimum takes f and u near their floors, so ζ is close to the quartic qm and every row ζ+ρ≥128 is slack.
@@ -85,7 +87,7 @@ All values below are floating-point optima of linear programs. They only show wh
 
 ## Verification
 
-Run `bash verify_top11.sh` from the degree11 directory (2.9 s on one core). It runs
+Run `bash verify_top11.sh` from the degree11 directory (about 3 s on one core, 3.4 s in the recorded run). It runs
 
 - `python3 check_top11_lemmas.py 2027 12`. This tests Lemmas A and B on twelve random normalized twelve-bit functions (five with e=0 and seven with e=1). Its negative controls check that the fourth part of f_X differs from Γ(P+Q), and that u_X+u_Z and ζ_X+ζ_Z without their correction terms are cubic. It needs NumPy.
 - `python3 check_top11.py`. This verifies both certificate lists in exact integer arithmetic, the covering of all quadratic weights, and the tree splits. It then runs nine negative controls, each of which must be rejected: a tree with one child removed, a split that skips a Dickson weight, the rows rebuilt from f+u instead of f+u+qm, a case II leaf without its new rows, the case II floor 0 instead of 128, a claimed bound lowered by four, a weight leaf removed, the certificate applied to the cell (5,1), and a halved multiplier.

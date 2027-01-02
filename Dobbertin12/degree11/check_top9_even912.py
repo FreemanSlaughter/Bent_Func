@@ -42,6 +42,8 @@ def even_types(w):
                         continue
                     if k > 0 and b < 2 * k + 2:
                         continue
+                    if k == 1 and b == 6:
+                        continue        # six points are impossible at rank two (upper952)
                     splits = defect_splits(w, D, b)
                     if not splits:
                         continue
@@ -110,6 +112,24 @@ for D in (400, 404, 408):
             assert 1664 - Fr(7 * D, 2) - e < 48            # cost of the empty nine-flat
 assert cases > 0
 print('k=0, p=1024 at 912: every (D,c,z1) contradicts the empty nine-flat cost or c>=80')
+
+# k=0, p=0 at 912: for c<=88 an empty nine-flat exists and its cost needs z1>=8;
+# c=76 is impossible. The remaining (D,c) with e=3c+4z1<=1920-4D:
+p0 = set()
+for D in range(400, 424, 4):
+    for c in range(76, 108, 4):
+        if c == 76:
+            continue
+        for z1 in range(0, 60):
+            e = 3 * c + 4 * z1
+            if e > 1920 - 4 * D:
+                continue
+            if c <= 88 and z1 < 8:
+                assert 960 - 2 * D - Fr(e, 2) < 128       # cost of the empty nine-flat
+                continue
+            p0.add((D, c))
+assert max(D for D, c in p0) == 412 and {c for D, c in p0} == set(range(80, 108, 4))
+print('k=0, p=0 at 912: (D,c) left', sorted(p0))
 
 # ---------------------------------------------------------------------------
 # Part B. The mod-eight residue test. H=hat T/8, H(0)=w/8, sum H^2=32w,
@@ -289,8 +309,7 @@ test('912 k=1 D=408 b=8 |Z|=3, J empty:', S8, 4, [(0, 3)], 912, 1160)
 left22 = test('912 k=1 D=408 b=8 |J|=2, |Z|=2 (default multiplier only):', S8, 4, [(2, 2)], 912, 22960,
               use_greedy=False)
 
-# Negative control: with 2048 added to the target many lists survive.
-loose = sum(1 for J, Z, d in small_sets(0, 3, d=4, S=S8) if floor_bound(S8, J, Z, d, 912) <= 32 * 912 + 2048)
-assert loose > 0
-print('control: with target 32w+2048,', loose, 'of the 1160 lists with |Z|=3 survive')
+# Controls: the test is not a filter that passes everything. Lists survive at
+# 912 with D=404 (three) and with b=8, |J|=|Z|=2 (many), as printed above.
+assert len(left) == 3 and len(left22) > 0
 print('All checks passed')

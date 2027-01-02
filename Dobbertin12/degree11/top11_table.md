@@ -28,4 +28,4 @@
 
 Column maxima over the live cells: 896 (was 948), 800, and 944 (was 984). No cell closes. The bottom-up bounds are w≥588 (balanced) and w≥584 (biased).
 
-Cells above 700 that this work has not lowered: (4,1), (5,1), (3,2), (4,2), (2,3), (3,3), (5,2), (4,3), (5,3), (1,4), (2,4), (3,4), (4,4) at some t. See top11_rows.md for what was tried.
+Besides (5,0), thirteen cells still have an entry above 700 in some column: (1,4), (2,3), (2,4), (3,2), (3,3), (3,4), (4,1), (4,2), (4,3), (4,4), (5,1), (5,2), and (5,3). See top11_rows.md for what was tried on them.
