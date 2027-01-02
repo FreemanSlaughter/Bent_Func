@@ -6,9 +6,9 @@ Research notes and finite checks. The general existence question remains open in
 
 ## Current results
 
-[Weight 704 and verification](degree11/progress704.md) · [Remaining models](degree11/remaining704.txt) · [Proof at 688](degree11/progress688.md) · [Earlier two-page summary](Progress664.pdf)
+[Weight 704 and verification](degree11/progress704.md) · [The final 29 exclusions](degree11/full704.md) · [Proof at 688](degree11/progress688.md) · [Earlier two-page summary](Progress664.pdf)
 
-* **Degree nine.** The remaining 32 residue weights are the multiples of eight from **704 through 952**. At 704 the [joint classification](degree11/progress704.md) gives 692 affine classes, with **663 excluded and 29 open**. The [127 new exclusions](degree11/progress704.md#the-127-new-exclusions) remove all remaining ten-coordinate models. The cubic part of every open model has full dimension eleven. [Balanced examples](degree11/lift704.md) realize all 692 residues with Walsh peaks above 72. The [weight-688 proof](degree11/progress688.md) excludes all 89 affine classes, following the [six classes at 680 and 696](degree11/progress680.md). New bounds for [two cubic parts](degree11/b688_phase.md) and [fourteen ten-coordinate models](degree11/cap_h10_688.md) apply after arbitrary changes to the lower terms.
+* **Degree nine.** The 31 remaining residue weights are the multiples of eight from **712 through 952**. The [weight-704 calculation](degree11/progress704.md) excludes all **692** affine classes. The [final 29 exclusions](degree11/full704.md) combine a bound on minimum nine-flats with a dual Walsh inequality. For [20 of the 29 models](degree11/full704_bounds.txt) the argument also excludes every higher weight with the same cubic part, allowing arbitrary lower terms. [Balanced examples](degree11/lift704.md) realize all 692 residues with Walsh peaks above 72. Earlier calculations cover [688](degree11/progress688.md) and [680 and 696](degree11/progress680.md).
 * **Degree eleven.** The correction must [vary along the radical](degree11/fixedrad_end.md). The [balanced exclusion at 584](degree11/end584.md) raises the balanced minimum to **588**. The [biased cases](degree11/status584v.md) still require at least **584**.
 * **Degree ten.** Sixteen parity types remain open in the [rank framework](degree10/allranks10.md).
 

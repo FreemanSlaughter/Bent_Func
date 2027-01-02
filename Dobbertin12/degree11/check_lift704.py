@@ -105,11 +105,11 @@ def verify():
                          for b in (1<<j for j in range(11))]) == 11
     assert seen == set(known) and len(seen) == 692 and len(open_cases) == 29
     assert open_cases == {r.split()[0] for r in
-                          Path("remaining704.txt").read_text().splitlines()[1:]}
+                          Path("full704_models.txt").read_text().splitlines()[1:]}
     print("All 692 lifts are balanced, degree nine, with the prescribed parity and residue.")
     print("Walsh peaks of saved lifts", sorted(counts.items()))
-    print("All 29 open models have cubic contraction rank 11.")
-    print("Open models: switch trials", trials, "saved peaks", sorted(active.items()))
+    print("All 29 full-dimensional models have cubic contraction rank 11.")
+    print("Full-dimensional models: switch trials", trials, "saved peaks", sorted(active.items()))
     rows = Path("search_full704_checks.txt").read_text().splitlines()
     assert [line.split()[0] for line in rows] == [
         tag for tag in known if tag in open_cases]

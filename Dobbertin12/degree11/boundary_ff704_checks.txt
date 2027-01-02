@@ -1,0 +1,27 @@
+b102, 5 minimum sections, goal 48
+degree 3, 120 coefficients, budget 11, 71866 nodes, leaves 0, incidence 0, redundant 0, full 0, no solution
+degree 2, 240 coefficients, budget 5, 11424 nodes, leaves 0, incidence 0, redundant 0, full 0, no solution
+b177, 3 minimum sections, goal 64
+degree 3, 120 coefficients, budget 15, 4826930 nodes, leaves 48, incidence 0, redundant 0, full 48, no solution
+degree 2, 240 coefficients, budget 7, 398234 nodes, leaves 240, incidence 48, redundant 192, full 0, no solution
+b181, 3 minimum sections, goal 52
+degree 3, 120 coefficients, budget 12, 354527 nodes, leaves 0, incidence 0, redundant 0, full 0, no solution
+degree 2, 240 coefficients, budget 6, 103349 nodes, leaves 0, incidence 0, redundant 0, full 0, no solution
+b265, 4 minimum sections, goal 48
+degree 3, 120 coefficients, budget 11, 40566 nodes, leaves 0, incidence 0, redundant 0, full 0, no solution
+degree 2, 240 coefficients, budget 5, 10467 nodes, leaves 0, incidence 0, redundant 0, full 0, no solution
+b312, 2 minimum sections, goal 52
+degree 3, 120 coefficients, budget 12, 240442 nodes, leaves 0, incidence 0, redundant 0, full 0, no solution
+degree 2, 240 coefficients, budget 6, 108841 nodes, leaves 0, incidence 0, redundant 0, full 0, no solution
+w=736, full 9, empty 0, hits 11, b177 mask 13194141640704, 2 minimum sections, goal 48
+degree 3, 120 coefficients, budget 11, 277973 nodes, leaves 0, incidence 0, redundant 0, full 0, no solution
+degree 2, 240 coefficients, budget 5, 27059 nodes, leaves 0, incidence 0, redundant 0, full 0, no solution
+w=736, full 9, empty 0, hits 11, b177 mask 2097152, 2 minimum sections, goal 48
+degree 3, 120 coefficients, budget 11, 197355 nodes, leaves 0, incidence 0, redundant 0, full 0, no solution
+degree 2, 240 coefficients, budget 5, 33041 nodes, leaves 0, incidence 0, redundant 0, full 0, no solution
+w=768, full 9, empty 1, hits 10, b177 mask 137438953488, 0 minimum sections, goal 32
+degree 3, 120 coefficients, budget 7, 7534 nodes, leaves 0, incidence 0, redundant 0, full 0, no solution
+degree 2, 240 coefficients, budget 3, 6052 nodes, leaves 0, incidence 0, redundant 0, full 0, no solution
+w=768, full 8, empty 0, hits 12, b177 mask 2106370, 0 minimum sections, goal 32
+degree 3, 120 coefficients, budget 7, 15001 nodes, leaves 0, incidence 0, redundant 0, full 0, no solution
+degree 2, 240 coefficients, budget 3, 6824 nodes, leaves 0, incidence 0, redundant 0, full 0, no solution

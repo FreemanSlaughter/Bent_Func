@@ -1,5 +1,5 @@
 All 692 lifts are balanced, degree nine, with the prescribed parity and residue.
 Walsh peaks of saved lifts [(104, 69), (112, 131), (120, 455), (128, 32), (136, 5)]
-All 29 open models have cubic contraction rank 11.
-Open models: switch trials 562287 saved peaks [(104, 14), (112, 10), (120, 5)]
+All 29 full-dimensional models have cubic contraction rank 11.
+Full-dimensional models: switch trials 562287 saved peaks [(104, 14), (112, 10), (120, 5)]
 Projection steps 237568 best peak 168

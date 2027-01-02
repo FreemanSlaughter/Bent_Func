@@ -4,6 +4,7 @@ This consistency check does not replay the mathematical search.
 from collections import Counter
 from pathlib import Path
 from census704 import models
+from summarize_full704 import summary
 
 here=Path(__file__).resolve().parent
 def rows(file):
@@ -52,9 +53,14 @@ def report():
     assert rows('factorbound704_checks.txt')[-1]=='No surviving aligned parameters.'
     left=[left[0]]+[line for line in left[1:] if line.endswith(' full')]
     assert len(left)==30 and len(labels)-len(left)+1==663
-    print('New exclusions: 18 high and 109 boundary.')
-    print(len(labels)-len(left)+1,'excluded and',len(left)-1,'remaining')
-    return left
+    assert left==rows('full704_models.txt')
+    full, totals=summary()
+    assert list(full)==[line.split()[0] for line in left[1:]]
+    assert totals==[693739061,49834,5432]
+    assert sum(status.values())==len(labels)
+    print('Final 29 exclusions cover 27 boundary and two high models.')
+    print(len(labels),'excluded and 0 remaining')
+    return left[:1]
 
 if __name__=='__main__':
     assert __debug__

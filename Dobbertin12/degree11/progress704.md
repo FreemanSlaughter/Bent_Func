@@ -2,15 +2,15 @@
 
 **Freeman Slaughter** · University of South Florida · [fslaughter@usf.edu](mailto:fslaughter@usf.edu)
 
-[Previous result](progress688.md) · [Joint census](census704_checks.txt) · [29 remaining models](remaining704.txt) · [Verification](#verification)
+[Previous result](progress688.md) · [Joint census](census704_checks.txt) · [Final 29 models](full704.md) · [Verification](#verification)
 
 ## What is proved in this draft
 
 Suppose that a balanced Boolean function on twelve variables of algebraic degree nine has nonlinearity at least 2012. The [cubic reduction](../spectral/cubic.md) gives an auxiliary eleven-bit word T. Its first possible weight after the [688 exclusion](progress688.md) is 704. The original function would have weight 2048.
 
-**At 704 there are exactly 692 affine classes of cubic residues nonconstant on every hyperplane. Necessary conditions exclude 663.** All 18 high models requiring P=512 and all 109 ten-coordinate boundary models from the [previous list](previous704.txt) are excluded. Each remaining cubic part has full support on eleven coordinates.
+**The computer-assisted argument excludes all 692 admissible affine classes at weight 704.** The [last 29 exclusions](full704.md) cover the 27 boundary models and two high models of full cubic dimension that remained after the [ten-coordinate stage](#the-127-new-exclusions). This raises the lower endpoint of the remaining degree-nine weights to **712**.
 
-Weight 704 stays open, as does Dobbertin’s conjecture in twelve variables. A [constructive search](lift704.md) realizes every one of the 692 residues in a balanced degree-nine function. No example meets the Walsh peak target of 72. The [known construction](../lower_bound.py) gives 2010. The counts below concern auxiliary residues, and surviving these tests does not establish realizability. The proofs use computer-assisted case analyses and await independent review.
+Dobbertin’s conjecture in twelve variables remains open. The [known construction](../lower_bound.py) gives nonlinearity 2010. A [constructive search](lift704.md) realizes all 692 residues in balanced degree-nine functions, each with Walsh peak above 72. The exclusions require additional conditions on the Walsh coefficients. The proofs are drafts for independent review.
 
 ## Classification
 
@@ -27,13 +27,13 @@ For m≥288 the [high-section calculation](high704.md) gives 110 further classes
 |128|1|2|1|1|0|0|5|0|
 |192|2|11|17|20|23|22|95|0|
 |224|0|7|16|30|31|30|114|0|
-|256|2|10|67|135|96|25|335|25|
-|272|0|0|0|18|13|2|33|2|
-|288|0|0|16|61|23|1|101|1|
-|296|0|0|0|0|0|1|1|1|
+|256|2|10|67|135|96|25|335|0|
+|272|0|0|0|18|13|2|33|0|
+|288|0|0|16|61|23|1|101|0|
+|296|0|0|0|0|0|1|1|0|
 |304|0|0|0|4|0|0|4|0|
 |320|0|0|0|3|1|0|4|0|
-|All|5|30|117|272|187|81|692|29|
+|All|5|30|117|272|187|81|692|0|
 
 ## Exclusions and reusable arguments
 
@@ -47,7 +47,8 @@ For m≥288 the [high-section calculation](high704.md) gives 110 further classes
 |High, d=10, zero third divided power|6|[Common period and spectral bounds](common704.md), then [quadratic modifications](even704.md)|
 |High, d=10, P=512|18|[Transverse Walsh and spectral inequalities](dc704.md)|
 |Boundary, d=10|109|[Small derivatives](dc704.md), [hyperplane factors](factorbound704.md), [large derivatives](cross704.md)|
-|**Total**|**663**||
+|Boundary and high, d=11|29|[Moment ranks, dual Walsh comparison and section bounds](full704.md)|
+|**Total**|**692**||
 
 The following four restrictions apply at **every weight from 704 onward** under their stated hypotheses.
 
@@ -68,17 +69,19 @@ The starting point is the [common-period calculation](common704.md). Each residu
 
 Finally, if both derivatives weigh at least 256, the [two-section argument](twovol704.md) forces V to vanish on at least one level. Switching the choice of derivative shows that every transverse quadratic difference of the other derivative must have rank at least six. Summing its cross-correlations bounds the product of the two section sign sums by 32768. The [consequences](cross704.md) contradict the verified distance of at least 96 from quadratics on every hyperplane. This completes the proof for all 109 models.
 
+## The final 29 exclusions
+
+The [last list](full704_models.txt) contains 27 boundary and two high models. Each has an injective cubic contraction map. A [minimum nine-flat bound](ff704.md) gives an additional cost of at least 16 for every boundary model. On the other side, a [dual Walsh inequality](dual_fl704.md) adds pointwise transform constraints to the earlier spectral and moment tests. The [complete comparison](full704.md) covers 693,739,061 quadratic masks in 28 runs. The [table](full704_bounds.txt) records the two independently calculated defect thresholds for every model.
+
+For 20 of these models, represented by 19 runs, the same cubic parts are excluded at every weight from 704 onward with **arbitrary lower terms**. The [higher-weight comparisons](full704.md#other-weights) give sufficient thresholds between 752 and 792 for the other nine. These results do not classify the cubic parts that first occur at later weights.
+
 ## What remains
 
-The [29 open cases](remaining704.txt) comprise 27 boundary models and two high models. In all 29 the map sending a vector to its contraction with the cubic part is injective, as verified by the [rank and construction checker](check_lift704.py). There is no common radical direction to which the preceding argument directly applies.
-
-The [switch construction and counterexample searches](lift704.md) show that balance, degree, parity and the full affine class of the residue are jointly realizable in every case. The smallest peak in the 29 targeted switch searches was 104. These trials supply no further exclusions.
-
-The 32 remaining degree-nine weights are still 704,712,…,952. The count of open cases is relative to the proofs recorded here. None is asserted to pass all possible necessary tests.
+The 31 possible degree-nine residue weights left by these arguments are 712,720,…,952. The [degree-ten and degree-eleven cases](../README.md#current-results) remain separate. None of the remaining weights is asserted to be attainable.
 
 ## Verification
 
-Run in this directory with Bash, GNU C++17, Python 3.11 or later and NumPy 2, with assertions enabled. The faster phase drivers use x86-64 with BMI2. The quick check compares identifiers, totals and stored records and reconstructs all 692 Boolean functions. It does not regenerate the searches.
+Run in this directory with Bash, GNU C++17, Python 3.11 or later and NumPy 2, with assertions enabled. The faster phase drivers use x86-64 with BMI2 and AVX2. The quick check compares identifiers, totals and stored records and reconstructs all 692 Boolean functions. It does not regenerate the searches.
 
     bash verify704.sh quick
 
@@ -94,8 +97,9 @@ For a full replay of the new calculations run `bash verify704.sh`. The large pha
 |Two periods| `bash verify_rank704.sh`, the [six-flat check](flat704.md), `bash verify_exceptional704.sh` |
 |One period and the all-weight odd-spectrum result| `bash verify_common704.sh`, `bash verify_even704.sh` |
 |All 127 new exclusions, starting from the earlier lists and proofs| `bash verify_ten704.sh` |
+|Final 29 models, including the higher-weight checks| `bash verify_full704.sh` |
 |Reconstruct and check the 692 functions| `bash verify_lift704.sh` |
 |Optional replay of both counterexample searches| `bash verify_lift704.sh search` |
 |All disjoint-triples phase runs| `bash verify_tri704.sh` |
 
-The calculations were checked in stages. The disjoint-triples phase jobs ran in batches. The transcript gives their aggregate counts. The scripts verify the finite comparisons, while the accompanying arguments explain why the comparisons cover the cases in question.
+The calculations were checked in stages. The disjoint-triples and full-dimensional phase jobs ran in batches. The transcript gives their aggregate counts. The scripts verify the finite comparisons, while the accompanying arguments explain why the comparisons cover the cases in question.
